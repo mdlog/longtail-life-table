@@ -1,0 +1,183 @@
+# Long Tail life table
+
+**How long do Solana launchpad tokens keep real liquidity?**
+
+Of every token launched on a Solana launchpad, what share still has real
+liquidity 7 and 30 days later, by launchpad, and what ended the rest: the
+liquidity being removed, or trading stopping. One citable number per launchpad,
+with its interval and sample size, rebuilt every day from stored CoinGecko API
+responses.
+
+Entry for the Analytics, Data & Media track of the Long Tail hackathon
+(CoinGecko × Superteam). **Data by CoinGecko API.**
+
+## Status
+
+**No result is published yet.** The definitions and tests were written down and
+committed on 10 December 2026, before any outcome data existed
+([METHODS.md](METHODS.md)). The pipeline has been run end to end on simulated
+tokens with planted outcomes and returns them. Real outcomes need the
+hackathon's Analyst key; the first numbers go on the page the day it arrives.
+Nothing in this repository is a finding until `results/results.json` exists.
+
+| Screenshot | What it shows |
+|---|---|
+| ![The page before any data](docs/screenshots/page-before-data.png) | The public page as it stands: method and checks, no numbers. |
+| ![Layout rehearsal on simulated data](docs/screenshots/figure-simulated-rehearsal.png) | The headline figure drawn from **simulated** tokens (the red band on the image says so). It shows the form the result will take, not a result. |
+
+## What it measures
+
+The unit is the token, not the pool: moving from a bonding curve to a DEX pool
+is not a death.
+
+- **Real liquidity** is the dollar value of the outside money actually in the
+  token's pools (SOL, stablecoins, other independent assets). The token's own
+  side and a bonding curve's virtual reserves do not count. It is rebuilt from
+  every trade and every deposit or withdrawal, never read from a reserve total.
+- **Alive**: at least $5,000 of real liquidity and a trade not flagged as
+  anomalous in the last 24 hours.
+- **Ended**: not alive at the snapshot and never alive again before it. Tokens
+  still alive are right-censored, so young tokens are never counted as having
+  passed or failed a mark they have not reached.
+- **Causes**: never reached the floor; sold down; liquidity pulled; liquidity
+  gone with the cause not visible in the data; trading stopped.
+
+Estimates are Kaplan-Meier curves per launchpad with 95% intervals, a log-rank
+test between launchpads (Holm-corrected), and Aalen-Johansen cumulative
+incidence by cause, all in `lifelines`. The whole analysis is rerun over 24
+definitions (floor $1k/$5k/$10k/$50k × silence window 24 h/72 h/7 d × flagged
+trades in or out). Two launchpads are called different only if they differ
+under all of them. Full definitions, and every change made since with its date
+and reason: [METHODS.md](METHODS.md).
+
+## Setup
+
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync                       # installs the locked dependencies
+cp .env.example .env          # then put the CoinGecko key in COINGECKO_API_KEY
+uv run pytest                 # 95 tests, no key needed
+```
+
+Without a key, everything that does not fetch works:
+
+```bash
+uv run python scripts/rehearse.py /tmp/rehearsal   # whole pipeline on simulated tokens
+uv run longtail check-sim                          # check (d): planted survival rates recovered
+uv run longtail site --out site                    # build the page from what exists
+```
+
+With the Analyst key:
+
+```bash
+uv run longtail probe         # what the API can and cannot do; writes probe/probe.json
+uv run longtail plan --start 2026-11-01 --end 2026-12-13 --launchpads pump-fun,meteora-dbc,raydium-launchlab --per-day pump-fun=800
+uv run longtail pull          # list launches, draw the sample, pull status and histories (resumable)
+uv run longtail build         # token table and results/results.json, from stored responses only
+uv run longtail check a       # on-chain creation counts against CoinGecko (also: b, e, g)
+uv run longtail site          # the page
+uv run longtail trace <mint>  # one token's outcome and the stored responses it came from
+```
+
+Recorders that run until the deadline (unit files in [`deploy/`](deploy)):
+`longtail stream` (the new-token WebSocket), `longtail poll` (public new-pools
+list, a stopgap until the key arrived) and `longtail panel` (on-chain readings
+for check g).
+
+## How Coingecko API is used
+
+It is the only source of every published number. Row-level records only; no
+rankings or scores (top gainers, trending, GT Score, Coin Insights) are used.
+
+| Endpoint | Used for |
+|---|---|
+| `GET /onchain/pools/megafilter` | The complete list of pools each launchpad created in every launch window (the cohort), dead pools included. |
+| WebSocket `OnchainNewToken` (`wss://stream.coingecko.com/v1`) | A live record of every new launchpad token and graduation from 10 December on: the newest cohort, which cannot be backfilled. |
+| `GET /onchain/networks/solana/tokens/multi/{addresses}` (`include=top_pools`, `include_composition`, `include_inactive_source`) | Each token's status at the snapshot: last trade, graduation details, per-pool balances used to reconcile the rebuilt liquidity. |
+| `GET /onchain/networks/solana/tokens/{address}/trades/range` (`include_anomalous=true`) | Every trade of every sampled token across all its pools, with the anomalous flag: the liquidity path and the trading record. |
+| `GET /onchain/networks/solana/pools/{address}/liquidity_events` | Deposits and withdrawals (PumpSwap, Meteora DAMM v2): what separates "liquidity pulled" from "sold down". |
+| `GET /onchain/networks/solana/new_pools` | Public list, polled without a key before the Analyst key arrived. |
+| `GET /onchain/networks/solana/dexes`, `GET /key` | Which launchpads exist; plan and credits. |
+
+Every response is stored unchanged, with a SHA-256 hash, in an append-only
+Parquet store (`data/raw/`, one row per HTTP call). `longtail build` reads only
+that store. The hash of every file is in `snapshot/raw_manifest.json`; the
+credits used are in `snapshot/budget.json`. Endpoint behaviour was taken from
+the published OpenAPI document (`docs.coingecko.com/openapi-specs/pro-api.json`).
+The API key is sent in a header and is never written to the store or to logs.
+
+## How Solana is used
+
+Solana launchpads are the subject: pump.fun, Meteora DBC, Raydium LaunchLab
+and whichever others the probe finds. Solana itself is used to check the
+result, never to produce it:
+
+- **Launch counts** (check a): successful transactions of pump.fun's
+  mint-authority address (`TSLvdd1pWpHVjahSpsvCXUbgwsL3JAcvokwaKt1eokM`, the
+  PDA with seed `mint-authority` of program
+  `6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P`, from pump.fun's published
+  interface definition) are counted for random hours and compared with
+  CoinGecko's pool list; sampled transactions are opened and their `create` /
+  `create_v2` instruction decoded.
+- **Bonding-curve accounts** (check g): each curve's `real_quote_reserves` and
+  `complete` fields are read at fixed ages and compared with the balance
+  rebuilt from CoinGecko trade rows. This is also how we found that
+  `reserve_in_usd` for a curve pool includes the token's own unsold supply.
+- **Hand check** (check b): 50 random tokens, launch time and status against
+  the chain by transaction signature, with explorer links.
+
+Public RPC is enough (`SOLANA_RPC_URL`); every RPC response is stored in the
+same raw store.
+
+## Checks
+
+None of these is marked by the people who built the tool. Current state of
+each: [`checks/register.json`](checks/register.json), shown on the page.
+
+| | Check | How |
+|---|---|---|
+| a | Launches on-chain against CoinGecko's count | `longtail check a` |
+| b | 50 random tokens by transaction signature | `longtail check b` |
+| c | Headline recomputed from Dune's decoded tables | `checks/dune/6c_pump_survival.sql`, `scripts/dune_compare.py` |
+| d | Planted survival recovered from simulated data | `longtail check-sim`, `scripts/rehearse.py`, `tests/test_pipeline_e2e.py` |
+| e | Prediction committed in advance, scored on 15 December | `longtail check e` |
+| f | Every number rebuilt on a clean machine | [`.github/workflows/rebuild.yml`](.github/workflows/rebuild.yml) |
+| g | Curves re-read on-chain at fixed ages | `longtail panel`, `longtail check g` |
+
+## Rebuilding the published numbers
+
+The stored responses are attached to the `snapshot` release. To verify without
+a key:
+
+```bash
+gh release download snapshot --pattern 'raw*.tar' && mkdir -p data && tar -xf raw.tar -C data
+uv run longtail verify --manifest snapshot/raw_manifest.json   # every file against its hash
+uv run longtail build --check                                  # fails if any number differs
+```
+
+The GitHub Actions job does exactly this on every change and once a day, then
+publishes the page.
+
+## Layout
+
+```
+METHODS.md            definitions and tests, fixed before data; amendments dated
+src/longtail/         store, API client, recorders, adapters, pipeline, analysis, figure, page
+tests/                95 tests, including a stand-in API with planted outcomes
+checks/               results of the checks; register.json feeds the page
+snapshot/             plan, hash manifest of the raw store, credits used
+results/              results.json (every published number) and run history
+deploy/               systemd units for the recorders and the daily run
+```
+
+## Limits
+
+Listed on the page and in METHODS.md. The main ones: the result covers tokens
+CoinGecko indexes; withdrawals are visible only for PumpSwap and Meteora DAMM
+v2; a token paired with another launchpad coin holds no real liquidity under
+these definitions; on-chain launch counts cover pump.fun only.
+
+## Licence
+
+MIT. Data by CoinGecko API.
