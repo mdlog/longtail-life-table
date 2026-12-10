@@ -138,20 +138,27 @@ def analyse_cell(df: pd.DataFrame, groups: pd.Series, *, full: bool = False, n_b
 
 
 def conclusion(cells: dict, headline_key: str) -> dict:
-    """The rule fixed in advance for when the launchpads may be said to differ."""
+    """The rule fixed in advance for when the launchpads may be said to differ.
+
+    The order of the launchpads is read at 30 days where at least two of them
+    were followed that long in the headline cell, and at 7 days otherwise
+    (METHODS amendment 5).
+    """
     head = cells[headline_key]
     if head["logrank"] is None:
         return {"separates": None, "reason": "fewer than two launchpads have at least 200 tokens", "cells_checked": len(cells)}
+    horizon = 30 if len(head["ordering_30d"]) >= 2 else 7
+    order_key = f"ordering_{horizon}d"
     significant = head["logrank"]["overall_p"] < ALPHA
-    base = head["ordering_30d"]
-    flips = [k for k, c in cells.items() if c["ordering_30d"] != base]
+    base = head[order_key]
+    flips = [k for k, c in cells.items() if c[order_key] != base]
     not_significant_in = [k for k, c in cells.items() if c["logrank"] and not c["logrank"]["overall_p"] < ALPHA]
     pairs = []
     for p in head["logrank"]["pairwise"]:
         a, b = p["a"], p["b"]
         orders = set()
         for c in cells.values():
-            o = c["ordering_30d"]
+            o = c[order_key]
             if a in o and b in o:
                 orders.add(o.index(a) < o.index(b))
         sig = p["p_holm"] < ALPHA
@@ -163,9 +170,12 @@ def conclusion(cells: dict, headline_key: str) -> dict:
         "separated_pairs": [[p["a"], p["b"]] for p in pairs if p["separated"]],
         "headline_logrank_p": head["logrank"]["overall_p"],
         "headline_significant": bool(significant),
-        "ordering_30d_headline": base,
+        "ordering_horizon_days": horizon,
+        "ordering_headline": base,
+        "ordering_30d_headline": head["ordering_30d"],
         "cells_checked": len(cells),
-        "cells_where_30d_ordering_differs": flips,
+        "cells_where_ordering_differs": flips,
+        "cells_where_30d_ordering_differs": [k for k, c in cells.items() if c["ordering_30d"] != head["ordering_30d"]],
         "cells_where_logrank_not_significant": not_significant_in,
         "pairs": pairs,
     }

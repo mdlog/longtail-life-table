@@ -20,6 +20,8 @@ from longtail.simulate import TRUTHS, W, draw_truth, synth_history
 SOL = "So11111111111111111111111111111111111111112"
 PRICE = 50.0
 NOW = 1_800_000_000.0
+# The simulated API keeps every pool for ever, and its clock is not the wall clock: lists recorded at any age count.
+ANY_AGE = {"list_min_age_s": -1e12, "list_max_age_s": 1e12, "list_slice_s": {"pump-fun": 10 * 86_400.0, "meteora-dbc": 10 * 86_400.0, "raydium-launchlab": 10 * 86_400.0}}
 PADS = (("pump-fun", TRUTHS[0]), ("meteora-dbc", TRUTHS[1]))
 
 
@@ -98,6 +100,8 @@ class FakeCoinGecko:
         if parts[3] == "tokens" and parts[4] == "multi":
             return self._json(self.multi(parts[5].split(",")))
         if parts[3] == "tokens" and parts[5:] == ["trades", "range"]:
+            if parts[4] not in self.tokens:
+                return httpx.Response(404, json={"errors": [{"status": "404", "title": "Not Found"}]})
             return self._json(self.page(self.trades(parts[4], float(q["from"]), float(q["to"])), q, int(q.get("per_page", 100))))
         if parts[3] == "pools" and parts[5:] == ["liquidity_events"]:
             token, dex = self.pools[parts[4]]
@@ -135,6 +139,8 @@ class FakeCoinGecko:
     def multi(self, addresses: list[str]) -> dict:
         data, included = [], []
         for a in addresses:
+            if a not in self.tokens:
+                continue                               # the API leaves out a token it does not know
             t = self.tokens[a]
             last = max((r["attributes"]["block_timestamp"] for r in t["trades"]), default=None)
             attrs = {"address": a, "name": a, "symbol": a[:6], "last_trade_timestamp": str(int(datetime.fromisoformat(last.replace("Z", "+00:00")).timestamp())) if last else None}

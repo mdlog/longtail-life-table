@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 from dataclasses import dataclass
 
@@ -45,25 +46,28 @@ class RpcError(RuntimeError):
 
 
 class Rpc:
-    def __init__(self, store: RawStore | None = None, url: str | None = None, per_second: float = 2.0, sleep=time.sleep):
+    def __init__(self, store: RawStore | None = None, url: str | None = None, per_second: float = 2.0, sleep=time.sleep, client: httpx.Client | None = None):
         self.url = url or os.environ.get("SOLANA_RPC_URL") or DEFAULT_RPC
         self.store = store
         self._interval = 1.0 / per_second
         self._next = 0.0
         self._sleep = sleep
-        self._client = httpx.Client(timeout=httpx.Timeout(40.0, connect=10.0))
+        self._pace = threading.Lock()
+        self._client = client or httpx.Client(timeout=httpx.Timeout(40.0, connect=10.0))
         # The host is stored for provenance; a provider key in the path or query is not.
         self._public_url = self.url.split("?")[0].rstrip("/")
         if self._public_url.count("/") > 2:
             self._public_url = "/".join(self._public_url.split("/")[:3]) + "/<redacted>"
 
-    def call(self, method: str, params: list, *, kind: str | None = None, max_retries: int = 6):
+    def call(self, method: str, params: list, *, kind: str | None = None, max_retries: int = 6, meta: dict | None = None):
         payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
         for attempt in range(max_retries + 1):
-            now = time.monotonic()
-            if now < self._next:
-                self._sleep(self._next - now)
-            self._next = time.monotonic() + self._interval
+            with self._pace:                      # one slot per call, whichever thread asks
+                now = time.monotonic()
+                wait = max(0.0, self._next - now)
+                self._next = max(now, self._next) + self._interval
+            if wait:
+                self._sleep(wait)
             started = time.monotonic()
             try:
                 r = self._client.post(self.url, json=payload)
@@ -81,7 +85,7 @@ class Rpc:
                     body=body,
                     elapsed_ms=int((time.monotonic() - started) * 1000),
                     fetched_at=utcnow(),
-                    meta={"attempt": attempt},
+                    meta={**(meta or {}), "attempt": attempt},
                 )
             if status == 200:
                 d = json.loads(body)
@@ -202,6 +206,58 @@ def count_signatures(rpc: Rpc, address: str, start: int, end: int, page_limit: i
         if done or len(batch) < 1000:
             break
     return WindowCount(address, start, end, len(ok), failed, pages, ok)
+
+
+CREATION_PAGE_KIND = "pump_creations_page"
+CREATION_TX_KIND = "pump_creation_tx"
+
+
+def list_creation_pages(rpc: Rpc, start: int, end: int, *, run: str = "0", resume: dict | None = None, on_page=None, page_limit: int = 20_000) -> dict:
+    """Store every page of the mint authority's signatures from `end` back to `start`.
+
+    This is the launch list for pump.fun taken from the chain itself: the mint
+    authority signs nothing but token creation. Pages are stored as fetched,
+    tagged with the window and their position, so the builder can check that
+    the window is covered from end to end without calling the node again.
+    `resume` continues an interrupted listing from its last stored page.
+    """
+    address = pump_mint_authority()
+    if resume:
+        before, page, anchor_time = resume["before"], resume["page"], resume["anchor_time"]
+    else:
+        anchor_slot = rpc.slot_at_or_after(end)
+        anchor_slot, before = rpc.signature_in_slot(anchor_slot)
+        anchor_time = rpc.block_time(anchor_slot)
+        page = 0
+    done = False
+    while page < page_limit and not done:
+        batch = rpc.call(
+            "getSignaturesForAddress",
+            [address, {"before": before, "limit": 1000, "commitment": "finalized"}],
+            kind=CREATION_PAGE_KIND,
+            meta={"stage": "created", "window": [start, end], "run": run, "page": page, "anchor_time": anchor_time},
+        )
+        page += 1
+        # Only an empty page ends the address's history: a node may return a short page with more behind it.
+        if batch:
+            times = [x["blockTime"] for x in batch if x.get("blockTime") is not None]
+            before = batch[-1]["signature"]
+            done = bool(times) and min(times) < start
+        else:
+            done = True
+        if on_page:
+            on_page({"before": before, "page": page, "anchor_time": anchor_time, "done": done, "run": run})
+    return {"pages": page, "complete": done, "anchor_time": anchor_time}
+
+
+def creation_tx(rpc: Rpc, signature: str) -> dict | None:
+    """One creation transaction, stored for the builder."""
+    return rpc.call(
+        "getTransaction",
+        [signature, {"encoding": "json", "maxSupportedTransactionVersion": MAX_TX_VERSION, "commitment": "finalized"}],
+        kind=CREATION_TX_KIND,
+        meta={"stage": "created", "signature": signature},
+    )
 
 
 # -- reading a creation transaction ---------------------------------------

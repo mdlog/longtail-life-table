@@ -126,13 +126,31 @@ def cmd_plan(args) -> int:
     def ts(day: str) -> float:
         return datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp()
 
-    start, end = ts(args.start), ts(args.end)
-    hours = sorted(int(h) for h in args.hours.split(",")) if args.hours else list(range(24))
-    windows = [[d + h * 3600.0, d + (h + 1) * 3600.0] for d in range(int(start), int(end), 86_400) for h in hours]
+    windows = []
+    if args.start:
+        start, end = ts(args.start), ts(args.end)
+        if args.hours:
+            hours = sorted(int(h) for h in args.hours.split(","))
+            windows = [[d + h * 3600.0, d + (h + 1) * 3600.0] for d in range(int(start), int(end), 86_400) for h in hours]
+        else:
+            windows = [[start, end]]
+    created = []
+    if args.created_start:
+        # Whole UTC days, in chunks the node can be asked for side by side; days not yet over get a window each.
+        a, end = ts(args.created_start), ts(args.created_end)
+        today = (datetime.now(timezone.utc).timestamp() // 86_400) * 86_400
+        while a < end:
+            b = min(a + (args.created_chunk_days * 86_400 if a + 86_400 < today else 86_400), end, today if a < today else end)
+            created.append([a, b])
+            a = b
     per = {k: (None if v == "all" else int(v)) for k, v in (kv.split("=") for kv in args.per_day.split(","))} if args.per_day else {}
-    plan = Plan(launchpads=args.launchpads.split(","), windows=windows, per_stratum=per, seed=args.seed)
+    slices = {k: float(v) for k, v in (kv.split("=") for kv in args.slice.split(","))} if args.slice else {}
+    plan = Plan(
+        launchpads=args.launchpads.split(",") if args.launchpads else [], windows=windows, per_stratum=per, seed=args.seed,
+        created_windows=created, created_per_day=args.created_per_day, list_slice_s=slices,
+    )
     plan.save(args.out)
-    print(f"{len(windows)} launch windows x {len(plan.launchpads)} launchpads -> {args.out}")
+    print(f"{len(windows)} listed launch windows x {len(plan.launchpads)} launchpads; {len(created)} chain windows at {plan.created_per_day} a day -> {args.out}")
     return 0
 
 
@@ -140,26 +158,58 @@ def cmd_pull(args) -> int:
     import time
     from datetime import datetime, timezone
 
-    from .pipeline import Plan, pull
+    from .cg import load_env_file
+    from .chain import Rpc
+    from .pipeline import STAGES, Plan, pull
     from .store import build_manifest
 
+    stages = tuple(args.stages.split(",")) if args.stages else STAGES
+    if set(stages) - set(STAGES):
+        print(f"unknown stage; choose from {', '.join(STAGES)}", file=sys.stderr)
+        return 2
     store = _store(flush_rows=200, flush_seconds=120.0)
     cg = _client_factory(store)()
-    if cg.tier != "pro":
+    if cg.tier != "pro" and set(stages) & {"lists", "outcomes"}:
         print("pulling needs the Analyst key in .env", file=sys.stderr)
         return 2
+    load_env_file()
     plan = Plan.load(args.plan)
+    rpc = Rpc(store, per_second=args.rps) if plan.created_windows and "created" in stages else None
     tag = args.round or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     try:
-        out = pull(cg, plan, RAW, WORK, round_tag=tag, workers=args.workers)
+        out = pull(cg, plan, RAW, WORK, round_tag=tag, workers=args.workers, rpc=rpc, stages=stages)
     finally:
         store.close()
+    if out["pulled_to"] is None:
+        print(f"stages {','.join(stages)}: listed cohort {out['cohort']}, sample {out['sample']}, chain sample {out['created_sample']}")
+        return 0
+    plan = Plan.load(args.plan)
     plan.snapshot, plan.raw_until = out["pulled_to"], time.time()
     plan.save(args.plan)
     manifest = build_manifest(RAW)
     Path("snapshot").mkdir(exist_ok=True)
     Path("snapshot/raw_manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
-    print(f"round {tag}: cohort {out['cohort']}, sample {out['sample']}; credits used so far {cg.budget.credits:.0f}; manifest {len(manifest)} files")
+    print(f"round {tag}: listed cohort {out['cohort']}, sample {out['sample']}, chain sample {out['created_sample']}; credits used so far {cg.budget.credits:.0f}; manifest {len(manifest)} files")
+    return 0
+
+
+def cmd_list(args) -> int:
+    """Record the launch lists that are about to age out of the pool list (fetching only)."""
+    import time
+
+    from .pipeline import LIST_MAX_AGE_S, LIST_MIN_AGE_S, list_launches
+
+    now = time.time()
+    start = now - (args.max_age_days * 86400.0 if args.max_age_days else LIST_MAX_AGE_S)
+    end = now - (args.min_age_days * 86400.0 if args.min_age_days is not None else LIST_MIN_AGE_S)
+    store = _store()
+    cg = _client_factory(store)()
+    try:
+        stats = list_launches(cg, args.dexes.split(","), start, end, WORK, workers=args.workers)
+    finally:
+        store.close()
+        cg.close()
+    print(json.dumps(stats))
     return 0
 
 
@@ -383,19 +433,33 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(fn=cmd_probe)
 
     p = sub.add_parser("plan", help="write the launch windows and sample sizes (after the probe, before outcomes)")
-    p.add_argument("--start", required=True, help="first launch day, UTC, YYYY-MM-DD")
-    p.add_argument("--end", required=True, help="day after the last launch day")
-    p.add_argument("--hours", default=None, help="UTC hours of each day to list, e.g. 3,11,19; default all")
-    p.add_argument("--launchpads", required=True, help="CoinGecko DEX ids, comma-separated")
+    p.add_argument("--start", default=None, help="start of the listed launch window, UTC, YYYY-MM-DD or YYYY-MM-DDTHH:MM")
+    p.add_argument("--end", default=None, help="end of the listed launch window (exclusive)")
+    p.add_argument("--hours", default=None, help="UTC hours of each day to list, e.g. 3,11,19; default the whole window")
+    p.add_argument("--launchpads", default=None, help="CoinGecko DEX ids, comma-separated")
     p.add_argument("--per-day", default=None, help="tokens per launch day by launchpad, e.g. pump-fun=800,meteora-dbc=all")
+    p.add_argument("--created-start", default=None, help="first UTC day of pump.fun launches taken from the chain")
+    p.add_argument("--created-end", default=None, help="day after the last such day")
+    p.add_argument("--created-per-day", type=int, default=300, help="chain launches sampled per UTC day")
+    p.add_argument("--created-chunk-days", type=int, default=4, help="days per chain listing window")
+    p.add_argument("--slice", default=None, help="seconds per launch-list slice by DEX where not the default, e.g. pump-fun=600")
     p.add_argument("--seed", type=int, default=20261210)
     p.add_argument("--out", default="snapshot/plan.json")
     p.set_defaults(fn=cmd_plan)
+
+    p = sub.add_parser("list", help="record launch lists before they age out of the pool list (Analyst key)")
+    p.add_argument("--dexes", required=True, help="comma-separated DEX ids, e.g. meteora-dbc,raydium-launchlab")
+    p.add_argument("--max-age-days", type=float, default=None, help="oldest launches to list (default 6.75 days)")
+    p.add_argument("--min-age-days", type=float, default=None, help="youngest launches to list (default 1 day)")
+    p.add_argument("--workers", type=int, default=8)
+    p.set_defaults(fn=cmd_list)
 
     p = sub.add_parser("pull", help="fetch one round: list launches, refresh status, pull histories (Analyst key)")
     p.add_argument("--plan", default="snapshot/plan.json")
     p.add_argument("--round", default=None, help="label of this round; default today's UTC date")
     p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--stages", default=None, help="comma-separated: lists, created, outcomes; default all three")
+    p.add_argument("--rps", type=float, default=2.0, help="Solana RPC calls per second")
     p.set_defaults(fn=cmd_pull)
 
     p = sub.add_parser("build", help="rebuild the token table and results from the raw store (no key needed)")

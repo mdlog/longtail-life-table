@@ -11583,6 +11583,20 @@
    "F5000_W72h_incl"
   ],
   "cells_where_logrank_not_significant": [],
+  "cells_where_ordering_differs": [
+   "F10000_W72h_excl",
+   "F10000_W72h_incl",
+   "F1000_W72h_excl",
+   "F1000_W72h_incl",
+   "F50000_W168h_excl",
+   "F50000_W168h_incl",
+   "F50000_W24h_excl",
+   "F50000_W24h_incl",
+   "F50000_W72h_excl",
+   "F50000_W72h_incl",
+   "F5000_W72h_excl",
+   "F5000_W72h_incl"
+  ],
   "headline_logrank_p": 0.0,
   "headline_significant": true,
   "ordering_30d_headline": [
@@ -11590,6 +11604,12 @@
    "raydium-launchlab",
    "pump-fun"
   ],
+  "ordering_headline": [
+   "meteora-dbc",
+   "raydium-launchlab",
+   "pump-fun"
+  ],
+  "ordering_horizon_days": 30,
   "pairs": [
    {
     "a": "meteora-dbc",

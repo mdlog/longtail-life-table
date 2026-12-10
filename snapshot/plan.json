@@ -1,0 +1,99 @@
+{
+ "created_per_day": 500,
+ "created_windows": [
+  [
+   1793491200.0,
+   1793836800.0
+  ],
+  [
+   1793836800.0,
+   1794182400.0
+  ],
+  [
+   1794182400.0,
+   1794528000.0
+  ],
+  [
+   1794528000.0,
+   1794873600.0
+  ],
+  [
+   1794873600.0,
+   1795219200.0
+  ],
+  [
+   1795219200.0,
+   1795564800.0
+  ],
+  [
+   1795564800.0,
+   1795910400.0
+  ],
+  [
+   1795910400.0,
+   1796256000.0
+  ],
+  [
+   1796256000.0,
+   1796601600.0
+  ],
+  [
+   1796601600.0,
+   1796860800.0
+  ],
+  [
+   1796860800.0,
+   1796947200.0
+  ],
+  [
+   1796947200.0,
+   1797033600.0
+  ],
+  [
+   1797033600.0,
+   1797120000.0
+  ]
+ ],
+ "launchpads": [
+  "pump-fun",
+  "meteora-dbc",
+  "raydium-launchlab",
+  "letsbonk-fun",
+  "stonkfun",
+  "bags-fm",
+  "boop-fun",
+  "moonit",
+  "moonshot",
+  "heaven",
+  "token-mill",
+  "virtuals-solana",
+  "daos-fun",
+  "wavebreak",
+  "memefun",
+  "printr-v2",
+  "zora",
+  "clanker-solana",
+  "easya-kickstart",
+  "metadao"
+ ],
+ "list_max_age_s": 583200.0,
+ "list_min_age_s": 86400.0,
+ "list_slice_s": {
+  "pump-fun": 600.0
+ },
+ "max_trade_pages": 400,
+ "per_stratum": {
+  "meteora-dbc": 1500,
+  "pump-fun": 2000,
+  "stonkfun": 1500
+ },
+ "raw_until": null,
+ "seed": 20261210,
+ "snapshot": null,
+ "windows": [
+  [
+   1796320800.0,
+   1797120000.0
+  ]
+ ]
+}

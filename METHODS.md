@@ -324,3 +324,122 @@ The all-or-nothing verdict is still computed and published next to it.
 Check (d) is also run through the whole pipeline, not only the estimator: a
 stand-in API serves simulated tokens with planted outcomes and the pipeline has
 to return them.
+
+### Amendment 5 — where the launch lists come from, and what cannot be answered (10 December 2026)
+
+Written after the probe with the hackathon key and **before the outcome pull**.
+The definitions of launch, alive, real liquidity, ended and each cause are
+unchanged.
+
+**What was known about outcomes when this was written.** The probe looked up
+about 100 pump.fun tokens (last trade time, launchpad state, a few first
+trades, curve accounts on-chain) to learn how the endpoints behave, and saw
+which pools the pool list still carries at each age. One thing it showed is
+outcome-like: of 40 pump.fun launches 30 days old that the pool list no longer
+carried, none had completed its curve and 37 held next to nothing. No survival
+rate was computed, and nothing below was chosen with one in view. The probe
+files are `probe/probe.json` and `probe/probe_followup.json`.
+
+**What the probe showed.**
+
+1. *The pool list forgets.* `/onchain/pools/megafilter` carries a pool for
+   about seven days after its last trade and never carries a pool that has not
+   traded. Against pump.fun creations counted on-chain in the same six minutes
+   it listed 95% at one day of age, 84% at two, 93% at three, 96% at five, 86%
+   at seven, then 5% at ten, none at 14 and 1% at 30. For the other launchpads,
+   one-hour windows 14 and 30 days old returned no pool at all. The OpenAPI
+   spec has no parameter that brings inactive pools back.
+2. *Token-level endpoints do not forget.* For 40 pump.fun launches 30 days old
+   that the pool list had dropped, the token and pool lookups answered for all
+   40, and trades and liquidity events are served for them.
+3. *The stream is not a full list either.* In 339 seconds `OnchainNewToken`
+   sent 139 `launchpad_new` events (25 a minute) while about 30 pump.fun tokens
+   a minute were created on-chain.
+4. *Trades.* `/tokens/{address}/trades/range` times out (HTTP 408) on spans
+   much over a week that contain rows.
+
+**What follows.** The API offers no list of launches older than about a week.
+So for a 30-day horizon the denominator "all launches" cannot be taken from
+CoinGecko for any launchpad, and for launchpads other than pump.fun there is no
+second source in this project that lists them. **The 30-day question for
+launchpads other than pump.fun is not answered here.** It is not estimated
+from the launches the list still happens to carry: those are, by construction,
+the ones that kept trading.
+
+**What is done instead: two cohorts.**
+
+*Cohort A — pump.fun, every launch, 7 and 30 days.*
+
+- The launch list is taken from Solana itself: every successful transaction
+  signed by pump.fun's mint authority (the program-derived address with seed
+  `mint-authority` of program `6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P`),
+  1 November to 13 December 2026, whole UTC days. That address signs nothing
+  but token creation. Every page of signatures is stored like any other raw
+  response, and a day counts only when its window is covered from end to end.
+- From each UTC day a simple random sample of 500 launches is taken: the 500
+  transactions with the lowest keyed hash (BLAKE2b of `seed|signature`, seed
+  20261210). Each sampled transaction is fetched and stored; the mint and the
+  bonding curve are read from the create instruction (accounts 0 and 2). Launch
+  time is that transaction's block time. Each token is weighted by its day's
+  launch count over the day's sample.
+- Outcomes come from CoinGecko's token-level endpoints, as for every other
+  token. A sampled launch CoinGecko returns no record for is counted and
+  reported, and the headline is also given with all such launches taken as
+  never having reached the floor.
+- This changes one sentence of "Sources and provenance": Solana RPC now
+  supplies *which pump.fun launches exist and when*. It still supplies no
+  outcome.
+
+*Cohort B — all launchpads, 7 days.*
+
+- Launches from 3 December 18:00 UTC to 13 December 00:00 UTC that the pool
+  list carried when it was recorded at an age between 1 and 6.75 days. The list
+  is recorded in slices (10 minutes for pump.fun, one hour for Meteora DBC, six
+  hours for the rest), each slice paged to its end. A slice counts only if its
+  listing ended on an empty page and was recorded inside those ages.
+- This is **launches that had traded at least once by the time the list was
+  recorded**, not all launches. The figure says so. For pump.fun the two
+  cohorts overlap in time, so the difference between them can be shown.
+- The DEX ids listed, as CoinGecko names them: `pump-fun`, `meteora-dbc`,
+  `raydium-launchlab`, `letsbonk-fun`, `stonkfun`, `bags-fm`, `boop-fun`,
+  `moonit`, `moonshot`, `heaven`, `token-mill`, `virtuals-solana`, `daos-fun`,
+  `wavebreak`, `memefun`, `printr-v2`, `zora`, `clanker-solana`,
+  `easya-kickstart`, `metadao`. A token belongs to the id of its earliest
+  listed launchpad pool.
+- Per launch day: 2,000 tokens for pump.fun, 1,500 each for Meteora DBC and
+  Stonk.fun, every token for the others. Seed 20261210.
+- No token in this cohort can be 30 days old by 15 December. The 30-day column
+  is reported as not observed.
+
+**The rule for calling two launchpads different** (Amendment 3) reads the order
+of the launchpads at 30 days where at least two of them were followed that
+long, and at 7 days otherwise. For cohort B that is 7 days.
+
+**A cross-check the two lists allow.** For pump.fun launches of the same days,
+the share alive at 7 days is computed from cohort B and from cohort A
+restricted to launches with at least one trade row. Both are published.
+
+**How trades are pulled.** In spans of at most seven days; a span that times
+out is halved, down to six hours. Trades are asked for up to one hour past the
+token's reported last trade, and for the first week of a token with no reported
+trade. A token whose rows do not reach its reported last trade is left out and
+counted. As a test of that shortcut, one token in fifty (by a hash of its
+address) is pulled right up to the snapshot; the number of those with a trade
+later than the reported last trade is published.
+
+**Quote assets (Amendment 1, applied once).** The rule was run on 10 December
+over the 68,250 launches listed by then: 338 different quote assets, of which
+102 are added to the six first listed. 87.7% of launches are paired with one of
+the six, 94.9% with a counted asset. 2.8% are paired with an asset that was
+itself launched on a launchpad (PUMP is the largest) and 2.3% with an asset
+CoinGecko does not list as a coin; both still count as zero. The decision and
+the stored response behind each asset are in `probe/quote_rule.json`. Assets
+that first appear after this date are not added.
+
+**Budget.** About 70,000 tokens: roughly 160,000 calls for the first round,
+then a few thousand a day for status and new trades, and about 3,000 a day to
+record the launch lists. The cap stays at 480,000 of the 500,000 calls.
+
+**Checks.** Check (a) now measures what the pool list misses for cohort B's
+launch hours. Checks (b), (e) and (g) are unchanged. Check (c), if a Dune key
+is available, recomputes cohort A's headline.

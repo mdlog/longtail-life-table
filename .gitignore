@@ -24,3 +24,5 @@ data/recorder/**/*.tmp
 data/recorder/**/state.json
 /data
 /site/
+snapshot/*.lock
+snapshot/*.tmp

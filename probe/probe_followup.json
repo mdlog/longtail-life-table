@@ -1,0 +1,1261 @@
+{
+ "credits_used_so_far": 180.0,
+ "finished_at": "2026-12-10T06:28:15.925894+00:00",
+ "kept_30d_pump_fun_one_hour": {
+  "by_quote": {
+   "BLKKYfF41c6xRPrtX1rdYbxLE1xxEdZUnxQsB5hcZ8Nf": 1,
+   "Pre8AREmFPtoJFT8mQSXQLh56cwJmM7CFDRuoGBZiUP": 1,
+   "So11111111111111111111111111111111111111112": 1,
+   "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2": 2
+  },
+  "completed": 1,
+  "days_since_last_trade": {
+   "max": 30.026525960134137,
+   "median": 6.692671793470228,
+   "min": 0.6326486452724095,
+   "n": 5
+  },
+  "pools": 5,
+  "reserve_in_usd": [
+   0.0,
+   2073.0085,
+   2146.9853,
+   2523.4819,
+   2692.1539
+  ],
+  "stop": "empty_page",
+  "zero_trades_24h": 4
+ },
+ "not_listed": {
+  "age_30d": {
+   "chain_curve_complete": 0,
+   "chain_curve_exists": 40,
+   "chain_curve_real_reserves_zero_or_dust": 37,
+   "chain_quote_mints": {
+    "11111111111111111111111111111111": 29,
+    "6i3oFRo48Xbnu7B9YH5DgypHRvsr47GagoJhSvs4pump": 2,
+    "Cg1g9zBvydiuvCuqiLy5XrmR2LXyU54FGUHhzGVApump": 2,
+    "Pre8AREmFPtoJFT8mQSXQLh56cwJmM7CFDRuoGBZiUP": 5,
+    "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh": 1,
+    "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn": 1
+   },
+   "creations_not_in_megafilter": 40,
+   "examples": [
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 6
+     },
+     "mint": "84ki8zPnbmjvbwWHhFviN5no22agzLxWUxtngfQ9pump",
+     "pool": {
+      "created": "2026-11-10T06:09:41Z",
+      "h24": {
+       "buyers": 0,
+       "buys": 0,
+       "sellers": 0,
+       "sells": 0,
+       "unique_traders": null
+      },
+      "reserve_in_usd": "54.2883"
+     },
+     "token": {
+      "last_trade_timestamp": "1794328506",
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": 13.03,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "GkrvmYjW8raGEEf4fh2AUaEV5mvwPdBcXifaqTByv2Mi"
+      ],
+      "total_reserve_in_usd": "54.7099384650092673349942323894"
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 16
+     },
+     "mint": "GYeidAumjREb3upJsCnzD94Wan59aavU4jXJimuepump",
+     "pool": {
+      "created": "2026-11-10T06:08:18Z",
+      "h24": {
+       "buyers": 0,
+       "buys": 0,
+       "sellers": 0,
+       "sells": 0,
+       "unique_traders": null
+      },
+      "reserve_in_usd": "1883.9516"
+     },
+     "token": {
+      "last_trade_timestamp": "1794290952",
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": 0.0,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "7pmhm6PDPpw4k9x1Y6Qe3UXbkaLYWx449J4s5sCRxVhy"
+      ],
+      "total_reserve_in_usd": "1951.419153326357176"
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 2
+     },
+     "mint": "31NYYKRuD7pgDMq8vnbfJKW7XCvY2wxZhFkYJRtopump",
+     "pool": {
+      "created": "2026-11-10T06:08:28Z",
+      "h24": {
+       "buyers": 0,
+       "buys": 0,
+       "sellers": 0,
+       "sells": 0,
+       "unique_traders": null
+      },
+      "reserve_in_usd": "6701.9024"
+     },
+     "token": {
+      "last_trade_timestamp": "1794336378",
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": 6.89,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "D7n2cx7zNDbLab7tVQBpTmLm5prTx3RUYJ9kq7v2TNeu"
+      ],
+      "total_reserve_in_usd": "6840.44101310075239683038960285"
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "Cg1g9zBvydiuvCuqiLy5XrmR2LXyU54FGUHhzGVApump",
+      "real_quote_raw": 1
+     },
+     "mint": "5jrze2zYbNx8TPgKpFpcpPJGLp1arjMuq5wdzXLjpump",
+     "pool": {
+      "created": "2026-11-10T06:10:21Z",
+      "h24": {
+       "buyers": null,
+       "buys": null,
+       "sellers": null,
+       "sells": null,
+       "unique_traders": null
+      },
+      "reserve_in_usd": "0.0"
+     },
+     "token": {
+      "last_trade_timestamp": null,
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": 0.0,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "HeU98PVh2d2nNyX25vucyzC7YyfXP5oj8M8BwJsvsXeJ"
+      ],
+      "total_reserve_in_usd": "0.0"
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "Pre8AREmFPtoJFT8mQSXQLh56cwJmM7CFDRuoGBZiUP",
+      "real_quote_raw": 32
+     },
+     "mint": "8CdFTBQBL6U8xvrHGHePD6sjSfzUJKtohVgrLuaVpump",
+     "pool": {
+      "created": "2026-11-10T06:09:27Z",
+      "h24": {
+       "buyers": 0,
+       "buys": 0,
+       "sellers": 0,
+       "sells": 0,
+       "unique_traders": null
+      },
+      "reserve_in_usd": "2296.7881"
+     },
+     "token": {
+      "last_trade_timestamp": "1794291309",
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": 0.0,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "DoAnFBF2UaCwCNNy387sXtKUWEvSpyw1M7ujN6YYHEnB"
+      ],
+      "total_reserve_in_usd": "2374.673928471691231"
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 3
+     },
+     "mint": "7yHDxKynDBmjhRLmoW39dD2EtacEscMczi7tTf1Lpump",
+     "pool": {
+      "created": "2026-11-10T06:12:31Z",
+      "h24": {
+       "buyers": 0,
+       "buys": 0,
+       "sellers": 0,
+       "sells": 0,
+       "unique_traders": 0
+      },
+      "reserve_in_usd": "1597.9478"
+     },
+     "token": {
+      "last_trade_timestamp": "1794639250",
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": 0.0,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "7XjrDoSx4TczsMizkXVoH47K2QU6vLK42QzZ1p8rGqET"
+      ],
+      "total_reserve_in_usd": "1693.923973294273721"
+     }
+    }
+   ],
+   "mint_suffix_pump": 36,
+   "pool_lookup_returned": 40,
+   "token_lookup_returned": 40,
+   "token_lookup_with_last_trade": 33,
+   "token_lookup_with_pools": 40,
+   "trades": {
+    "31NYYKRuD7pgDMq8vnbfJKW7XCvY2wxZhFkYJRtopump": {
+     "body": "{\"status\":{\"timestamp\":\"2026-12-10T06:27:04.049Z\",\"error_code\":408,\"error_message\":\"Request timed out\"}}",
+     "status": 408
+    },
+    "5jrze2zYbNx8TPgKpFpcpPJGLp1arjMuq5wdzXLjpump": {
+     "body": "{\"status\":{\"timestamp\":\"2026-12-10T06:27:29.449Z\",\"error_code\":408,\"error_message\":\"Request timed out\"}}",
+     "status": 408
+    },
+    "84ki8zPnbmjvbwWHhFviN5no22agzLxWUxtngfQ9pump": {
+     "body": "{\"status\":{\"timestamp\":\"2026-12-10T06:25:30.793Z\",\"error_code\":408,\"error_message\":\"Request timed out\"}}",
+     "status": 408
+    },
+    "GYeidAumjREb3upJsCnzD94Wan59aavU4jXJimuepump": {
+     "body": "{\"status\":{\"timestamp\":\"2026-12-10T06:26:38.684Z\",\"error_code\":408,\"error_message\":\"Request timed out\"}}",
+     "status": 408
+    }
+   }
+  },
+  "age_7d": {
+   "chain_curve_complete": 0,
+   "chain_curve_exists": 5,
+   "chain_curve_real_reserves_zero_or_dust": 4,
+   "chain_quote_mints": {
+    "11111111111111111111111111111111": 4,
+    "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh": 1
+   },
+   "creations_not_in_megafilter": 5,
+   "examples": [
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 7
+     },
+     "mint": "H7tjjZCYLejZauXMPpY3n5VZ321eSvxtZZYx8pnZpump",
+     "pool": {
+      "created": "2026-12-03T06:11:13Z",
+      "h24": {
+       "buyers": 0,
+       "buys": 0,
+       "sellers": 0,
+       "sells": 0,
+       "unique_traders": 0
+      },
+      "reserve_in_usd": "5000.268"
+     },
+     "token": {
+      "last_trade_timestamp": "1796299119",
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": 7.69,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "57Hk3XHD4GfUTRwzXJKhCfqt847nurqvS38Ztps5qu7s"
+      ],
+      "total_reserve_in_usd": "5688.52727451447946643630689105"
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 3
+     },
+     "mint": "3FMBFLRcZTpY6FhAKufYrFkArDxGVYkMSTC5kQnZpump",
+     "pool": {
+      "created": "2026-12-03T06:11:05Z",
+      "h24": {
+       "buyers": 0,
+       "buys": 0,
+       "sellers": 0,
+       "sells": 0,
+       "unique_traders": 0
+      },
+      "reserve_in_usd": "69.7148"
+     },
+     "token": {
+      "last_trade_timestamp": "1796278323",
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": -1.93,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "H4Eniq6ZnjJAxjNuwmhMMB8hfWiRvKJNzCwDCrSV1489"
+      ],
+      "total_reserve_in_usd": "80.6257258181408648122584532196"
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 2
+     },
+     "mint": "GVqh6nfx6iBQk3WNQrLGQLm5kMzAvVaav5R4jFJjpump",
+     "pool": {
+      "created": "2026-12-03T06:11:26Z",
+      "h24": {
+       "buyers": 0,
+       "buys": 0,
+       "sellers": 0,
+       "sells": 0,
+       "unique_traders": 0
+      },
+      "reserve_in_usd": "1281.7807"
+     },
+     "token": {
+      "last_trade_timestamp": "1796279164",
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": 0.0,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "BJSsTbT6XQTe6tLbYozzmiEVJKvaxBfYq2SVGwYbEPQS"
+      ],
+      "total_reserve_in_usd": "1279.205795413375599"
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+      "real_quote_raw": 2
+     },
+     "mint": "9UyACfVW1zquLyWKvvvLjE6yWadS5SEVrKjaaJr2pump",
+     "pool": {
+      "created": "2026-12-03T06:11:25Z",
+      "h24": {
+       "buyers": 0,
+       "buys": 0,
+       "sellers": 0,
+       "sells": 0,
+       "unique_traders": 0
+      },
+      "reserve_in_usd": "2048.672"
+     },
+     "token": {
+      "last_trade_timestamp": "1796278317",
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": 0.0,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "BprZFRUz8YaJsM8vdGTZaMTbr71nVHL1x15XHokizK2m"
+      ],
+      "total_reserve_in_usd": "2392.747606539362996"
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 49284132
+     },
+     "mint": "ATPAa57WYwdsZq9mcdQXCaUvaRtfgN5MxVuFTLFWpump",
+     "pool": {
+      "created": "2026-12-03T06:11:34Z",
+      "h24": {
+       "buyers": 0,
+       "buys": 0,
+       "sellers": 0,
+       "sells": 0,
+       "unique_traders": 0
+      },
+      "reserve_in_usd": "1282.0116"
+     },
+     "token": {
+      "last_trade_timestamp": "1796278294",
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": 0.22,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "C73zTEWuVj9gUhpwMcvh2Gd6iTWh5JGeXpFZEfcUnqHP"
+      ],
+      "total_reserve_in_usd": "1495.2305092631940912039532497"
+     }
+    }
+   ],
+   "mint_suffix_pump": 5,
+   "pool_lookup_returned": 5,
+   "token_lookup_returned": 5,
+   "token_lookup_with_last_trade": 5,
+   "token_lookup_with_pools": 5,
+   "trades": {
+    "3FMBFLRcZTpY6FhAKufYrFkArDxGVYkMSTC5kQnZpump": {
+     "first": "2026-12-03T06:11:05Z",
+     "has_next": false,
+     "last": "2026-12-03T06:12:03Z",
+     "rows": 61,
+     "status": 200
+    },
+    "9UyACfVW1zquLyWKvvvLjE6yWadS5SEVrKjaaJr2pump": {
+     "first": "2026-12-03T06:11:25Z",
+     "has_next": false,
+     "last": "2026-12-03T06:11:57Z",
+     "rows": 3,
+     "status": 200
+    },
+    "GVqh6nfx6iBQk3WNQrLGQLm5kMzAvVaav5R4jFJjpump": {
+     "first": "2026-12-03T06:11:26Z",
+     "has_next": false,
+     "last": "2026-12-05T08:35:38Z",
+     "rows": 4,
+     "status": 200
+    },
+    "H7tjjZCYLejZauXMPpY3n5VZ321eSvxtZZYx8pnZpump": {
+     "first": "2026-12-03T06:11:13Z",
+     "has_next": false,
+     "last": "2026-12-03T11:58:39Z",
+     "rows": 35,
+     "status": 200
+    }
+   }
+  },
+  "fresh_1h": {
+   "chain_curve_complete": 0,
+   "chain_curve_exists": 10,
+   "chain_curve_real_reserves_zero_or_dust": 9,
+   "chain_quote_mints": {
+    "11111111111111111111111111111111": 10
+   },
+   "creations_not_in_megafilter": 10,
+   "examples": [
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 0
+     },
+     "mint": "6G6HNLAQWpHnmgA27jzz9h4pHmiDxn2fDq4tUQYShbMY",
+     "pool": {
+      "created": "2026-12-10T05:06:51Z",
+      "h24": {
+       "buyers": null,
+       "buys": null,
+       "sellers": null,
+       "sells": null,
+       "unique_traders": null
+      },
+      "reserve_in_usd": null
+     },
+     "token": {
+      "last_trade_timestamp": null,
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": null,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "9yfPKK6Ydux56tVXki3ZKqse9R25BhZnXfta6XFyCcBn"
+      ],
+      "total_reserve_in_usd": null
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 0
+     },
+     "mint": "8C3pgn2nVGuFjCXetEguDkHnpLq1iDUfCTyv6WSXpPLi",
+     "pool": {
+      "created": "2026-12-10T05:07:26Z",
+      "h24": {
+       "buyers": null,
+       "buys": null,
+       "sellers": null,
+       "sells": null,
+       "unique_traders": null
+      },
+      "reserve_in_usd": null
+     },
+     "token": {
+      "last_trade_timestamp": null,
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": null,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "5ExvEQnU2qh88WnSEbdxGWMUJFb6jwcjR2hWCdEcnqC5"
+      ],
+      "total_reserve_in_usd": null
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 0
+     },
+     "mint": "FSqNfw9b3hpyfK6JT9JxAok5nozx4m2BxKYPjDVbrwFH",
+     "pool": {
+      "created": "2026-12-10T05:07:26Z",
+      "h24": {
+       "buyers": null,
+       "buys": null,
+       "sellers": null,
+       "sells": null,
+       "unique_traders": null
+      },
+      "reserve_in_usd": null
+     },
+     "token": {
+      "last_trade_timestamp": null,
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": null,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "DTDjrgCSVBhJjLqWxrNgL3hzPpjLRdD6RgHGLUcTL8cF"
+      ],
+      "total_reserve_in_usd": null
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 1
+     },
+     "mint": "HfN5c4Ewi44XQEXW1kVMrAbg4jXtfRNMDixRMm91pump",
+     "pool": {
+      "created": "2026-12-10T05:10:25Z",
+      "h24": {
+       "buyers": 3,
+       "buys": 23,
+       "sellers": 3,
+       "sells": 26,
+       "unique_traders": 3
+      },
+      "reserve_in_usd": "81.2598"
+     },
+     "token": {
+      "last_trade_timestamp": "1796879475",
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": -2.27,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "6tCz62zv2Xcsw3Gqb7KeJUt54DzQbgNJsJzemiaizvDm"
+      ],
+      "total_reserve_in_usd": "81.42849626654761518362373498"
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 0
+     },
+     "mint": "Eb97uc9RyKGTkUof2dynCWNTeLrmgsZsSxE2zfLMLomT",
+     "pool": {
+      "created": "2026-12-10T05:07:26Z",
+      "h24": {
+       "buyers": null,
+       "buys": null,
+       "sellers": null,
+       "sells": null,
+       "unique_traders": null
+      },
+      "reserve_in_usd": null
+     },
+     "token": {
+      "last_trade_timestamp": null,
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": null,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "3cHggdWXzCLDL1WaDQ4jRkAtfmDr6zazSSHJ14oXBQEe"
+      ],
+      "total_reserve_in_usd": null
+     }
+    },
+    {
+     "chain": {
+      "complete": false,
+      "exists": true,
+      "quote_mint": "11111111111111111111111111111111",
+      "real_quote_raw": 0
+     },
+     "mint": "9dpqptVmAsevzmmbzs7niAmpAJwe2kcgPtuQhv1U5oJd",
+     "pool": {
+      "created": "2026-12-10T05:06:51Z",
+      "h24": {
+       "buyers": null,
+       "buys": null,
+       "sellers": null,
+       "sells": null,
+       "unique_traders": null
+      },
+      "reserve_in_usd": null
+     },
+     "token": {
+      "last_trade_timestamp": null,
+      "launchpad_details": {
+       "completed": false,
+       "completed_at": null,
+       "graduation_percentage": null,
+       "migrated_destination_pool_address": null
+      },
+      "top_pools": [
+       "DuYpt8XjVZZYazVLo18FKxk35fee8NwY8Qjkx485GFzd"
+      ],
+      "total_reserve_in_usd": null
+     }
+    }
+   ],
+   "mint_suffix_pump": 2,
+   "pool_lookup_returned": 10,
+   "token_lookup_returned": 10,
+   "token_lookup_with_last_trade": 2,
+   "token_lookup_with_pools": 10,
+   "trades": {
+    "6G6HNLAQWpHnmgA27jzz9h4pHmiDxn2fDq4tUQYShbMY": {
+     "first": null,
+     "has_next": false,
+     "last": null,
+     "rows": 0,
+     "status": 200
+    },
+    "8C3pgn2nVGuFjCXetEguDkHnpLq1iDUfCTyv6WSXpPLi": {
+     "first": null,
+     "has_next": false,
+     "last": null,
+     "rows": 0,
+     "status": 200
+    },
+    "FSqNfw9b3hpyfK6JT9JxAok5nozx4m2BxKYPjDVbrwFH": {
+     "first": null,
+     "has_next": false,
+     "last": null,
+     "rows": 0,
+     "status": 200
+    },
+    "HfN5c4Ewi44XQEXW1kVMrAbg4jXtfRNMDixRMm91pump": {
+     "first": "2026-12-10T05:10:25Z",
+     "has_next": false,
+     "last": "2026-12-10T05:11:15Z",
+     "rows": 49,
+     "status": 200
+    }
+   }
+  }
+ },
+ "other_dexes_one_hour": {
+  "bags-fm": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 3,
+    "stop": "empty_page",
+    "zero_trades_24h": 2
+   }
+  },
+  "boop-fun": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "clanker-solana": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "daos-fun": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "easya-kickstart": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "heaven": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "letsbonk-fun": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 6,
+    "stop": "empty_page",
+    "zero_trades_24h": 6
+   }
+  },
+  "memefun": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "metadao": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "meteora-damm-v2": {
+   "14d": {
+    "pools": 2,
+    "stop": "empty_page",
+    "zero_trades_24h": 1
+   },
+   "2h": {
+    "pools": 79,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 1,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 44,
+    "stop": "empty_page",
+    "zero_trades_24h": 44
+   }
+  },
+  "meteora-dbc": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 69,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 16,
+    "stop": "empty_page",
+    "zero_trades_24h": 16
+   }
+  },
+  "moonit": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "moonshot": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "printr-v2": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "pumpswap": {
+   "14d": {
+    "pools": 7,
+    "stop": "empty_page",
+    "zero_trades_24h": 3
+   },
+   "2h": {
+    "pools": 138,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 3,
+    "stop": "empty_page",
+    "zero_trades_24h": 1
+   },
+   "7d": {
+    "pools": 80,
+    "stop": "empty_page",
+    "zero_trades_24h": 70
+   }
+  },
+  "raydium-launchlab": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 3,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 5,
+    "stop": "empty_page",
+    "zero_trades_24h": 5
+   }
+  },
+  "stonkfun": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 34,
+    "stop": "empty_page",
+    "zero_trades_24h": 33
+   }
+  },
+  "token-mill": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "virtuals-solana": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "wavebreak": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  },
+  "zora": {
+   "14d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "2h": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "30d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   },
+   "7d": {
+    "pools": 0,
+    "stop": "empty_page",
+    "zero_trades_24h": 0
+   }
+  }
+ },
+ "retention_pump_fun": {
+  "10d": {
+   "count_ratio": 0.05,
+   "megafilter_in_same_window": 5,
+   "megafilter_pools": 6,
+   "onchain_creations": 100,
+   "sample_found": 0,
+   "sampled": 10,
+   "stop": "empty_page",
+   "zero_trades_24h": 6
+  },
+  "14d": {
+   "count_ratio": 0.0,
+   "megafilter_in_same_window": 0,
+   "megafilter_pools": 0,
+   "onchain_creations": 156,
+   "sample_found": 0,
+   "sampled": 10,
+   "stop": "empty_page",
+   "zero_trades_24h": 0
+  },
+  "1d": {
+   "count_ratio": 0.9487179487179487,
+   "megafilter_in_same_window": 148,
+   "megafilter_pools": 168,
+   "onchain_creations": 156,
+   "sample_found": 10,
+   "sampled": 10,
+   "stop": "empty_page",
+   "zero_trades_24h": 0
+  },
+  "21d": {
+   "count_ratio": 0.02459016393442623,
+   "megafilter_in_same_window": 3,
+   "megafilter_pools": 3,
+   "onchain_creations": 122,
+   "sample_found": 0,
+   "sampled": 10,
+   "stop": "empty_page",
+   "zero_trades_24h": 2
+  },
+  "2d": {
+   "count_ratio": 0.8434782608695652,
+   "megafilter_in_same_window": 97,
+   "megafilter_pools": 117,
+   "onchain_creations": 115,
+   "sample_found": 10,
+   "sampled": 10,
+   "stop": "empty_page",
+   "zero_trades_24h": 112
+  },
+  "3d": {
+   "count_ratio": 0.9296875,
+   "megafilter_in_same_window": 119,
+   "megafilter_pools": 162,
+   "onchain_creations": 128,
+   "sample_found": 10,
+   "sampled": 10,
+   "stop": "empty_page",
+   "zero_trades_24h": 156
+  },
+  "5d": {
+   "count_ratio": 0.9649122807017544,
+   "megafilter_in_same_window": 110,
+   "megafilter_pools": 127,
+   "onchain_creations": 114,
+   "sample_found": 10,
+   "sampled": 10,
+   "stop": "empty_page",
+   "zero_trades_24h": 126
+  }
+ },
+ "started_at": "2026-12-10T06:19:14.190506+00:00"
+}

@@ -1,0 +1,4932 @@
+{
+ "rule": "METHODS.md, Amendment 1",
+ "launch_tokens_examined": 68250,
+ "launchpads": [
+  "bags-fm",
+  "boop-fun",
+  "clanker-solana",
+  "daos-fun",
+  "easya-kickstart",
+  "heaven",
+  "letsbonk-fun",
+  "memefun",
+  "metadao",
+  "meteora-dbc",
+  "moonit",
+  "moonshot",
+  "printr-v2",
+  "pump-fun",
+  "raydium-launchlab",
+  "stonkfun",
+  "token-mill",
+  "virtuals-solana",
+  "wavebreak",
+  "zora"
+ ],
+ "quote_assets_seen": 338,
+ "added": {
+  "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh": "WBTC",
+  "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz": "STRK",
+  "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb": "SPCX",
+  "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": "ZEC",
+  "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB": "TSLAx",
+  "DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF": "DJT",
+  "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": "CARDS",
+  "Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8": "QTC",
+  "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx": "STONK",
+  "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re": "GLDx",
+  "QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw": "QUBT",
+  "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g": "HYPE",
+  "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF": "OPENAI",
+  "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A": "hSOL",
+  "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2": "MCDx",
+  "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs": "WETH",
+  "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX": "MSFTx",
+  "BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk": "IBM",
+  "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ": "FRONTIER",
+  "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8": "SPCXx",
+  "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp": "ORE",
+  "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg": "AMZNx",
+  "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4": "PLTRx",
+  "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo": "TTWO",
+  "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu": "COINx",
+  "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263": "Bonk",
+  "PrekqLJvJ3qVdXmBGDiexvwUTF4rLFDa6HWS4HJbw9S": "NEURALINK",
+  "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu": "METAx",
+  "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc": "GMEx",
+  "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "$WIF",
+  "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W": "SPYx",
+  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": "RAY",
+  "4sWNB8zGWHkh6UnmwiEtzNxL4XrN7uK9tosbESbJFfVs": "xSOL",
+  "6UpQcMAb5xMzxc7ZfPaVMgx3KqsvKZdT5U718BzD5We2": "wXRP",
+  "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv": "NVDA",
+  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": "neet",
+  "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ": "QQQx",
+  "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ": "MSTRx",
+  "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw": "ANTHRP",
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": "USELESS",
+  "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN": "TRUMP",
+  "BABANGA4JE7Kkam4nTrALAwAVgsNJUuFJnnkF7S16BZp": "BABA",
+  "J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr": "SPX",
+  "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY": "MOODENG",
+  "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": "Fartcoin",
+  "CZEB3WNZuF2Yz1z2H81RcCk8T7fsw82KB33zqamASVsg": "COST",
+  "1NJMqVM4PadjuzYmeB7zV7q7DV8oB3ExaQCd9x6KsLz": "INJ",
+  "PreLWGkkeqG1s4HEfFZSy9moCrJ7btsHuUtfcCeoRua": "KALSHI",
+  "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg": "HOODx",
+  "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo": "AVGOx",
+  "pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL": "PSOL",
+  "7ga6rtE9qSb3wdEiDCpTu2kHqoGVfT52jD8ign1rYTvx": "xHYPE",
+  "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3": "SKR",
+  "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump": "CHILLGUY",
+  "MRVLSjkR2ceUBukujaD3xCyHP1H3B2SzpsNTZF546jo": "MRVL",
+  "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE": "RBLX",
+  "GPRR2u6NS5yBQHWGauoJ9HXgjrTH8dDsrBfTV5zAYvDH": "GPRO",
+  "B5WTLaRwaUQpKk7ir1wniNB6m5o8GgMrimhKMYan2R6B": "Pepe",
+  "Pre8AREmFPtoJFT8mQSXQLh56cwJmM7CFDRuoGBZiUP": "POLYMARKET",
+  "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc": "AMC",
+  "ysPp2Bt2j2UQu2tZwtSJz7JxyrmQ8GJcNJE5NyDoS5a": "MUSK4",
+  "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": "JUP",
+  "RDDTGbhHwVXfyCvQMXzzowKjf5qrYBZAnehoXW83ooh": "RDDT",
+  "SCHHJ3jRdSjeFEVAaLrnYdx3Brphn92Ys7z1qkiCtPX": "SCHH",
+  "C1MHyoTJpRTeS9AQCyspNVu2EWAYCZwmJ1jNkEArFP1f": "APE",
+  "MRNAzXzhNcaEXJPibHEn8cd4vyekCDiivTyEwswLUCT": "MRNA",
+  "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": "TROLL",
+  "HiMSSzzwkZkrXJ4PGVJRdtfLaANeAztjjcgk5Dxe7Lwx": "HIMS",
+  "Xs2yquAgsHByNzx68WJC55WHjHBvG9JsMB7CWjTLyPy": "DFDVx",
+  "SH55hfaipFAbwT42nQYhRoM5o5t61QpkmJ6p62vXB3m": "SHOP",
+  "DKNGQFNGQmoBdXSRGKJ8tTu7uPDasw5JDcfMmWniNfow": "DKNG",
+  "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1": "CRCLx",
+  "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL": "MET",
+  "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3": "SKHY",
+  "AMD8XwJXgQ9WV45Wyj9yFLejxzf2J6VM1PJY8bJEjeES": "AMD",
+  "LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD": "LLY",
+  "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta": "META",
+  "NBiSF3UaVUFtRzHwAfxyHsBCAZWGEKnMpewAE4oh7BG": "NBIS",
+  "SATqS9DYpLQsM2z51P4QCoqJRHa5wboV4qjJerJRUSH": "RUSH",
+  "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy": "BP",
+  "CzLTZppPdZtTjyq3WGpHLstoc3GLhu7zH5Zg6xUa6Gv5": "COPX",
+  "WENAZ2WyPbmgvUcKfQ8hyMDfBQP9bZ65hsZ5KTFrRGZ": "WEN",
+  "E4Ap4icMLwKot8rkkTbq5JkS5kZxt5XCE3yfxbzYBjHx": "BTC",
+  "71Jvq4Epe2FCJ7JFSF7jLXdNk1Wy4Bhqd9iL6bEFELvg": "GOR",
+  "DELL2aRKQz7DMq5DrKLtkn47ZCnbxXPZXrSGbkmd13wy": "DELL",
+  "DtR4D9FtVoTX2569gaL837ZgrB6wNjj6tkmnX9Rdk9B2": "aura",
+  "Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x": "BRK.Bx",
+  "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump": "Pnut",
+  "DGuudmnJZ6yeFJTQEM1FgFeWB7dz2mo8sqjRqDWDfhLn": "PRIVACY",
+  "8XtRWb4uAAJFMP4QQhoYYCWR6XXb7ybcCdiqPwz9s5WS": "ALON",
+  "PEAQjk7SRS6rXHVFFmpRr7zrC4g5ZuEebpwTxvaLr3b": "PEAQ",
+  "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S": "TSLA",
+  "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": "ACT",
+  "WLFinEv6ypjkczcS83FZqFpgFZYwQXutRbxGe7oC16g": "WLFI",
+  "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv": "PENGU",
+  "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR": "ZCAT",
+  "bioJ9JTqW62MLz7UKHU69gtKhPpGi1BQhccj2kmSvUJ": "BIO",
+  "XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ": "KOx",
+  "BoTx8y9ynfdxf5ZjWtCoBVkff52qKA82ysaLU8ZM6d8T": "BOT",
+  "SNDKbwMUQvZhnLnxLduradgLHG5KrPuKwpnrkkGRhfH": "SNDK",
+  "Pre9atBqkocK1QngFy7Q7zvyQictEFpXdLi6bZ2qnYy": "OURA",
+  "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1": "MU"
+ },
+ "share_of_launches_paired_with_a_counted_asset": 0.948747,
+ "share_with_the_six_first_listed": 0.87685,
+ "assets": [
+  {
+   "quote": "So11111111111111111111111111111111111111112",
+   "symbol": "SOL",
+   "launch_tokens": 58861,
+   "share": 0.862432,
+   "decision": "counted: one of the six first listed",
+   "by_launchpad": {
+    "bags-fm": 289,
+    "letsbonk-fun": 56,
+    "moonit": 22,
+    "meteora-dbc": 2872,
+    "raydium-launchlab": 563,
+    "stonkfun": 167,
+    "pump-fun": 54892
+   }
+  },
+  {
+   "quote": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+   "symbol": "WBTC",
+   "name": "Wrapped BTC (Wormhole)",
+   "coingecko_coin_id": "wrapped-btc-wormhole",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1280,
+   "share": 0.018755,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 51,
+    "pump-fun": 1162,
+    "letsbonk-fun": 48,
+    "raydium-launchlab": 9,
+    "meteora-dbc": 10
+   }
+  },
+  {
+   "quote": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "symbol": "PUMP",
+   "name": "Pump",
+   "coingecko_coin_id": "pump-fun",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1256,
+   "share": 0.018403,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1251,
+    "stonkfun": 5
+   }
+  },
+  {
+   "quote": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "symbol": "USDC",
+   "launch_tokens": 916,
+   "share": 0.013421,
+   "decision": "counted: one of the six first listed",
+   "by_launchpad": {
+    "pump-fun": 838,
+    "raydium-launchlab": 10,
+    "stonkfun": 15,
+    "meteora-dbc": 30,
+    "moonshot": 22,
+    "bags-fm": 1
+   }
+  },
+  {
+   "quote": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
+   "symbol": "STRK",
+   "name": "STRK",
+   "coingecko_coin_id": "starknet",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 585,
+   "share": 0.008571,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "raydium-launchlab": 7,
+    "stonkfun": 153,
+    "pump-fun": 422,
+    "meteora-dbc": 3
+   }
+  },
+  {
+   "quote": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "symbol": "SPCX",
+   "name": "SpaceX - Backpack Securities",
+   "coingecko_coin_id": "spacex-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 421,
+   "share": 0.006168,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 421
+   }
+  },
+  {
+   "quote": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+   "symbol": "ZEC",
+   "name": "Zcash",
+   "coingecko_coin_id": "omnibridge-bridged-zcash-solana",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 391,
+   "share": 0.005729,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "raydium-launchlab": 7,
+    "stonkfun": 135,
+    "pump-fun": 248,
+    "meteora-dbc": 1
+   }
+  },
+  {
+   "quote": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+   "symbol": "NVDAx",
+   "name": "NVIDIA xStock",
+   "coingecko_coin_id": "nvidia-xstock",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 386,
+   "share": 0.005656,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "stonkfun": 15,
+    "pump-fun": 370,
+    "meteora-dbc": 1
+   }
+  },
+  {
+   "quote": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+   "symbol": "TSLAx",
+   "name": "Tesla xStock",
+   "coingecko_coin_id": "tesla-xstock",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 290,
+   "share": 0.004249,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 289,
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF",
+   "symbol": "DJT",
+   "name": "Trump Media &amp; Technology Group Corp. Common Stock - Backpack Securities",
+   "coingecko_coin_id": "trump-media-technology-group-corp-common-stock-backpack-securities",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 224,
+   "share": 0.003282,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 222,
+    "stonkfun": 2
+   }
+  },
+  {
+   "quote": "DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R",
+   "symbol": "DOGE",
+   "name": "Dogecoin",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 184,
+   "share": 0.002696,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 179,
+    "raydium-launchlab": 3,
+    "stonkfun": 2
+   }
+  },
+  {
+   "quote": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+   "symbol": "CARDS",
+   "name": "Collector Crypt",
+   "coingecko_coin_id": "collector-crypt",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 158,
+   "share": 0.002315,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 157,
+    "raydium-launchlab": 1
+   }
+  },
+  {
+   "quote": "Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8",
+   "symbol": "QTC",
+   "name": "Quantus",
+   "coingecko_coin_id": "quantus",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 155,
+   "share": 0.002271,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 153,
+    "meteora-dbc": 1,
+    "raydium-launchlab": 1
+   }
+  },
+  {
+   "quote": "QNTMzcEgmsTDz4wT7WPqRunJur6qWXUg4xDE2HWgC9M",
+   "symbol": "QUANTUM",
+   "name": "Quantum Index",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 153,
+   "share": 0.002242,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "letsbonk-fun": 4,
+    "stonkfun": 147,
+    "raydium-launchlab": 2
+   }
+  },
+  {
+   "quote": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+   "symbol": "STONK",
+   "name": "STONK",
+   "coingecko_coin_id": "stonk-3",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 140,
+   "share": 0.002051,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 124,
+    "pump-fun": 16
+   }
+  },
+  {
+   "quote": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+   "symbol": "Pois",
+   "name": "Pois",
+   "coingecko_coin_id": "pois",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 136,
+   "share": 0.001993,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 136
+   }
+  },
+  {
+   "quote": "AwkjRLtSeoJ3mjdxATSpkG2z9oW4JP9L9dheqTp2pump",
+   "symbol": "Jordglob",
+   "name": "Jordglob",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 131,
+   "share": 0.001919,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 131
+   }
+  },
+  {
+   "quote": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+   "symbol": "GLDx",
+   "name": "Gold xStock",
+   "coingecko_coin_id": "gold-xstock",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 123,
+   "share": 0.001802,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 116,
+    "stonkfun": 7
+   }
+  },
+  {
+   "quote": "QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw",
+   "symbol": "QUBT",
+   "name": "Quantum Computing - Backpack Securities",
+   "coingecko_coin_id": "quantum-computing-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 116,
+   "share": 0.0017,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 103,
+    "stonkfun": 12,
+    "meteora-dbc": 1
+   }
+  },
+  {
+   "quote": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "symbol": "ANT",
+   "name": "Anthropic - Backpack Securities",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 103,
+   "share": 0.001509,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "stonkfun": 17,
+    "pump-fun": 85,
+    "raydium-launchlab": 1
+   }
+  },
+  {
+   "quote": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+   "symbol": "HYPE",
+   "name": "HYPE",
+   "coingecko_coin_id": "wormhole-bridged-hype",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 95,
+   "share": 0.001392,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 92,
+    "stonkfun": 3
+   }
+  },
+  {
+   "quote": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
+   "symbol": "OPENAI",
+   "name": "OpenAI PreStocks",
+   "coingecko_coin_id": "openai-prestocks-2",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 85,
+   "share": 0.001245,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 6,
+    "pump-fun": 79
+   }
+  },
+  {
+   "quote": "he1iusmfkpAdwvxLNGV8Y1iSbj4rUy6yMhEA3fotn9A",
+   "symbol": "hSOL",
+   "name": "Helius Staked SOL",
+   "coingecko_coin_id": "helius-staked-sol",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 73,
+   "share": 0.00107,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 41,
+    "raydium-launchlab": 26,
+    "stonkfun": 2,
+    "meteora-dbc": 4
+   }
+  },
+  {
+   "quote": "4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump",
+   "symbol": "Jesus",
+   "name": "So Did Jesus",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 72,
+   "share": 0.001055,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 72
+   }
+  },
+  {
+   "quote": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+   "symbol": "USDT",
+   "launch_tokens": 64,
+   "share": 0.000938,
+   "decision": "counted: one of the six first listed",
+   "by_launchpad": {
+    "stonkfun": 64
+   }
+  },
+  {
+   "quote": "DERgiqWBynxd5sXLKqka1zqwDhFWREzgYBhk1piLpump",
+   "symbol": "ELON",
+   "name": "The Orange Bull",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 64,
+   "share": 0.000938,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 64
+   }
+  },
+  {
+   "quote": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2",
+   "symbol": "MCDx",
+   "name": "McDonald's xStock",
+   "coingecko_coin_id": "mcdonald-s-xstock",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 60,
+   "share": 0.000879,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 51,
+    "raydium-launchlab": 7,
+    "stonkfun": 2
+   }
+  },
+  {
+   "quote": "B2hcnpjxy68KAmUqZW3ijHfcwmkgkW3i6iEmGZoG5y3x",
+   "symbol": "SQL",
+   "name": "SQLANA",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 51,
+   "share": 0.000747,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 51
+   }
+  },
+  {
+   "quote": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+   "symbol": "WETH",
+   "name": "Wrapped Ether (Wormhole)",
+   "coingecko_coin_id": "ethereum-wormhole",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 49,
+   "share": 0.000718,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 44,
+    "stonkfun": 5
+   }
+  },
+  {
+   "quote": "SQQQAa3gUxgnqcEsdjPA4RQNQBgB97TnG2hJhk2WaGE",
+   "symbol": "SQQQ",
+   "name": "ProShares UltraPro Short QQQ - Backpack Securities",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 41,
+   "share": 0.000601,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 39,
+    "letsbonk-fun": 1,
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+   "symbol": "MSFTx",
+   "name": "Microsoft xStock",
+   "coingecko_coin_id": "microsoft-xstock",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 41,
+   "share": 0.000601,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 41
+   }
+  },
+  {
+   "quote": "Ggec5nKaN6mohmd2XbMai5kijZwp9TG18zTLEkU1nGry",
+   "symbol": "Hanukkah",
+   "name": "Hanukkah coin",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 37,
+   "share": 0.000542,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 37
+   }
+  },
+  {
+   "quote": "BMKdM4yUxX12moFqVk195k7coMbaybd4RUKCUdm7D1Sk",
+   "symbol": "IBM",
+   "name": "International Business Machines - Backpack Securities",
+   "coingecko_coin_id": "international-business-machines-backpack-securities",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 36,
+   "share": 0.000527,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 3,
+    "pump-fun": 33
+   }
+  },
+  {
+   "quote": "58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ",
+   "symbol": "FRONTIER",
+   "name": "AI Frontier",
+   "coingecko_coin_id": "ai-frontier",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 31,
+   "share": 0.000454,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 31
+   }
+  },
+  {
+   "quote": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+   "symbol": "SPCXx",
+   "name": "SpaceX xStock",
+   "coingecko_coin_id": "spacex-xstocks",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 29,
+   "share": 0.000425,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 29
+   }
+  },
+  {
+   "quote": "PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m",
+   "symbol": "PEPE",
+   "name": "Pepe",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 28,
+   "share": 0.00041,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "stonkfun": 5,
+    "pump-fun": 23
+   }
+  },
+  {
+   "quote": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+   "symbol": "ORE",
+   "name": "ORE",
+   "coingecko_coin_id": "ore",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 28,
+   "share": 0.00041,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 4,
+    "pump-fun": 24
+   }
+  },
+  {
+   "quote": "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ",
+   "symbol": "QI",
+   "name": "Quantum Inu",
+   "coingecko_coin_id": "quantum-inu-2",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 26,
+   "share": 0.000381,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 26
+   }
+  },
+  {
+   "quote": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+   "symbol": "AMZNx",
+   "name": "Amazon.com xStock",
+   "coingecko_coin_id": "amazon-xstock",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 25,
+   "share": 0.000366,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 4,
+    "pump-fun": 20,
+    "letsbonk-fun": 1
+   }
+  },
+  {
+   "quote": "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4",
+   "symbol": "PLTRx",
+   "name": "Palantir xStock",
+   "coingecko_coin_id": "palantir-xstock",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 25,
+   "share": 0.000366,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 3,
+    "pump-fun": 22
+   }
+  },
+  {
+   "quote": "TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo",
+   "symbol": "TTWO",
+   "name": "Take-Two Interactive Software - Backpack Securities",
+   "coingecko_coin_id": "take-two-interactive-software-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 25,
+   "share": 0.000366,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 25
+   }
+  },
+  {
+   "quote": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+   "symbol": "GOOGLx",
+   "name": "Alphabet xStock",
+   "coingecko_coin_id": "alphabet-xstock",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 24,
+   "share": 0.000352,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 24
+   }
+  },
+  {
+   "quote": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
+   "symbol": "NIO",
+   "name": "Nigga Its Over",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 23,
+   "share": 0.000337,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 23
+   }
+  },
+  {
+   "quote": "3JpsrHbm6VXMLfqctxeRp65JULFVyjYXJB1Zxcq8pump",
+   "symbol": "FALCON",
+   "name": "Falcon-512",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 23,
+   "share": 0.000337,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 23
+   }
+  },
+  {
+   "quote": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+   "symbol": "COINx",
+   "name": "Coinbase xStock",
+   "coingecko_coin_id": "coinbase-xstock",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 22,
+   "share": 0.000322,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 22
+   }
+  },
+  {
+   "quote": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "symbol": "Bonk",
+   "name": "Bonk",
+   "coingecko_coin_id": "bonk",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 21,
+   "share": 0.000308,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "letsbonk-fun": 19,
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "GzQ2gcmyQPfn18AJ3s4J1JLfdx7AUXGK7kWUFbTpump",
+   "symbol": "EXEN",
+   "name": "EXEN",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 21,
+   "share": 0.000308,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 21
+   }
+  },
+  {
+   "quote": "PrekqLJvJ3qVdXmBGDiexvwUTF4rLFDa6HWS4HJbw9S",
+   "symbol": "NEURALINK",
+   "name": "Neuralink PreStocks",
+   "coingecko_coin_id": "neuralink-prestocks",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 21,
+   "share": 0.000308,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 21
+   }
+  },
+  {
+   "quote": "CnNQdDejM1sHi5i6hvSK8ciGw9PvrmSgQnKZANUPpump",
+   "symbol": "GOTF",
+   "name": "GOTF",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 21,
+   "share": 0.000308,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 21
+   }
+  },
+  {
+   "quote": "2mxvYeokUmbMCs9oNyT6NYnBmAm1UYAfzG6Hc2Ngpump",
+   "symbol": "ABR",
+   "name": "ABR",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 20,
+   "share": 0.000293,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 20
+   }
+  },
+  {
+   "quote": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+   "symbol": "METAx",
+   "name": "Meta xStock",
+   "coingecko_coin_id": "meta-xstock",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 19,
+   "share": 0.000278,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 17,
+    "stonkfun": 2
+   }
+  },
+  {
+   "quote": "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc",
+   "symbol": "GMEx",
+   "name": "Gamestop xStock",
+   "coingecko_coin_id": "gamestop-xstock",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 19,
+   "share": 0.000278,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 19
+   }
+  },
+  {
+   "quote": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "symbol": "$WIF",
+   "name": "dogwifhat",
+   "coingecko_coin_id": "dogwifcoin",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 18,
+   "share": 0.000264,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 18
+   }
+  },
+  {
+   "quote": "12HTogYMgqF9T86MctTPNiGYFKPDLE9U4AvPtm1Dpump",
+   "symbol": "UGOS",
+   "name": "UGOS",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 18,
+   "share": 0.000264,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 18
+   }
+  },
+  {
+   "quote": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+   "symbol": "SPYx",
+   "name": "SP500 xStock",
+   "coingecko_coin_id": "sp500-xstock",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 17,
+   "share": 0.000249,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 8,
+    "stonkfun": 7,
+    "meteora-dbc": 2
+   }
+  },
+  {
+   "quote": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "symbol": "RAY",
+   "name": "Raydium",
+   "coingecko_coin_id": "raydium",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 17,
+   "share": 0.000249,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 8,
+    "stonkfun": 7,
+    "raydium-launchlab": 1,
+    "meteora-dbc": 1
+   }
+  },
+  {
+   "quote": "5JVfKqoLSpjfBVzuxjXCzKb3RjfTSaQzsDuyPq7zpump",
+   "symbol": "ANSEM",
+   "name": "The Black Scammer",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 17,
+   "share": 0.000249,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 17
+   }
+  },
+  {
+   "quote": "ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump",
+   "symbol": "Slingoor",
+   "name": "The White Bull",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 17,
+   "share": 0.000249,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 17
+   }
+  },
+  {
+   "quote": "4sWNB8zGWHkh6UnmwiEtzNxL4XrN7uK9tosbESbJFfVs",
+   "symbol": "xSOL",
+   "name": "xSOL",
+   "coingecko_coin_id": "hylo-leveraged-sol",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 16,
+   "share": 0.000234,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 16
+   }
+  },
+  {
+   "quote": "133GD7eQN2pbCvaoBkm5o5U81JHViWddtnDNKZv4pump",
+   "symbol": "ABR",
+   "name": "American Bitcoin Reserve",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 16,
+   "share": 0.000234,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 16
+   }
+  },
+  {
+   "quote": "C5xph2yL6gMdxmuLGxJBkGpmuDFfyi5fqkBNhvL6pump",
+   "symbol": "BTC",
+   "name": "Big Titty Coin",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 15,
+   "share": 0.00022,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 15
+   }
+  },
+  {
+   "quote": "9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh",
+   "symbol": "OPCAT",
+   "name": "OP_CAT",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 15,
+   "share": 0.00022,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 15
+   }
+  },
+  {
+   "quote": "5PHwxowi88MhRLtHcVvCHBDaQK1uJhRzarrVC2PXn9LG",
+   "symbol": "LMEOW",
+   "name": "LMEOW",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 13,
+   "share": 0.00019,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 13
+   }
+  },
+  {
+   "quote": "6UpQcMAb5xMzxc7ZfPaVMgx3KqsvKZdT5U718BzD5We2",
+   "symbol": "wXRP",
+   "name": "Wrapped XRP",
+   "coingecko_coin_id": "hex-trust-wrapped-xrp",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 13,
+   "share": 0.00019,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 13
+   }
+  },
+  {
+   "quote": "Sn8hgDXVY3K6Drd8jTQziEprh4dzUQeJtAkZLsjpump",
+   "symbol": "ACR",
+   "name": "American Crypto Reserve",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 13,
+   "share": 0.00019,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 13
+   }
+  },
+  {
+   "quote": "5NhmmBESQvXF3yZvH6Xi76MRhheScbbam1KhrXTMpump",
+   "symbol": "HANUKKOIN",
+   "name": "Hanukkoin",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 13,
+   "share": 0.00019,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 13
+   }
+  },
+  {
+   "quote": "5dsJThUrU2gYZEfGCmsdazvFW1fFdcqNnJ3QgY1Ypump",
+   "symbol": "OBLOCK",
+   "name": "O Block",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 13,
+   "share": 0.00019,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 13
+   }
+  },
+  {
+   "quote": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv",
+   "symbol": "NVDA",
+   "name": "Nvidia - Backpack Securities",
+   "coingecko_coin_id": "nvidia-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 12,
+   "share": 0.000176,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 12
+   }
+  },
+  {
+   "quote": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+   "symbol": "neet",
+   "name": "NotInEmploymentEducationTraining",
+   "coingecko_coin_id": "neet",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 12,
+   "share": 0.000176,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 1,
+    "pump-fun": 11
+   }
+  },
+  {
+   "quote": "AUpmNmDVaBs5LZSef978pMwLmWSDXXjcxH23cC9kpump",
+   "symbol": "GROKAMI",
+   "name": "GROKAMI",
+   "coingecko_coin_id": "grokami",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 12,
+   "share": 0.000176,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 12
+   }
+  },
+  {
+   "quote": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+   "symbol": "QQQx",
+   "name": "Nasdaq xStock",
+   "coingecko_coin_id": "nasdaq-xstock",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 12,
+   "share": 0.000176,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 12
+   }
+  },
+  {
+   "quote": "2ep7xnDcxQ59zoFtdYKZ8GBjnjo8SxqubYetYSn7pump",
+   "symbol": "Swan",
+   "name": "The Black Swan",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 12,
+   "share": 0.000176,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 12
+   }
+  },
+  {
+   "quote": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+   "symbol": "MSTRx",
+   "name": "MicroStrategy xStock",
+   "coingecko_coin_id": "microstrategy-xstock",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 11,
+   "share": 0.000161,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 11
+   }
+  },
+  {
+   "quote": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+   "symbol": "CATE",
+   "name": "Catecoin",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 11,
+   "share": 0.000161,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 11
+   }
+  },
+  {
+   "quote": "GyLuCXcH18a2D44cfXZs1GUghxxbktLUnEzXTFdRpump",
+   "symbol": "HILLHOUSE",
+   "name": "Jacob Hillhouse",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 11,
+   "share": 0.000161,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 11
+   }
+  },
+  {
+   "quote": "HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump",
+   "symbol": "Suzy",
+   "name": "\u0e2b\u0e21\u0e39\u0e0a\u0e32\u0e0b\u0e39",
+   "coingecko_coin_id": "suzy",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 11,
+   "share": 0.000161,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 11
+   }
+  },
+  {
+   "quote": "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw",
+   "symbol": "ANTHRP",
+   "name": "Anthropic PreStocks",
+   "coingecko_coin_id": "anthropic-prestocks-2",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 10,
+   "share": 0.000147,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 10
+   }
+  },
+  {
+   "quote": "YMtRgNFSDxSrRjDDCwPmBmdijbqkKhXqhiGF9u7pump",
+   "symbol": "NOAF",
+   "name": "NOAF",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 10,
+   "share": 0.000147,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 10
+   }
+  },
+  {
+   "quote": "42sTZW34nXMicuHPmTd8RsSpMMqFhjibkDVs1viRAHw8",
+   "symbol": "HOPE",
+   "name": "Hopecoin",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 10,
+   "share": 0.000147,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 10
+   }
+  },
+  {
+   "quote": "3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG",
+   "symbol": "wNEAR",
+   "name": "Wrapped NEAR fungible token",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 9,
+   "share": 0.000132,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "stonkfun": 1,
+    "pump-fun": 8
+   }
+  },
+  {
+   "quote": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "symbol": "USELESS",
+   "name": "USELESS COIN",
+   "coingecko_coin_id": "useless-3",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 9,
+   "share": 0.000132,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 6,
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "symbol": "TRUMP",
+   "name": "OFFICIAL TRUMP",
+   "coingecko_coin_id": "official-trump",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 9,
+   "share": 0.000132,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 9
+   }
+  },
+  {
+   "quote": "1ZQ89G6fTudeEjVRyaqrxExZHiCpxs1LhqRHytypump",
+   "symbol": "ACR",
+   "name": "ACR",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 9,
+   "share": 0.000132,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 9
+   }
+  },
+  {
+   "quote": "DYxYsFH17cSfyNyxmQjo8hgZiLrYmrkeEzC1mX6Mpump",
+   "symbol": "Ibex",
+   "name": "Schopenhauerian Ibex",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 9,
+   "share": 0.000132,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 9
+   }
+  },
+  {
+   "quote": "BABANGA4JE7Kkam4nTrALAwAVgsNJUuFJnnkF7S16BZp",
+   "symbol": "BABA",
+   "name": "Alibaba Group Holding - Backpack Securities",
+   "coingecko_coin_id": "alibaba-group-holding-backpack-securities",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 9,
+   "share": 0.000132,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 9
+   }
+  },
+  {
+   "quote": "shib5gSoVKPjwkXrxRk7SbQFzb2R9rQB3TgQWYX4RwW",
+   "symbol": "SHIB",
+   "name": "SHIBA INU",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 8,
+   "share": 0.000117,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "stonkfun": 1,
+    "pump-fun": 7
+   }
+  },
+  {
+   "quote": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+   "symbol": "ANSEM",
+   "name": "The Black Bull",
+   "coingecko_coin_id": "the-black-bull",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 8,
+   "share": 0.000117,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 8
+   }
+  },
+  {
+   "quote": "J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr",
+   "symbol": "SPX",
+   "name": "SPX6900 (Wormhole)",
+   "coingecko_coin_id": "spx6900",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 8,
+   "share": 0.000117,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 7,
+    "meteora-dbc": 1
+   }
+  },
+  {
+   "quote": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+   "symbol": "MOODENG",
+   "name": "Moo Deng",
+   "coingecko_coin_id": "moo-deng",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 8,
+   "share": 0.000117,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 8
+   }
+  },
+  {
+   "quote": "B5tVST6Y9xHAHkgSLBLpUgReHB6mjLUUMMZkbFg3pump",
+   "symbol": "RIZZMAS3",
+   "name": "RIZZMAS3",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 8,
+   "share": 0.000117,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 8
+   }
+  },
+  {
+   "quote": "7xJyitSgMkx9uM9Wxsc5bukhXaeRah7W4LwkL3nWkbH5",
+   "symbol": "TENDIES",
+   "name": "Tendies.today",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 8,
+   "share": 0.000117,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "stonkfun": 7,
+    "raydium-launchlab": 1
+   }
+  },
+  {
+   "quote": "CFhpCqU8cwctjgnx4BQypyS58V9drZ67mSZNDgkMSqQr",
+   "symbol": "Rabbi",
+   "name": "Rabbi",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 8,
+   "share": 0.000117,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 8
+   }
+  },
+  {
+   "quote": "H1tVfbY4VLthfbkwV4BCxDb2f7EJ2Z28F39PYmrDpump",
+   "symbol": "USFF",
+   "name": "USFF",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 8,
+   "share": 0.000117,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 8
+   }
+  },
+  {
+   "quote": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+   "symbol": "Fartcoin",
+   "name": "Fartcoin",
+   "coingecko_coin_id": "fartcoin",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 7,
+   "share": 0.000103,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 7
+   }
+  },
+  {
+   "quote": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+   "symbol": "AAPLx",
+   "name": "Apple xStock",
+   "coingecko_coin_id": "apple-xstock",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 7,
+   "share": 0.000103,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 7
+   }
+  },
+  {
+   "quote": "Fv8sU5yCY1Rw4mZoZyu3eZEwnZnCgFvsqVDULC5Xpump",
+   "symbol": "SQL",
+   "name": "SQLANA",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 7,
+   "share": 0.000103,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 7
+   }
+  },
+  {
+   "quote": "WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp",
+   "symbol": "wXMR",
+   "name": "Wrapped Monero",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 7,
+   "share": 0.000103,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "stonkfun": 1,
+    "pump-fun": 6
+   }
+  },
+  {
+   "quote": "US89L73nrFbfssorTF8Yon9ZxKh5dzBY1WSwgMopump",
+   "symbol": "ClownFlare",
+   "name": "ClownFlare",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 7,
+   "share": 0.000103,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 7
+   }
+  },
+  {
+   "quote": "4KapidyJjA2tqeP1sh1ftSrEQtErtLLJJqXWP686pump",
+   "symbol": "RETARDMAXXING",
+   "name": "RETARDMAXXING",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 7,
+   "share": 0.000103,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 7
+   }
+  },
+  {
+   "quote": "CraShGkiqiR58Dp6gmth7kbsxXV8D9E1myfZFenipump",
+   "symbol": "Pois",
+   "name": "Pois",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 7,
+   "share": 0.000103,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 7
+   }
+  },
+  {
+   "quote": "qLqDwUwViL7sM9BrGw4dbfEP6Np8FqBgaU3sKUupump",
+   "symbol": "VIDA",
+   "name": "VIDA",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 7,
+   "share": 0.000103,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 7
+   }
+  },
+  {
+   "quote": "CZEB3WNZuF2Yz1z2H81RcCk8T7fsw82KB33zqamASVsg",
+   "symbol": "COST",
+   "name": "Costco Wholesale - Backpack Securities",
+   "coingecko_coin_id": "costco-wholesale-backpack-securities",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 6,
+   "share": 8.8e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 6
+   }
+  },
+  {
+   "quote": "BPdGcPUifTceGDjobvzZwEqE9x7AZW1ovBNioh4Mpump",
+   "symbol": "jobcat",
+   "name": "jobcat",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 6,
+   "share": 8.8e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 6
+   }
+  },
+  {
+   "quote": "7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh",
+   "symbol": "PQC",
+   "name": "pqc.market",
+   "coingecko_coin_id": "pqc-market",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 6,
+   "share": 8.8e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 6
+   }
+  },
+  {
+   "quote": "1NJMqVM4PadjuzYmeB7zV7q7DV8oB3ExaQCd9x6KsLz",
+   "symbol": "INJ",
+   "name": "Injective",
+   "coingecko_coin_id": "injective-protocol",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 6,
+   "share": 8.8e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 1,
+    "pump-fun": 5
+   }
+  },
+  {
+   "quote": "BHtb53TLXzYcYgXkSmuyqFwegfejXYg2KXzALFCCT7nb",
+   "symbol": "OP_CAT",
+   "name": "OP_CAT",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 6,
+   "share": 8.8e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 6
+   }
+  },
+  {
+   "quote": "PreLWGkkeqG1s4HEfFZSy9moCrJ7btsHuUtfcCeoRua",
+   "symbol": "KALSHI",
+   "name": "Kalshi PreStocks",
+   "coingecko_coin_id": "kalshi-prestocks",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 6,
+   "share": 8.8e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 6
+   }
+  },
+  {
+   "quote": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
+   "symbol": "HOODx",
+   "name": "Robinhood xStock",
+   "coingecko_coin_id": "robinhood-xstock",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 6,
+   "share": 8.8e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 5,
+    "letsbonk-fun": 1
+   }
+  },
+  {
+   "quote": "3KaUQRdwEg4eRRd4E4RYSoX3JQNNZm6k7BTf4hWfpump",
+   "symbol": "Merchant",
+   "name": "Happy Merchant",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 6,
+   "share": 8.8e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 6
+   }
+  },
+  {
+   "quote": "3VjamghN7nqsiGHjafgjJvApJfmefrezmnGvULVWpump",
+   "symbol": "DUMBO",
+   "name": "Dumbo",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 5,
+   "share": 7.3e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 5
+   }
+  },
+  {
+   "quote": "13NhkwsHwH4opZmZMn1QZVXX7eApotpmj7DZRTMqpump",
+   "symbol": "USAR",
+   "name": "United States Asset Reserve",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 5,
+   "share": 7.3e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 5
+   }
+  },
+  {
+   "quote": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+   "symbol": "AVGOx",
+   "name": "Broadcom xStock",
+   "coingecko_coin_id": "broadcom-xstock",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 5,
+   "share": 7.3e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 5
+   }
+  },
+  {
+   "quote": "TSM2Hiuf7Z9REcwZFQvsBEekBYCYziWBABfFnj6V6gQ",
+   "symbol": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Company - Backpack Securities",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 5,
+   "share": 7.3e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 5
+   }
+  },
+  {
+   "quote": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+   "symbol": "mihao",
+   "name": "ni hao cat",
+   "coingecko_coin_id": "ni-hao-cat-2",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 5,
+   "share": 7.3e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 5
+   }
+  },
+  {
+   "quote": "pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL",
+   "symbol": "PSOL",
+   "name": "Phantom Staked SOL",
+   "coingecko_coin_id": "phantom-staked-sol",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 5,
+   "share": 7.3e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 2,
+    "raydium-launchlab": 3
+   }
+  },
+  {
+   "quote": "GzheoRy2WDYmQpGeUmzAueawfJ6JxYuShh6yCaEopump",
+   "symbol": "MOOSUZY",
+   "name": "Moo Suzy",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 5,
+   "share": 7.3e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 5
+   }
+  },
+  {
+   "quote": "4D4HLfSVC7HYcCCUHAGtG6QMuqnJyww2BjZP6xRGpump",
+   "symbol": "Schr\u00f6dinger",
+   "name": "Schr\u00f6dinger's Dog",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 5,
+   "share": 7.3e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 5
+   }
+  },
+  {
+   "quote": "d18Zr64UzPzeH4eXyD86KEzvjLyz3vDiNWdm9fipump",
+   "symbol": "ACR",
+   "name": "ACR",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 5,
+   "share": 7.3e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 5
+   }
+  },
+  {
+   "quote": "ComS8CxjMCHSMHv9N82dzui89nnfhgDHfdZS9KDtpump",
+   "symbol": "PVE",
+   "name": "PVE",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 5,
+   "share": 7.3e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 5
+   }
+  },
+  {
+   "quote": "7ga6rtE9qSb3wdEiDCpTu2kHqoGVfT52jD8ign1rYTvx",
+   "symbol": "xHYPE",
+   "name": "xHYPE",
+   "coingecko_coin_id": "xhype-3",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 5,
+   "share": 7.3e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 5
+   }
+  },
+  {
+   "quote": "85RhcSEMy15SNhFLmSArNm7udPKXVagVgsq4YmSopump",
+   "symbol": "bill",
+   "name": "bill",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 5,
+   "share": 7.3e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 5
+   }
+  },
+  {
+   "quote": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+   "symbol": "USD1",
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "counted: one of the six first listed",
+   "by_launchpad": {
+    "letsbonk-fun": 3,
+    "meteora-dbc": 1
+   }
+  },
+  {
+   "quote": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+   "symbol": "SKR",
+   "name": "Seeker",
+   "coingecko_coin_id": "seeker",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "raydium-launchlab": 1,
+    "stonkfun": 2,
+    "meteora-dbc": 1
+   }
+  },
+  {
+   "quote": "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump",
+   "symbol": "CHILLGUY",
+   "name": "Just a chill guy",
+   "coingecko_coin_id": "chill-guy",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "98kfF7rmsg1QDUEoCqNE7g7M1FdrTt92TEp2CLzypump",
+   "symbol": "PAID",
+   "name": "Paid",
+   "coingecko_coin_id": "paid",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+   "symbol": "FIONA",
+   "name": "Fiona the Hippo",
+   "coingecko_coin_id": "fiona-the-hippo",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "9X9Vys1ZjvGy7FN5kHC1DUgvXsuz97uxSvcP8Z8npump",
+   "symbol": "USOI",
+   "name": "USOI",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "qntUzPUsJ51abNP7VYNxkmsQ4RnvEZAhavUxsCxpxH4",
+   "symbol": "QNT",
+   "name": "Quant",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 3,
+    "letsbonk-fun": 1
+   }
+  },
+  {
+   "quote": "MRVLSjkR2ceUBukujaD3xCyHP1H3B2SzpsNTZF546jo",
+   "symbol": "MRVL",
+   "name": "Marvell Technology - Backpack Securities",
+   "coingecko_coin_id": "marvell-technology-backpack-securities",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "BRKyxuqqxN4ZdGZ5JfQeP4uUCovKy71zqhLDFC3JXFNk",
+   "symbol": "BRK.B",
+   "name": "Berkshire Hathaway Inc. Class B - Backpack Securities",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "pN9hp23yNW5vBG9pvKe8mA2iKbd9gvCDb3STX5Upump",
+   "symbol": "QTC",
+   "name": "Quantus",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or",
+   "symbol": "INFINITE",
+   "name": "FORTNITE INFINITE",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "EvgydL5asp4m6sUkjqWETGikZ5nRMoQfoKHKBXsxNZ4c",
+   "symbol": "EvgydL5asp4m6sUkjqWETGikZ5nRMoQfoKHKBXsxNZ4c",
+   "name": "Fortnitification",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "9NrYqxtu8iunrtYABoKnYvqX3zxKziVrkBquCmm8pump",
+   "symbol": "SQI",
+   "name": "SUPER QUANTUM INU",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE",
+   "symbol": "RBLX",
+   "name": "Roblox - Backpack Securities",
+   "coingecko_coin_id": "roblox-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 3,
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "GPRR2u6NS5yBQHWGauoJ9HXgjrTH8dDsrBfTV5zAYvDH",
+   "symbol": "GPRO",
+   "name": "GoPro - Backpack Securities",
+   "coingecko_coin_id": "gopro-backpack-securities",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "43nNqPpwqbgoiHpsCwg71KneX83Xq4o1Yh4gYFpBpump",
+   "symbol": "PYGME",
+   "name": "Pygmecoin",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "ECSNe9bZZdA8g2TpFJyiFaibtMAn7ZjaXJDDtF1LAZZr",
+   "symbol": "0X10\u2070\u02e3\u1d9c",
+   "name": "0X10\u2070\u02e3\u1d9c",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "4nt9EEzERkxcyErXp46rWNq6832yHgQ74ZqgR1Pupump",
+   "symbol": "PQBTC",
+   "name": "Post Quantum Bitcoin",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "6XGHv8KvqJg5Kekr8zydwmpHrJhWSARJZKJNTHJ97UyQ",
+   "symbol": "BITGOIN",
+   "name": "Retarded Bitcoin",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "meteora-dbc": 4
+   }
+  },
+  {
+   "quote": "8g7BgshVGoSQzrXRkX83K4WBYr22FhPUttETF6RJpump",
+   "symbol": "\u9752\u9b3c",
+   "name": "Ao Oni",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "c4fsc8CVSWvzeinVt9NVu3chLvrqm7nX4bHgTrQpump",
+   "symbol": "ACR",
+   "name": "American Crypto Reserve",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "AX4f9s78XzaRPjVm6VoTrnMYQ5zUgAz99p7yj4kXWhzQ",
+   "symbol": "Falcon",
+   "name": "Falcon",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "5mvmiqDTDRu6UEyo3ux8MMsYZyd4SD77UiEJ4BHApump",
+   "symbol": "Jesus",
+   "name": "So Did Jesus",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 4,
+   "share": 5.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 4
+   }
+  },
+  {
+   "quote": "3AevkpxaGGe7nXQsaJveKwXChZ6LpitduTFp6RMopump",
+   "symbol": "PRUNCE",
+   "name": "Matthew Prunce",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "B5WTLaRwaUQpKk7ir1wniNB6m5o8GgMrimhKMYan2R6B",
+   "symbol": "Pepe",
+   "name": "Pepe",
+   "coingecko_coin_id": "pepe-sol",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 3
+   }
+  },
+  {
+   "quote": "2zCo6bUowJMvr89ajxuWsPadAqJ2F9akCkxumNsSdgsL",
+   "symbol": "xBTC",
+   "name": "xBTC",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "stonkfun": 1,
+    "letsbonk-fun": 2
+   }
+  },
+  {
+   "quote": "Pre8AREmFPtoJFT8mQSXQLh56cwJmM7CFDRuoGBZiUP",
+   "symbol": "POLYMARKET",
+   "name": "Polymarket PreStocks",
+   "coingecko_coin_id": "polymarket-prestocks",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "Ar3ip7MiCfxFPcHVvdbNSFRkP1A52FxQ9NLa6zCMEN43",
+   "symbol": "QFART",
+   "name": "Quantum Fart",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc",
+   "symbol": "AMC",
+   "name": "AMC Entertainment - Backpack Securities",
+   "coingecko_coin_id": "amc-entertainment-backpack-securities",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "ACb7gZZvc73phDQfaLxUffHcdBymyiJsGCqioFQrpump",
+   "symbol": "Chadmas",
+   "name": "Chadmas",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "ysPp2Bt2j2UQu2tZwtSJz7JxyrmQ8GJcNJE5NyDoS5a",
+   "symbol": "MUSK4",
+   "name": "MUSK Index",
+   "coingecko_coin_id": "musk-index",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 3
+   }
+  },
+  {
+   "quote": "739dnZEG4yaBWFsY8L8ZwrfhGG6dhtCSercW8Umspump",
+   "symbol": "CLAW",
+   "name": "clawpump.tech",
+   "coingecko_coin_id": "clawpump-tech",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "coingecko_coin_id": "jupiter-exchange-solana",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "meteora-dbc": 3
+   }
+  },
+  {
+   "quote": "RDDTGbhHwVXfyCvQMXzzowKjf5qrYBZAnehoXW83ooh",
+   "symbol": "RDDT",
+   "name": "Reddit - Backpack Securities",
+   "coingecko_coin_id": "reddit-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "27oigFPt9uXqDYkMETm1KBwwMrAvrk4XtsbKJgT9pump",
+   "symbol": "stickman",
+   "name": "stickman",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "5ZFKH8DLSvMM4feCTBpHGFQQGUXrAtsorMERNJ1ypump",
+   "symbol": "beer",
+   "name": "beercoin",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "99T54Ro8sA2npqm86P4YNMuChvNg4M3GoyMnTCbSErTj",
+   "symbol": "Villager",
+   "name": "Villager",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "4DMzszZyYK8SviZobYXvhpXNAMisEdTMaruTSLBspump",
+   "symbol": "MUSK",
+   "name": "The Quant",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "SCHHJ3jRdSjeFEVAaLrnYdx3Brphn92Ys7z1qkiCtPX",
+   "symbol": "SCHH",
+   "name": "Schwab U.S. REIT ETF - Backpack Securities",
+   "coingecko_coin_id": "schwab-u-s-reit-etf-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 3
+   }
+  },
+  {
+   "quote": "DCVewg5k2np9mcgHqk9uCpQtH4D35nhgjYBzoaCnpump",
+   "symbol": "Jesus",
+   "name": "So Did Jesus",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "C1MHyoTJpRTeS9AQCyspNVu2EWAYCZwmJ1jNkEArFP1f",
+   "symbol": "APE",
+   "name": "ApeCoin",
+   "coingecko_coin_id": "apecoin",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "Gx5pseus49D1J29f7pahFHKu7vFqiJVtFsiFKPr6pump",
+   "symbol": "ICG",
+   "name": "Infinite Callout Glitch",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "7fRsmS6PhxnPuEAmM98FLu1T6XSSKhopLETiCyCSn74x",
+   "symbol": "Tom",
+   "name": "Tom1990_0101",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 3,
+   "share": 4.4e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 3
+   }
+  },
+  {
+   "quote": "Hm34BkoSe6FwsreUPzRBfFC9XKKGDKQtbjquTC6Rpump",
+   "symbol": "BUFFETT",
+   "name": "BuffettCoin",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "FgLfLhT3QoPWynZ53L3KUUsPhspWbdPUfMtmPfezXci6",
+   "symbol": "xZEC",
+   "name": "xZEC",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "stonkfun": 2
+   }
+  },
+  {
+   "quote": "AHJJW8GqJPtGXYcZFJux2x5Brduh3DRo2a5yGbUXEfnn",
+   "symbol": "Believe",
+   "name": "Believe",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "4e9nAodLQ1uJSr7z3rUkruWa6fZsRkQAsgBr1USQpump",
+   "symbol": "TIME",
+   "name": "OpenTimestamps",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "MRNAzXzhNcaEXJPibHEn8cd4vyekCDiivTyEwswLUCT",
+   "symbol": "MRNA",
+   "name": "Moderna - Backpack Securities",
+   "coingecko_coin_id": "moderna-backpack-securities",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "GrhkFJ2WHVD61T5NkVUJYKmr28sD7S8EXKUsNJXpump",
+   "symbol": "QI",
+   "name": "Quantum Intelligence",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "CrjxyExMCQKhJhhA1YBVGQtLCFy5DBbs3KLndzRgpump",
+   "symbol": "WIN",
+   "name": "WIN",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "kQ7vLoHAyf8PMdBY92uZMdnHyioD9kHPj66hJGz9CBD",
+   "symbol": "PQC",
+   "name": "Post-Quantum Cat",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+   "symbol": "TROLL",
+   "name": "TROLL",
+   "coingecko_coin_id": "troll-2",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "gXbvHZ6JEx1m9wWjQeSgCvuz8uJDE6Bte9ccQ9Fpump",
+   "symbol": "ACR",
+   "name": "ACR",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "8YyHwFYfkrZEySzPPgYhHUTQHRK4MHvzYfuVbMrCpump",
+   "symbol": "BITCOPE",
+   "name": "Bitcope",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "cbADAmv9issuPfhFwyQG3xac4DGPd1LDSt1oz7vwJsg",
+   "symbol": "cbADA",
+   "name": "Coinbase Wrapped ADA",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "HiMSSzzwkZkrXJ4PGVJRdtfLaANeAztjjcgk5Dxe7Lwx",
+   "symbol": "HIMS",
+   "name": "Hims &amp; Hers Health - Backpack Securities",
+   "coingecko_coin_id": "hims-hers-health-backpack-securities",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 1,
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "5wsjHxT5nW5jQuVupXUNnYszF3WoWCfGGk9LMcsCJzY8",
+   "symbol": "STANK",
+   "name": "STANK",
+   "coingecko_coin_id": "stank",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "stonkfun": 2
+   }
+  },
+  {
+   "quote": "NQ5hSuXQZrbnrwcDVk2qN73njjd3E3v3badYHnj5thF",
+   "symbol": "IONQ",
+   "name": "IonQ - Backpack Securities",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "EaiNiPA791st8dtYYuRKqU4M2wetyRdRzk5K2VT1pump",
+   "symbol": "survive",
+   "name": "survive",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "Xs2yquAgsHByNzx68WJC55WHjHBvG9JsMB7CWjTLyPy",
+   "symbol": "DFDVx",
+   "name": "DFDV xStock",
+   "coingecko_coin_id": "dfdv-xstock",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "SH55hfaipFAbwT42nQYhRoM5o5t61QpkmJ6p62vXB3m",
+   "symbol": "SHOP",
+   "name": "Shopify - Backpack Securities",
+   "coingecko_coin_id": "shopify-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "8cg5AqsiGr5G98k26dXehcCJTYYfAYb43Aqdg5BQpump",
+   "symbol": "Red",
+   "name": "Code Red",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "DKNGQFNGQmoBdXSRGKJ8tTu7uPDasw5JDcfMmWniNfow",
+   "symbol": "DKNG",
+   "name": "DraftKings - Backpack Securities",
+   "coingecko_coin_id": "draftkings-backpack-securities",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "BwgcBr42Zw5GsYQTiepwTng1pU2FRDK9oMvgj3tipump",
+   "symbol": "murph",
+   "name": "murph",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "9tVxVhKDmWLsG29CcfsAhLfgcZEkvemjB8TUDb4Wpump",
+   "symbol": "486",
+   "name": "PROJECT 486",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "6mC42H42ibkiQr6XKn6DzSR9fjyVZod2XmiAT4Hmpump",
+   "symbol": "BTC",
+   "name": "bitcoin",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "Er82mfs7tXAQoDbWssA43QoFNAZ7TWQw4GMdAG2jpump",
+   "symbol": "CHRISTMAS",
+   "name": "Christmas Coin",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "Gd8txXVv6nrZQBsRchfj1XWxiBRfJFsmeZRmYb3ryKzB",
+   "symbol": "OPCAT",
+   "name": "OP_CAT",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+   "symbol": "CRCLx",
+   "name": "Circle xStock",
+   "coingecko_coin_id": "circle-xstock",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "4nV5gNwwP68zUDat26ySChREqVaQaLudfJBkSgEzpump",
+   "symbol": "BOBO",
+   "name": "Bobo",
+   "coingecko_coin_id": "bobo-coin-2",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "7C2iLj7q2KJHe1xaUreGovx41zE8ATWdDJHEuadspump",
+   "symbol": "Hoverboard",
+   "name": "Hoverboard Tek",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+   "symbol": "MET",
+   "name": "Meteora",
+   "coingecko_coin_id": "meteora",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1,
+    "meteora-dbc": 1
+   }
+  },
+  {
+   "quote": "CfNmk6r5zDChpbmYtqmv5aEcPptqaqh93kBpmbDrpump",
+   "symbol": "AVENGERS",
+   "name": "AVENGERS: DOOMSDAY",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "2F41kB2x33544Nr3F33bwrTtVfLDjEHquGVagjx6pump",
+   "symbol": "RIGBY",
+   "name": "Rigby",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "DZjBpT8ddQom9GJXBqWNzcJQGw4ZE9RNVryzWcy5pump",
+   "symbol": "LEVERS",
+   "name": "Levers and Chests",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "FT7wJDH92J3mtwHmpX3RViUDRKdKvLAcmVXCz9Uupump",
+   "symbol": "SUZY",
+   "name": "Suzy",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "zK42Ztz6TdFUgd1f7cULoJMduX2B91auZpFK7hvpump",
+   "symbol": "DOOMSDAY",
+   "name": "Avengers Doomsday",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3",
+   "symbol": "SKHY",
+   "name": "SK Hynix - Backpack Securities",
+   "coingecko_coin_id": "sk-hynix-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "EEXB4PETQL42SbnaqemwV1kiUbhHCw6rPYFpTX7fpump",
+   "symbol": "BIP360",
+   "name": "Quantum Proof Bitcoin",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "HUNVfzysgYuRPj6AGvt71qMqsXcTjXX6QR5YR2qQpump",
+   "symbol": "MUSK",
+   "name": "The Quantum",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "AMD8XwJXgQ9WV45Wyj9yFLejxzf2J6VM1PJY8bJEjeES",
+   "symbol": "AMD",
+   "name": "Advanced Micro Devices - Backpack Securities",
+   "coingecko_coin_id": "advanced-micro-devices-backpack-securities",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 1,
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "LLYuwZ33keFihgwoxXsBawy31AiRFLFSva32TYq5TvD",
+   "symbol": "LLY",
+   "name": "Eli Lilly and Company - Backpack Securities",
+   "coingecko_coin_id": "eli-lilly-and-company-backpack-securities",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 2
+   }
+  },
+  {
+   "quote": "AUjM4bZpYBCSzsT4gLJUHfh61PJ4HnJXhCTenc15pump",
+   "symbol": "SUZY",
+   "name": "\u0e2b\u0e21\u0e39\u0e0a\u0e32\u0e0b\u0e39",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
+   "symbol": "META",
+   "name": "MetaDAO",
+   "coingecko_coin_id": "meta-2-2",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "meteora-dbc": 2
+   }
+  },
+  {
+   "quote": "DX1SnAPCfV9ZDGmYguUXCAtSQ8pL3B7N4ak4cqjtpump",
+   "symbol": "memee",
+   "name": "memee",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "6wwwcmBGNFRg29yPQUKy9nuZBmPKDs5dRdAyRW8Rpump",
+   "symbol": "CHAIN",
+   "name": "PUMP CHAIN",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "5GA1XoMpXP4Nh4cXgrnxiotA8WZgNZAxbU3ykUBbpump",
+   "symbol": "FALCON",
+   "name": "Falcon-512",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "VVV4UdRywr7SLafPHzqXwRCw7myXkmgCtitXUvj8g8c",
+   "symbol": "VVV",
+   "name": "Venice Token",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "Ai8KuTH4YKitrxPghzr31sEjiCdekCwtkvUmNEBRpump",
+   "symbol": "HANUKKOIN",
+   "name": "Hanukkoin",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "FVzqGqRmr4UH1Fif6dewmwbJ1p4YUZCu8dcw4Efopump",
+   "symbol": "HOGE",
+   "name": "Hogecoin",
+   "coingecko_coin_id": "hogecoin",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "BMX6L8s3TEEgEQzhHHByMJzYxpBLwbpio2mWzVzwRLQC",
+   "symbol": "WAGIES",
+   "name": "wagies.fun",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 2
+   }
+  },
+  {
+   "quote": "65iH8k736QNhuUHm1tt8X7yJXpJ517HPPq8BrVdwring",
+   "symbol": "Rings",
+   "name": "Rings",
+   "coingecko_coin_id": "rings",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 2,
+   "share": 2.9e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "meteora-dbc": 2
+   }
+  },
+  {
+   "quote": "HZaqG2tQp82rWueMWVAAvsVdHZh1GUXzbKFqBAdLpump",
+   "symbol": "q/acc",
+   "name": "Quantum Accelerationism",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "Ajhbfwj3NPbkANJV5JxYV5pP1R4GQyyC3jFkuC26pump",
+   "symbol": "WOTS",
+   "name": "winternitz.fun",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "NTRNDMqQSiwEC2jJs3wJiZS6bpGYQJtMNQJgiX3WyV6",
+   "symbol": "NTRNDM",
+   "name": "notrandom",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "9AvytnUKsLxPxFHFqS6VLxaxt5p6BhYNr53SD2Chpump",
+   "symbol": "67",
+   "name": "The Official 67 Coin",
+   "coingecko_coin_id": "the-official-67-coin",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "NBiSF3UaVUFtRzHwAfxyHsBCAZWGEKnMpewAE4oh7BG",
+   "symbol": "NBIS",
+   "name": "Nebius Group N.V. - Backpack Securities",
+   "coingecko_coin_id": "nebius-group-n-v-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "6aPXErchjfESVWejxNu4JWM4xdzCMSwooXtgZDrR4rtR",
+   "symbol": "TERMINUS",
+   "name": "TERMINUSCOIN",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "G9a1ebpvzU64acHyoZJQvfgpFrNZtWf5ySqGEHuUpump",
+   "symbol": "Ok",
+   "name": "Ok",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "SATqS9DYpLQsM2z51P4QCoqJRHa5wboV4qjJerJRUSH",
+   "symbol": "RUSH",
+   "name": "Sat Rush",
+   "coingecko_coin_id": "sat-rush",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "4u1xmmG794nNLg3qCFb8ZSek9BAcoNua1ZYcskZrpump",
+   "symbol": "KING",
+   "name": "the vaguepost king",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "4Y26WHURqnvryLmh5nmhh121aH9R4WvpNgjam4UPpump",
+   "symbol": "goldcoin",
+   "name": "goldcoin",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "EhZUAUZgZnPkytrfnPSUBXxdt5qSoRk3RGnVazaMpump",
+   "symbol": "NINO",
+   "name": "Nigga It's Not Over",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "G5x6jhetGFxb8KiA7hRbBq725KUE4yiSxtddR8E7pump",
+   "symbol": "Anza",
+   "name": "Anza",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+   "symbol": "BP",
+   "name": "Backpack",
+   "coingecko_coin_id": "backpack",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "CzLTZppPdZtTjyq3WGpHLstoc3GLhu7zH5Zg6xUa6Gv5",
+   "symbol": "COPX",
+   "name": "Global X Copper Miners ETF - Backpack Securities",
+   "coingecko_coin_id": "global-x-copper-miners-etf-backpack-securities",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "6NwarBvDkXhByqVp2Qkq5i9XbtA2B3Bwe8SWGu9vpump",
+   "symbol": "Cupsey",
+   "name": "Cupsey",
+   "coingecko_coin_id": "cupsey-2",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "HYnpWKb4rWz6X6zNX6yDKthP7fDFjDYpVDkDVzzApump",
+   "symbol": "Vague",
+   "name": "Vaguepost King",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "CashcatZMRn4Jv8sPQZUSsbTLi2PcPe1ssqbHcnaJqSS",
+   "symbol": "CASHCAT",
+   "name": "Cash Cat",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "6orppG13FHK2rMPzqk7UUMKeGoBNbt338fj3A1sSpaid",
+   "symbol": "LMEOW",
+   "name": "Lmeow",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "S6XktQ6oDuKRSZS3vm6KnJQ7if1B5js6QQgMEqspump",
+   "symbol": "LMEOW",
+   "name": "The GCR Prophecy",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "EWY4owSJYMpwN33qGDu5gGxpkQkpMJu8ZUsQJaNZG5dv",
+   "symbol": "EWY",
+   "name": "iShares MSCI South Korea ETF - Backpack Securities",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "5wkXRbpyxvYpUzvD2Uvv83fUgjFA8B5hyXMmd71BvYag",
+   "symbol": "QCOIN",
+   "name": "Quantum Coin",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "BjDzsLSgw61PPEFWpqHCxDVEHEcCctcgnLNQjYSEpump",
+   "symbol": "SQL",
+   "name": "SOLANA 2.0",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "HuxXWs2oiMyQLbWsSL8iXdmS2xn9RbiUZ5ThAjDYLvav",
+   "symbol": "MIRACLE",
+   "name": "miracle",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "HyAFqotQ89hQymtX3T1SYUp2C9yo7Vbf6WUfvbpBpump",
+   "symbol": "GI",
+   "name": "God Inu",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "939jtYn2sEZxoXW5Dmg2Y3NTDJUD9PqQr6DbyWLJpump",
+   "symbol": "QRL",
+   "name": "Quantum Resistant Ledger",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "3gFD6JcB1XUjuCG9RCoAjkRgDuceFQ7UQTxtLXzzpump",
+   "symbol": "joobi",
+   "name": "joobi",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "NET3RkgvmG1n2BG5UuJXnQtzqK4CCnMvGTm3Du9Yqw6",
+   "symbol": "NET",
+   "name": "Netcoin",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "C3AT5ryBeXkfoAHPiW4J9fXWLLxGxaE6s5P4vL14pump",
+   "symbol": "QMARKETS",
+   "name": "QMARKETS",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "WENAZ2WyPbmgvUcKfQ8hyMDfBQP9bZ65hsZ5KTFrRGZ",
+   "symbol": "WEN",
+   "name": "The Wendy's Company - Backpack Securities",
+   "coingecko_coin_id": "the-wendy-s-company-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "H7TuvDxEKygh27zGfGcjKG8JGWgrbyKpPtvJEpGosfas",
+   "symbol": "CLAUDIA",
+   "name": "CLAUDIA",
+   "coingecko_coin_id": "claudia",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "E4Ap4icMLwKot8rkkTbq5JkS5kZxt5XCE3yfxbzYBjHx",
+   "symbol": "BTC",
+   "name": "Buy The Cat",
+   "coingecko_coin_id": "buy-the-cat",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "letsbonk-fun": 1
+   }
+  },
+  {
+   "quote": "MAG7thcoWx4Q77jkmWDzjcTstsMkExUiMhc7sMSwxtg",
+   "symbol": "MAG7",
+   "name": "MAG7",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "74sej8UytAMcktbF3Mq3sJQQ8cW3tHe2ZBteBc2gpDzF",
+   "symbol": "IQM",
+   "name": "Infinite Quantum Money",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "71Jvq4Epe2FCJ7JFSF7jLXdNk1Wy4Bhqd9iL6bEFELvg",
+   "symbol": "GOR",
+   "name": "Gorbagana",
+   "coingecko_coin_id": "gorbagana",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "63jDWWFwp25ChLvsofbVRMprRbhiXuWoWVxrwFfypump",
+   "symbol": "DEXDATA",
+   "name": "DexData.org",
+   "coingecko_coin_id": "dexdata-org",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "9WgEpxosGR2mzJKSf7quAR9gEcQnHudzpWofjcnKpump",
+   "symbol": "EXEN",
+   "name": "Exxon Energy Network  \ud83d\udd25",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "6zzzG49KX5nksnqfogs31dwoMYSHaJXkropKbv1QZVga",
+   "symbol": "Malfoid",
+   "name": "Female Draco Malfoy",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "5pHhLJn3nXKLXyHMpoMP8YLrt1Brt3z84NWspPkKWaep",
+   "symbol": "QUBIT",
+   "name": "The quantum Dog",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "FQTs7tHw8vM9tUCU6PuRB3r6VK835cvMWZBJBHiBXKoq",
+   "symbol": "Tardigrade",
+   "name": "Tardigrade",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "H35ujzaARhttp2Q7XkLyrKLqMwmzyH8sCmMUr2p4pump",
+   "symbol": "WSB",
+   "name": "Wall Street Beats",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "cbLTC4T5NpzSUtQ7ekgEMZGaUPVJY1ko6BUikqa4gGf",
+   "symbol": "cbLTC",
+   "name": "Coinbase Wrapped LTC",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "DELL2aRKQz7DMq5DrKLtkn47ZCnbxXPZXrSGbkmd13wy",
+   "symbol": "DELL",
+   "name": "Dell Technologies - Backpack Securities",
+   "coingecko_coin_id": "dell-technologies-backpack-securities",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "Hw1iG2mQBUWrXkuS2pyBhTjr5x6yBXJ9Z2Ezg15gRjgL",
+   "symbol": "OP_CAT",
+   "name": "OP_CAT",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "ALZ5qeUraPC7pCdBp2XEu31k9sPXYp5PAimp3HD7pump",
+   "symbol": "TLOAF",
+   "name": "Tiger Loaf",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "BcHEaaTCvycPwwsJ9yQTXdHP9X2gCLkznDbZ8VySpump",
+   "symbol": "Jotchua",
+   "name": "Jotchua",
+   "coingecko_coin_id": "jotchua",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "DtR4D9FtVoTX2569gaL837ZgrB6wNjj6tkmnX9Rdk9B2",
+   "symbol": "aura",
+   "name": "aura",
+   "coingecko_coin_id": "aura-on-sol",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "HM24UCT63qQ1kpJUsvD6md2VbVpbF9JbPyzNxKik37Sj",
+   "symbol": "ELON",
+   "name": "THE BITCOIN BULL",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "kozYrqNA4J915xX2nwBbTABsDqBNs7CF4VSxAP8RQQQ",
+   "symbol": "SOLQ",
+   "name": "Solana Qubit",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "7nrMnNUatrnxP86jh7cUW74RV9S4k1KSyWTevjJtpump",
+   "symbol": "WORSE",
+   "name": "It Only Gets Worse",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "CUg7AzWL5p8imZVqqdjEPgRhUsXAkBMW5JxkSJ9fpump",
+   "symbol": "Huss",
+   "name": "Huss",
+   "coingecko_coin_id": "huss-2",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "9PGt6yqAW8XJPeBdfMzc2zxPqQeijGgyTahpK2Bppump",
+   "symbol": "birds",
+   "name": "go birds",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "4FP2GRQS3WYPsZSE2dwaVzqkajrBpHcXyVSTVt83pump",
+   "symbol": "Huang",
+   "name": "Jensen Huang",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "9CJitU1qjFAZwgELvKWnEqv6MYvhMnvtEtbEMvDzBPKw",
+   "symbol": "Poop",
+   "name": "Poopcoin",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "Pre2ce4UVGe12icCHmg8Q1DLg2pYoQ6688ewYB1dnFZ",
+   "symbol": "HIGGSFIELD",
+   "name": "Higgsfield PreStocks",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "4LhijBps8se5DdpxuCaBmTZei9eEUt1ck7DryGgdpump",
+   "symbol": "GYATT",
+   "name": "The Twerking Pill",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "CHWYHz2zfKajomqPV9it26n7vu7AgZZfqGHXCWtGWuJg",
+   "symbol": "CHWY",
+   "name": "Chewy - Backpack Securities",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "5wSQpQfbdSKs7amvyxa2XTzWXNyionERZWdDWykYm1At",
+   "symbol": "SOUVENIR",
+   "name": "Souvenir",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "meteora-dbc": 1
+   }
+  },
+  {
+   "quote": "ACFBojH44QPd4CVX7f3SqqvaCV7ozjcEs19JojKipump",
+   "symbol": "LAC",
+   "name": "Levers and Chests",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "AFiKR5F7ivas9r6U44LrTgqKNVeTzKQw7JaLDQzKpump",
+   "symbol": "MTC",
+   "name": "Magic Tesla Cat",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "CMmfK9KFjFRPgAEkixMpchNnA5zTz7xYdQkSSc8Upump",
+   "symbol": "coin",
+   "name": "coin",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "D1DrWsR5dBkYR4jd5BKFv3crsM7hcwWKDmCr6x3bpump",
+   "symbol": "Tuktakpotato",
+   "name": "\ub69d\ub531\uac10\uc790",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x",
+   "symbol": "BRK.Bx",
+   "name": "Berkshire Hathaway xStock",
+   "coingecko_coin_id": "berkshire-hathaway-xstock",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "letsbonk-fun": 1
+   }
+  },
+  {
+   "quote": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+   "symbol": "SI",
+   "name": "Super Inu",
+   "coingecko_coin_id": "super-inu-2",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "HuCQrRhgYHAFGzRmJdf4GgqPs2mK7ucS7fkAgQQuxY6s",
+   "symbol": "UNCRUSTABLES",
+   "name": "Uncrustables",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "7jx6yAoM1EpShvFTeS6YsVAq9Myr3LWGapQERQgHpump",
+   "symbol": "DUCK",
+   "name": "Rubber Duck",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "BCdwQBAn8dYB5YjTsoB6TdHAWokxv28k2oZUodERpump",
+   "symbol": "MANIFEST",
+   "name": "Manifesting",
+   "coingecko_coin_id": "manifesting",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+   "symbol": "Pnut",
+   "name": "Peanut the Squirrel",
+   "coingecko_coin_id": "peanut-the-squirrel",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "3giek4YMpTKQn214YoNL31Xf5cE7o8ePP7Ekg6W6pump",
+   "symbol": "MUTTS",
+   "name": "O Algo O Algo",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "EoX6RMm64q48QFwK5mLRBQ3BNeSDQyqyAL1BoyH8pump",
+   "symbol": "Gubby",
+   "name": "Gubby",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "9Gu5JYt4Pas6cW4S6qtyFkDucFj6GMtpJiDC9sQbpump",
+   "symbol": "FOMOMAS",
+   "name": "FOMOmas",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "4tE4fQb2C4pFRG4H3SrfjKY3kUkEWUqN5GETbrrLpump",
+   "symbol": "fuck",
+   "name": "fish + duck",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "HSjStsku3vmfsW3coezpkb3B2vHXNYSYQzymX4Zmpump",
+   "symbol": "JIMBO",
+   "name": "Uncle Jimbo",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "J3YGucjN813yWeCER9FNKZhy8yLstFhitMn8CbAgpump",
+   "symbol": "Lucy",
+   "name": "Lucy",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "HtVL2iHmUJmminnSyxmLbsyZfmgrofSaZJEJgCxmpump",
+   "symbol": "Decembear",
+   "name": "Decembear",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "DGuudmnJZ6yeFJTQEM1FgFeWB7dz2mo8sqjRqDWDfhLn",
+   "symbol": "PRIVACY",
+   "name": "Privacy Index",
+   "coingecko_coin_id": "privacy-index",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "7BV9DhXgEuCQeEyiDqBXD2wFTemzAYDmaikvsdH1pump",
+   "symbol": "PANDA",
+   "name": "PandaCoin",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "8vQoWuqBz6HVJS9BiMtPmTUfVnb42eCNmf4yh7HHpump",
+   "symbol": "SON",
+   "name": "Are you winning son?",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "8THZ69JP2ErZuHVj4G5rcwkFfsQafp5mQsaoQReApump",
+   "symbol": "NETWORK",
+   "name": "Network Coin",
+   "coingecko_coin_id": "network-coin",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "FUSE3in85PPWaA7BdRucpRyemH69nLQHdCU6NfwfWXqL",
+   "symbol": "FUSE3",
+   "name": "Fuse3",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "meteora-dbc": 1
+   }
+  },
+  {
+   "quote": "vbwaGhEv9hY7LpP2KNRV6ujRXixvRcTnLLA5gwJz6Rz",
+   "symbol": "SATOSHI",
+   "name": "We are all Satoshi",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "8XtRWb4uAAJFMP4QQhoYYCWR6XXb7ybcCdiqPwz9s5WS",
+   "symbol": "ALON",
+   "name": "alon",
+   "coingecko_coin_id": "alon",
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "PEAQjk7SRS6rXHVFFmpRr7zrC4g5ZuEebpwTxvaLr3b",
+   "symbol": "PEAQ",
+   "name": "peaq",
+   "coingecko_coin_id": "peaq-2",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S",
+   "symbol": "TSLA",
+   "name": "Tesla - Backpack Securities",
+   "coingecko_coin_id": "tesla-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "meteora-dbc": 1
+   }
+  },
+  {
+   "quote": "3gVoT2jMFisyEWMrrpZQRA4m7gsRPZgFpU7gdqrkpump",
+   "symbol": "BEANCAT",
+   "name": "BEAN CAT",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+   "symbol": "ACT",
+   "name": "Act I : The AI Prophecy",
+   "coingecko_coin_id": "act-i-the-ai-prophecy",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "suifhC9gU1VbJAPYPTBkHJyyyStKGLLYPVDTmPoqbvA",
+   "symbol": "SUI",
+   "name": "Sui",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "Db25X9hAsNMfPgrfe6eL3KcaZajtfgPHfPGSyQE6s48H",
+   "symbol": "PQSB",
+   "name": "Practical Quantum Safe Bitcoin",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "HJoTr5woa5nymd8TLmNTv9wBsJsrWMwh5qrinmUrpump",
+   "symbol": "Bunda",
+   "name": "Bunda Man",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "5MzF4oHZyG6uzyLDeXtoNb8JoTZLfVUvoFpDYPFvpump",
+   "symbol": "Wheel",
+   "name": "MemeWheel",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "Tm2iqbxYjKpW8xCMe6q1xUraNMNzcG5xMztAir3pump",
+   "symbol": "Chinese",
+   "name": "Chinese time in my life",
+   "coingecko_coin_id": "chinese-time-in-my-life",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "4QsNTBKwHgyYUUHq9tDzk1CCVu7y5hK7z3GE9R36pump",
+   "symbol": "nub",
+   "name": "nub",
+   "coingecko_coin_id": "sillynubcat",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "CN8tC8gLJeDR7npEh9RUx5oKZBw49rRVn51Sq2qApump",
+   "symbol": "GOONER",
+   "name": "GoonerTube",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+   "symbol": "TripleT",
+   "name": "Tung Tung Tung Sahur",
+   "coingecko_coin_id": "tung-tung-tung-sahur-2",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "GURDk6ek4cTUfEqwaw1dxKc2LDRUW2VyNmpz1W9Ximgn",
+   "symbol": "ARC",
+   "name": "Arcadia",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "52a6B3qpwGN9daQBTu8kvbXQVgThuiGMJE1mmCEgpump",
+   "symbol": "LEVER",
+   "name": "Lever",
+   "coingecko_coin_id": "lever-2",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "7jkPa4iJh3vM5yjWbtxkEPYo4ETrpmZCEnzz2A6ppump",
+   "symbol": "Hanukkat",
+   "name": "Hanukkat",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "uNSG5bhsu6NmksRne6ryRsx9MaFwtCG4mgvRX3vpump",
+   "symbol": "KISS",
+   "name": "Kiss The Wall",
+   "coingecko_coin_id": null,
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "WLFinEv6ypjkczcS83FZqFpgFZYwQXutRbxGe7oC16g",
+   "symbol": "WLFI",
+   "name": "World Liberty Financial",
+   "coingecko_coin_id": "world-liberty-financial",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+   "symbol": "PENGU",
+   "name": "Pudgy Penguins",
+   "coingecko_coin_id": "pudgy-penguins",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR",
+   "symbol": "ZCAT",
+   "name": "Anonymous Cat",
+   "coingecko_coin_id": "anonymous-cat",
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "stonkfun": 1
+   }
+  },
+  {
+   "quote": "bioJ9JTqW62MLz7UKHU69gtKhPpGi1BQhccj2kmSvUJ",
+   "symbol": "BIO",
+   "name": "BIO",
+   "coingecko_coin_id": "bio-protocol",
+   "call": "5eec83465c5f46d59e4687e314950c1b",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "meteora-dbc": 1
+   }
+  },
+  {
+   "quote": "7tsr4BQNMkLZpYPjjyyMyJ2r4PHqEigjcJVRPP9Zpump",
+   "symbol": "MOHAMMAD",
+   "name": "so did Mohammad",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "WnNcyeH2yirPYGAtTjy6EXuK2E1FbU8Wy7E78KZpump",
+   "symbol": "pls",
+   "name": "pls",
+   "coingecko_coin_id": null,
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ",
+   "symbol": "KOx",
+   "name": "Coca-Cola xStock",
+   "coingecko_coin_id": "coca-cola-xstock",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "ABNB56TteaTZG1S3DY2W8VMncQmHMvNCGaZgAba49CLP",
+   "symbol": "ABNB",
+   "name": "Airbnb - Backpack Securities",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "9mUsvixt7axzYFNxux2ppM2VSBUm6P1wP9WyA1yCgato",
+   "symbol": "LORENZO",
+   "name": "LORENZO",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "7Fb2WgmR1Bv16m5ptxomcMtie68xafREpKs7AkYhqqxg",
+   "symbol": "INO",
+   "name": "It's Not Over",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "ASTERYpc2EhivYWSbtuWPuCMdXtZGmHwtH93NqYVw45Z",
+   "symbol": "ASTER",
+   "name": "Aster",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+   "symbol": "CLAUDIA",
+   "name": "Claudia",
+   "coingecko_coin_id": "claudia-2",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "BoTx8y9ynfdxf5ZjWtCoBVkff52qKA82ysaLU8ZM6d8T",
+   "symbol": "BOT",
+   "name": "RoboStrategy - Backpack Securities",
+   "coingecko_coin_id": "robostrategy-backpack-securities",
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "SNDKbwMUQvZhnLnxLduradgLHG5KrPuKwpnrkkGRhfH",
+   "symbol": "SNDK",
+   "name": "SNDK - Backpack Securities",
+   "coingecko_coin_id": "sandisk-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH",
+   "symbol": "OPCAT",
+   "name": "OP_CAT",
+   "coingecko_coin_id": "op_cat",
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "G6G2D3JKgMNfU9Jbr6yxuRBKYvy2v5aCY5dAh6p8pump",
+   "symbol": "JONESY",
+   "name": "Justice For Jonesy",
+   "coingecko_coin_id": null,
+   "call": "fe82d9c7115446768a73d06b75514f35",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "Pre9atBqkocK1QngFy7Q7zvyQictEFpXdLi6bZ2qnYy",
+   "symbol": "OURA",
+   "name": "Oura PreStocks",
+   "coingecko_coin_id": "oura-prestocks",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "BiiqUAVhCL43SHC22s3YqFTZmYVGy8JrwyUpzQF2pump",
+   "symbol": "tired",
+   "name": "tired monkey",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "9F3cYEdZSw3BeNerZafSsDoqBoefRg5QTAPos2vjpump",
+   "symbol": "luticoin",
+   "name": "luticoin",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1",
+   "symbol": "MU",
+   "name": "Micron Technology - Backpack Securities",
+   "coingecko_coin_id": "micron-technology-backpack-securities",
+   "call": "e012f17f413c4c22a2d5f20dca6e52f1",
+   "launched_on_a_launchpad": false,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "counted: listed as a coin and not a launchpad launch",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "4NTZdkXVUV2b2hoVW7gBhtGfUAieTZYYiWrdZnk6pump",
+   "symbol": "QUANTUMGUY",
+   "name": "Just a Chill Quantum guy",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "3ZpkPvWi8NS1DLCFx5GSiKF7PL4GYfZp8MXdF2Gbqbit",
+   "symbol": "Q/ACC",
+   "name": "Quantum Acceleration",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "5MMjWXUunevwcrrgRpoT1m9S6MFx4jVo335GaqWYpump",
+   "symbol": "twizzy",
+   "name": "luh twizzy",
+   "coingecko_coin_id": null,
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "9Yihe6MfjYJd4w78CDYLFACkLDuYtomZWtynX7Ropump",
+   "symbol": "Jeff",
+   "name": "Jeff",
+   "coingecko_coin_id": null,
+   "call": "48e2bc0ec16d434d93d039c04fae9672",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "4Ye6Y6Vaic8cyPdfW2f9PcLhXkysBtSmV84G8X7spump",
+   "symbol": "greg",
+   "name": "greg",
+   "coingecko_coin_id": "greg-3",
+   "call": "f6bce713c47043a8bb3b6eeee109fcd0",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: itself launched on a launchpad",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "8mG9RLPCf4xVwQrAe4RZ9Wu3uiCDcS6BGZiXRaKzpump",
+   "symbol": "Swan",
+   "name": "The Black Swan",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "CZDmgpdCRmCBFP3hmKoqZfxY2xCh1KNWGc1BJHSfpump",
+   "symbol": "P=BQP",
+   "name": "P=BQP",
+   "coingecko_coin_id": null,
+   "call": "cb24a5a991c64937b03f906f96c9b850",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  },
+  {
+   "quote": "7MN8mSALKqe7SiyCe1Q44aac7MdVSEErq9yB28Nipump",
+   "symbol": "DUVAL",
+   "name": "The White Bear",
+   "coingecko_coin_id": null,
+   "call": "512434a597304417bfbf7e8578c10309",
+   "launched_on_a_launchpad": true,
+   "launch_tokens": 1,
+   "share": 1.5e-05,
+   "decision": "not counted: not listed by CoinGecko as a coin",
+   "by_launchpad": {
+    "pump-fun": 1
+   }
+  }
+ ]
+}

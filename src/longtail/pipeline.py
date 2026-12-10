@@ -8,6 +8,8 @@ token table and every published number without an API key.
 
 from __future__ import annotations
 
+import hashlib
+import heapq
 import json
 import threading
 import time
@@ -22,6 +24,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from . import chain
 from .adapters import LP_EVENT_DEXES, Flow, build_events, liquidity_flow, parse_ts, trade_flow
 from .lifecycle import LP_ADD, SWAP
 from .outcomes import outcome_rows
@@ -29,7 +32,19 @@ from .store import iter_parts
 
 NET = "solana"
 DAY = 86_400.0
-TRADE_WINDOW_S = 30 * DAY          # the trades endpoint takes at most 30 days per request
+# The trades endpoint accepts 30 days per request, but for tokens the pool list no longer carries it
+# times out on spans much over a week (probe/probe_followup.json); a span that still times out is halved.
+TRADE_WINDOW_S = 7 * DAY
+TRADE_WINDOW_MIN_S = 6 * 3600.0
+TRADE_TAIL_S = 3600.0              # trades are pulled to one hour past the token's reported last trade
+RETRY_SMALLER = (408, 500, 502, 503, 504)
+
+# The pool list keeps a pool for about seven days after its last trade (probe/probe_followup.json):
+# a launch can only be listed while it is younger than that, and a never-traded one not at all.
+LIST_MAX_AGE_S = 6.75 * DAY        # a listing made later than this after creation is not relied on
+LIST_MIN_AGE_S = 1.0 * DAY         # younger launches are still being added to the list
+SLICE_S = {"pump-fun": 300.0, "meteora-dbc": 3600.0}
+SLICE_DEFAULT_S = 6 * 3600.0
 BUCKETS = 32
 
 
@@ -44,6 +59,13 @@ class Plan:
     max_trade_pages: int = 400                  # per token and 30-day window (120,000 trades)
     snapshot: float | None = None               # data time: events up to this moment count
     raw_until: float | None = None              # fetch time: responses stored up to this moment are the frozen set
+    # pump.fun launches taken from the chain itself (every creation, traded or not), sampled per UTC day
+    created_windows: list[list[float]] = field(default_factory=list)
+    created_per_day: int = 300
+    # a launch list is relied on only if it was recorded when the launches were between these ages
+    list_min_age_s: float = LIST_MIN_AGE_S
+    list_max_age_s: float = LIST_MAX_AGE_S
+    list_slice_s: dict[str, float] = field(default_factory=dict)       # slice length by DEX, where it differs from the default
 
     @classmethod
     def load(cls, path: str | Path) -> "Plan":
@@ -126,7 +148,59 @@ def enumerate_window(cg, dex: str, start: float, end: float, *, pad_s: float = 1
     return {"pages": pages, "pools": pools, "stop": reason, "complete": reason in ("empty_page", "past_window")}
 
 
-def fetch_status(cg, tokens: list[str], tag: str, batch: int = 30) -> dict:
+def list_launches(cg, dexes: list[str], start: float, end: float, work: str | Path, *, workers: int = 8, clock=time.time, log=print, slice_s: dict | None = None) -> dict:
+    """Record the pool list for every slice of [start, end) not yet recorded, oldest slices first.
+
+    Fetching only: the rows go to the raw store, and `parse_cohort` reads them
+    back later. A slice that hits the paging limit is split in two and listed again.
+    """
+    progress = Progress(Path(work) / "list_progress.jsonl")
+    tasks = []
+    for dex in dexes:
+        step = float({**SLICE_S, **(slice_s or {})}.get(dex, SLICE_DEFAULT_S))
+        edge = (start // step) * step
+        while edge < end:
+            a, b = max(edge, start), min(edge + step, end)      # slices sit on fixed boundaries; the two ends are clipped
+            if b - a >= 1 and not progress.done(f"{dex}|{a:.0f}|{b:.0f}"):
+                tasks.append((a, dex, b))
+            edge += step
+    tasks.sort()
+    stats = {"slices": len(tasks), "pages": 0, "pools": 0, "too_old": 0, "failed": 0}
+    lock = threading.Lock()
+
+    def run(task) -> None:
+        a, dex, b = task
+        stack = [(a, b)]
+        pages = pools = 0
+        ok, oldest_age = True, 0.0
+        while stack:
+            x, y = stack.pop()
+            oldest_age = max(oldest_age, clock() - x)
+            res = enumerate_window(cg, dex, x, y, clock=clock)
+            pages += res["pages"]
+            pools += res["pools"]
+            if not res["complete"]:
+                if res["stop"] in ("page_repeats", "max_pages") and y - x > 30:
+                    mid = (x + y) / 2
+                    stack += [(x, mid), (mid, y)]
+                else:
+                    ok = False
+        with lock:
+            stats["pages"] += pages
+            stats["pools"] += pools
+            stats["failed"] += int(not ok)
+            stats["too_old"] += int(oldest_age > LIST_MAX_AGE_S)
+        if ok:
+            progress.mark(f"{dex}|{a:.0f}|{b:.0f}", dex=dex, start=a, end=b, pages=pages, pools=pools, age_at_listing_s=round(oldest_age), listed_at=clock())
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for i, _ in enumerate(ex.map(run, tasks), 1):
+            if i % 200 == 0:
+                log(f"listed {i} of {len(tasks)} slices; pools so far {stats['pools']}")
+    return stats
+
+
+def fetch_status(cg, tokens: list[str], tag: str, batch: int = 50) -> dict:
     ok = 0
     for i in range(0, len(tokens), batch):
         part = tokens[i:i + batch]
@@ -141,14 +215,19 @@ def fetch_status(cg, tokens: list[str], tag: str, batch: int = 30) -> dict:
 
 
 def fetch_trades(cg, token: str, t_from: float, t_to: float, max_pages: int = 400) -> dict:
-    """All trades of a token in [t_from, t_to], anomalous ones included (they are flagged per row)."""
+    """All trades of a token in [t_from, t_to], anomalous ones included (they are flagged per row).
+
+    Asked for in spans of at most a week. A span the server gives up on is
+    halved and asked again; one that still fails at six hours is recorded as
+    a hole, and the token's history is then incomplete.
+    """
     pools: dict[str, str] = {}
     rows = pages = 0
     complete = True
-    lo = t_from
+    lo, span = t_from, TRADE_WINDOW_S
     while lo < t_to:
-        hi = min(lo + TRADE_WINDOW_S, t_to)
-        cursor, n = None, 0
+        hi = min(lo + span, t_to)
+        cursor, n, failed, shrink = None, 0, False, False
         while True:
             params = {"from": int(lo), "to": int(hi), "per_page": 300, "include_anomalous": "true"}
             if cursor:
@@ -161,7 +240,8 @@ def fetch_trades(cg, token: str, t_from: float, t_to: float, max_pages: int = 40
                 meta={"stage": "trades", "token": token, "from": int(lo), "to": int(hi), "page": n},
             )
             if not r.ok:
-                complete = False
+                shrink = r.status in RETRY_SMALLER and (hi - lo) > TRADE_WINDOW_MIN_S
+                failed = not shrink
                 break
             d = r.json()
             pages += 1
@@ -172,9 +252,14 @@ def fetch_trades(cg, token: str, t_from: float, t_to: float, max_pages: int = 40
             if not cursor:
                 break
             if n >= max_pages:
-                complete = False
+                failed = True
                 break
+        if shrink:
+            span = max(TRADE_WINDOW_MIN_S, (hi - lo) / 2)
+            continue                                  # same start, shorter span
+        complete &= not failed
         lo = hi
+        span = min(TRADE_WINDOW_S, span * 2)
     return {"rows": rows, "pages": pages, "complete": complete, "pools": pools}
 
 
@@ -205,7 +290,28 @@ def fetch_liquidity(cg, pool: str, token: str, max_pages: int = 400) -> dict:
     return {"rows": rows, "pages": pages, "complete": complete}
 
 
-def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round_tag: str, max_pages: int, known_pools: dict | None = None) -> None:
+CONTROL_ONE_IN = 50
+
+
+def is_control(token: str) -> bool:
+    """One token in fifty is pulled right up to the snapshot, to test the rule that nothing follows the reported last trade."""
+    return zlib.crc32(token.encode()) % CONTROL_ONE_IN == 0
+
+
+def trades_end(t0: float, t_to: float, last_trade: float | None, control: bool = False) -> float:
+    """How far a token's trades are asked for: one hour past its reported last trade.
+
+    A token CoinGecko reports no trade for is asked for its first week only,
+    which confirms there is none. Control tokens are asked for everything.
+    """
+    if control:
+        return t_to
+    if last_trade is None:
+        return min(t_to, t0 + TRADE_WINDOW_S)
+    return min(t_to, last_trade + TRADE_TAIL_S)
+
+
+def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round_tag: str, max_pages: int, known_pools: dict | None = None, last_trade: float | None = None) -> None:
     """Trades, then liquidity events for each pool that has them. Resumes from the last finished pull.
 
     Pools come from the trade rows and from the token's status: a pool can have
@@ -216,7 +322,8 @@ def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round
         return
     prev = progress.get(f"history_latest|{token}") or {}
     t_from = prev.get("to", t0 - 60.0)
-    tr = fetch_trades(cg, token, t_from, t_to, max_pages)
+    t_end = max(t_from, trades_end(t0, t_to, last_trade, is_control(token)))
+    tr = fetch_trades(cg, token, t_from, t_end, max_pages) if t_end > t_from else {"rows": 0, "complete": True, "pools": {}}
     pools = {**prev.get("pools", {}), **(known_pools or {}), **tr["pools"]}
     complete = tr["complete"]
     for pool, dex in sorted(pools.items()):
@@ -224,41 +331,121 @@ def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round
             complete &= fetch_liquidity(cg, pool, token)["complete"]
     progress.mark(task, complete=complete, rows=tr["rows"])
     if complete:
-        progress.mark(f"history_latest|{token}", to=t_to, pools=pools)
+        progress.mark(f"history_latest|{token}", to=t_end, pools=pools)
 
 
-def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: str, workers: int = 8, clock=time.time, log=print) -> dict:
-    """One fetch round: list the launch windows, draw the sample, refresh status, pull histories."""
+def pull_created(rpc, plan: Plan, raw_root: str | Path, work: str | Path, *, workers: int = 3, clock=time.time, log=print) -> dict:
+    """The pump.fun launch list from the chain: every signature page of each window, then the sampled transactions."""
+    progress = Progress(Path(work) / "created_progress.jsonl")
+    flush = threading.Lock()
+
+    def list_window(window) -> None:
+        start, end = window
+        key = f"created_pages|{int(start)}|{int(end)}"
+        st = progress.get(key) or {}
+        if st.get("done"):
+            return
+        run = st.get("run") or f"{int(time.time())}"
+
+        def on_page(x: dict) -> None:
+            # The store is written before the progress file, so a stopped run can only repeat pages, never skip one.
+            if x["done"] or x["page"] % 25 == 0:
+                with flush:
+                    rpc.store.flush()
+                progress.mark(key, **x)
+                if x["done"] or x["page"] % 100 == 0:
+                    log(f"creation list {_iso(start)}..{_iso(end)}: page {x['page']}{' (complete)' if x['done'] else ''}")
+
+        try:
+            chain.list_creation_pages(rpc, int(start), int(end), run=run, resume=st if st.get("before") else None, on_page=on_page)
+        except chain.RpcError as e:
+            log(f"creation list {_iso(start)}..{_iso(end)} stopped: {e}; the next run resumes it")
+
+    ready = [w for w in plan.created_windows if w[1] <= clock() - 900.0]      # the window must be over and finalized
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        list(ex.map(list_window, ready))
+    rpc.store.flush()
+    picked = created_sample_signatures(raw_root, plan)
+    have = set()
+    for meta, body, _, _ in _raw(raw_root, chain.CREATION_TX_KIND, None):
+        if json.loads(body).get("result"):
+            have.add(meta.get("signature"))
+    todo = [sig for sig in picked if sig not in have]
+
+    def one(sig: str) -> None:
+        try:
+            chain.creation_tx(rpc, sig)
+        except chain.RpcError:
+            pass
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for i, _ in enumerate(ex.map(one, todo), 1):
+            if i % 1000 == 0:
+                log(f"creation transactions: {i} of {len(todo)}")
+    rpc.store.flush()
+    return {"windows_listed": len(ready), "sampled": len(picked), "already_stored": len(picked) - len(todo), "fetched_now": len(todo)}
+
+
+STAGES = ("lists", "created", "outcomes")
+
+
+def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: str, workers: int = 8, clock=time.time, log=print, rpc=None, stages: tuple = STAGES) -> dict:
+    """One fetch round: record the launch lists within reach, draw the samples, refresh status, pull histories.
+
+    `stages` limits the round: "lists" (CoinGecko's pool list), "created" (the
+    pump.fun launch list from the chain), "outcomes" (status, trades,
+    liquidity events of the sampled tokens).
+    """
     progress = Progress(Path(work) / "progress.jsonl")
-    for start, end in plan.windows:
-        for dex in plan.launchpads:
-            task = f"enumerate|{dex}|{int(start)}|{int(end)}"
-            if progress.done(task):
-                continue
-            res = enumerate_window(cg, dex, start, end, clock=clock)
-            if res["complete"]:
-                progress.mark(task, **res)
-            log(f"listed {dex} {_iso(start)}..{_iso(end)}: {res['pools']} pools, {res['pages']} pages, stop={res['stop']}")
-    cg.store.flush()
+    now = clock()
+    if "lists" in stages:
+        for start, end in plan.windows:
+            a, b = max(start, now - plan.list_max_age_s), min(end, now - plan.list_min_age_s)
+            if b > a:
+                res = list_launches(cg, plan.launchpads, a, b, work, workers=workers, clock=clock, log=log, slice_s=plan.list_slice_s)
+                log(f"launch lists {_iso(a)}..{_iso(b)}: {res}")
+        cg.store.flush()
+    if "created" in stages and plan.created_windows and rpc is not None:
+        log(f"chain cohort: {pull_created(rpc, plan, raw_root, work, clock=clock, log=log)}")
     cohort = parse_cohort(raw_root, plan)
     sample = draw_sample(cohort, plan.per_stratum, plan.seed)
-    tokens = sample["token"].tolist()
-    log(f"cohort {len(cohort)} tokens, sample {len(tokens)}")
-    t_to = clock()
-    if not progress.done(f"status|{round_tag}"):
-        res = fetch_status(cg, tokens, round_tag)
-        if res["ok"] == res["batches"]:
-            progress.mark(f"status|{round_tag}", **res)
+    t0 = dict(zip(sample["token"], sample["t0"]))
+    created_n = 0
+    if plan.created_windows:
+        created, _ = parse_created(raw_root, plan)
+        created_n = len(created)
+        for tok, t in zip(created["token"], created["t0"]):
+            t0[tok] = min(t, t0.get(tok, t))
+    tokens = sorted(t0)
+    log(f"listed cohort {len(cohort)} tokens, sample {len(sample)}; chain cohort sample {created_n}; tokens to pull {len(tokens)}")
+    if "outcomes" not in stages:
+        return {"cohort": len(cohort), "sample": len(sample), "created_sample": created_n, "pulled_to": None}
+    # One data time per round: a round continued later (the sample grew) keeps the time it started with.
+    started = progress.get(f"round|{round_tag}")
+    if started is None:
+        progress.mark(f"round|{round_tag}", t_to=clock())
+        started = progress.get(f"round|{round_tag}")
+    t_to = started["t_to"]
+    asked = set()
+    for meta in _raw_meta(raw_root, "tokens_multi"):
+        if meta.get("stage") == "status" and meta.get("tag") == round_tag:
+            asked.update(meta.get("tokens", []))
+    missing = [t for t in tokens if t not in asked]
+    if missing:
+        log(f"status: {len(missing)} tokens to ask for")
+        fetch_status(cg, missing, round_tag)
     cg.store.flush()
     status = parse_status(raw_root)
-    t0 = dict(zip(sample["token"], sample["t0"]))
     with ThreadPoolExecutor(max_workers=workers) as ex:
         list(ex.map(
-            lambda tok: pull_token(cg, tok, t0[tok], t_to, progress, round_tag, plan.max_trade_pages, (status.get(tok) or {}).get("pools")),
+            lambda tok: pull_token(
+                cg, tok, t0[tok], t_to, progress, round_tag, plan.max_trade_pages,
+                (status.get(tok) or {}).get("pools"), (status.get(tok) or {}).get("last_trade"),
+            ),
             tokens,
         ))
     cg.store.flush()
-    return {"cohort": len(cohort), "sample": len(tokens), "pulled_to": t_to}
+    return {"cohort": len(cohort), "sample": len(sample), "created_sample": created_n, "pulled_to": t_to}
 
 
 # -- building (raw store only) ----------------------------------------------------
@@ -277,8 +464,52 @@ def _raw(raw_root, kind: str, until: float | None = None):
             yield json.loads(meta), body, call_id, at.timestamp()
 
 
+def _raw_meta(raw_root, kind: str):
+    """The caller's notes on every successful stored response of one kind, without reading the bodies."""
+    for part in iter_parts(raw_root, kind=kind):
+        t = pq.read_table(part, columns=["status", "meta"])
+        for status, meta in zip(t.column("status").to_pylist(), t.column("meta").to_pylist()):
+            if status == 200:
+                yield json.loads(meta)
+
+
+def _merge(spans: list) -> list[list[float]]:
+    out: list[list[float]] = []
+    for a, b in sorted(spans):
+        if out and a <= out[-1][1] + 1:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return out
+
+
+def listing_coverage(raw_root, plan: Plan) -> dict[str, list[list[float]]]:
+    """For each launchpad, the stretches of time whose launch list was recorded in full and in time.
+
+    A slice counts when its last stored page ended the listing (an empty page,
+    or pools older than the slice) and it was recorded while its launches were
+    between the plan's minimum and maximum listing age.
+    """
+    last: dict[tuple, tuple] = {}
+    for meta, body, _, at in _raw(raw_root, "megafilter", plan.raw_until):
+        if meta.get("stage") != "enumerate":
+            continue
+        a, b = meta["window"]
+        data = json.loads(body).get("data", [])
+        ended = not data or min(parse_ts(x["attributes"]["pool_created_at"]) for x in data) < a - 180.0
+        key = (meta["dex"], a, b, round(at // 3600))          # one listing run of one slice
+        if key not in last or meta["page"] >= last[key][0]:
+            last[key] = (meta["page"], ended, at)
+    spans: dict[str, list] = {}
+    for (dex, a, b, _), (_, ended, at) in last.items():
+        if ended and at - a <= plan.list_max_age_s and at - b >= plan.list_min_age_s:
+            spans.setdefault(dex, []).append([a, b])
+    return {dex: _merge(v) for dex, v in spans.items()}
+
+
 def parse_cohort(raw_root, plan: Plan) -> pd.DataFrame:
-    """Tokens whose first launchpad pool was created inside a listed window."""
+    """Tokens whose first launchpad pool was created inside a listed window that was recorded in full."""
+    covered = listing_coverage(raw_root, plan)
     first: dict[str, dict] = {}
     for meta, body, call_id, _ in _raw(raw_root, "megafilter", plan.raw_until):
         if meta.get("stage") != "enumerate":
@@ -299,9 +530,119 @@ def parse_cohort(raw_root, plan: Plan) -> pd.DataFrame:
                     "quote": p["relationships"]["quote_token"]["data"]["id"].split("_", 1)[1],
                     "listed_by_call": call_id,
                 }
-    rows = [r for r in first.values() if any(s <= r["t0"] < e for s, e in plan.windows)]
+    rows = [
+        r for r in first.values()
+        if any(s <= r["t0"] < e for s, e in plan.windows) and any(a <= r["t0"] < b for a, b in covered.get(r["launchpad"], []))
+    ]
     cols = ["token", "launchpad", "t0", "pool", "quote", "listed_by_call"]
     return pd.DataFrame(rows, columns=cols).sort_values("token", kind="mergesort").reset_index(drop=True)
+
+
+# -- the pump.fun launch list from the chain ---------------------------------------
+
+def _rank(seed: int, signature: str) -> int:
+    """A fixed pseudo-random rank per transaction: the n lowest ranks of a day are a simple random sample of it."""
+    return int.from_bytes(hashlib.blake2b(f"{seed}|{signature}".encode(), digest_size=8).digest(), "big")
+
+
+def created_listing(raw_root, plan: Plan) -> dict:
+    """Per UTC day of the chain windows: creations counted, and the sampled signatures, from stored pages only."""
+    runs: dict[tuple, dict] = {}
+    for meta, body, _, at in _raw(raw_root, chain.CREATION_PAGE_KIND, plan.raw_until):
+        if meta.get("stage") != "created":
+            continue
+        res = json.loads(body).get("result")
+        if res is None:
+            continue
+        start, end = meta["window"]
+        run = runs.setdefault((start, end, meta.get("run", "0")), {"pages": set(), "anchor_time": meta.get("anchor_time"), "min_time": float("inf"), "short": False, "first_at": at, "days": {}})
+        if meta["page"] in run["pages"]:
+            continue                                    # a page fetched again after an interrupted run: same rows
+        run["pages"].add(meta["page"])
+        run["first_at"] = min(run["first_at"], at)
+        run["short"] |= len(res) == 0                     # an empty page: the address has no older transactions
+        for x in res:
+            t = x.get("blockTime")
+            if t is None:
+                continue
+            run["min_time"] = min(run["min_time"], t)
+            if not (start <= t < end):
+                continue
+            day = run["days"].setdefault(int(t // DAY), {"created": 0, "failed": 0, "heap": []})
+            if x.get("err") is not None:
+                day["failed"] += 1
+                continue
+            day["created"] += 1
+            item = (-_rank(plan.seed, x["signature"]), x["signature"], t)       # max-heap on rank: keeps the lowest
+            if len(day["heap"]) < plan.created_per_day:
+                heapq.heappush(day["heap"], item)
+            elif item > day["heap"][0]:
+                heapq.heapreplace(day["heap"], item)
+    out = {"windows": [], "days": {}}
+    for start, end in plan.created_windows:
+        best = None
+        for (a, b, name), run in runs.items():
+            complete = (
+                (a, b) == (start, end) and run["pages"] == set(range(len(run["pages"])))
+                and (run["anchor_time"] or 0) >= end and (run["min_time"] < start or run["short"])
+            )
+            if complete and (best is None or run["first_at"] > best["first_at"]):
+                best = run
+        out["windows"].append({"start": start, "end": end, "complete": best is not None, "pages": len(best["pages"]) if best else 0})
+        if best is None:
+            continue
+        for d, day in best["days"].items():
+            if start <= d * DAY and (d + 1) * DAY <= end:                         # whole days only
+                picks = sorted((sig, t) for _, sig, t in day["heap"])
+                out["days"][d] = {"created": day["created"], "failed": day["failed"], "sampled": picks}
+    return out
+
+
+def created_sample_signatures(raw_root, plan: Plan) -> list[str]:
+    return sorted(sig for day in created_listing(raw_root, plan)["days"].values() for sig, _ in day["sampled"])
+
+
+def parse_created(raw_root, plan: Plan) -> tuple[pd.DataFrame, dict]:
+    """The sampled pump.fun creations with their mint and curve, read from the stored transactions."""
+    listing = created_listing(raw_root, plan)
+    wanted = {sig: (d, t) for d, day in listing["days"].items() for sig, t in day["sampled"]}
+    found: dict[str, dict] = {}
+    for meta, body, call_id, _ in _raw(raw_root, chain.CREATION_TX_KIND, plan.raw_until):
+        sig = meta.get("signature")
+        if sig not in wanted or sig in found:
+            continue
+        tx = json.loads(body).get("result")
+        if not tx:
+            continue
+        made = chain.pump_creations_in_tx(tx)
+        found[sig] = {"call": call_id, "made": made, "t": tx.get("blockTime") or wanted[sig][1]}
+    rows, problems = [], {"transaction not stored": 0, "no creation in the transaction": 0, "several creations in one transaction": 0}
+    resolved_by_day: dict[int, int] = {}
+    for sig, (d, _) in wanted.items():
+        f = found.get(sig)
+        if f is None:
+            problems["transaction not stored"] += 1
+            continue
+        if not f["made"]:
+            problems["no creation in the transaction"] += 1
+            continue
+        problems["several creations in one transaction"] += int(len(f["made"]) > 1)
+        resolved_by_day[d] = resolved_by_day.get(d, 0) + 1
+        rows.append({"token": f["made"][0]["mint"], "launchpad": "pump-fun", "t0": float(f["t"]), "pool": f["made"][0]["bonding_curve"], "quote": None, "listed_by_call": f["call"], "day": d})
+    df = pd.DataFrame(rows, columns=["token", "launchpad", "t0", "pool", "quote", "listed_by_call", "day"])
+    df = df.drop_duplicates("token", keep="first")
+    df["stratum_size"] = [listing["days"][d]["created"] for d in df["day"]]
+    df["weight"] = [listing["days"][d]["created"] / resolved_by_day[d] for d in df["day"]]
+    info = {
+        "windows": listing["windows"],
+        "launches": int(sum(day["created"] for day in listing["days"].values())),
+        "failed_transactions": int(sum(day["failed"] for day in listing["days"].values())),
+        "sampled": len(wanted),
+        "resolved": int(len(df)),
+        "problems": {k: v for k, v in problems.items() if v},
+        "days": [{"day": _iso(d * DAY)[:10], "created": day["created"], "sampled": len(day["sampled"]), "resolved": resolved_by_day.get(d, 0)} for d, day in sorted(listing["days"].items())],
+    }
+    return df.drop(columns=["day"]).sort_values("token", kind="mergesort").reset_index(drop=True), info
 
 
 def draw_sample(cohort: pd.DataFrame, per_stratum: dict, seed: int) -> pd.DataFrame:
@@ -333,7 +674,7 @@ def parse_status(raw_root, until: float | None = None) -> dict[str, dict]:
             a = tok["attributes"]
             if a["address"] in latest and latest[a["address"]]["at"] >= at:
                 continue
-            balances, dex_of = {}, {}
+            balances, dex_of, quote_of = {}, {}, {}
             for ref in (tok.get("relationships", {}).get("top_pools", {}) or {}).get("data", []):
                 pool = pools.get(ref["id"])
                 if not pool:
@@ -341,6 +682,8 @@ def parse_status(raw_root, until: float | None = None) -> dict[str, dict]:
                 pa_, rel = pool["attributes"], pool.get("relationships", {})
                 dex_of[ref["id"].split("_", 1)[1]] = (rel.get("dex", {}).get("data") or {}).get("id")
                 base = (rel.get("base_token", {}).get("data") or {}).get("id", "").split("_", 1)[-1]
+                other = (rel.get("quote_token", {}).get("data") or {}).get("id", "").split("_", 1)[-1]
+                quote_of[ref["id"].split("_", 1)[1]] = other if base == a["address"] else base
                 side = "quote_token_balance" if base == a["address"] else "base_token_balance"
                 if pa_.get(side) not in (None, ""):
                     balances[ref["id"].split("_", 1)[1]] = float(pa_[side])
@@ -353,6 +696,7 @@ def parse_status(raw_root, until: float | None = None) -> dict[str, dict]:
                 "destination_pool": lp.get("migrated_destination_pool_address"),
                 "end_balances": balances,
                 "pools": dex_of,
+                "quote_of": quote_of,
             }
     return latest
 
@@ -424,10 +768,10 @@ def _units_at(path: list, t: float) -> float:
     return units
 
 
-def _covers(spans: list, t0: float, snapshot: float) -> bool:
-    """Do the pulled trade windows run from launch to the snapshot without a hole?"""
+def _covers(spans: list, t0: float, until: float) -> bool:
+    """Do the pulled trade windows run from launch to `until` without a hole?"""
     spans = sorted(spans)
-    if not spans or spans[0][0] > t0 or spans[-1][1] < snapshot - 1:
+    if not spans or spans[0][0] > t0 or max(hi for _, hi in spans) < until - 1:
         return False
     reach = spans[0][1]
     for lo, hi in spans[1:]:
@@ -437,13 +781,23 @@ def _covers(spans: list, t0: float, snapshot: float) -> bool:
     return True
 
 
-def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path) -> tuple[pd.DataFrame, dict]:
-    """Token outcome table for every sensitivity cell, from stored rows only."""
+def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, cohort: str = "listed") -> tuple[pd.DataFrame, dict]:
+    """Token outcome table for every sensitivity cell, from stored rows only.
+
+    `cohort`: "listed" for the launches CoinGecko's pool list carried, by
+    launchpad; "created" for pump.fun launches taken from the chain.
+    """
     if plan.snapshot is None:
         raise ValueError("the plan has no snapshot time: freeze the run first")
     work = Path(work)
-    cohort = parse_cohort(raw_root, plan)
-    sample = draw_sample(cohort, plan.per_stratum, plan.seed)
+    created_info = None
+    if cohort == "created":
+        sample, created_info = parse_created(raw_root, plan)
+        launched = {"pump-fun": created_info["launches"]}
+    else:
+        listed = parse_cohort(raw_root, plan)
+        sample = draw_sample(listed, plan.per_stratum, plan.seed)
+        launched = {k: int(v) for k, v in listed["launchpad"].value_counts().items()}
     status = parse_status(raw_root, plan.raw_until)
     wanted = set(sample["token"])
     paths, cover = _bucket_flows(raw_root, work / "flows", quotes, wanted, plan.raw_until)
@@ -460,22 +814,24 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path) -> t
         if st is None:
             excluded[token] = "no status row"
             return
-        never_traded = st["last_trade"] is None and not flows
-        if not never_traded and not _covers(cover["covered"].get(token, []), m["t0"], plan.snapshot):
-            excluded[token] = "trade history does not reach the snapshot"
+        # Trades are pulled to the token's reported last trade: nothing can follow it. A token with
+        # no reported trade has none to cover (it may still have deposits and withdrawals).
+        if st["last_trade"] is not None and not _covers(cover["covered"].get(token, []), m["t0"], min(plan.snapshot, st["last_trade"])):
+            excluded[token] = "trade history does not reach the last reported trade"
             return
         flows = [f for f in flows if f.t <= plan.snapshot]
         events, info = build_events(
             flows, curve_pool=m["pool"], completed_at=st["completed_at"], destination_pool=st["destination_pool"], end_balances=st["end_balances"]
         )
         t0 = min([m["t0"]] + [e.t for e in events[:1]])
+        quote = m["quote"] or (st.get("quote_of") or {}).get(m["pool"])
         reconciled_usd = sum(abs(r["usd"]) for r in info["reconciled"])
         rows.extend(
             outcome_rows(token, m["launchpad"], t0, events, plan.snapshot, weight=m["weight"], lp_observable=not info["lp_unobservable_pools"])
         )
         diag_tokens.append(
             {
-                "token": token, "launchpad": m["launchpad"], "t0": t0, "quote": m["quote"], "quote_counts": m["quote"] in quotes,
+                "token": token, "launchpad": m["launchpad"], "t0": t0, "quote": quote, "quote_counts": quote in quotes,
                 "trades": info["trades"], "lp_events": info["lp_events"], "non_quote_trades": info["non_quote_trades"],
                 "migrated": info["migrated"], "migration_deposit_observed": info["migration_deposit_observed"],
                 "unseen_inflow_usd": info["unseen_inflow_usd"], "gap_to_reported_usd": info.get("gap_to_reported_usd"),
@@ -500,11 +856,14 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path) -> t
         finish(token, [], set())
     tokens = pd.DataFrame(rows)
     diag = {
-        "cohort_tokens": int(len(cohort)),
+        "cohort": cohort,
+        "cohort_tokens": int(sum(launched.values())),
         "sampled_tokens": int(len(sample)),
         "analysed_tokens": int(len(diag_tokens)),
         "excluded": {reason: int(n) for reason, n in pd.Series(list(excluded.values())).value_counts().items()} if excluded else {},
-        "cohort_by_launchpad": {k: int(v) for k, v in cohort["launchpad"].value_counts().items()},
+        "cohort_by_launchpad": launched,
+        "listing_coverage": {dex: [[_iso(a), _iso(b)] for a, b in v] for dex, v in listing_coverage(raw_root, plan).items()} if cohort == "listed" else None,
+        "chain_listing": created_info,
         "sample_by_launchpad": {k: int(v) for k, v in sample["launchpad"].value_counts().items()},
         "strata": [
             {"launchpad": pad, "day": _iso(d * DAY)[:10], "launched": int(g["stratum_size"].iloc[0]), "sampled": int(len(g))}

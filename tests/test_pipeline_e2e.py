@@ -6,7 +6,7 @@ import httpx
 import pandas as pd
 import pytest
 
-from fake_api import NOW, PADS, SOL, FakeCoinGecko, make_universe
+from fake_api import ANY_AGE, NOW, PADS, SOL, FakeCoinGecko, make_universe
 from longtail import analysis, pipeline
 from longtail.cg import CoinGecko
 from longtail.lifecycle import UNOBSERVED, Params, classify
@@ -23,7 +23,7 @@ def run(tmp_path_factory):
     api = FakeCoinGecko(universe)
     store = RawStore(tmp / "raw", flush_rows=400)
     cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
-    plan = pipeline.Plan(launchpads=[p for p, _ in PADS], windows=[[NOW - 45 * DAY, NOW - 3600.0]])
+    plan = pipeline.Plan(launchpads=[p for p, _ in PADS], windows=[[NOW - 45 * DAY, NOW - 3600.0]], **ANY_AGE)
     out = pipeline.pull(cg, plan, tmp / "raw", tmp / "work", round_tag="r1", workers=4, clock=lambda: NOW, log=lambda *_: None)
     store.close()
     plan.snapshot = out["pulled_to"]
@@ -91,12 +91,13 @@ def test_a_second_pull_in_the_same_round_makes_no_calls(run):
     assert len(run["api"].calls) == before
 
 
-def test_a_token_whose_history_was_cut_off_is_excluded_and_counted(tmp_path):
+def test_a_token_whose_history_was_cut_off_is_excluded_and_counted(tmp_path, monkeypatch):
+    monkeypatch.setattr(pipeline, "TRADE_WINDOW_S", 400 * DAY)        # one span per token, so a busy token overflows its single page
     universe = make_universe(40, seed=9)
     api = FakeCoinGecko(universe)
     store = RawStore(tmp_path / "raw")
     cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
-    plan = pipeline.Plan(launchpads=["pump-fun"], windows=[[NOW - 45 * DAY, NOW - 3600.0]], max_trade_pages=1)
+    plan = pipeline.Plan(launchpads=["pump-fun"], windows=[[NOW - 45 * DAY, NOW - 3600.0]], max_trade_pages=1, **ANY_AGE)
     out = pipeline.pull(cg, plan, tmp_path / "raw", tmp_path / "work", round_tag="r1", workers=1, clock=lambda: NOW, log=lambda *_: None)
     store.close()
     plan.snapshot = out["pulled_to"]
@@ -145,3 +146,60 @@ def test_headline_is_recomputed_with_the_first_listed_quote_assets_when_the_list
     same.write_text(json.dumps({"solana": {SOL: "SOL"}, "solana_committed": [SOL]}))
     result2, _, _ = report.build_results(run["tmp"] / "raw", plan_path, tmp_path / "work2", quotes_path=same, manifest_path=tmp_path / "none.json", n_boot=20)
     assert "variants" not in result2
+
+
+def test_launch_lists_are_recorded_slice_by_slice_and_not_fetched_twice(tmp_path):
+    universe = make_universe(300)
+    api = FakeCoinGecko(universe)
+    store = RawStore(tmp_path / "raw", flush_rows=400)
+    cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
+    pads = [p for p, _ in PADS]
+    start, end = NOW - 6 * DAY, NOW - 1 * DAY
+    first = pipeline.list_launches(cg, pads, start, end, tmp_path / "work", workers=4, clock=lambda: NOW, log=lambda *_: None)
+    calls = len(api.calls) if hasattr(api, "calls") else None
+    again = pipeline.list_launches(cg, pads, start, end, tmp_path / "work", workers=4, clock=lambda: NOW, log=lambda *_: None)
+    assert first["slices"] > 3 * 5                                                # default slices: minutes for pump.fun, hours for the rest
+    store.close()
+    assert first["slices"] > 0 and first["failed"] == 0 and first["too_old"] == 0
+    assert again["slices"] == 0 and again["pages"] == 0                       # nothing is listed twice
+    if calls is not None:
+        assert len(api.calls) == calls
+    # every launch inside whole slices of the window is in the cohort rebuilt from the stored rows
+    plan = pipeline.Plan(launchpads=pads, windows=[[start, end]], **ANY_AGE)
+    plan.snapshot = NOW
+    cohort = pipeline.parse_cohort(tmp_path / "raw", plan)
+    expected = {m for m, t in universe.items() if start <= t["t0"] < end}
+    assert set(cohort["token"]) == expected
+    # a list recorded too late to be relied on covers nothing
+    strict = pipeline.Plan(launchpads=pads, windows=[[start, end]], list_min_age_s=-1e12, list_max_age_s=-1e11)
+    strict.snapshot = NOW
+    assert pipeline.parse_cohort(tmp_path / "raw", strict).empty
+
+
+def test_trades_are_asked_for_in_week_long_spans_and_a_span_that_times_out_is_halved(tmp_path):
+    asked = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        q = dict(request.url.params)
+        lo, hi = int(q["from"]), int(q["to"])
+        asked.append((lo, hi))
+        if hi - lo > 3 * DAY:                                       # this server gives up on anything over three days
+            return httpx.Response(408, json={"status": {"error_code": 408, "error_message": "Request timed out"}})
+        return httpx.Response(200, json={"data": [], "meta": {}})
+
+    store = RawStore(tmp_path / "raw")
+    cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=httpx.MockTransport(handler)), sleep=lambda s: None)
+    res = pipeline.fetch_trades(cg, "mint", NOW - 20 * DAY, NOW - 1 * DAY)
+    store.close()
+    assert res["complete"]
+    served = sorted(x for x in asked if x[1] - x[0] <= 3 * DAY)
+    assert served[0][0] == int(NOW - 20 * DAY) and served[-1][1] == int(NOW - 1 * DAY)
+    assert all(a[1] == b[0] for a, b in zip(served, served[1:]))        # no hole between the spans that were answered
+    assert max(hi - lo for lo, hi in asked) == 7 * DAY
+
+
+def test_trades_stop_an_hour_after_the_reported_last_trade():
+    t0, now = NOW - 30 * DAY, NOW
+    assert pipeline.trades_end(t0, now, None) == t0 + 7 * DAY          # never traded: the first week confirms it
+    assert pipeline.trades_end(t0, now, t0 + 120) == t0 + 120 + 3600
+    assert pipeline.trades_end(t0, now, now - 10) == now

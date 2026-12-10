@@ -36,17 +36,25 @@ class BudgetExceeded(RuntimeError):
 class Budget:
     """Counts credits (one per HTTP 200, as the API bills) and stops at a cap.
 
-    The count is kept on disk so that it survives restarts and is shared by
-    every process that uses the same file.
+    The count is kept on disk and shared by every process that uses the same
+    file: each call is added to what the file holds, under a file lock, so
+    the recorders and a pull running side by side keep one ledger.
     """
 
     def __init__(self, path: str | Path, cap: int):
         self.path = Path(path)
         self.cap = int(cap)
         self._lock = threading.Lock()
-        self._state = {"credits": 0.0, "calls": 0, "by_kind": {}}
+        self._state = self._read()
+
+    def _read(self) -> dict:
+        state = {"credits": 0.0, "calls": 0, "by_kind": {}}
         if self.path.exists():
-            self._state.update(json.loads(self.path.read_text()))
+            try:
+                state.update(json.loads(self.path.read_text()))
+            except json.JSONDecodeError:
+                pass
+        return state
 
     @property
     def credits(self) -> float:
@@ -57,17 +65,51 @@ class Budget:
             raise BudgetExceeded(f"call budget reached: {self.credits:.0f} of {self.cap}")
 
     def record(self, kind: str, status: int, credits: float = 1.0) -> None:
+        import fcntl
+
         with self._lock:
-            self._state["calls"] += 1
-            k = self._state["by_kind"].setdefault(kind, {"calls": 0, "credits": 0.0})
-            k["calls"] += 1
-            if status == 200:
-                self._state["credits"] += credits
-                k["credits"] += credits
-            tmp = self.path.with_suffix(".tmp")
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            tmp.write_text(json.dumps(self._state, indent=1, sort_keys=True))
-            os.replace(tmp, self.path)
+            with open(self.path.with_suffix(".lock"), "w") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                state = self._read()                      # another process may have written since
+                state["calls"] += 1
+                k = state["by_kind"].setdefault(kind, {"calls": 0, "credits": 0.0})
+                k["calls"] += 1
+                if status == 200:
+                    state["credits"] += credits
+                    k["credits"] += credits
+                tmp = self.path.with_suffix(".tmp")
+                tmp.write_text(json.dumps(state, indent=1, sort_keys=True))
+                os.replace(tmp, self.path)
+                self._state = state
+
+
+def ledger_from_store(raw_root: str | Path) -> dict:
+    """The ledger recomputed from what was actually stored: one credit per answered paid call, 0.1 per stream message."""
+    import pyarrow.parquet as pq
+
+    from .store import iter_parts
+
+    state = {"credits": 0.0, "calls": 0, "by_kind": {}}
+    for part in iter_parts(raw_root):
+        t = pq.read_table(part, columns=["source", "kind", "status"])
+        for source, kind, status in zip(*(t.column(c).to_pylist() for c in t.column_names)):
+            if source == "coingecko-pro":
+                per, name = 1.0, kind
+            elif source == "coingecko-ws" and kind == "frame":
+                per, name = 0.1, "ws_onchain_new_token"
+            else:
+                continue
+            k = state["by_kind"].setdefault(name, {"calls": 0, "credits": 0.0})
+            state["calls"] += 1
+            k["calls"] += 1
+            if status == 200 or source == "coingecko-ws":
+                state["credits"] += per
+                k["credits"] += per
+    state["credits"] = round(state["credits"], 1)
+    for k in state["by_kind"].values():
+        k["credits"] = round(k["credits"], 1)
+    return state
 
 
 class RateLimiter:

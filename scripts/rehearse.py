@@ -21,7 +21,7 @@ import httpx
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tests"))
 
-from fake_api import NOW, SOL, FakeCoinGecko, make_universe  # noqa: E402
+from fake_api import ANY_AGE, NOW, SOL, FakeCoinGecko, make_universe  # noqa: E402
 
 from longtail import analysis, pipeline, report  # noqa: E402
 from longtail.cg import CoinGecko  # noqa: E402
@@ -44,7 +44,7 @@ def main() -> int:
     api = FakeCoinGecko(make_universe(args.tokens, seed=20261210, window_days=60.0, pads=PADS))
     store = RawStore(raw, flush_rows=500)
     cg = CoinGecko(store, api_key="simulated", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
-    plan = pipeline.Plan(launchpads=[p for p, _ in PADS], windows=[[NOW - 62 * DAY, NOW - 3600.0]])
+    plan = pipeline.Plan(launchpads=[p for p, _ in PADS], windows=[[NOW - 62 * DAY, NOW - 3600.0]], **ANY_AGE)
     res = pipeline.pull(cg, plan, raw, work, round_tag="rehearsal", workers=1, clock=lambda: NOW, log=lambda *_: None)
     store.close()
     plan.snapshot = res["pulled_to"]
