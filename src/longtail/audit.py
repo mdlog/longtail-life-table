@@ -4,7 +4,8 @@
     on-chain (successful transactions of the program's mint-authority address,
     which signs nothing but `create`) and compare with the pools CoinGecko
     lists for the same hours. A random sample of the on-chain creations is then
-    looked up one by one among CoinGecko's pools.
+    looked up one by one among CoinGecko's pools; for one it does not list, the
+    chain says whether it ever traded (METHODS amendment 9).
 
 (g) For every curve the on-chain panel has been re-reading, compare the quote
     units the chain reported at each age with the units rebuilt from CoinGecko
@@ -44,6 +45,98 @@ def draw_hours(windows: list, k: int, seed: int) -> list[tuple[float, float]]:
     """k one-hour windows drawn at random, without replacement, from the listed launch windows."""
     hours = sorted({(float(s) + 3600.0 * i, float(s) + 3600.0 * (i + 1)) for s, e in windows for i in range(int((e - s) // 3600))})
     return sorted(random.Random(seed).sample(hours, min(k, len(hours))))
+
+
+def _hours_inside(spans: list, k: int, seed: int) -> list[tuple[float, float]]:
+    """k whole UTC hours drawn at random, without replacement, from those lying wholly inside the spans."""
+    hours = sorted({
+        (h * 3600.0, (h + 1) * 3600.0)
+        for a, b in spans for h in range(int(-(-a // 3600)), int(b // 3600))
+        if h * 3600.0 >= a and (h + 1) * 3600.0 <= b
+    })
+    return sorted(random.Random(seed).sample(hours, min(k, len(hours))))
+
+
+def _intersect(a: list, b: list) -> list[list[float]]:
+    out = [[max(x0, y0), min(x1, y1)] for x0, x1 in a for y0, y1 in b if min(x1, y1) > max(x0, y0)]
+    return sorted(out)
+
+
+def coverage_from_chain(raw_root, plan, listed: pd.DataFrame, rpc: Rpc | None, *, hours: int = 24, seed: int = 20261210) -> dict:
+    """Check (a) as amended (METHODS amendment 9): what CoinGecko's pool list misses of pump.fun's launches.
+
+    Hours are drawn from the stretches where both lists are complete: the pool
+    list recorded in time for pump.fun, inside the launch window, and the chain
+    list read in full. In each hour the chain's count of successful creations is
+    set against the pool list's count, and every creation of the chain sample
+    (500 a day at random) is looked up in the pool list. For a launch the list
+    does not carry, its curve's transactions are read: a launch with a
+    successful transaction after its creation traded, and the list claims to
+    carry every launch that traded.
+    """
+    from . import pipeline
+
+    listing = pipeline.created_listing(raw_root, plan, keep_times=True)
+    times = sorted(listing["times"])
+    chain_spans = [[w["start"], w["end"]] for w in listing["windows"] if w["complete"]]
+    pool_spans = pipeline.listing_coverage(raw_root, plan).get("pump-fun", [])
+    spans = _intersect(_intersect(pool_spans, [list(w) for w in plan.windows]), chain_spans)
+    drawn = _hours_inside(spans, hours, seed)
+    pump = listed[listed["launchpad"] == "pump-fun"]
+    listed_tokens, listed_curves = set(pump["token"]), set(pump["pool"])
+    created, _ = pipeline.parse_created(raw_root, plan)
+    import bisect
+
+    rows, missing = [], []
+    looked = found = 0
+    for a, b in drawn:
+        onchain = bisect.bisect_left(times, b) - bisect.bisect_left(times, a)
+        in_list = int(((pump["t0"] >= a) & (pump["t0"] < b)).sum())
+        sample = created[(created["t0"] >= a) & (created["t0"] < b)]
+        hit = sample["token"].isin(listed_tokens) | sample["pool"].isin(listed_curves)
+        looked += len(sample)
+        found += int(hit.sum())
+        rows.append({"start": a, "end": b, "onchain_creations": onchain, "coingecko_pools": in_list, "sampled": int(len(sample)), "sampled_in_list": int(hit.sum())})
+        missing += sample[~hit][["token", "pool", "t0"]].to_dict("records")
+    # Did the launches the list does not carry ever trade? Their curve's transactions, from the chain.
+    traded_missing = unknown = 0
+    for m in missing:
+        sigs = None
+        if rpc is not None:
+            try:
+                sigs = rpc.call("getSignaturesForAddress", [m["pool"], {"limit": 50, "commitment": "finalized"}], kind="coverage_curve_signatures", meta={"check": "a", "curve": m["pool"]})
+            except Exception:                       # noqa: BLE001 - a node error leaves this one unknown, it does not stop the check
+                sigs = None
+        if sigs is None:
+            m["traded_on_chain"] = None
+            unknown += 1
+            continue
+        ok = sorted((x.get("blockTime") or 0, x["signature"]) for x in sigs if x.get("err") is None)
+        m["successful_transactions_on_curve"] = len(ok)
+        m["traded_on_chain"] = len(ok) > 1                  # anything after the creation transaction
+        traded_missing += int(m["traded_on_chain"])
+    onchain = sum(r["onchain_creations"] for r in rows)
+    in_list = sum(r["coingecko_pools"] for r in rows)
+    traded_known = found + traded_missing
+    lo, hi = wilson(found, looked)
+    tlo, thi = wilson(found, traded_known)
+    return {
+        "hours": rows,
+        "hours_drawn_from": spans,
+        "onchain_creations": onchain,
+        "coingecko_pools": in_list,
+        "count_ratio": in_list / onchain if onchain else None,
+        "sampled_creations": looked,
+        "sampled_found_in_coingecko": found,
+        "sample_coverage": found / looked if looked else None,
+        "sample_coverage_ci95": [lo, hi],
+        "missing_that_traded_on_chain": traded_missing,
+        "missing_never_traded": len(missing) - traded_missing - unknown,
+        "missing_not_read": unknown,
+        "coverage_of_launches_that_traded": found / traded_known if traded_known else None,
+        "coverage_of_launches_that_traded_ci95": [tlo, thi],
+        "missing": missing,
+    }
 
 
 def coverage(rpc: Rpc, cohort: pd.DataFrame, hours: list, *, sample_tx: int = 20, seed: int = 20261210) -> dict:

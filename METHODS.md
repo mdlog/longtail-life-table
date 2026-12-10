@@ -579,3 +579,28 @@ time for their launch time, the page reports:
   the later launches the stream saw. The page says so;
 - for pump.fun, launches the stream announced against those Solana shows over
   the same connected hours: how complete the stream itself is.
+
+### Amendment 9 — check (a) after the redesign (10 December 2026)
+
+Written before check (a) was run on real data. Amendment 5 changed what check
+(a) is for: the pool list claims to carry every launch that traded, not every
+launch. The check is now:
+
+1. **Hours.** 24 whole UTC hours drawn at random (seed 20261210) from the
+   stretches where both lists are complete: pump.fun's pool list recorded in
+   time inside the launch window, and the chain list read in full.
+2. **Counts.** In each hour, successful creations signed by pump.fun's mint
+   authority (from the stored signature pages) against pump.fun launches in
+   the pool list.
+3. **Lookups.** Every launch of the chain sample (500 a day at random, decoded
+   from its creation transaction) that falls in those hours is looked up in the
+   pool list by mint and curve.
+4. **Missed launches.** For each one the list does not carry, the curve's
+   transactions are read from Solana (`getSignaturesForAddress`). A successful
+   transaction after the creation means it traded. A creator's buy inside the
+   creation transaction does not count.
+5. **Published:** the count ratio; the share of sampled launches the list
+   carries, with its interval; how many missed launches traded and how many
+   never did; and the share of launches that traded that the list carries,
+   with its interval. The check passes if that last share is at least 95% and
+   every missed launch could be read. Otherwise it is published as failed.

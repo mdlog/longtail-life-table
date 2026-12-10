@@ -202,3 +202,31 @@ def test_both_cohorts_are_published_side_by_side_with_the_cross_check_between_th
     alone, meta = result["variants"]["rows_only"], result["variants"]["rows_only_meta"]
     assert set(alone) == set(result["cells"][result["headline_cell"]]["launchpads"]) and meta["tokens_compared"] == result["meta"]["tokens"]
     assert 0 < meta["tokens_with_a_different_outcome"] < 0.2 * meta["tokens_compared"]
+
+
+def test_check_a_sets_the_chain_against_the_pool_list_and_asks_the_chain_whether_each_missed_launch_traded(tmp_path):
+    from fake_api import ANY_AGE
+    from longtail import audit
+
+    universe, creations, node, api, store, cg, rpc, _ = _world(tmp_path)
+    plan = pipeline.Plan(launchpads=["pump-fun"], windows=[[START, END]], created_windows=[[START, END]], created_per_day=10_000,
+                         **{**ANY_AGE, "list_slice_s": {"pump-fun": 4 * DAY}})
+    # the pool list misses five launches that traded and the two the API never heard of
+    dropped = sorted(m for m, t in universe.items() if t["trades"])[:5]
+    for m in dropped:
+        del api.pools[universe[m]["curve"]]
+    node.curve_activity = {universe[m]["curve"]: 3 for m in dropped}
+    node.curve_activity["Ghost0Curve"] = 2                 # one ghost traded, the other never did
+    pipeline.pull(cg, plan, tmp_path / "raw", tmp_path / "work", round_tag="r1", workers=2, clock=lambda: NOW, log=lambda *_: None, rpc=rpc, stages=("lists", "created"))
+    store.flush()
+    listed = pipeline.parse_cohort(tmp_path / "raw", plan)
+    res = audit.coverage_from_chain(tmp_path / "raw", plan, listed, rpc, hours=10_000)
+    store.close()
+    hours = res["hours"]
+    inside = [c for c in creations if c["err"] is None and any(h["start"] <= node.time_of(node.txs[node.by_sig[c["signature"]]]["slot"]) < h["end"] for h in hours)]
+    assert res["onchain_creations"] == len(inside) == res["sampled_creations"]
+    missed = {m["token"] for m in res["missing"]}
+    assert missed == ({m for m in dropped} | {"Ghost0", "Ghost1"}) & {c["mint"] for c in inside}
+    assert res["missing_that_traded_on_chain"] == len(missed - {"Ghost1"}) and res["missing_never_traded"] == int("Ghost1" in missed)
+    assert res["coverage_of_launches_that_traded"] == pytest.approx(res["sampled_found_in_coingecko"] / (res["sampled_found_in_coingecko"] + res["missing_that_traded_on_chain"]))
+    assert res["coingecko_pools"] == res["sampled_found_in_coingecko"]          # every launch drawn: the two counts agree

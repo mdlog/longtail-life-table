@@ -37,6 +37,7 @@ class FakeNode:
         self.txs.sort(key=lambda c: (-c["slot"], c["signature"]))
         self.by_sig = {c["signature"]: i for i, c in enumerate(self.txs)}
         self.page_size, self.calls = page_size, []
+        self.curve_activity: dict[str, int] = {}      # curve -> successful transactions after its creation
 
     def slot_of(self, t: float) -> int:
         return int((t - self.t_zero) * 2)
@@ -69,7 +70,12 @@ class FakeNode:
         self.getBlockTime(slot)
         return {"signatures": [f"blk{slot}"]}
 
-    def getSignaturesForAddress(self, _address, cfg):
+    def getSignaturesForAddress(self, address, cfg):
+        made = next((c for c in self.txs if c["curve"] == address), None)
+        if made is not None:                            # a curve: its creation, then whatever traded on it
+            later = [{"signature": f"{address}tx{i}", "slot": made["slot"] + 2 * (i + 1), "blockTime": self.time_of(made["slot"]) + i + 1, "err": None}
+                     for i in range(self.curve_activity.get(address, 0))]
+            return list(reversed(later)) + [{"signature": made["signature"], "slot": made["slot"], "blockTime": self.time_of(made["slot"]), "err": made.get("err")}]
         before, limit = cfg["before"], min(cfg.get("limit", 1000), self.page_size)
         if before.startswith("blk"):
             slot = int(before[3:])

@@ -335,15 +335,22 @@ def cmd_check(args) -> int:
     rpc = Rpc(store, per_second=args.rps)
     try:
         if args.which == "a":
-            res = audit.coverage(rpc, parse_cohort(RAW, plan), audit.draw_hours(plan.windows, args.hours, plan.seed), sample_tx=args.sample)
+            res = audit.coverage_from_chain(RAW, plan, parse_cohort(RAW, plan), rpc, hours=args.hours, seed=plan.seed)
             (out_dir / "6a_coverage.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+            if not res["hours"]:
+                print("no hour has both launch lists complete yet", file=sys.stderr)
+                return 2
             lo, hi = res["sample_coverage_ci95"]
-            ok = res["sample_coverage"] is not None and res["sample_coverage"] >= 0.95
+            tc, (tlo, thi) = res["coverage_of_launches_that_traded"], res["coverage_of_launches_that_traded_ci95"]
+            ok = tc is not None and tc >= 0.95 and not res["missing_not_read"]
             checks.record("a", "passed" if ok else "failed",
-                f"In {len(res['hours'])} hours drawn at random, the pump.fun program created {res['onchain_creations']:,} tokens on-chain and CoinGecko lists {res['coingecko_pools']:,} pump.fun pools "
-                f"for the same hours ({res['count_ratio']:.1%}). Of {res['sampled_creations']} creations picked at random on-chain, {res['sampled_found_in_coingecko']} are in CoinGecko's list "
-                f"({res['sample_coverage']:.1%}, 95% interval {lo:.1%} to {hi:.1%}). Other launchpads are not counted on-chain.",
-                numbers={k: res[k] for k in ("onchain_creations", "coingecko_pools", "count_ratio", "sampled_creations", "sampled_found_in_coingecko", "sample_coverage", "sample_coverage_ci95")},
+                f"In {len(res['hours'])} hours drawn at random, Solana shows {res['onchain_creations']:,} pump.fun launches and CoinGecko's pool list carries {res['coingecko_pools']:,} "
+                f"({res['count_ratio']:.1%}). Of {res['sampled_creations']:,} of those launches drawn at random, {res['sampled_found_in_coingecko']:,} are in the list ({res['sample_coverage']:.1%}, 95% interval {lo:.1%} to {hi:.1%}). "
+                f"Of the ones it misses, {res['missing_that_traded_on_chain']:,} traded on-chain after their creation and {res['missing_never_traded']:,} never did"
+                + (f"; {res['missing_not_read']:,} could not be read" if res["missing_not_read"] else "")
+                + f". The list claims to carry every launch that traded: it carries {tc:.1%} of them (95% interval {tlo:.1%} to {thi:.1%}). Other launchpads are not counted on-chain.",
+                numbers={k: res[k] for k in ("onchain_creations", "coingecko_pools", "count_ratio", "sampled_creations", "sampled_found_in_coingecko", "sample_coverage", "sample_coverage_ci95",
+                                             "missing_that_traded_on_chain", "missing_never_traded", "missing_not_read", "coverage_of_launches_that_traded", "coverage_of_launches_that_traded_ci95")},
                 evidence="checks/6a_coverage.json")
         elif args.which == "b":
             head, diag = _headline_tokens(), _diagnostics().set_index("token")
@@ -547,7 +554,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("check", help="run one check (a, b, e or g) and record its result")
     p.add_argument("which", choices=["a", "b", "e", "g"])
     p.add_argument("--plan", default="snapshot/plan.json")
-    p.add_argument("--hours", type=int, default=12, help="check a: hours drawn at random")
+    p.add_argument("--hours", type=int, default=24, help="check a: hours drawn at random")
     p.add_argument("--sample", type=int, default=20, help="check a: creations looked up per hour; check b: tokens drawn (default 50)")
     p.add_argument("--floor-sol", type=float, default=None, help="check b: the liquidity floor in SOL at the snapshot price")
     p.add_argument("--target", default="2026-12-15T12:00:00", help="check e: the moment predicted, UTC")
