@@ -36,7 +36,7 @@ silence window:
   - Meteora DBC's high share comes from pools that are funded and then drained
     within minutes (median life 6.6 minutes; 949 ended by a liquidity
     withdrawal).
-  - Alive one day after launch: 0.09% (pump.fun) to 0.74% (Stonk.fun).
+  - Alive one day after launch: 0% (Letsbonk, 321 tokens) to 0.74% (Stonk.fun); pump.fun 0.09%.
 - **Checks so far.** Check b: launch time agreed with the creation transaction
   for 48 of 50 random tokens. The two disagreements are real. One letsbonk
   token was created on-chain in July 2025 and first listed as a pool in
