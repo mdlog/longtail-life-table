@@ -73,6 +73,28 @@ def cmd_verify(args) -> int:
     return 1 if res["problems"] else 0
 
 
+def cmd_check_sim(args) -> int:
+    from .simulate import run_check, verdict
+
+    report = run_check(args.tokens, args.replications, seed=args.seed)
+    problems = verdict(report)
+    report["passed"] = not problems
+    report["problems"] = problems
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
+    c = report["classifier"]
+    print(f"classifier: {c['mismatches']} mismatches in {c['tokens']} synthetic tokens")
+    for name, entry in report["launchpads"].items():
+        for h, row in entry["survival"].items():
+            print(
+                f"{name} S({h}): planted {row['planted']:.4f}  estimated {row['mean_estimate']:.4f}  "
+                f"95% interval covered truth {row['ci95_coverage']:.1%}"
+            )
+    print("PASS" if not problems else "FAIL: " + "; ".join(problems))
+    return 0 if not problems else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="longtail")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -95,6 +117,13 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("verify", help="re-hash the raw store, optionally against a manifest")
     p.add_argument("--manifest", default=None)
     p.set_defaults(fn=cmd_verify)
+
+    p = sub.add_parser("check-sim", help="check 6d: recover a planted survival rate from simulated histories")
+    p.add_argument("--tokens", type=int, default=10_000, help="tokens per synthetic launchpad")
+    p.add_argument("--replications", type=int, default=200)
+    p.add_argument("--seed", type=int, default=20261210)
+    p.add_argument("--out", default="checks/6d_simulation.json")
+    p.set_defaults(fn=cmd_check_sim)
 
     args = ap.parse_args(argv)
     return args.fn(args)

@@ -1,0 +1,255 @@
+{
+ "classifier": {
+  "mismatches": 0,
+  "tokens": 6000000
+ },
+ "launch_window_days": 60.0,
+ "launchpads": {
+  "pad_a": {
+   "incidence": {
+    "liquidity_gone_unobserved": {
+     "30d": {
+      "mean_estimate": 0.007192410832543022,
+      "planted": 0.007236851006701246
+     },
+     "7d": {
+      "mean_estimate": 0.0056253604074246386,
+      "planted": 0.005648702870808213
+     }
+    },
+    "liquidity_pulled": {
+     "30d": {
+      "mean_estimate": 0.021673592483895488,
+      "planted": 0.021710553020103735
+     },
+     "7d": {
+      "mean_estimate": 0.016855934177255016,
+      "planted": 0.01694610861242464
+     }
+    },
+    "never_reached_floor": {
+     "30d": {
+      "mean_estimate": 0.8503789999999999,
+      "planted": 0.85
+     },
+     "7d": {
+      "mean_estimate": 0.8503789999999999,
+      "planted": 0.85
+     }
+    },
+    "sold_down": {
+     "30d": {
+      "mean_estimate": 0.07938030112003026,
+      "planted": 0.0796053610737137
+     },
+     "7d": {
+      "mean_estimate": 0.06197200890224042,
+      "planted": 0.06213573157889035
+     }
+    },
+    "trading_stopped": {
+     "30d": {
+      "mean_estimate": 0.03611102764965788,
+      "planted": 0.03618425503350623
+     },
+     "7d": {
+      "mean_estimate": 0.02824506010670047,
+      "planted": 0.028243514354041065
+     }
+    }
+   },
+   "shortcuts": {
+    "alive_today_among_tokens_30d_or_older": 0.0023702235929560196,
+    "alive_today_over_all_tokens": 0.014615499999999995,
+    "planted_survival_30d": 0.0052629798659751025
+   },
+   "survival": {
+    "30d": {
+     "bias": 6.880478981919139e-07,
+     "ci95_coverage": 0.965,
+     "cohorts_estimated": 200,
+     "cohorts_not_observable": 0,
+     "mean_estimate": 0.005263667913873294,
+     "planted": 0.0052629798659751025,
+     "sd_of_estimate": 0.0008741902377400805
+    },
+    "7d": {
+     "bias": -0.00010330617745638732,
+     "ci95_coverage": 0.945,
+     "cohorts_estimated": 200,
+     "cohorts_not_observable": 0,
+     "mean_estimate": 0.036922636406379376,
+     "planted": 0.037025942583835764,
+     "sd_of_estimate": 0.00185155432426536
+    }
+   }
+  },
+  "pad_b": {
+   "incidence": {
+    "liquidity_gone_unobserved": {
+     "30d": {
+      "mean_estimate": 0.024740174772729197,
+      "planted": 0.024692363810467077
+     },
+     "7d": {
+      "mean_estimate": 0.017050205701140537,
+      "planted": 0.017005354927137957
+     }
+    },
+    "liquidity_pulled": {
+     "30d": {
+      "mean_estimate": 0.02453991992182951,
+      "planted": 0.024692363810467077
+     },
+     "7d": {
+      "mean_estimate": 0.016971710586704127,
+      "planted": 0.017005354927137957
+     }
+    },
+    "never_reached_floor": {
+     "30d": {
+      "mean_estimate": 0.6999995,
+      "planted": 0.7
+     },
+     "7d": {
+      "mean_estimate": 0.6999995,
+      "planted": 0.7
+     }
+    },
+    "sold_down": {
+     "30d": {
+      "mean_estimate": 0.09885829815391321,
+      "planted": 0.09876945524186831
+     },
+     "7d": {
+      "mean_estimate": 0.06782545715515269,
+      "planted": 0.06802141970855183
+     }
+    },
+    "trading_stopped": {
+     "30d": {
+      "mean_estimate": 0.0989080360725262,
+      "planted": 0.09876945524186831
+     },
+     "7d": {
+      "mean_estimate": 0.06794685725871219,
+      "planted": 0.06802141970855183
+     }
+    }
+   },
+   "shortcuts": {
+    "alive_today_among_tokens_30d_or_older": 0.03692085529779654,
+    "alive_today_over_all_tokens": 0.070186,
+    "planted_survival_30d": 0.05307636189532928
+   },
+   "survival": {
+    "30d": {
+     "bias": -0.00012229081632681577,
+     "ci95_coverage": 0.93,
+     "cohorts_estimated": 200,
+     "cohorts_not_observable": 0,
+     "mean_estimate": 0.05295407107900246,
+     "planted": 0.05307636189532928,
+     "sd_of_estimate": 0.0026297908873980074
+    },
+    "7d": {
+     "bias": 0.0002598185696703059,
+     "ci95_coverage": 0.94,
+     "cohorts_estimated": 200,
+     "cohorts_not_observable": 0,
+     "mean_estimate": 0.1302062692982908,
+     "planted": 0.1299464507286205,
+     "sd_of_estimate": 0.003558486870213244
+    }
+   }
+  },
+  "pad_c": {
+   "incidence": {
+    "liquidity_gone_unobserved": {
+     "30d": {
+      "mean_estimate": 0.007244700639484996,
+      "planted": 0.007236851006701246
+     },
+     "7d": {
+      "mean_estimate": 0.005665327322150533,
+      "planted": 0.005648702870808213
+     }
+    },
+    "liquidity_pulled": {
+     "30d": {
+      "mean_estimate": 0.0217396585740681,
+      "planted": 0.021710553020103735
+     },
+     "7d": {
+      "mean_estimate": 0.016912065818517147,
+      "planted": 0.01694610861242464
+     }
+    },
+    "never_reached_floor": {
+     "30d": {
+      "mean_estimate": 0.849768,
+      "planted": 0.85
+     },
+     "7d": {
+      "mean_estimate": 0.849768,
+      "planted": 0.85
+     }
+    },
+    "sold_down": {
+     "30d": {
+      "mean_estimate": 0.07978967175294069,
+      "planted": 0.0796053610737137
+     },
+     "7d": {
+      "mean_estimate": 0.062346699306153275,
+      "planted": 0.06213573157889035
+     }
+    },
+    "trading_stopped": {
+     "30d": {
+      "mean_estimate": 0.03619919195809928,
+      "planted": 0.03618425503350623
+     },
+     "7d": {
+      "mean_estimate": 0.028199963168574406,
+      "planted": 0.028243514354041065
+     }
+    }
+   },
+   "shortcuts": {
+    "alive_today_among_tokens_30d_or_older": 0.0023604658657414017,
+    "alive_today_over_all_tokens": 0.014635499999999992,
+    "planted_survival_30d": 0.0052629798659751025
+   },
+   "survival": {
+    "30d": {
+     "bias": -4.202790568223758e-06,
+     "ci95_coverage": 0.955,
+     "cohorts_estimated": 200,
+     "cohorts_not_observable": 0,
+     "mean_estimate": 0.005258777075406879,
+     "planted": 0.0052629798659751025,
+     "sd_of_estimate": 0.0009202826407697708
+    },
+    "7d": {
+     "bias": 8.200180076878283e-05,
+     "ci95_coverage": 0.96,
+     "cohorts_estimated": 200,
+     "cohorts_not_observable": 0,
+     "mean_estimate": 0.037107944384604546,
+     "planted": 0.037025942583835764,
+     "sd_of_estimate": 0.001888697957688088
+    }
+   }
+  }
+ },
+ "logrank": {
+  "detection_rate_when_different": 1.0,
+  "false_alarm_rate_when_identical": 0.035
+ },
+ "passed": true,
+ "problems": [],
+ "replications": 200,
+ "seed": 20261210,
+ "tokens_per_launchpad": 10000
+}

@@ -1,0 +1,214 @@
+"""Estimators named in METHODS.md.
+
+* Kaplan-Meier with right-censoring, 95% intervals on the log-log scale
+  (lifelines `KaplanMeierFitter`).
+* Log-rank across groups and pairwise with Holm correction (lifelines).
+* Cumulative incidence by cause, Aalen-Johansen (lifelines
+  `AalenJohansenFitter`), with an independent closed-form implementation used
+  to cross-check it.
+* Bootstrap intervals for the headline numbers.
+
+Durations are in days. An event at duration 0 is a token that never reached
+the liquidity floor.
+"""
+
+from __future__ import annotations
+
+import warnings
+from itertools import combinations
+
+import numpy as np
+import pandas as pd
+from lifelines import AalenJohansenFitter, KaplanMeierFitter
+from lifelines.statistics import logrank_test, multivariate_logrank_test
+
+HORIZONS = (7.0, 30.0)
+_TIE_EPS = 1e-9  # days; far below the one-second resolution of the data (1.2e-5 days)
+
+
+def _step_at(series: pd.Series, t: float) -> float:
+    """Value of a right-continuous step function at t."""
+    idx = series.index.values
+    pos = np.searchsorted(idx, t, side="right") - 1
+    return float(series.iloc[pos]) if pos >= 0 else float("nan")
+
+
+def km_fit(durations, ended, weights=None, label: str = "") -> KaplanMeierFitter:
+    kmf = KaplanMeierFitter(label=label or "km")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # lifelines warns about non-integer weights; they are sampling weights
+        kmf.fit(np.asarray(durations, float), np.asarray(ended, bool), weights=weights)
+    return kmf
+
+
+def km_summary(durations, ended, weights=None, horizons=HORIZONS) -> dict:
+    """Survival at each horizon with its 95% interval and the number still at risk.
+
+    A horizon beyond the longest follow-up in the group is reported as not
+    observable, never extrapolated.
+    """
+    durations = np.asarray(durations, float)
+    ended = np.asarray(ended, bool)
+    kmf = km_fit(durations, ended, weights)
+    sf = kmf.survival_function_.iloc[:, 0]
+    ci = kmf.confidence_interval_survival_function_
+    out = {"n": int(len(durations)), "events": int(ended.sum()), "max_followup_days": float(durations.max()), "horizons": {}}
+    for h in horizons:
+        if durations.max() < h:
+            out["horizons"][h] = {"observable": False}
+            continue
+        out["horizons"][h] = {
+            "observable": True,
+            "survival": _step_at(sf, h),
+            "ci_low": _step_at(ci.iloc[:, 0], h),
+            "ci_high": _step_at(ci.iloc[:, 1], h),
+            "at_risk": int((durations > h).sum()),
+        }
+    return out
+
+
+def km_curve(durations, ended, weights=None) -> pd.DataFrame:
+    """Full curve for plotting: time, survival, interval."""
+    kmf = km_fit(durations, ended, weights)
+    ci = kmf.confidence_interval_survival_function_
+    return pd.DataFrame(
+        {
+            "t": kmf.survival_function_.index.values,
+            "survival": kmf.survival_function_.iloc[:, 0].values,
+            "ci_low": ci.iloc[:, 0].values,
+            "ci_high": ci.iloc[:, 1].values,
+        }
+    )
+
+
+def holm(pvalues: dict) -> dict:
+    """Holm step-down adjusted p-values."""
+    items = sorted(pvalues.items(), key=lambda kv: kv[1])
+    m = len(items)
+    adjusted, running = {}, 0.0
+    for rank, (k, p) in enumerate(items):
+        running = max(running, min(1.0, (m - rank) * p))
+        adjusted[k] = running
+    return adjusted
+
+
+def logrank(durations, ended, groups, weights=None) -> dict:
+    """Overall log-rank test across groups, then pairwise with Holm correction."""
+    durations = np.asarray(durations, float)
+    ended = np.asarray(ended, bool)
+    groups = np.asarray(groups)
+    names = sorted(set(groups.tolist()))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        overall = multivariate_logrank_test(durations, groups, ended, weights=weights)
+        raw = {}
+        for a, b in combinations(names, 2):
+            ma, mb = groups == a, groups == b
+            r = logrank_test(
+                durations[ma], durations[mb], ended[ma], ended[mb],
+                weights_A=None if weights is None else np.asarray(weights)[ma],
+                weights_B=None if weights is None else np.asarray(weights)[mb],
+            )
+            raw[(a, b)] = float(r.p_value)
+    adj = holm(raw) if raw else {}
+    return {
+        "groups": names,
+        "overall_statistic": float(overall.test_statistic),
+        "overall_p": float(overall.p_value),
+        "pairwise": [
+            {"a": a, "b": b, "p_raw": raw[(a, b)], "p_holm": adj[(a, b)]} for (a, b) in raw
+        ],
+    }
+
+
+def cumulative_incidence_exact(durations, causes, horizons=HORIZONS, weights=None) -> dict:
+    """Aalen-Johansen cumulative incidence in closed form.
+
+    `causes` holds a cause label for ended tokens and None for censored ones.
+    At each distinct time: increment for cause k = S(t-) * d_k / n, where S is
+    overall survival from all causes. Ties are handled exactly.
+    """
+    durations = np.asarray(durations, float)
+    causes = np.asarray([c if c is not None else "" for c in causes], dtype=object)
+    w = np.ones(len(durations)) if weights is None else np.asarray(weights, float)
+    labels = sorted(c for c in set(causes.tolist()) if c)
+    times, inv = np.unique(durations, return_inverse=True)
+    leaving = np.bincount(inv, weights=w, minlength=len(times))
+    at_risk = w.sum() - np.concatenate([[0.0], np.cumsum(leaving)[:-1]])
+    d_all = np.bincount(inv, weights=w * (causes != ""), minlength=len(times))
+    surv_after = np.cumprod(1.0 - np.divide(d_all, at_risk, out=np.zeros_like(d_all), where=at_risk > 0))
+    surv_before = np.concatenate([[1.0], surv_after[:-1]])
+    out = {}
+    for k in labels:
+        d_k = np.bincount(inv, weights=w * (causes == k), minlength=len(times))
+        cif = np.cumsum(surv_before * np.divide(d_k, at_risk, out=np.zeros_like(d_k), where=at_risk > 0))
+        out[k] = {}
+        for h in horizons:
+            pos = np.searchsorted(times, h, side="right") - 1
+            out[k][h] = float(cif[pos]) if pos >= 0 and durations.max() >= h else (0.0 if pos < 0 else float("nan"))
+    return out
+
+
+def cumulative_incidence(durations, causes, horizons=HORIZONS, weights=None, with_intervals: bool = True) -> dict:
+    """Cumulative incidence by cause from lifelines' Aalen-Johansen fitter.
+
+    lifelines cannot take two different causes at exactly the same time and
+    would otherwise jitter them at random. Ties between causes are broken here
+    deterministically by a shift of a billionth of a day per cause, so results
+    are reproducible to the last digit.
+    """
+    durations = np.asarray(durations, float)
+    labels = sorted({c for c in causes if c is not None})
+    code = {c: i + 1 for i, c in enumerate(labels)}
+    events = np.array([code[c] if c is not None else 0 for c in causes], dtype=int)
+    shifted = durations + events * _TIE_EPS
+    out = {}
+    for k in labels:
+        ajf = AalenJohansenFitter(calculate_variance=with_intervals)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            ajf.fit(shifted, events, event_of_interest=code[k], weights=weights)
+        cif = ajf.cumulative_density_.iloc[:, 0]
+        out[k] = {}
+        for h in horizons:
+            if durations.max() < h:
+                out[k][h] = {"observable": False}
+                continue
+            row = {"observable": True, "incidence": _step_at(cif, h + len(labels) * _TIE_EPS)}
+            if with_intervals:
+                ci = ajf.confidence_interval_
+                row["ci_low"] = _step_at(ci.iloc[:, 0], h + len(labels) * _TIE_EPS)
+                row["ci_high"] = _step_at(ci.iloc[:, 1], h + len(labels) * _TIE_EPS)
+            out[k][h] = row
+    return out
+
+
+def km_at(durations, ended, horizons=HORIZONS, weights=None) -> np.ndarray:
+    """Kaplan-Meier survival at the horizons, in plain numpy (used by the bootstrap)."""
+    durations = np.asarray(durations, float)
+    ended = np.asarray(ended, bool)
+    w = np.ones(len(durations)) if weights is None else np.asarray(weights, float)
+    times, inv = np.unique(durations, return_inverse=True)
+    leaving = np.bincount(inv, weights=w, minlength=len(times))
+    at_risk = w.sum() - np.concatenate([[0.0], np.cumsum(leaving)[:-1]])
+    d = np.bincount(inv, weights=w * ended, minlength=len(times))
+    surv = np.cumprod(1.0 - np.divide(d, at_risk, out=np.zeros_like(d), where=at_risk > 0))
+    out = np.empty(len(horizons))
+    for i, h in enumerate(horizons):
+        pos = np.searchsorted(times, h, side="right") - 1
+        out[i] = surv[pos] if pos >= 0 else 1.0
+    return out
+
+
+def bootstrap_km(durations, ended, horizons=HORIZONS, n_boot: int = 2000, seed: int = 20261210) -> dict:
+    """Percentile intervals from resampling tokens with replacement."""
+    durations = np.asarray(durations, float)
+    ended = np.asarray(ended, bool)
+    rng = np.random.default_rng(seed)
+    n = len(durations)
+    draws = np.empty((n_boot, len(horizons)))
+    for b in range(n_boot):
+        counts = rng.multinomial(n, np.full(n, 1.0 / n))
+        draws[b] = km_at(durations, ended, horizons, weights=counts)
+    lo, hi = np.percentile(draws, [2.5, 97.5], axis=0)
+    return {h: {"ci_low": float(lo[i]), "ci_high": float(hi[i])} for i, h in enumerate(horizons)}
