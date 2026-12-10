@@ -21,3 +21,4 @@ node_modules/
 # recorder working state (the cycle logs are committed at freeze, the seen-set is not)
 data/recorder/**/seen_pools.json
 data/recorder/**/*.tmp
+data/recorder/**/state.json

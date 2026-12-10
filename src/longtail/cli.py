@@ -82,6 +82,18 @@ def cmd_stream(args) -> int:
     return 0
 
 
+def cmd_panel(args) -> int:
+    from .cg import load_env_file
+    from .chain import Rpc
+    from .panel import run
+
+    load_env_file()
+    store = _store(flush_rows=50, flush_seconds=120.0)
+    print("on-chain panel: re-reading recorded pump.fun curves at fixed ages", flush=True)
+    run(store, Rpc(store, per_second=1.0), RAW, DATA / "recorder" / "panel", max_cycles=args.max_cycles)
+    return 0
+
+
 def cmd_probe(args) -> int:
     from .chain import Rpc
     from .probe import run_all
@@ -159,6 +171,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--network", default="solana")
     p.add_argument("--wait-for-key", action="store_true", help="idle until the key appears in .env, then start")
     p.set_defaults(fn=cmd_stream)
+
+    p = sub.add_parser("panel", help="check: re-read recorded pump.fun curves on-chain at fixed ages")
+    p.add_argument("--max-cycles", type=int, default=None)
+    p.set_defaults(fn=cmd_panel)
 
     p = sub.add_parser("probe", help="step 2: record what the API can and cannot do (Analyst key)")
     p.add_argument("--out", default="probe/probe.json")
