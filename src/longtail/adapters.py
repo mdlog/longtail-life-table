@@ -158,6 +158,7 @@ def build_events(
         "lp_unobservable_pools": [],
         "unreconciled_pools": [],
         "reconciled": [],
+        "curve_units": [],          # (time, quote units on the curve) after each row, until it completes
     }
 
     def total() -> float:
@@ -208,6 +209,8 @@ def build_events(
             dq_usd = (new - reserve[f.pool]) * p
             reserve[f.pool] = new
         events.append(Event(f.t, f.kind, dq_usd, total(), f.anomalous))
+        if f.pool == curve_pool and not migrated:
+            info["curve_units"].append((f.t, reserve[f.pool]))
 
     if curve_pool and not migrated and completed_at is not None and destination_pool is not None:
         migrate()       # completed with nothing after it: the units now sit in the destination pool, total unchanged

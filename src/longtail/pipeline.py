@@ -411,6 +411,19 @@ def _bucket_flows(raw_root, work: Path, quotes: dict, wanted: set[str], until: f
     return paths, {"covered": covered, "incomplete": incomplete}
 
 
+PANEL_AGES = (600, 3600, 21_600, 86_400, 259_200)   # the ages at which check (g) reads curves on-chain
+
+
+def _units_at(path: list, t: float) -> float:
+    """Quote units on the curve at time t, from the rebuilt path (zero before the first row)."""
+    units = 0.0
+    for when, u in path:
+        if when > t:
+            break
+        units = u
+    return units
+
+
 def _covers(spans: list, t0: float, snapshot: float) -> bool:
     """Do the pulled trade windows run from launch to the snapshot without a hole?"""
     spans = sorted(spans)
@@ -469,6 +482,8 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path) -> t
                 "final_liquidity_usd": info["final_liquidity_usd"], "lp_unobservable": bool(info["lp_unobservable_pools"]),
                 "reconciled_usd": reconciled_usd, "unreconciled_pools": len(info["unreconciled_pools"]),
                 "last_trade_reported": st["last_trade"], "last_trade_in_rows": max((f.t for f in flows if f.kind == SWAP), default=None),
+                "pool": m["pool"], "completed_at": st["completed_at"],
+                "curve_units_at_ages": [_units_at(info["curve_units"], t0 + age) for age in PANEL_AGES],
                 "calls": sorted(calls | {st["call"], m["listed_by_call"]}),
             }
         )

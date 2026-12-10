@@ -217,6 +217,95 @@ def cmd_trace(args) -> int:
     return 0
 
 
+def _headline_tokens():
+    import pandas as pd
+
+    t = pd.read_parquet(WORK / "tokens.parquet")
+    return t[(t.floor_usd == 5000) & (t.silence_h == 24) & ~t.anomalous_included].reset_index(drop=True)
+
+
+def cmd_check(args) -> int:
+    """Run one of the checks and write its entry in the register."""
+    import pandas as pd
+
+    from . import audit, checks, handcheck, predict
+    from .chain import Rpc
+    from .cg import load_env_file
+    from .pipeline import Plan, parse_cohort
+
+    load_env_file()
+    plan = Plan.load(args.plan)
+    out_dir = Path("checks")
+    store = _store()
+    rpc = Rpc(store, per_second=args.rps)
+    try:
+        if args.which == "a":
+            res = audit.coverage(rpc, parse_cohort(RAW, plan), audit.draw_hours(plan.windows, args.hours, plan.seed), sample_tx=args.sample)
+            (out_dir / "6a_coverage.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+            lo, hi = res["sample_coverage_ci95"]
+            ok = res["sample_coverage"] is not None and res["sample_coverage"] >= 0.95
+            checks.record("a", "passed" if ok else "failed",
+                f"In {len(res['hours'])} hours drawn at random, the pump.fun program created {res['onchain_creations']:,} tokens on-chain and CoinGecko lists {res['coingecko_pools']:,} pump.fun pools "
+                f"for the same hours ({res['count_ratio']:.1%}). Of {res['sampled_creations']} creations picked at random on-chain, {res['sampled_found_in_coingecko']} are in CoinGecko's list "
+                f"({res['sample_coverage']:.1%}, 95% interval {lo:.1%} to {hi:.1%}). Other launchpads are not counted on-chain.",
+                numbers={k: res[k] for k in ("onchain_creations", "coingecko_pools", "count_ratio", "sampled_creations", "sampled_found_in_coingecko", "sample_coverage", "sample_coverage_ci95")},
+                evidence="checks/6a_coverage.json")
+        elif args.which == "b":
+            head, diag = _headline_tokens(), pd.read_parquet(WORK / "token_diagnostics.parquet").set_index("token")
+            drawn = handcheck.draw(head, args.sample or 50, plan.seed)
+            rows = [handcheck.check_token(rpc, r, {"pool": diag.loc[r["token"], "pool"], "migrated": bool(diag.loc[r["token"], "migrated"])}, plan.snapshot, args.floor_sol) for r in drawn.to_dict("records")]
+            summ = handcheck.summarise(rows)
+            (out_dir / "6b_handcheck.json").write_text(json.dumps({"summary": summ, "tokens": rows}, indent=1, sort_keys=True, default=str) + "\n")
+            bad = sum(summ[k]["disagree"] for k in ("launch", "status", "end"))
+            checks.record("b", "passed" if bad == 0 else "failed",
+                f"{summ['tokens']} tokens drawn at random. Launch time agreed with the creation transaction for {summ['launch']['agree']} and disagreed for {summ['launch']['disagree']}; "
+                f"status agreed for {summ['status']['agree']} and disagreed for {summ['status']['disagree']}; the recorded end agreed for {summ['end']['agree']} and disagreed for {summ['end']['disagree']}. "
+                f"Not checkable from RPC alone: {summ['launch']['not_checked']} launch times, {summ['status']['not_checked']} statuses, {summ['end']['not_checked']} ends; their explorer links are in the worksheet.",
+                numbers=summ, evidence="checks/6b_handcheck.json")
+        elif args.which == "e":
+            head = _headline_tokens()
+            pred_path = out_dir / "6e_prediction.json"
+            if not pred_path.exists():
+                from datetime import datetime, timezone
+
+                target = datetime.fromisoformat(args.target).replace(tzinfo=timezone.utc).timestamp()
+                pred = predict.make_prediction(head, plan.snapshot, target)
+                pred_path.write_text(json.dumps(pred, indent=1, sort_keys=True) + "\n")
+                parts = "; ".join(f"{k}: {v['predicted_alive']:.0f} of {v['tokens']:,} (90% interval {v['interval90_alive'][0]:.0f} to {v['interval90_alive'][1]:.0f})" for k, v in pred["launchpads"].items())
+                checks.record("e", "pending", f"Committed with the first data pull: of the tokens launched in the three days before it, the number predicted to be alive at {args.target} UTC is {parts}. Scored on 15 December.",
+                    numbers={"sha256": pred["sha256"], "launchpads": pred["launchpads"]}, evidence="checks/6e_prediction.json")
+            else:
+                pred = json.loads(pred_path.read_text())
+                if plan.snapshot < pred["target"]:
+                    print("the snapshot is still before the prediction's target time", file=sys.stderr)
+                    return 2
+                full = pd.read_parquet(WORK / "tokens.parquet")
+                full = full[(full.floor_usd == 5000) & (full.silence_h == 24) & ~full.anomalous_included]
+                alive = {r.token: (not r.ended) or (r.t0 + r.duration_days * 86400.0 > pred["target"]) for r in full.itertuples()}
+                sc = predict.score(pred, alive)
+                (out_dir / "6e_score.json").write_text(json.dumps(sc, indent=1, sort_keys=True) + "\n")
+                lo = sum(v["interval90_alive"][0] for v in pred["launchpads"].values()); hi = sum(v["interval90_alive"][1] for v in pred["launchpads"].values())
+                checks.record("e", "passed" if lo <= sc["actual_alive"] <= hi else "failed",
+                    f"Predicted {sc['predicted_alive']:.0f} of {sc['tokens_scored']:,} tokens alive (90% interval {lo:.0f} to {hi:.0f}); {sc['actual_alive']} were. "
+                    f"Brier score {sc['brier']:.4f}, against {sc['brier_of_always_predicting_the_actual_share']:.4f} for a forecaster who knew the final share in advance and gave it to every token.",
+                    numbers=sc, evidence="checks/6e_score.json")
+        elif args.which == "g":
+            diag = pd.read_parquet(WORK / "token_diagnostics.parquet")
+            res = audit.panel_agreement(audit.panel_readings(RAW), diag)
+            (out_dir / "6g_panel.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+            if not res["readings_compared"]:
+                print("no curve is in both the panel and the analysed set yet")
+                return 0
+            checks.record("g", "passed" if res["agreement"] >= 0.95 else "failed",
+                f"{res['readings_compared']:,} on-chain readings of {res['curves_compared']:,} pump.fun curves, each compared with the balance rebuilt from CoinGecko trade rows at the same age: "
+                f"{res['agreement']:.1%} agree within 2% (95% interval {res['agreement_ci95'][0]:.1%} to {res['agreement_ci95'][1]:.1%}); median difference {res['median_abs_diff_sol']:.3f} SOL.",
+                numbers={k: v for k, v in res.items() if k != "worst"}, evidence="checks/6g_panel.json")
+    finally:
+        store.close()
+    print(json.dumps(checks.load().get(args.which), indent=1))
+    return 0
+
+
 def cmd_manifest(args) -> int:
     from .store import build_manifest
 
@@ -308,6 +397,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--boot", type=int, default=2000)
     p.add_argument("--check", action="store_true", help="compare with the committed results instead of writing; exit 1 on any difference")
     p.set_defaults(fn=cmd_build)
+
+    p = sub.add_parser("check", help="run one check (a, b, e or g) and record its result")
+    p.add_argument("which", choices=["a", "b", "e", "g"])
+    p.add_argument("--plan", default="snapshot/plan.json")
+    p.add_argument("--hours", type=int, default=12, help="check a: hours drawn at random")
+    p.add_argument("--sample", type=int, default=20, help="check a: creations looked up per hour; check b: tokens drawn (default 50)")
+    p.add_argument("--floor-sol", type=float, default=None, help="check b: the liquidity floor in SOL at the snapshot price")
+    p.add_argument("--target", default="2026-12-15T12:00:00", help="check e: the moment predicted, UTC")
+    p.add_argument("--rps", type=float, default=2.0, help="Solana RPC requests per second")
+    p.set_defaults(fn=cmd_check)
 
     p = sub.add_parser("site", help="build the public page from results/ and checks/")
     p.add_argument("--out", default="site")
