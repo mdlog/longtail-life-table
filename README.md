@@ -13,15 +13,37 @@ Entry for the Analytics, Data & Media track of the Long Tail hackathon
 
 ## Status
 
-**No result is published yet.** The definitions and tests were written down and
-committed on 10 December 2026, before any outcome data existed
-([METHODS.md](METHODS.md)). The pipeline has been run end to end on simulated
-tokens with planted outcomes and returns them. The Analyst key arrived on 10
-December. A probe and three small pilot pulls changed how launches are listed
-and how liquidity is rebuilt from rows; each change is a dated amendment that
-says what the pilot showed (Amendments 5–7). The main pull started the same
-day. Nothing in this repository is a finding until `results/results.json`
-exists.
+**First results: snapshot of 10 December 2026, 08:07 UTC** (`results/results.json`;
+page: <https://mdlog.github.io/longtail-life-table/>). The definitions and tests
+were committed before any outcome data existed ([METHODS.md](METHODS.md)).
+Every later change is a dated amendment that says why it was made. Amendment
+10 came after the first results were seen: it fixes how sampling weights
+entered the intervals and tests, and it changes no definition.
+
+What the first snapshot says, at a $5,000 floor of real liquidity and a 24-hour
+silence window:
+
+- **Every pump.fun launch, counted on Solana (1 Nov to 9 Dec, 882 sampled at
+  random from 1,616,682).** None of the sampled tokens was still alive after 7
+  days (95% upper bound 0.58%) or after 30 days (upper bound 2.1%). 98.7% never
+  held $5,000 of real liquidity at all. Of the rest, most ended because trading
+  stopped (1.2%) and a few were sold down (0.1%).
+- **Tokens that traded at least once, 8 launchpads (3 to 9 Dec, 27,709 tokens
+  standing for 234,262).** No launch in this list has had 7 days of follow-up
+  yet. The 7-day column fills in from the 12 December run.
+  - Share that ever held $5,000: pump.fun 0.8%, Raydium LaunchLab 1.8%,
+    Stonk.fun 1.9%, Letsbonk 1.9%, Bags 0.6%, Meteora DBC 33.7%.
+  - Meteora DBC's high share comes from pools that are funded and then drained
+    within minutes (median life 6.6 minutes; 949 ended by a liquidity
+    withdrawal).
+  - Alive one day after launch: 0.09% (pump.fun) to 0.74% (Stonk.fun).
+- **Checks so far.** Check b: launch time agreed with the creation transaction
+  for 48 of 50 random tokens. The two disagreements are real. One letsbonk
+  token was created on-chain in July 2025 and first listed as a pool in
+  December 2026. One Meteora DBC launch is 30 s off. Status and end agreed for
+  all 24 tokens checkable from RPC; 26 need the explorer. Check e's prediction
+  for 15 December is committed. Checks a and g need data still being
+  collected. Check c needs a Dune key and has not been run.
 
 | Screenshot | What it shows |
 |---|---|

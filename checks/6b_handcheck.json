@@ -1,0 +1,1729 @@
+{
+ "summary": {
+  "end": {
+   "agree": 24,
+   "agreement_rate": 1.0,
+   "disagree": 0,
+   "disagreements": [],
+   "not_checked": 26
+  },
+  "launch": {
+   "agree": 48,
+   "agreement_rate": 0.96,
+   "disagree": 2,
+   "disagreements": [
+    "AYiJZUKXv9VoctSvow2eyX21PbbBGeDVnsD6HYV9bonk",
+    "Es82YqKxAjKF59N7iDxFKeihyJsEMgTyYhufrQZ67NYB"
+   ],
+   "not_checked": 0
+  },
+  "status": {
+   "agree": 24,
+   "agreement_rate": 1.0,
+   "disagree": 0,
+   "disagreements": [],
+   "not_checked": 26
+  },
+  "tokens": 50
+ },
+ "tokens": [
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 7e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796530835,
+     "signature": "2t2uBsWBVELzXJ6BEtT8JAVqDKiTkmDmfrrWyu8iKREBK4PQwtpsLRrP7zdujRNpCAjrXHZv682m6aXCY4VMrGdU",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 7e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/2t2uBsWBVELzXJ6BEtT8JAVqDKiTkmDmfrrWyu8iKREBK4PQwtpsLRrP7zdujRNpCAjrXHZv682m6aXCY4VMrGdU",
+    "pool": "https://solscan.io/account/CW6ASNQgKKa5C1UHQdj3d8qziRSotxiqe9kJeRp9ERaZ",
+    "token": "https://solscan.io/token/12wq5U5eQ1YPc3jnosN9G7WH73BZeseqJW8mnaRwyYJF"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796530835.0,
+    "ended": true,
+    "launch": 1796530835.0
+   },
+   "pool": "CW6ASNQgKKa5C1UHQdj3d8qziRSotxiqe9kJeRp9ERaZ",
+   "token": "12wq5U5eQ1YPc3jnosN9G7WH73BZeseqJW8mnaRwyYJF"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796333716,
+     "signature": "2tW32H35gZq3zhyxfj4SN543vkt2CAvq7Xn8yL3vKfNzYTJCwsKh9ouLdG4zjRnzVDGRyd6e3BM5K32xm9eHt4xM",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/2tW32H35gZq3zhyxfj4SN543vkt2CAvq7Xn8yL3vKfNzYTJCwsKh9ouLdG4zjRnzVDGRyd6e3BM5K32xm9eHt4xM",
+    "pool": "https://solscan.io/account/4MeWiPbd4ovaMymawixDaL1NxuXTLqS9cGiT5CCP5fZ9",
+    "token": "https://solscan.io/token/2AdeXDxZdS2xn2NtDXugeKH4C7UQ8FFiSd6AGDJFTt4j"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796333716.0,
+    "ended": true,
+    "launch": 1796333716.0
+   },
+   "pool": "4MeWiPbd4ovaMymawixDaL1NxuXTLqS9cGiT5CCP5fZ9",
+   "token": "2AdeXDxZdS2xn2NtDXugeKH4C7UQ8FFiSd6AGDJFTt4j"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 8e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796704128,
+     "signature": "5HMMMehMAW4BXN5GNFKDVq1uAwPGERmJ3PDCCDTwbkh3nqDi8na6i7rhEbx97R5ESo9cN3d25LY6dX8R3yRcy2m1",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 8e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/5HMMMehMAW4BXN5GNFKDVq1uAwPGERmJ3PDCCDTwbkh3nqDi8na6i7rhEbx97R5ESo9cN3d25LY6dX8R3yRcy2m1",
+    "pool": "https://solscan.io/account/CPK1rAJnLAojgHw7UjtrLXLbE2vfn7c6bwJ7iSnsNCtC",
+    "token": "https://solscan.io/token/2HacCVtChpLxtCGBKrCY1YUhQ3zQwwXdHauA2gzwpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796704128.0,
+    "ended": true,
+    "launch": 1796704128.0
+   },
+   "pool": "CPK1rAJnLAojgHw7UjtrLXLbE2vfn7c6bwJ7iSnsNCtC",
+   "token": "2HacCVtChpLxtCGBKrCY1YUhQ3zQwwXdHauA2gzwpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 1e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796565483,
+     "signature": "31mr48ebbqcbbyRfxWBx1CGC8CLRRiKiABPU2yBEonPyJnNx4j1PnN79DzQw2RprAuuZ9DNWUJc3m3vegWqEgv9M",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 1e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/31mr48ebbqcbbyRfxWBx1CGC8CLRRiKiABPU2yBEonPyJnNx4j1PnN79DzQw2RprAuuZ9DNWUJc3m3vegWqEgv9M",
+    "pool": "https://solscan.io/account/i2UGnUd82BJQaJmQGDVgZsqiUyfg1D44ru2CW8KtpaF",
+    "token": "https://solscan.io/token/2jWyigK7zU9FrmbesFMrrAiecjLxBwu8XA1sWxeApump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796565483.0,
+    "ended": true,
+    "launch": 1796565483.0
+   },
+   "pool": "i2UGnUd82BJQaJmQGDVgZsqiUyfg1D44ru2CW8KtpaF",
+   "token": "2jWyigK7zU9FrmbesFMrrAiecjLxBwu8XA1sWxeApump"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796660951,
+     "signature": "3BQWJRxmkkNrxd7D52sQzfuJS5PyHo9Nk95fb9KAxRc1YmjYoL3apyA4AyM3Zw8nt4HdUwnHoXz2H3R84n9g8kpD",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/3BQWJRxmkkNrxd7D52sQzfuJS5PyHo9Nk95fb9KAxRc1YmjYoL3apyA4AyM3Zw8nt4HdUwnHoXz2H3R84n9g8kpD",
+    "pool": "https://solscan.io/account/BjjRx1Ar7NR8HmAGZGstJd8gJQtoVV5bk4qH2upq4nAd",
+    "token": "https://solscan.io/token/3PujcnYZ8B5hUQCkqoyedsodSB3mAS1h1khfFSFoZ999"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796660951.0,
+    "ended": true,
+    "launch": 1796660951.0
+   },
+   "pool": "BjjRx1Ar7NR8HmAGZGstJd8gJQtoVV5bk4qH2upq4nAd",
+   "token": "3PujcnYZ8B5hUQCkqoyedsodSB3mAS1h1khfFSFoZ999"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796616842,
+     "signature": "4UYTaC79pHaySWwyMRUmuqxVoXBMSDvCbqKxwJyDd1GCPsJ3ZbjAkoQukcQg8ucy3uNfL5EYDVgjYe5mgkqWwCEE",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/4UYTaC79pHaySWwyMRUmuqxVoXBMSDvCbqKxwJyDd1GCPsJ3ZbjAkoQukcQg8ucy3uNfL5EYDVgjYe5mgkqWwCEE",
+    "pool": "https://solscan.io/account/BcpAmGwh7cbTpEUipQR9MBMwpoGETVAAeZVk3uvStaV7",
+    "token": "https://solscan.io/token/3Py1u2FKYbscebH4S4nGPKb3CD25NvfhpYNiNZReNQVi"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796616842.0,
+    "ended": true,
+    "launch": 1796616842.0
+   },
+   "pool": "BcpAmGwh7cbTpEUipQR9MBMwpoGETVAAeZVk3uvStaV7",
+   "token": "3Py1u2FKYbscebH4S4nGPKb3CD25NvfhpYNiNZReNQVi"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 1e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796739696,
+     "signature": "2ogMbgtvUEmru2fYVd8y9tKzfXnVwWXhKcgH7D1uFKbkB72aA3pPhLC8uLUGxey9YxSxV2HDFoLUqCk3oA3nG3YR",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 1e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 1,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/2ogMbgtvUEmru2fYVd8y9tKzfXnVwWXhKcgH7D1uFKbkB72aA3pPhLC8uLUGxey9YxSxV2HDFoLUqCk3oA3nG3YR",
+    "pool": "https://solscan.io/account/5XbVjd9YkKkTs8xtvqvUsAfwtDFK52fXLehkrw2VCz8k",
+    "token": "https://solscan.io/token/3VevGjstJEfzUPHD3ScCpwwHMWEL9EN7EVEX6h1nBtr3"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796739696.0,
+    "ended": true,
+    "launch": 1796739696.0
+   },
+   "pool": "5XbVjd9YkKkTs8xtvqvUsAfwtDFK52fXLehkrw2VCz8k",
+   "token": "3VevGjstJEfzUPHD3ScCpwwHMWEL9EN7EVEX6h1nBtr3"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 1e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796756284,
+     "signature": "5mfHNsLSFDWh8EGB3xrDubQ9Gw9arsCWJMvSGNXLkuBnt1eoZe4nBBtfeXgJFooMtCQgrgEPLMoAZ3a8oSws4coX",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 1e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 1,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/5mfHNsLSFDWh8EGB3xrDubQ9Gw9arsCWJMvSGNXLkuBnt1eoZe4nBBtfeXgJFooMtCQgrgEPLMoAZ3a8oSws4coX",
+    "pool": "https://solscan.io/account/7gGkHifJ1huMBBHJrdCwKYf9UmySuotZwPbF9oQsxSMn",
+    "token": "https://solscan.io/token/3c5qhaUm4n1ZVjFUbJN129SrzJssxzivEBAHQ63Hpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796756284.0,
+    "ended": true,
+    "launch": 1796756284.0
+   },
+   "pool": "7gGkHifJ1huMBBHJrdCwKYf9UmySuotZwPbF9oQsxSMn",
+   "token": "3c5qhaUm4n1ZVjFUbJN129SrzJssxzivEBAHQ63Hpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 1e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796580893,
+     "signature": "3qdM1nLT4UQcKyQDr1bZwq9jyTaGsTrKak7DgKeUwtGJCkNEt9h2zFEXNrgGu5shW2UyzgUgj9HTFrEJXd9AsybL",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 1e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/3qdM1nLT4UQcKyQDr1bZwq9jyTaGsTrKak7DgKeUwtGJCkNEt9h2zFEXNrgGu5shW2UyzgUgj9HTFrEJXd9AsybL",
+    "pool": "https://solscan.io/account/6af3F7xUMYSmnjqqyaZbXKzZj2JRPyBgaBDjPL5DemJp",
+    "token": "https://solscan.io/token/3pGAKfetWGsU1A7Q9mFEXFnJSLKYtnc4pMJh6M9fpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796580893.0,
+    "ended": true,
+    "launch": 1796580893.0
+   },
+   "pool": "6af3F7xUMYSmnjqqyaZbXKzZj2JRPyBgaBDjPL5DemJp",
+   "token": "3pGAKfetWGsU1A7Q9mFEXFnJSLKYtnc4pMJh6M9fpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 1e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796566408,
+     "signature": "4FUB8vBVRC25QxtHq9biRGfzqgWCHPfXyK1Naxo5t9oAMtmJ99nybe8UnxVeBKRsu3gvGouU67jWHeFVRv3V9YKL",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 1e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/4FUB8vBVRC25QxtHq9biRGfzqgWCHPfXyK1Naxo5t9oAMtmJ99nybe8UnxVeBKRsu3gvGouU67jWHeFVRv3V9YKL",
+    "pool": "https://solscan.io/account/J6NGoDNAPuWeA8Dw7o4LT8XcXSegWJvFY96mXQNHVwCp",
+    "token": "https://solscan.io/token/4EN43WcK4yo6TBWnbiDUkuk5BHX5gcgJvdH1P8Vapump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796566408.0,
+    "ended": true,
+    "launch": 1796566408.0
+   },
+   "pool": "J6NGoDNAPuWeA8Dw7o4LT8XcXSegWJvFY96mXQNHVwCp",
+   "token": "4EN43WcK4yo6TBWnbiDUkuk5BHX5gcgJvdH1P8Vapump"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 6e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796466659,
+     "signature": "41Y4dSPYETTLTVHrzj82c1e6Wk9Nzr4JRb2myxPp8NYBS2TDm1AuPwni2r7VjNw3ayHqgsgY2dMvTQfwuAHT5Cgj",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 6e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/41Y4dSPYETTLTVHrzj82c1e6Wk9Nzr4JRb2myxPp8NYBS2TDm1AuPwni2r7VjNw3ayHqgsgY2dMvTQfwuAHT5Cgj",
+    "pool": "https://solscan.io/account/6NqUCSG12x38oCpfnp1MgJwfBSqVpWtSgizJMYjUtTwj",
+    "token": "https://solscan.io/token/4U4hsSZ5dSq7zAFe9ChRVpqkF6K2y6PymGnTMihKpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796466659.0,
+    "ended": true,
+    "launch": 1796466659.0
+   },
+   "pool": "6NqUCSG12x38oCpfnp1MgJwfBSqVpWtSgizJMYjUtTwj",
+   "token": "4U4hsSZ5dSq7zAFe9ChRVpqkF6K2y6PymGnTMihKpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 1e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796636537,
+     "signature": "3RwU8CKNkyk6aD4rs8K47g1FviV3e8w1A4HvFkbeipUtoqP5guRte2zd2i8LWTqxWRB28kv97yN1VLEAfBfHUMk3",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 1e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/3RwU8CKNkyk6aD4rs8K47g1FviV3e8w1A4HvFkbeipUtoqP5guRte2zd2i8LWTqxWRB28kv97yN1VLEAfBfHUMk3",
+    "pool": "https://solscan.io/account/Hv7PvSqoBVrjXibtzK8uzNeAxdMGpdtaYYHhQt8939mn",
+    "token": "https://solscan.io/token/4bv7FhBsNWdBp5StsNU9sTxTwJYV9H9Qua8uV6PEbx4Q"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796636537.0,
+    "ended": true,
+    "launch": 1796636537.0
+   },
+   "pool": "Hv7PvSqoBVrjXibtzK8uzNeAxdMGpdtaYYHhQt8939mn",
+   "token": "4bv7FhBsNWdBp5StsNU9sTxTwJYV9H9Qua8uV6PEbx4Q"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796505408,
+     "signature": "2UTb2oZmyoXtdfVsqKZShhvVUpTS2yv7fzEi4wMQweiHbpmPuvokT92HfbAhiQ5Bg7nQQnfgFmguVYePs48Kcum5",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "raydium-launchlab",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/2UTb2oZmyoXtdfVsqKZShhvVUpTS2yv7fzEi4wMQweiHbpmPuvokT92HfbAhiQ5Bg7nQQnfgFmguVYePs48Kcum5",
+    "pool": "https://solscan.io/account/8ytiXNBBAC27Jx53kpMy7NCWPkhEh6Vi6Fjmdr6DKRt5",
+    "token": "https://solscan.io/token/4nKyEqMufggBXquAdgRfRjGLMwXmL4DbSWZzDEX8n2L7"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796505408.0,
+    "ended": true,
+    "launch": 1796505408.0
+   },
+   "pool": "8ytiXNBBAC27Jx53kpMy7NCWPkhEh6Vi6Fjmdr6DKRt5",
+   "token": "4nKyEqMufggBXquAdgRfRjGLMwXmL4DbSWZzDEX8n2L7"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796433693,
+     "signature": "4q7eTzbzTkzn5azyhp7foCneWYapX41jzswfueMVpbuoZonKLpbwwe3wzK2f4nxhajkCzvsu1suu46s6DCaygaQy",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/4q7eTzbzTkzn5azyhp7foCneWYapX41jzswfueMVpbuoZonKLpbwwe3wzK2f4nxhajkCzvsu1suu46s6DCaygaQy",
+    "pool": "https://solscan.io/account/B2WY4LQbU91XCiMku6JJdYPdswWXcYyN51YZVuFB4wQY",
+    "token": "https://solscan.io/token/4sP5mFrCcvamXptPvXiHRVUDS8A2gv43trjiJ82jKkgW"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796433693.0,
+    "ended": true,
+    "launch": 1796433693.0
+   },
+   "pool": "B2WY4LQbU91XCiMku6JJdYPdswWXcYyN51YZVuFB4wQY",
+   "token": "4sP5mFrCcvamXptPvXiHRVUDS8A2gv43trjiJ82jKkgW"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796576487,
+     "signature": "4vHbZKvjcDWDt2BDWBtS8fRK79bAai7TiSHpqpR6UADCmkXkBd7jCE8wRtHzMyHmjLFFpNqzARQT9h9WVXb5wMfq",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/4vHbZKvjcDWDt2BDWBtS8fRK79bAai7TiSHpqpR6UADCmkXkBd7jCE8wRtHzMyHmjLFFpNqzARQT9h9WVXb5wMfq",
+    "pool": "https://solscan.io/account/61yv9kktJvpj6kfW2591NaQE9H3gJPGXxag7JE5VxQep",
+    "token": "https://solscan.io/token/5EkpEfMV6YKQMbjeRMjqqmJYxBqarV16vCw48yCdRGjT"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796576487.0,
+    "ended": true,
+    "launch": 1796576487.0
+   },
+   "pool": "61yv9kktJvpj6kfW2591NaQE9H3gJPGXxag7JE5VxQep",
+   "token": "5EkpEfMV6YKQMbjeRMjqqmJYxBqarV16vCw48yCdRGjT"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796346574,
+     "signature": "3xCJomgQ71HfgpbHpphBFGV3FRJGi1WUcqmkjnGiuQK3Feag3PhcdPsVX9i8orztVFtwLvBAgYemJBay4Zyg5SJP",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/3xCJomgQ71HfgpbHpphBFGV3FRJGi1WUcqmkjnGiuQK3Feag3PhcdPsVX9i8orztVFtwLvBAgYemJBay4Zyg5SJP",
+    "pool": "https://solscan.io/account/W6iugqFj3yQviDMLmdE1x7AMDR3SpUa7bS1SKGoPgqE",
+    "token": "https://solscan.io/token/5QTk3jFDrqoiA76S8EuJUC44dymXiqYesXARbPXZWUJZ"
+   },
+   "pipeline": {
+    "cause": "liquidity_pulled",
+    "end": 1796348296.0,
+    "ended": true,
+    "launch": 1796346574.0
+   },
+   "pool": "W6iugqFj3yQviDMLmdE1x7AMDR3SpUa7bS1SKGoPgqE",
+   "token": "5QTk3jFDrqoiA76S8EuJUC44dymXiqYesXARbPXZWUJZ"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796682026,
+     "signature": "4bunPYXXkLRYu25MP7acoioU5FzrcWCfMPfU69kJmpKZ5YoqPimKzUKCzTXFT9qCLGDPyeV1DLCJCDWgX6dkkHRv",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/4bunPYXXkLRYu25MP7acoioU5FzrcWCfMPfU69kJmpKZ5YoqPimKzUKCzTXFT9qCLGDPyeV1DLCJCDWgX6dkkHRv",
+    "pool": "https://solscan.io/account/DnGt1USWinXTxJ6gXhKnRUAaUKDPWforU2Pgj7mTuvhN",
+    "token": "https://solscan.io/token/5ctubFtWfVqrDhpmVon5kUnBUMKPnzFANN9scMeXCTEh"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796682026.0,
+    "ended": true,
+    "launch": 1796682026.0
+   },
+   "pool": "DnGt1USWinXTxJ6gXhKnRUAaUKDPWforU2Pgj7mTuvhN",
+   "token": "5ctubFtWfVqrDhpmVon5kUnBUMKPnzFANN9scMeXCTEh"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796781727,
+     "signature": "3W3pMnbHBuhDzTtMRmoZGnXUHpZWKioMvQmvJQ14Yz6Cd898Vh2amsGqn1XXZDzQha1k3sQbNqzYUCwTg4NPYv5D",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/3W3pMnbHBuhDzTtMRmoZGnXUHpZWKioMvQmvJQ14Yz6Cd898Vh2amsGqn1XXZDzQha1k3sQbNqzYUCwTg4NPYv5D",
+    "pool": "https://solscan.io/account/GRc5XmU3Li7j2qWuzafSBjuPA3ttPQyvCXZEyg9bfNmK",
+    "token": "https://solscan.io/token/6e6uCKDRLL7R6ZHYDJvrXsikeAJgoqvqc5hrM5vTgHTj"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796781727.0,
+    "ended": true,
+    "launch": 1796781727.0
+   },
+   "pool": "GRc5XmU3Li7j2qWuzafSBjuPA3ttPQyvCXZEyg9bfNmK",
+   "token": "6e6uCKDRLL7R6ZHYDJvrXsikeAJgoqvqc5hrM5vTgHTj"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 4e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796771099,
+     "signature": "5AksgTyREgXopLmzs7KsrWvaMvUKsGr13wax3q9hWqZa45uXzF6cnxEd5dLQiJ8qpA7LhdMpq9vyan32LwWRKiHm",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 4e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 2,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/5AksgTyREgXopLmzs7KsrWvaMvUKsGr13wax3q9hWqZa45uXzF6cnxEd5dLQiJ8qpA7LhdMpq9vyan32LwWRKiHm",
+    "pool": "https://solscan.io/account/8kUtCq7wEHAc3eeWNfNs87RYADYUdCTuYdc6A7YmdERw",
+    "token": "https://solscan.io/token/7oHRbjA3gATk46tYnyEtDL6wcp174sLh9ukYmYaepump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796771099.0,
+    "ended": true,
+    "launch": 1796771099.0
+   },
+   "pool": "8kUtCq7wEHAc3eeWNfNs87RYADYUdCTuYdc6A7YmdERw",
+   "token": "7oHRbjA3gATk46tYnyEtDL6wcp174sLh9ukYmYaepump"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 2e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796555029,
+     "signature": "4YdL88BjEaxinb5uitXEa4U73KJwzUQcxFkpBNM796L9iefpnbFL7g9bAib3EAjU2aHnK58aKusbvVW8DS97f2Fh",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 2e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/4YdL88BjEaxinb5uitXEa4U73KJwzUQcxFkpBNM796L9iefpnbFL7g9bAib3EAjU2aHnK58aKusbvVW8DS97f2Fh",
+    "pool": "https://solscan.io/account/GWLZDTeFfcgpwatnTpRfGXSwUpFpSBVTPns8ALPj63VQ",
+    "token": "https://solscan.io/token/7xSUmhu8PSNxukUVuX8ngonEdbtD4Zp2MXE9Zbocpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796555029.0,
+    "ended": true,
+    "launch": 1796555029.0
+   },
+   "pool": "GWLZDTeFfcgpwatnTpRfGXSwUpFpSBVTPns8ALPj63VQ",
+   "token": "7xSUmhu8PSNxukUVuX8ngonEdbtD4Zp2MXE9Zbocpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796501479,
+     "signature": "GBRppKPPAL88fY2EFLTeo35pqLVJYK44G5aZtD4qSXtMFCHXi6hHnpdLG92PrmHuRm1y6sodJCFonrpNgLwA5xY",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/GBRppKPPAL88fY2EFLTeo35pqLVJYK44G5aZtD4qSXtMFCHXi6hHnpdLG92PrmHuRm1y6sodJCFonrpNgLwA5xY",
+    "pool": "https://solscan.io/account/E5rFE9GkShScSZdJd5fR5yQEf9qzFSRFZwfNv9d5BY4j",
+    "token": "https://solscan.io/token/86GKLDN3JpQHqucvKxZLou1Rq9ucszCyA8rdEvxSjJK"
+   },
+   "pipeline": {
+    "cause": "liquidity_pulled",
+    "end": 1796501985.0,
+    "ended": true,
+    "launch": 1796501479.0
+   },
+   "pool": "E5rFE9GkShScSZdJd5fR5yQEf9qzFSRFZwfNv9d5BY4j",
+   "token": "86GKLDN3JpQHqucvKxZLou1Rq9ucszCyA8rdEvxSjJK"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 5e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796771781,
+     "signature": "JakU63gQBmRYMwuNJTdFXHbPaBDaMMddSewrbeMhLtKHpSWrAnMtcS3nGTrXDmN7E2iUwkE22zNMnmnrMqb7pDW",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 5e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/JakU63gQBmRYMwuNJTdFXHbPaBDaMMddSewrbeMhLtKHpSWrAnMtcS3nGTrXDmN7E2iUwkE22zNMnmnrMqb7pDW",
+    "pool": "https://solscan.io/account/AN1cEefZdV8hsksEVoFQBMJN1HxKN3QsDaS8ESCQwFSS",
+    "token": "https://solscan.io/token/8csA4KAjURqo6eVjQ1SJc5u9J88BnJRQpqxBmBYqUWHG"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796771781.0,
+    "ended": true,
+    "launch": 1796771781.0
+   },
+   "pool": "AN1cEefZdV8hsksEVoFQBMJN1HxKN3QsDaS8ESCQwFSS",
+   "token": "8csA4KAjURqo6eVjQ1SJc5u9J88BnJRQpqxBmBYqUWHG"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796676591,
+     "signature": "pKiqXgewLhZFHwtjDEyzqDL1CBJrRKefAkHMu3uFr4sA1J2FS1Qsqn4aemDsP9SdhRKZa4LYvEv47eFwGddhh3w",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 1,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "stonkfun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/pKiqXgewLhZFHwtjDEyzqDL1CBJrRKefAkHMu3uFr4sA1J2FS1Qsqn4aemDsP9SdhRKZa4LYvEv47eFwGddhh3w",
+    "pool": "https://solscan.io/account/CxEGoZUREZEh99H3Gk7rvSfEsJKTTjMztXpUiggW6grb",
+    "token": "https://solscan.io/token/99VK9vYintWcib96aafUoq244fvsLZcKpXK7LQ9TVB7S"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796676591.0,
+    "ended": true,
+    "launch": 1796676591.0
+   },
+   "pool": "CxEGoZUREZEh99H3Gk7rvSfEsJKTTjMztXpUiggW6grb",
+   "token": "99VK9vYintWcib96aafUoq244fvsLZcKpXK7LQ9TVB7S"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": -44597939.0,
+     "onchain": 1751748497,
+     "signature": "2VhKjJwcMpVMxff9oPmipYvSHHHyGTnJ1TSyT6QfgK7HbkXGmwaQpRL8gHMbvS9u9WJJr3j2PnxEybCBYCJ7gzSA",
+     "verdict": "disagree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "letsbonk-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/2VhKjJwcMpVMxff9oPmipYvSHHHyGTnJ1TSyT6QfgK7HbkXGmwaQpRL8gHMbvS9u9WJJr3j2PnxEybCBYCJ7gzSA",
+    "pool": "https://solscan.io/account/GNhDoQyzYprgxKnpGQfWKJdjJFEcBsoebxRxTa9dUPY",
+    "token": "https://solscan.io/token/AYiJZUKXv9VoctSvow2eyX21PbbBGeDVnsD6HYV9bonk"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796346436.0,
+    "ended": true,
+    "launch": 1796346436.0
+   },
+   "pool": "GNhDoQyzYprgxKnpGQfWKJdjJFEcBsoebxRxTa9dUPY",
+   "token": "AYiJZUKXv9VoctSvow2eyX21PbbBGeDVnsD6HYV9bonk"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 0.000443115,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796624873,
+     "signature": "4RJYKMUZp9CXZFr4HP6PR1YF35gd6CvCQj7XhFfpp9k1N652WekzXdkVJHan1Pewh9Vf5Anwr1pxM9uTLPP6kxCA",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 0.000443115,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/4RJYKMUZp9CXZFr4HP6PR1YF35gd6CvCQj7XhFfpp9k1N652WekzXdkVJHan1Pewh9Vf5Anwr1pxM9uTLPP6kxCA",
+    "pool": "https://solscan.io/account/BMSkjKgwNmzWuv6hA32rRTwESmL1zcZDePEpQ1zjnFxt",
+    "token": "https://solscan.io/token/AiYXMaCGfV6wwximLhYEGhMMMN5HwMefH4rnJNovpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796624873.0,
+    "ended": true,
+    "launch": 1796624873.0
+   },
+   "pool": "BMSkjKgwNmzWuv6hA32rRTwESmL1zcZDePEpQ1zjnFxt",
+   "token": "AiYXMaCGfV6wwximLhYEGhMMMN5HwMefH4rnJNovpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796587213,
+     "signature": "WVj3yhf5dpDX5B9T62KLNZjhFY93woVrY37LQcAWHLFRc1AyLr7dPpoYv1ygKTQQ3dq9hP5b16Qcy1K7vXBAf8H",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/WVj3yhf5dpDX5B9T62KLNZjhFY93woVrY37LQcAWHLFRc1AyLr7dPpoYv1ygKTQQ3dq9hP5b16Qcy1K7vXBAf8H",
+    "pool": "https://solscan.io/account/GYfguaWHLQEQXqsewG73fhN1eTVrMMxTXNruEdaBweGC",
+    "token": "https://solscan.io/token/Apxktaj82697daRqnEY9viem66dk4bPoB71N6y53i1jd"
+   },
+   "pipeline": {
+    "cause": "trading_stopped",
+    "end": 1796616470.0,
+    "ended": true,
+    "launch": 1796587213.0
+   },
+   "pool": "GYfguaWHLQEQXqsewG73fhN1eTVrMMxTXNruEdaBweGC",
+   "token": "Apxktaj82697daRqnEY9viem66dk4bPoB71N6y53i1jd"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796615118,
+     "signature": "3GEzz49i4xqXeJwAzNaucmKCG275AYVaYx4ydTwvyMxyYMtsdVBA5jE4yBXgPQK597ZscGPr4rUD53EeFBc6fFic",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "raydium-launchlab",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/3GEzz49i4xqXeJwAzNaucmKCG275AYVaYx4ydTwvyMxyYMtsdVBA5jE4yBXgPQK597ZscGPr4rUD53EeFBc6fFic",
+    "pool": "https://solscan.io/account/CmUj4X22pkr2mw5uApxTy6MfRwbLw8WCm2NukdN9QBMM",
+    "token": "https://solscan.io/token/BHbUrMcbAeCnN8YmBdvLKaCrCZnsPanw6gWCdBo5swch"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796615118.0,
+    "ended": true,
+    "launch": 1796615118.0
+   },
+   "pool": "CmUj4X22pkr2mw5uApxTy6MfRwbLw8WCm2NukdN9QBMM",
+   "token": "BHbUrMcbAeCnN8YmBdvLKaCrCZnsPanw6gWCdBo5swch"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 1e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796718553,
+     "signature": "2x9iienvVzjVne6uxUfg31p9nM67aZzCxCyqDCY9Uk2FXZMfPtLkdyZ4bZZQ6RB73ngwpz3M2xmVd54i46ZPfc5e",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 1e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 1,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/2x9iienvVzjVne6uxUfg31p9nM67aZzCxCyqDCY9Uk2FXZMfPtLkdyZ4bZZQ6RB73ngwpz3M2xmVd54i46ZPfc5e",
+    "pool": "https://solscan.io/account/7TGRcr3wgH2v43eEwwqZXqvwVHnvAM1TWs9KGDyLc3cb",
+    "token": "https://solscan.io/token/BkpvkEuVs5CsAhHnBCuoRFgh4qzx9cfNaqt7Qa1dpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796718553.0,
+    "ended": true,
+    "launch": 1796718553.0
+   },
+   "pool": "7TGRcr3wgH2v43eEwwqZXqvwVHnvAM1TWs9KGDyLc3cb",
+   "token": "BkpvkEuVs5CsAhHnBCuoRFgh4qzx9cfNaqt7Qa1dpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796649554,
+     "signature": "4899wrPG43UvG12CwAngxR5KSFaL3ToHhFGyEDZMShuRGmuGUw7FXqMCG4oiHn6URHufS3Juhe9Hz446JNez4z1T",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/4899wrPG43UvG12CwAngxR5KSFaL3ToHhFGyEDZMShuRGmuGUw7FXqMCG4oiHn6URHufS3Juhe9Hz446JNez4z1T",
+    "pool": "https://solscan.io/account/5pWBxWXwbR2prbaTB2aQHHwituQxDfoxSBx83AMG8ZCe",
+    "token": "https://solscan.io/token/BosFWrT7mzAgKfgveCCUPt6EvsDF3aH57hB48fk9LHUx"
+   },
+   "pipeline": {
+    "cause": "trading_stopped",
+    "end": 1796651044.0,
+    "ended": true,
+    "launch": 1796649554.0
+   },
+   "pool": "5pWBxWXwbR2prbaTB2aQHHwituQxDfoxSBx83AMG8ZCe",
+   "token": "BosFWrT7mzAgKfgveCCUPt6EvsDF3aH57hB48fk9LHUx"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796321468,
+     "signature": "5DvXViFvtSaL9NZWQRxdWVnBNTSRAgPunZ53295DdmdzECbTjLEh1VcYBZzDcAuLmtxV8JrQNEWX43LyBko4W9Mm",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "stonkfun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/5DvXViFvtSaL9NZWQRxdWVnBNTSRAgPunZ53295DdmdzECbTjLEh1VcYBZzDcAuLmtxV8JrQNEWX43LyBko4W9Mm",
+    "pool": "https://solscan.io/account/88jJ434fpd9mPNPi56QoraBmGH76uxoq5Hc8GCDDZwff",
+    "token": "https://solscan.io/token/CQ6FWT5GwwJ3axiVkTTdgsMBf25HpaQBbrvVuap5KCsL"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796321468.0,
+    "ended": true,
+    "launch": 1796321468.0
+   },
+   "pool": "88jJ434fpd9mPNPi56QoraBmGH76uxoq5Hc8GCDDZwff",
+   "token": "CQ6FWT5GwwJ3axiVkTTdgsMBf25HpaQBbrvVuap5KCsL"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796773509,
+     "signature": "5TBMwJooMZ5co5CF2g4UPzL3cu8KTWmuTBDnnuGCfK9M8E9aBCS3E1fB5GCQyn3bRfJy3aFYFbaY8bAsmQHX9XTD",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 10,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "raydium-launchlab",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/5TBMwJooMZ5co5CF2g4UPzL3cu8KTWmuTBDnnuGCfK9M8E9aBCS3E1fB5GCQyn3bRfJy3aFYFbaY8bAsmQHX9XTD",
+    "pool": "https://solscan.io/account/4WTP991MqddqoZwX8SkGtJArxTFa44BX6N1sJyar4Yyy",
+    "token": "https://solscan.io/token/CjBJWjwh6ERLhuoXzgfppuQFNTczVwjypFGcQjRS9K31"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796773509.0,
+    "ended": true,
+    "launch": 1796773509.0
+   },
+   "pool": "4WTP991MqddqoZwX8SkGtJArxTFa44BX6N1sJyar4Yyy",
+   "token": "CjBJWjwh6ERLhuoXzgfppuQFNTczVwjypFGcQjRS9K31"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796394150,
+     "signature": "3v5dZnL9GAHq9ZuXRgLD2DLtRL3MVfrvz2Ms8rk269cTr4hvsyDg2t4MNj83BCM8RiGmsS5vwWnNuBSDfG5h2Y4G",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "raydium-launchlab",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/3v5dZnL9GAHq9ZuXRgLD2DLtRL3MVfrvz2Ms8rk269cTr4hvsyDg2t4MNj83BCM8RiGmsS5vwWnNuBSDfG5h2Y4G",
+    "pool": "https://solscan.io/account/2xvMQH9vDkoJYsZauDj2NY3HagBRexCWrPFpMjeuSR7U",
+    "token": "https://solscan.io/token/D89AAKZtdd7fw8MkuF3DRnJH7vRPphULwb6yazaueXg3"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796394150.0,
+    "ended": true,
+    "launch": 1796394150.0
+   },
+   "pool": "2xvMQH9vDkoJYsZauDj2NY3HagBRexCWrPFpMjeuSR7U",
+   "token": "D89AAKZtdd7fw8MkuF3DRnJH7vRPphULwb6yazaueXg3"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 5.8054e-05,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796578478,
+     "signature": "57BNgmipEQGxWEkGMQd6DTftwUA82FiJbM6w4qxowi1L5xxQSqXX42vWK3z7TZUVGH1CPmpsQYreFNP7K9tj6Ekv",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 5.8054e-05,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/57BNgmipEQGxWEkGMQd6DTftwUA82FiJbM6w4qxowi1L5xxQSqXX42vWK3z7TZUVGH1CPmpsQYreFNP7K9tj6Ekv",
+    "pool": "https://solscan.io/account/Gr4nD2LbUnatf1pxysqdXkjKgCwPSxXxv3x88PcaDLJH",
+    "token": "https://solscan.io/token/DRwz6BCBsPTVEgJrRgoMvKSC8QuLegWb9zjY3Y1Qpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796578478.0,
+    "ended": true,
+    "launch": 1796578478.0
+   },
+   "pool": "Gr4nD2LbUnatf1pxysqdXkjKgCwPSxXxv3x88PcaDLJH",
+   "token": "DRwz6BCBsPTVEgJrRgoMvKSC8QuLegWb9zjY3Y1Qpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796701661,
+     "signature": "3dsV5me5TPSSzsyTLeKB1Y1FB7uj4vNyByvPVeQeULwXhYWNv2uX2MTpzJvMV41kLnQrA2y3dGTNFeccgpCgRDcP",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/3dsV5me5TPSSzsyTLeKB1Y1FB7uj4vNyByvPVeQeULwXhYWNv2uX2MTpzJvMV41kLnQrA2y3dGTNFeccgpCgRDcP",
+    "pool": "https://solscan.io/account/6tk2sqscdd3EMA46Gvp7KPkHRG5YvudmxNmJJsoxVaot",
+    "token": "https://solscan.io/token/Dr1xs48pE8R1k8inhXWLVW8LHW56rCC18oftKbQB59H7"
+   },
+   "pipeline": {
+    "cause": "liquidity_pulled",
+    "end": 1796704972.0,
+    "ended": true,
+    "launch": 1796701661.0
+   },
+   "pool": "6tk2sqscdd3EMA46Gvp7KPkHRG5YvudmxNmJJsoxVaot",
+   "token": "Dr1xs48pE8R1k8inhXWLVW8LHW56rCC18oftKbQB59H7"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796704010,
+     "signature": "4EVAoE74qTPP6aThXRkb5izVm86G345oigqcoJVVk9Sgap2npjpxqVe2LvFTPCFV5rSXUtugAnS5Z86zL54BuV5E",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/4EVAoE74qTPP6aThXRkb5izVm86G345oigqcoJVVk9Sgap2npjpxqVe2LvFTPCFV5rSXUtugAnS5Z86zL54BuV5E",
+    "pool": "https://solscan.io/account/2mKd7LYGQUQyd3wUgYasaFZLtWWbmujxPDgPwkjRJ4sp",
+    "token": "https://solscan.io/token/DwrTYSDRiwAYYnANnRK4qeWMDtFfNHX4Wox3z2DqxGvt"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796704010.0,
+    "ended": true,
+    "launch": 1796704010.0
+   },
+   "pool": "2mKd7LYGQUQyd3wUgYasaFZLtWWbmujxPDgPwkjRJ4sp",
+   "token": "DwrTYSDRiwAYYnANnRK4qeWMDtFfNHX4Wox3z2DqxGvt"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 1e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796760859,
+     "signature": "67JAHDNoiCR87GipyWCGPnmd96nHxhfKuYNz79M8LLNdfVH9gr3EbGwBYpGgrDS6WEkk3WavqDG46MsCb3UEW7iq",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 1e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 1,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/67JAHDNoiCR87GipyWCGPnmd96nHxhfKuYNz79M8LLNdfVH9gr3EbGwBYpGgrDS6WEkk3WavqDG46MsCb3UEW7iq",
+    "pool": "https://solscan.io/account/2pMBn1UJjdBqAKRoogsc3rDLZGuvkCRngnBoDHuT4oop",
+    "token": "https://solscan.io/token/EC9r6HYVb16TnarhzK1KjfQp3TeSpUoAU9xTJW4Hpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796760859.0,
+    "ended": true,
+    "launch": 1796760859.0
+   },
+   "pool": "2pMBn1UJjdBqAKRoogsc3rDLZGuvkCRngnBoDHuT4oop",
+   "token": "EC9r6HYVb16TnarhzK1KjfQp3TeSpUoAU9xTJW4Hpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796420430,
+     "signature": "3WbjhsXpXTPc84MWgUVTq1QdnUC5BrPUP1xTuvLhFJFKT497XQsgSQZumXE7A8iKfq83Zm6NydudAryLAzstvFor",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/3WbjhsXpXTPc84MWgUVTq1QdnUC5BrPUP1xTuvLhFJFKT497XQsgSQZumXE7A8iKfq83Zm6NydudAryLAzstvFor",
+    "pool": "https://solscan.io/account/2eEnio7haGG6KD4XtWHmk8GS1MsSpouq9kAdjzbbaocY",
+    "token": "https://solscan.io/token/ES1UFZy4Zgt7KiSxGAmerAR1ntWcJmHVXna1GxoN7N2D"
+   },
+   "pipeline": {
+    "cause": "trading_stopped",
+    "end": 1796420507.0,
+    "ended": true,
+    "launch": 1796420430.0
+   },
+   "pool": "2eEnio7haGG6KD4XtWHmk8GS1MsSpouq9kAdjzbbaocY",
+   "token": "ES1UFZy4Zgt7KiSxGAmerAR1ntWcJmHVXna1GxoN7N2D"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796328963,
+     "signature": "51ZRNydaSZyaSSUpq4Xon9uWRvPtPyUfPVzoKzG2nEWPeVtGEv68JuGsdzusWEMd7AurZtGrxZrzWGWKFWtETGJJ",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/51ZRNydaSZyaSSUpq4Xon9uWRvPtPyUfPVzoKzG2nEWPeVtGEv68JuGsdzusWEMd7AurZtGrxZrzWGWKFWtETGJJ",
+    "pool": "https://solscan.io/account/2VqhAQYphpdUxcHFShgVA6J9aZHYirnt2df7tgiyw6u5",
+    "token": "https://solscan.io/token/ErgM1TXCvN9JRPi1MZSM2HM6WjbRBtewRu6gemzu7JfG"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796328963.0,
+    "ended": true,
+    "launch": 1796328963.0
+   },
+   "pool": "2VqhAQYphpdUxcHFShgVA6J9aZHYirnt2df7tgiyw6u5",
+   "token": "ErgM1TXCvN9JRPi1MZSM2HM6WjbRBtewRu6gemzu7JfG"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": -30.0,
+     "onchain": 1796680223,
+     "signature": "89rmg84gdcTCJG7WWA9bz8pLHmonHn3HqX45sShAh5zES2drKGjiknHNXHApYPTbCXsqTntj99RcWt9TxPV3RPZ",
+     "verdict": "disagree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/89rmg84gdcTCJG7WWA9bz8pLHmonHn3HqX45sShAh5zES2drKGjiknHNXHApYPTbCXsqTntj99RcWt9TxPV3RPZ",
+    "pool": "https://solscan.io/account/7EGQ28KuynhzJV6wsd3WqbkpjjqUV3t6D1j7J7rD4kww",
+    "token": "https://solscan.io/token/Es82YqKxAjKF59N7iDxFKeihyJsEMgTyYhufrQZ67NYB"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796680253.0,
+    "ended": true,
+    "launch": 1796680253.0
+   },
+   "pool": "7EGQ28KuynhzJV6wsd3WqbkpjjqUV3t6D1j7J7rD4kww",
+   "token": "Es82YqKxAjKF59N7iDxFKeihyJsEMgTyYhufrQZ67NYB"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 1e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796758902,
+     "signature": "2ckDPUZiH1DyPtcLHzdMiZ8fmNzgq4ZCeFoN9bytcX8LaHpKvBpSbiwhsFjj8XBswF8cw5i5nH9Kd3QRMZQ9dXrp",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 1e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 1,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/2ckDPUZiH1DyPtcLHzdMiZ8fmNzgq4ZCeFoN9bytcX8LaHpKvBpSbiwhsFjj8XBswF8cw5i5nH9Kd3QRMZQ9dXrp",
+    "pool": "https://solscan.io/account/2iJQvCLNM5SMphpwyJywmg8Pn1gXbTTJ6WYXVZqx2MEF",
+    "token": "https://solscan.io/token/G8g36atZJcNgsVbcooHa3VvVTFgH2nurfCtwXBA43iMA"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796758902.0,
+    "ended": true,
+    "launch": 1796758902.0
+   },
+   "pool": "2iJQvCLNM5SMphpwyJywmg8Pn1gXbTTJ6WYXVZqx2MEF",
+   "token": "G8g36atZJcNgsVbcooHa3VvVTFgH2nurfCtwXBA43iMA"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796740637,
+     "signature": "2wgKioof9ipKew8VoJ6k4HxwzmZYqcL8DnYK4vDktEhyRsWbicKUL4DFRL5z5LbEAR43pgL3bJnP2GQGqZVSBW2Y",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "raydium-launchlab",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/2wgKioof9ipKew8VoJ6k4HxwzmZYqcL8DnYK4vDktEhyRsWbicKUL4DFRL5z5LbEAR43pgL3bJnP2GQGqZVSBW2Y",
+    "pool": "https://solscan.io/account/HFLYrPLuqMB1WeXKqsN1bXx9qAf8W9x6UnNKvKV21G9t",
+    "token": "https://solscan.io/token/GhtJjf3ifQuB1yh1AUW3K5qX1Zea6fw9MauojczRQkRC"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796740637.0,
+    "ended": true,
+    "launch": 1796740637.0
+   },
+   "pool": "HFLYrPLuqMB1WeXKqsN1bXx9qAf8W9x6UnNKvKV21G9t",
+   "token": "GhtJjf3ifQuB1yh1AUW3K5qX1Zea6fw9MauojczRQkRC"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796550609,
+     "signature": "3qcEo1a9zntVQz8PbV6EkNn9pgoXwoALdca8XMciuQD4txGvNNdXpY95GVBktZD3RhAkz6b5tqahQ122n2qhyrvX",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "meteora-dbc",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/3qcEo1a9zntVQz8PbV6EkNn9pgoXwoALdca8XMciuQD4txGvNNdXpY95GVBktZD3RhAkz6b5tqahQ122n2qhyrvX",
+    "pool": "https://solscan.io/account/BVGYgRt3xyd81rYRtHm4Dq4FV8Ntjo4RYhNXkRp8DxB6",
+    "token": "https://solscan.io/token/GtugGwQ4QNDVeA8GjmFfuhtXEfFMkMvUQxBM47PKaxZg"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796550609.0,
+    "ended": true,
+    "launch": 1796550609.0
+   },
+   "pool": "BVGYgRt3xyd81rYRtHm4Dq4FV8Ntjo4RYhNXkRp8DxB6",
+   "token": "GtugGwQ4QNDVeA8GjmFfuhtXEfFMkMvUQxBM47PKaxZg"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 3e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796404523,
+     "signature": "VaVVM2L9BPFCAWg7BbdJcaj5DLWdTPU59139SqFkXWLmv6BLcKqY4Cc8rWotbPA8Ggz6ErsA3YQaPZmX8cUF59b",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 3e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/VaVVM2L9BPFCAWg7BbdJcaj5DLWdTPU59139SqFkXWLmv6BLcKqY4Cc8rWotbPA8Ggz6ErsA3YQaPZmX8cUF59b",
+    "pool": "https://solscan.io/account/CEabbPy5QcHu5tcYyGeXyTSXgQ2y1a71yoAuYfVreBJb",
+    "token": "https://solscan.io/token/H1DmsngS7HXmWZo9hWyzb9ZJ3spPVkgP4BJTMo2bpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796404523.0,
+    "ended": true,
+    "launch": 1796404523.0
+   },
+   "pool": "CEabbPy5QcHu5tcYyGeXyTSXgQ2y1a71yoAuYfVreBJb",
+   "token": "H1DmsngS7HXmWZo9hWyzb9ZJ3spPVkgP4BJTMo2bpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "verdict": "not_checked",
+     "why": "needs the explorer: open the links"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796424309,
+     "signature": "2GRKwe2MNyfkop9hApSWgXwZ5uiaCK9kza8A1ZKzHHCkHYdEBkZz5kA9NHYwuQ3byXP4BYpSrMDBNX6wutyJ1Y9H",
+     "verdict": "agree"
+    },
+    "status": {
+     "transactions_in_last_window_on_launch_pool": 0,
+     "verdict": "not_checked",
+     "why": "liquidity sits in a DEX pool; compare vault balance on the explorer"
+    }
+   },
+   "launchpad": "letsbonk-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/2GRKwe2MNyfkop9hApSWgXwZ5uiaCK9kza8A1ZKzHHCkHYdEBkZz5kA9NHYwuQ3byXP4BYpSrMDBNX6wutyJ1Y9H",
+    "pool": "https://solscan.io/account/Huapfiscm4DKMZ2mTaykZLEUEfDBuXjWq4g8WHehuBHY",
+    "token": "https://solscan.io/token/HMVoUNp8eTHW17nx5CvZK8yjF5xZVtetm5dpcKiXBGyg"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796424309.0,
+    "ended": true,
+    "launch": 1796424309.0
+   },
+   "pool": "Huapfiscm4DKMZ2mTaykZLEUEfDBuXjWq4g8WHehuBHY",
+   "token": "HMVoUNp8eTHW17nx5CvZK8yjF5xZVtetm5dpcKiXBGyg"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 1e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796337545,
+     "signature": "xhbSzxEj8c4tFbmVpSX273kc2fkxVDELi75n3A381KtxybzSwMXdx951GJykETz5k6mJNHrDtf9ezMUoFbLGacu",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 1e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/xhbSzxEj8c4tFbmVpSX273kc2fkxVDELi75n3A381KtxybzSwMXdx951GJykETz5k6mJNHrDtf9ezMUoFbLGacu",
+    "pool": "https://solscan.io/account/3cBKXU7VRVf8PJ4FcCQm6TeNdB7WFgFgZFN1z3G2pMx2",
+    "token": "https://solscan.io/token/HaZrMRvrkPiuermQMGLpG8wYRPnbLq6BtzdqXAFvpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796337545.0,
+    "ended": true,
+    "launch": 1796337545.0
+   },
+   "pool": "3cBKXU7VRVf8PJ4FcCQm6TeNdB7WFgFgZFN1z3G2pMx2",
+   "token": "HaZrMRvrkPiuermQMGLpG8wYRPnbLq6BtzdqXAFvpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 0.02199416,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796744742,
+     "signature": "5PHRAw5LXgjjLJPUAAs5CLsh4GYfEztuFLnxvmL5t9JWTpwosRaawMZvRrdjYDtfHFLGVe4vXPMTf1NXE7cAJAMd",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 0.02199416,
+     "onchain_alive": false,
+     "transactions_in_last_window": 1,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/5PHRAw5LXgjjLJPUAAs5CLsh4GYfEztuFLnxvmL5t9JWTpwosRaawMZvRrdjYDtfHFLGVe4vXPMTf1NXE7cAJAMd",
+    "pool": "https://solscan.io/account/EVHETRi9KCjx3d3svnZQpF5avmVhN4jCkufzzYKmQfFj",
+    "token": "https://solscan.io/token/HnNT6NGhYyBLxcvF1Lpms2iFSKD9N4Q7NKRmwB9pump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796744742.0,
+    "ended": true,
+    "launch": 1796744742.0
+   },
+   "pool": "EVHETRi9KCjx3d3svnZQpF5avmVhN4jCkufzzYKmQfFj",
+   "token": "HnNT6NGhYyBLxcvF1Lpms2iFSKD9N4Q7NKRmwB9pump"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 1e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796793763,
+     "signature": "3Mr6zQsbk6P81qjsK931WLbs9JaoLzmwWVARzvsUaUZsbo7rbqwRPhaWpGB7mcgWfN9jYkd5yJY6M9Mgxy4bfEkE",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 1e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 1,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/3Mr6zQsbk6P81qjsK931WLbs9JaoLzmwWVARzvsUaUZsbo7rbqwRPhaWpGB7mcgWfN9jYkd5yJY6M9Mgxy4bfEkE",
+    "pool": "https://solscan.io/account/FbjdZ6LGzWgMJZQH1U4foruqkKJkYcT81LHnW2fkueSH",
+    "token": "https://solscan.io/token/HomiFzrqAyaMGJxWhPpEGjUus8nyxNg6kGej3tekpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796793763.0,
+    "ended": true,
+    "launch": 1796793763.0
+   },
+   "pool": "FbjdZ6LGzWgMJZQH1U4foruqkKJkYcT81LHnW2fkueSH",
+   "token": "HomiFzrqAyaMGJxWhPpEGjUus8nyxNg6kGej3tekpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 1e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1794066242,
+     "signature": "23DLfun2kDvg7Y8DnEMsmrdURbJkYJqp6kL6BqhqZspBU2W1GzsGqt7JZo61DLPDgCg7Vp5Ebe4z5FzDgPPeRVZ5",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 1e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/23DLfun2kDvg7Y8DnEMsmrdURbJkYJqp6kL6BqhqZspBU2W1GzsGqt7JZo61DLPDgCg7Vp5Ebe4z5FzDgPPeRVZ5",
+    "pool": "https://solscan.io/account/CU5qM4reXqvVgtxRTYiqrqD47pGdsQPomhWqicPzGp96",
+    "token": "https://solscan.io/token/J4JaEvJi7vR73bJWM1NiBeGJCiw2WhPcDKGC7xqXpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1794066242.0,
+    "ended": true,
+    "launch": 1794066242.0
+   },
+   "pool": "CU5qM4reXqvVgtxRTYiqrqD47pGdsQPomhWqicPzGp96",
+   "token": "J4JaEvJi7vR73bJWM1NiBeGJCiw2WhPcDKGC7xqXpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 0.02897223,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796594804,
+     "signature": "2K2Ed7xTAjXb8PjsZLVTyFWnGx27Bene5tdAY6PYU6L526vpq1sZ5wrrKK67Vt78wQwv8iL3x8MvVjnsXohFTdaD",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 0.02897223,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/2K2Ed7xTAjXb8PjsZLVTyFWnGx27Bene5tdAY6PYU6L526vpq1sZ5wrrKK67Vt78wQwv8iL3x8MvVjnsXohFTdaD",
+    "pool": "https://solscan.io/account/GVfin77qvvUdHDWuzd9gc5gg1fepEN9CEDbLrDBTciLq",
+    "token": "https://solscan.io/token/j754LZGHs4EsfxdAJESfVEm9Q2NprxfQh8ao5mNpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796594804.0,
+    "ended": true,
+    "launch": 1796594804.0
+   },
+   "pool": "GVfin77qvvUdHDWuzd9gc5gg1fepEN9CEDbLrDBTciLq",
+   "token": "j754LZGHs4EsfxdAJESfVEm9Q2NprxfQh8ao5mNpump"
+  },
+  {
+   "checks": {
+    "end": {
+     "curve_units_now": 6e-09,
+     "verdict": "agree"
+    },
+    "launch": {
+     "difference_s": 0.0,
+     "onchain": 1796427445,
+     "signature": "4SJRkHN9VNjRzrWirsMCkb7SMThoSuZVEKiSRi7TJA8foQyzXoAgDDMXyK7wM2pzPHYUZbW39WBrJEf77TRi3JKo",
+     "verdict": "agree"
+    },
+    "status": {
+     "complete": false,
+     "curve_units": 6e-09,
+     "onchain_alive": false,
+     "transactions_in_last_window": 0,
+     "verdict": "agree"
+    }
+   },
+   "launchpad": "pump-fun",
+   "links": {
+    "creation_tx": "https://solscan.io/tx/4SJRkHN9VNjRzrWirsMCkb7SMThoSuZVEKiSRi7TJA8foQyzXoAgDDMXyK7wM2pzPHYUZbW39WBrJEf77TRi3JKo",
+    "pool": "https://solscan.io/account/ADTxMoZw6nQ5QoDrkfBn9UMDXNrCmLWjeSx1EfEebdAU",
+    "token": "https://solscan.io/token/wDTv3umrzF4ad7kFZXJZT9ZGUxddBRVYBFGGm1Bpump"
+   },
+   "pipeline": {
+    "cause": "never_reached_floor",
+    "end": 1796427445.0,
+    "ended": true,
+    "launch": 1796427445.0
+   },
+   "pool": "ADTxMoZw6nQ5QoDrkfBn9UMDXNrCmLWjeSx1EfEebdAU",
+   "token": "wDTv3umrzF4ad7kFZXJZT9ZGUxddBRVYBFGGm1Bpump"
+  }
+ ]
+}
