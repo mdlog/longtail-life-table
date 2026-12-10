@@ -43,6 +43,12 @@ def load_quote_assets(path: str | Path = "config/quote_assets.json", network: st
     return dict(json.loads(Path(path).read_text())[network])
 
 
+def load_committed_quote_assets(path: str | Path = "config/quote_assets.json", network: str = "solana") -> dict[str, str]:
+    """The quote assets listed when the methods were first committed (all of them if no such list is kept)."""
+    cfg = json.loads(Path(path).read_text())
+    return {mint: sym for mint, sym in cfg[network].items() if mint in set(cfg.get(f"{network}_committed", cfg[network]))}
+
+
 @dataclass(frozen=True)
 class Flow:
     t: float

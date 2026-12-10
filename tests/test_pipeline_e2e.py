@@ -120,3 +120,28 @@ def test_sample_is_reproducible_and_weighted_by_stratum():
     assert set(s1[s1.launchpad == "pump-fun"].weight) == {5.0} and set(s1[s1.launchpad == "meteora-dbc"].weight) == {1.0}
     assert s1.weight.sum() == 300
     assert pipeline.draw_sample(cohort, {"pump-fun": 10}, seed=2)["token"].tolist() != s1["token"].tolist()
+
+
+def test_headline_is_recomputed_with_the_first_listed_quote_assets_when_the_list_has_grown(run, tmp_path):
+    from longtail import report
+
+    other = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    plan_path = tmp_path / "plan.json"
+    run["plan"].save(plan_path)
+    # the list in force counts SOL; the list "first committed" here does not, so every token loses its liquidity
+    grown = tmp_path / "grown.json"
+    grown.write_text(json.dumps({"solana": {SOL: "SOL", other: "USDC"}, "solana_committed": [other]}))
+    result, tokens, _ = report.build_results(run["tmp"] / "raw", plan_path, tmp_path / "work", quotes_path=grown, manifest_path=tmp_path / "none.json", n_boot=20)
+    v, meta = result["variants"]["committed_quote_list"], result["variants"]["committed_quote_list_meta"]
+    head = result["cells"][result["headline_cell"]]["launchpads"]
+    assert set(v) == set(head) and all(v[p]["n"] == head[p]["n"] for p in head)
+    # nothing counts as real liquidity: every token ends at launch, so no group is followed to day 7
+    assert all(x["7"] in (None, 0.0) for x in v.values())
+    assert any(b["survival"]["7"]["survival"] > 0 for b in head.values())
+    assert meta["quote_assets"] == ["USDC"] and 0 < meta["tokens_with_a_different_outcome"] <= meta["tokens_compared"] == result["meta"]["tokens"]
+
+    # an unchanged list publishes no variant
+    same = tmp_path / "same.json"
+    same.write_text(json.dumps({"solana": {SOL: "SOL"}, "solana_committed": [SOL]}))
+    result2, _, _ = report.build_results(run["tmp"] / "raw", plan_path, tmp_path / "work2", quotes_path=same, manifest_path=tmp_path / "none.json", n_boot=20)
+    assert "variants" not in result2

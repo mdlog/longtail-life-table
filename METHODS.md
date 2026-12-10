@@ -293,6 +293,13 @@ The definitions above do not change. These are the readings the code applies.
 7. **Launch time** is the creation time of the token's first launchpad pool as
    CoinGecko reports it; check (b) compares it with the creation transaction.
 
+- **A horizon is reported only when it was observed.** Survival at 7 or 30 days
+  is published for a launchpad only if at least one of its tokens was followed
+  that long, whether it had ended by then or was still alive. Otherwise the
+  figure is shown as not available; the curve is never extended past the
+  longest follow-up. (In the code since the survival module was first
+  committed; written down here on 10 December 2026.)
+
 ### Amendment 3 — the "no difference" rule is applied pair by pair
 
 As first written, the rule is all-or-nothing: one swap of places anywhere in the

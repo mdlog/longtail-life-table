@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from . import analysis, pipeline
-from .adapters import load_quote_assets
+from .adapters import load_committed_quote_assets, load_quote_assets
 
 RESULTS = "results/results.json"
 
@@ -73,7 +73,43 @@ def build_results(raw_root, plan_path, work, quotes_path="config/quote_assets.js
     }
     result = analysis.analyse(tokens, meta, n_boot=n_boot)
     result["audit"] = analysis.round_floats(audit_summary(diag, quotes))
+    committed = load_committed_quote_assets(quotes_path)
+    if set(committed) != set(quotes):
+        # Amendment 1: the headline again, counting only the quote assets first listed.
+        narrow, _ = pipeline.build(raw_root, plan, committed, Path(work) / "variant_committed_quotes")
+        result["variants"] = analysis.round_floats(quote_list_variant(tokens, narrow, committed))
     return result, tokens, diag["tokens"]
+
+
+def _headline_rows(tokens: pd.DataFrame) -> pd.DataFrame:
+    f, w, a = analysis.HEADLINE
+    return tokens[(tokens["floor_usd"] == f) & (tokens["silence_h"] == w) & (tokens["anomalous_included"] == a)]
+
+
+def quote_list_variant(tokens: pd.DataFrame, narrow: pd.DataFrame, committed: dict) -> dict:
+    """Headline-cell survival per launchpad when only the first-listed quote assets count as real liquidity.
+
+    Launchpads are grouped exactly as in the headline, so the two sets of numbers line up."""
+    main = _headline_rows(tokens).set_index("token")
+    var = _headline_rows(narrow).sort_values("token", kind="mergesort").reset_index(drop=True)
+    group_of, _ = analysis.assign_groups(main["launchpad"])
+    var = var[var["token"].isin(group_of.index)].reset_index(drop=True)
+    groups = pd.Series(group_of.reindex(var["token"]).values, index=var.index)
+    cell = analysis.analyse_cell(var, groups, full=False, n_boot=0)
+    pads = {}
+    for pad, block in cell["launchpads"].items():
+        s7, s30 = block["survival"]["7"], block["survival"]["30"]
+        pads[pad] = {
+            "n": block["n"],
+            "7": s7.get("survival"), "7_ci95": [s7.get("ci_low"), s7.get("ci_high")],
+            "30": s30.get("survival"), "30_ci95": [s30.get("ci_low"), s30.get("ci_high")],
+        }
+    both = var.set_index("token")[["ended", "cause", "duration_days"]].join(main[["ended", "cause", "duration_days"]], rsuffix="_main", how="inner")
+    differs = (both["ended"] != both["ended_main"]) | (both["ended"] & (both["cause"] != both["cause_main"])) | ((both["duration_days"] - both["duration_days_main"]).abs() > 1e-9)
+    return {
+        "committed_quote_list": pads,
+        "committed_quote_list_meta": {"quote_assets": sorted(committed.values()), "tokens_compared": int(len(both)), "tokens_with_a_different_outcome": int(differs.sum())},
+    }
 
 
 def write_results(result: dict, path: str | Path = RESULTS) -> None:

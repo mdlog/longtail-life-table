@@ -220,7 +220,9 @@ def _audit(results: dict) -> str:
         items.append(f"{r7['not_alive_that_day']:,} of the {r7['counted']:,} tokens counted as alive past day 7 were not alive on day 7 itself: they had dropped out and came back later.")
     v = (results.get("variants") or {}).get("committed_quote_list")
     if v:
-        items.append("With only the six quote assets first listed (SOL and five stablecoins): " + "; ".join(f"{display_name(p)} {pct(x['7']) if x.get('7') is not None else 'n/a'} alive at 7 days" for p, x in v.items()) + ".")
+        vm = (results.get("variants") or {}).get("committed_quote_list_meta") or {}
+        changed = f" The outcome of {vm['tokens_with_a_different_outcome']:,} of {vm['tokens_compared']:,} tokens differs from the headline." if vm else ""
+        items.append("With only the six quote assets first listed (SOL and five stablecoins): " + "; ".join(f"{display_name(p)} {pct(x['7']) if x.get('7') is not None else 'n/a'} alive at 7 days" for p, x in v.items()) + "." + changed)
     return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>" if items else "<p>Nothing recorded yet.</p>"
 
 
