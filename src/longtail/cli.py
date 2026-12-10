@@ -25,7 +25,8 @@ BUDGET_CAP = 480_000  # hackathon key: 500k calls; keep 20k in reserve
 def _budget():
     from .cg import Budget
 
-    return Budget(WORK / "budget.json", cap=BUDGET_CAP)
+    # Kept beside the plan, in git: the count of API credits used is part of the record.
+    return Budget(Path("snapshot") / "budget.json", cap=BUDGET_CAP)
 
 
 def _client_factory(store):

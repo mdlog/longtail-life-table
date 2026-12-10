@@ -36,6 +36,8 @@ def main() -> int:
     ap.add_argument("out")
     ap.add_argument("--tokens", type=int, default=1500)
     ap.add_argument("--boot", type=int, default=300)
+    ap.add_argument("--check", default=None, help="compare with this committed results file; exit 1 on any difference")
+    ap.add_argument("--write", default=None, help="also write the results to this path (to commit as the reference)")
     args = ap.parse_args()
     out = Path(args.out)
     raw, work = out / "raw", out / "work"
@@ -55,6 +57,14 @@ def main() -> int:
         s7 = head[pad]["survival"]["7"]
         print(f"{pad:18s} n={head[pad]['n']:5d}  S(7d) planted {truth.survival(7):.4f}  rebuilt {s7['survival']:.4f} [{s7['ci_low']:.4f}, {s7['ci_high']:.4f}]")
     print("calls stored:", sum(m["rows"] for m in build_manifest(raw)), "->", out / "results.json")
+    if args.write:
+        report.write_results(result, args.write)
+    if args.check:
+        diffs = report.differences(json.loads(Path(args.check).read_text()), result)
+        for d in diffs:
+            print(d)
+        print("rebuilt numbers match the committed file" if not diffs else f"{len(diffs)} differences from {args.check}")
+        return 1 if diffs else 0
     return 0
 
 
