@@ -164,7 +164,7 @@ def test_headline_is_recomputed_with_the_first_listed_quote_assets_when_the_list
     same = tmp_path / "same.json"
     same.write_text(json.dumps({"solana": {SOL: "SOL"}, "solana_committed": [SOL]}))
     result2, _, _ = report.build_results(run["tmp"] / "raw", plan_path, tmp_path / "work2", quotes_path=same, manifest_path=tmp_path / "none.json", n_boot=20)
-    assert "variants" not in result2
+    assert "committed_quote_list" not in result2["variants"] and "rows_only" in result2["variants"]
 
 
 def test_launch_lists_are_recorded_slice_by_slice_and_not_fetched_twice(tmp_path):

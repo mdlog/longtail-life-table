@@ -2,6 +2,15 @@
  "audit": {
   "analysed_share_of_launches": 1.0,
   "analysed_tokens": 1800,
+  "balances": {
+   "curve_fee_share_of_volume": {},
+   "tokens_whose_destination_pool_was_not_reported": 0,
+   "tokens_with_a_pool_that_had_no_reported_balance": 0,
+   "tokens_with_an_opening_balance_found_from_rows": 16,
+   "tokens_with_an_opening_balance_found_from_the_reported_balance": 18,
+   "tokens_with_an_unseen_withdrawal": 16,
+   "tokens_with_fees_taken_off": 0
+  },
   "cohort": "listed",
   "cohort_by_launchpad": {
    "meteora-dbc": 600,
@@ -17,18 +26,27 @@
    "share_over_500": 0.018889,
    "tokens_compared": 1800
   },
-  "last_trade_rule": {
-   "control_tokens_by_launchpad": {
-    "meteora-dbc": 21,
-    "pump-fun": 30,
-    "raydium-launchlab": 24
+  "last_trade_field": {
+   "by_launchpad": {
+    "meteora-dbc": {
+     "tokens": 21,
+     "with_a_later_trade": 0
+    },
+    "pump-fun": {
+     "tokens": 30,
+     "with_a_later_trade": 0
+    },
+    "raydium-launchlab": {
+     "tokens": 24,
+     "with_a_later_trade": 0
+    }
    },
-   "control_tokens_pulled_to_the_snapshot": 75,
-   "control_tokens_with_a_trade_after_the_reported_last": 0,
-   "late_trade_controls_by_launchpad": {},
+   "full_history_round": false,
    "of_those_with_a_trade_after_the_reported_last": 0,
+   "of_those_with_a_trade_row_after_it": 0,
    "of_those_with_trade_rows": 0,
-   "tokens_pulled_to_the_snapshot_because_they_left_the_launch_pool": 356,
+   "tokens_checked": 75,
+   "tokens_that_left_their_launch_pool": 356,
    "tokens_with_no_reported_trade": 0
   },
   "last_trade_time_rows_vs_status": {
@@ -58,7 +76,6 @@
    }
   },
   "migrated_tokens": 356,
-  "migration_deposit_row_present": 22,
   "sample_by_launchpad": {
    "meteora-dbc": 600,
    "pump-fun": 600,
@@ -1165,11 +1182,8 @@
     "sampled": 4
    }
   ],
-  "tokens_reconciled_with_reported_balance": 34,
   "tokens_with_no_trade_rows": 3,
   "tokens_with_pools_lacking_liquidity_rows": 23,
-  "tokens_with_pools_not_in_status": 0,
-  "tokens_with_unseen_inflow_over_100_usd": 19,
   "trade_rows": 15237
  },
  "cells": {
@@ -11742,6 +11756,15 @@
   "audit": {
    "analysed_share_of_launches": 1.0,
    "analysed_tokens": 351,
+   "balances": {
+    "curve_fee_share_of_volume": {},
+    "tokens_whose_destination_pool_was_not_reported": 0,
+    "tokens_with_a_pool_that_had_no_reported_balance": 0,
+    "tokens_with_an_opening_balance_found_from_rows": 4,
+    "tokens_with_an_opening_balance_found_from_the_reported_balance": 4,
+    "tokens_with_an_unseen_withdrawal": 2,
+    "tokens_with_fees_taken_off": 0
+   },
    "chain_listing": {
     "days": [
      {
@@ -12126,16 +12149,19 @@
     "share_over_500": 0.017094,
     "tokens_compared": 351
    },
-   "last_trade_rule": {
-    "control_tokens_by_launchpad": {
-     "pump-fun": 12
+   "last_trade_field": {
+    "by_launchpad": {
+     "pump-fun": {
+      "tokens": 12,
+      "with_a_later_trade": 0
+     }
     },
-    "control_tokens_pulled_to_the_snapshot": 12,
-    "control_tokens_with_a_trade_after_the_reported_last": 0,
-    "late_trade_controls_by_launchpad": {},
+    "full_history_round": false,
     "of_those_with_a_trade_after_the_reported_last": 0,
+    "of_those_with_a_trade_row_after_it": 0,
     "of_those_with_trade_rows": 0,
-    "tokens_pulled_to_the_snapshot_because_they_left_the_launch_pool": 49,
+    "tokens_checked": 12,
+    "tokens_that_left_their_launch_pool": 49,
     "tokens_with_no_reported_trade": 0
    },
    "last_trade_time_rows_vs_status": {
@@ -12151,7 +12177,6 @@
    },
    "liquidity_event_rows": 14,
    "migrated_tokens": 49,
-   "migration_deposit_row_present": 5,
    "sample_by_launchpad": {
     "pump-fun": 351
    },
@@ -12512,11 +12537,8 @@
      "sampled": 6
     }
    ],
-   "tokens_reconciled_with_reported_balance": 6,
    "tokens_with_no_trade_rows": 1,
    "tokens_with_pools_lacking_liquidity_rows": 2,
-   "tokens_with_pools_not_in_status": 0,
-   "tokens_with_unseen_inflow_over_100_usd": 4,
    "trade_rows": 1625
   },
   "cells": {
@@ -17269,6 +17291,30 @@
    "simulated": true,
    "snapshot_utc": "2027-01-15T08:00:00Z",
    "tokens": 351
+  },
+  "variants": {
+   "rows_only": {
+    "pump-fun": {
+     "30": null,
+     "30_ci95": [
+      null,
+      null
+     ],
+     "7": 0.024936,
+     "7_ci95": [
+      0.013815,
+      0.041487
+     ],
+     "n": 351
+    }
+   },
+   "rows_only_meta": {
+    "different_outcomes_by_launchpad": {
+     "pump-fun": 2
+    },
+    "tokens_compared": 351,
+    "tokens_with_a_different_outcome": 2
+   }
   }
  },
  "two_launch_lists": {
@@ -17339,5 +17385,56 @@
    "n": 585
   },
   "share_of_chain_launches_with_a_trade_row": 0.996309
+ },
+ "variants": {
+  "rows_only": {
+   "meteora-dbc": {
+    "30": 0.061767,
+    "30_ci95": [
+     0.041943,
+     0.086763
+    ],
+    "7": 0.129006,
+    "7_ci95": [
+     0.103244,
+     0.157711
+    ],
+    "n": 600
+   },
+   "pump-fun": {
+    "30": 0.002233,
+    "30_ci95": [
+     0.000227,
+     0.01177
+    ],
+    "7": 0.024561,
+    "7_ci95": [
+     0.014009,
+     0.039996
+    ],
+    "n": 600
+   },
+   "raydium-launchlab": {
+    "30": 0.004025,
+    "30_ci95": [
+     0.00052,
+     0.017899
+    ],
+    "7": 0.03687,
+    "7_ci95": [
+     0.023485,
+     0.05483
+    ],
+    "n": 600
+   }
+  },
+  "rows_only_meta": {
+   "different_outcomes_by_launchpad": {
+    "meteora-dbc": 16,
+    "pump-fun": 3
+   },
+   "tokens_compared": 1800,
+   "tokens_with_a_different_outcome": 19
+  }
  }
 }

@@ -20,10 +20,11 @@ def outcome_rows(
     weight: float = 1.0,
     lp_observable: bool = True,
     liq_at_launch: float = 0.0,
+    cells: Sequence[tuple[float, int, bool]] | None = None,
 ) -> list[dict]:
-    """One row per grid cell. A token launched after a cell's cut-off has no row in that cell."""
+    """One row per grid cell (or per cell in `cells`). A token launched after a cell's cut-off has no row in that cell."""
     rows = []
-    for floor_usd, silence_h, anomalous in grid():
+    for floor_usd, silence_h, anomalous in (cells if cells is not None else grid()):
         params = Params(floor_usd=floor_usd, silence_s=silence_h * 3600.0, include_anomalous=anomalous)
         o = classify(t0, events, snapshot, params, liq_at_launch=liq_at_launch, lp_observable=lp_observable)
         if o is None:

@@ -132,6 +132,7 @@ def build_events(
     completed_at: float | None = None,
     destination_pool: str | None = None,
     end_balances: dict[str, float] | None = None,
+    adjust: bool = True,
 ) -> tuple[list[Event], dict]:
     """Rebuild the token's real-liquidity path from its flows.
 
@@ -144,56 +145,83 @@ def build_events(
     rows show a pool paying out more than they brought in, the difference was
     in the pool before its first row (a deposit made when the pool was created
     has no row) and is entered there, as a deposit dated at the pool's first
-    row. The same is done for a pool other than the curve whose balance
-    reported at the end (`end_balances`, quote units by pool) is above what its
-    rows explain.
+    row.
 
-    Pools on a DEX with no liquidity-event rows (anything but the curve,
-    PumpSwap and Meteora DAMM v2) whose reported balance is below what the rows
-    explain had an unseen withdrawal; it is dated at the pool's last row, the
-    latest moment it can have happened. A token with such a pool is classified
-    with `lp_observable=False`.
+    Then each pool is squared with the balance reported for it at the end
+    (`end_balances`, quote units by pool), wherever the two differ by
+    `RECONCILE_MIN_USD` or more:
 
-    `info` records every inferred amount, for the audit section.
+    - reported above the rows: the difference was there from the pool's first row;
+    - reported below the rows, on a curve still in use or a DEX whose deposits
+      and withdrawals have rows (PumpSwap, Meteora DAMM v2): trade rows carry
+      what the trader paid or received, fees included, and the fees left the
+      pool. The difference is taken off across the pool's trades in proportion
+      to the amount traded;
+    - reported below the rows on any other DEX: an unseen withdrawal, dated at
+      the pool's last row, the latest moment it can have happened. A token with
+      such a pool is classified with `lp_observable=False`.
+
+    With `adjust=False` none of the three is applied: the path is what the rows
+    alone say. `info` records every inferred amount, for the audit section.
     """
     flows = dedupe(flows)
     if curve_pool and completed_at is not None:
         # Rows on the curve stamped in the second it completed came before the move (the sort is stable).
         flows.sort(key=lambda f: (f.t, not (f.pool == curve_pool and f.t <= completed_at)))
+    first_row: dict[str, float] = {}
+    for f in flows:
+        first_row.setdefault(f.pool, f.t)
     opening: dict[str, float] = {}
-    for _ in range(6):
-        events, info, state = _replay(flows, opening, curve_pool, completed_at, destination_pool)
-        if not state["short"]:
+    fee: dict[str, float] = {}
+    from_reported: dict[str, float] = defaultdict(float)
+    gap = None
+    for _ in range(40):
+        events, info, state = _replay(flows, opening, fee, curve_pool, completed_at, destination_pool)
+        if state["short"]:
+            for pool, units in state["short"].items():
+                opening[pool] = opening.get(pool, 0.0) + units
+            continue
+        if end_balances is None:
             break
-        for pool, units in state["short"].items():
-            opening[pool] = opening.get(pool, 0.0) + units
+
+        def usd_per_unit(pool: str) -> float:
+            return state["price"].get(state["quote_of"].get(pool), 0.0)
+
+        if gap is None:
+            # How far rows, carried units and opening balances alone are from the reported balances.
+            gap = sum((end_balances[p] - u) * usd_per_unit(p) for p, u in info["final_units"].items() if p in end_balances)
+        if not adjust:
+            break
+        changed = False
+        for pool, units in info["final_units"].items():
+            if pool not in end_balances or pool not in first_row or (pool == curve_pool and info["migrated"]):
+                continue
+            diff = end_balances[pool] - units
+            usd = diff * usd_per_unit(pool)
+            if usd >= RECONCILE_MIN_USD:
+                opening[pool] = opening.get(pool, 0.0) + diff
+                from_reported[pool] += diff
+                changed = True
+            elif usd <= -RECONCILE_MIN_USD and pool not in info["lp_unobservable_pools"] and state["volume"].get(pool, 0.0) > 0.0 and fee.get(pool, 0.0) < 1.0:
+                fee[pool] = min(1.0, fee.get(pool, 0.0) - diff / state["volume"][pool])
+                changed = True
+        if not changed:
+            break
 
     def usd_per_unit(pool: str) -> float:
         return state["price"].get(state["quote_of"].get(pool), 0.0)
 
-    info["reconciled"] = []
+    info["reconciled"] = [
+        {"pool": pool, "usd": units * usd_per_unit(pool), "dated_at": first_row[pool], "kind": "unseen_deposit"}
+        for pool, units in sorted(from_reported.items())
+    ] + [
+        {"pool": pool, "usd": -share * state["volume"].get(pool, 0.0) * usd_per_unit(pool), "share_of_volume": share, "kind": "fees"}
+        for pool, share in sorted(fee.items())
+    ]
+    info["fee_share"] = dict(sorted(fee.items()))
     info["unreconciled_pools"] = []
     if end_balances is not None:
-        known = {p: u for p, u in info["final_units"].items() if p in end_balances}
-        # How far rows, carried units and opening balances alone are from the reported balances, before any is adjusted to them.
-        gap = sum((end_balances[p] - u) * usd_per_unit(p) for p, u in known.items())
-        first_row = {}
-        for f in flows:
-            first_row.setdefault(f.pool, f.t)
-        # Reported above what the rows explain: it was there from the start.
-        more = {
-            p: end_balances[p] - u
-            for p, u in known.items()
-            if p != curve_pool and p in first_row and (end_balances[p] - u) * usd_per_unit(p) >= RECONCILE_MIN_USD
-        }
-        if more:
-            for pool, units in more.items():
-                opening[pool] = opening.get(pool, 0.0) + units
-                info["reconciled"].append({"pool": pool, "usd": units * usd_per_unit(pool), "dated_at": first_row[pool], "kind": "unseen_deposit"})
-            reconciled = info["reconciled"]
-            events, info, state = _replay(flows, opening, curve_pool, completed_at, destination_pool)
-            info["reconciled"], info["unreconciled_pools"] = reconciled, []
-        info["gap_to_reported_usd"] = gap
+        info["gap_to_reported_usd"] = gap if gap is not None else 0.0
         info["pools_without_reported_balance"] = sorted(p for p in info["final_units"] if p not in end_balances)
         # Reported below what the rows explain, on a DEX whose withdrawals have no rows.
         shifts: list[tuple[int, float]] = []
@@ -202,7 +230,7 @@ def build_events(
                 info["unreconciled_pools"].append(pool)
                 continue
             usd = (end_balances[pool] - info["final_units"].get(pool, 0.0)) * usd_per_unit(pool)
-            if usd > -RECONCILE_MIN_USD:
+            if usd > -RECONCILE_MIN_USD or not adjust:
                 continue
             last = max(i for i, f in enumerate(flows) if f.pool == pool)
             shifts.append((state["index"][last], usd))
@@ -217,12 +245,13 @@ def build_events(
     return events, info
 
 
-def _replay(flows: list[Flow], opening: dict[str, float], curve_pool, completed_at, destination_pool) -> tuple[list[Event], dict, dict]:
-    """One pass over the rows with the given opening balances; reports what each pool was short of."""
+def _replay(flows: list[Flow], opening: dict[str, float], fee: dict[str, float], curve_pool, completed_at, destination_pool) -> tuple[list[Event], dict, dict]:
+    """One pass over the rows with the given opening balances and fee shares; reports what each pool was short of."""
     reserve: dict[str, float] = defaultdict(float)
     quote_of: dict[str, str] = {}
     price: dict[str, float] = {}
     short: dict[str, float] = defaultdict(float)
+    volume: dict[str, float] = defaultdict(float)
     info = {
         "trades": 0,
         "lp_events": 0,
@@ -237,6 +266,7 @@ def _replay(flows: list[Flow], opening: dict[str, float], curve_pool, completed_
         "curve_rows_after_completion_usd": 0.0,
         "lp_unobservable_pools": [],
         "curve_units": [],          # (time, quote units on the curve) after each row, until it completes
+        "curve_volume_usd": 0.0,    # traded on the curve before it completed
     }
 
     def total() -> float:
@@ -299,6 +329,9 @@ def _replay(flows: list[Flow], opening: dict[str, float], curve_pool, completed_
                     info["unseen_inflow_usd"] += units * p
                     events.append(Event(f.t, LP_ADD, units * p, total(), False))
             new = reserve[f.pool] + f.dq
+            if f.kind == SWAP:
+                volume[f.pool] += abs(f.dq)
+                new -= fee.get(f.pool, 0.0) * abs(f.dq)       # the part of the trade that did not stay in the pool
             if new < 0:
                 # Paid out more than it holds. On the first pass this is how an opening balance is found.
                 if f.pool == curve_pool and migrated:
@@ -312,6 +345,8 @@ def _replay(flows: list[Flow], opening: dict[str, float], curve_pool, completed_
         index.append(len(events) - 1)
         if f.pool == curve_pool and not migrated:
             info["curve_units"].append((f.t, reserve[f.pool]))
+            if f.kind == SWAP and f.quote is not None:
+                info["curve_volume_usd"] += abs(f.dq) * price.get(f.quote, 0.0)
 
     if curve_pool and not migrated and completed_at is not None and destination_pool is not None:
         migrate(destination_pool)   # completed with nothing after it: the units now sit in the destination pool, total unchanged
@@ -320,4 +355,4 @@ def _replay(flows: list[Flow], opening: dict[str, float], curve_pool, completed_
         if p != curve_pool and d["dex"] not in LP_EVENT_DEXES and not d["lp_rows"] and d["quote"] is not None
     )
     info["final_units"] = {p: u for p, u in reserve.items() if p in quote_of}
-    return events, info, {"short": dict(short), "index": index, "price": price, "quote_of": quote_of}
+    return events, info, {"short": dict(short), "index": index, "price": price, "quote_of": quote_of, "volume": dict(volume)}

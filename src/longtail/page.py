@@ -271,25 +271,47 @@ def _audit(results: dict) -> str:
     q = a.get("launch_pool_quote_assets")
     if q:
         items.append(f"{q['not_counted_tokens']:,} tokens launched against an asset that is not counted as real liquidity (another launchpad coin, for example). They can only ever show as never reaching the floor.")
-    if "tokens_reconciled_with_reported_balance" in a:
+    b = a.get("balances")
+    if b:
         items.append(
-            f"{a['tokens_with_pools_lacking_liquidity_rows']:,} tokens have a pool on a DEX with no deposit or withdrawal rows; for {a['tokens_reconciled_with_reported_balance']:,} of them the rebuilt balance was off by more than $100 and was corrected to the reported balance, dated as late as the rows allow."
+            f"Liquidity is rebuilt from trade and liquidity rows, then squared with the balance CoinGecko reports for each pool. "
+            f"{a.get('migrated_tokens', 0):,} tokens moved from their curve to a DEX pool; the move has no row, so the curve's balance is carried over. "
+            f"{b['tokens_with_an_opening_balance_found_from_rows']:,} tokens had a pool that paid out over $100 more than its rows ever brought in: it was opened with a deposit that has no row, entered at the pool's first row. "
+            f"For {b['tokens_with_an_opening_balance_found_from_the_reported_balance']:,} tokens a reported balance was $100 or more above the rows (entered the same way), "
+            f"for {b['tokens_with_fees_taken_off']:,} it was below them on a curve or a pool with liquidity rows (fees, taken off across the trades), "
+            f"and for {b['tokens_with_an_unseen_withdrawal']:,} it was below them on a DEX with no liquidity rows (a withdrawal, dated as late as the rows allow). "
+            f"{b['tokens_with_a_pool_that_had_no_reported_balance']:,} tokens had a pool with no reported balance."
         )
+        shares = b.get("curve_fee_share_of_volume") or {}
+        if shares:
+            items.append(
+                "Trade rows carry what the trader paid, fees included. Fees found on curves still in use, as a share of traded volume (median): "
+                + "; ".join(f"{e(display_name(pad))} {pct(x['median'], 2)} ({x['curves']:,} curves)" for pad, x in shares.items()) + "."
+            )
     g = a.get("gap_to_reported_balance_usd") or {}
     if g.get("tokens_compared"):
-        items.append(f"Rebuilt liquidity against the balance CoinGecko reports at the snapshot, over {g['tokens_compared']:,} tokens: median gap ${g['median']:,.0f}, 90th percentile ${g['p90']:,.0f}, {pct(g['share_over_500'])} of tokens off by more than $500.")
-    lt = a.get("last_trade_time_rows_vs_status") or {}
-    if lt.get("tokens_compared"):
-        items.append(f"Last trade time in the trade rows matches the token's reported last trade within a minute for {pct(lt['share_within_60s'])} of {lt['tokens_compared']:,} tokens.")
-    rule = a.get("last_trade_rule")
-    if rule and rule.get("control_tokens_pulled_to_the_snapshot"):
-        left = rule.get("tokens_pulled_to_the_snapshot_because_they_left_the_launch_pool", 0)
+        items.append(f"Before that squaring, rows alone against the reported balances over {g['tokens_compared']:,} tokens: median gap ${g['median']:,.0f}, 90th percentile ${g['p90']:,.0f}, {pct(g['share_over_500'])} of tokens off by more than $500.")
+    alone = (results.get("variants") or {}).get("rows_only")
+    if alone:
+        am = (results.get("variants") or {}).get("rows_only_meta") or {}
         items.append(
-            f"A token still on its launch pool is pulled up to an hour past its reported last trade; the {left:,} tokens that had left it are pulled right up to the snapshot, "
-            f"because that field stops at the launch pool ({rule.get('of_those_with_a_trade_after_the_reported_last', 0):,} of them traded after it). "
-            f"As a test of the shortcut, {rule['control_tokens_pulled_to_the_snapshot']:,} control tokens still on their launch pool were pulled to the snapshot as well: "
-            f"{rule['control_tokens_with_a_trade_after_the_reported_last']:,} had a trade later than the reported last one. "
-            f"Of {rule['tokens_with_no_reported_trade']:,} tokens with no reported trade, {rule['of_those_with_trade_rows']:,} had trade rows."
+            "From rows alone, with nothing squared against reported balances: "
+            + "; ".join(f"{e(display_name(p))} {pct(x['7']) if x.get('7') is not None else 'n/a'} alive at 7 days" for p, x in alone.items())
+            + f". The outcome of {am.get('tokens_with_a_different_outcome', 0):,} of {am.get('tokens_compared', 0):,} tokens differs from the headline."
+        )
+    lt = a.get("last_trade_field")
+    if lt and lt.get("tokens_checked"):
+        how = (
+            "Every token's trades were asked for right up to the snapshot."
+            if lt["full_history_round"]
+            else "In this round a token still on its launch pool was cut an hour after its reported last trade; one token in twenty was asked for right up to the snapshot as a control."
+        )
+        items.append(
+            f"{how} Of {lt['tokens_checked']:,} {'tokens' if lt['full_history_round'] else 'control tokens'} still on their launch pool, "
+            f"{lt['of_those_with_a_trade_row_after_it']:,} had a trade after the last trade CoinGecko reports for the token. "
+            f"The {lt['tokens_that_left_their_launch_pool']:,} tokens that had left their launch pool are always asked for in full, because that field stops at the launch pool: "
+            f"{lt['of_those_with_a_trade_after_the_reported_last']:,} of them traded after it. "
+            f"Of {lt['tokens_with_no_reported_trade']:,} tokens with no reported trade, {lt['of_those_with_trade_rows']:,} had trade rows."
         )
     if "cause_decided_by_larger_share" in head:
         items.append(f"For {head['cause_decided_by_larger_share']:,} ended tokens neither withdrawals nor selling explained more than half of the fall; the larger share decided the cause.")

@@ -32,7 +32,7 @@ def audit_summary(diag: dict, quotes: dict) -> dict:
         out["analysed_share_of_launches"] = diag["weight_analysed"] / diag["weight_sampled"]
     if d.empty:
         return out
-    gap = d["gap_to_reported_usd"].dropna().abs()
+    gap = d["gap_to_reported_usd"].dropna().abs()       # rows, carried units and opening balances alone against the reported balances
     both = d.dropna(subset=["last_trade_reported", "last_trade_in_rows"])
     out.update(
         {
@@ -45,11 +45,7 @@ def audit_summary(diag: dict, quotes: dict) -> dict:
                 "not_counted_top": {q: int(n) for q, n in d[~d["quote_counts"]]["quote"].value_counts().head(8).items()},
             },
             "migrated_tokens": int(d["migrated"].sum()),
-            "migration_deposit_row_present": int((d["migration_deposit_observed"] == True).sum()),  # noqa: E712
             "tokens_with_pools_lacking_liquidity_rows": int(d["lp_unobservable"].sum()),
-            "tokens_reconciled_with_reported_balance": int((d["reconciled_usd"] > 0).sum()),
-            "tokens_with_pools_not_in_status": int((d["unreconciled_pools"] > 0).sum()),
-            "tokens_with_unseen_inflow_over_100_usd": int((d["unseen_inflow_usd"] > 100).sum()),
             "gap_to_reported_balance_usd": {
                 "tokens_compared": int(len(gap)),
                 "median": float(gap.median()) if len(gap) else None,
@@ -63,19 +59,41 @@ def audit_summary(diag: dict, quotes: dict) -> dict:
             },
         }
     )
+    if "fees_usd" in d:
+        # What was squared with the balances the API reports for each pool (METHODS amendment 7).
+        fee = d.dropna(subset=["curve_fee_share"])
+        fee = fee[fee["curve_volume_usd"] > 500]
+        out["balances"] = {
+            "tokens_with_a_pool_that_had_no_reported_balance": int((d["pools_without_reported_balance"] > 0).sum()),
+            "tokens_with_an_opening_balance_found_from_rows": int(((d["unseen_inflow_usd"] - d["opening_from_reported_usd"]) > 100).sum()),
+            "tokens_with_an_opening_balance_found_from_the_reported_balance": int((d["opening_from_reported_usd"] > 0).sum()),
+            "tokens_with_fees_taken_off": int((d["fees_usd"] > 0).sum()),
+            "tokens_with_an_unseen_withdrawal": int((d["unseen_withdrawal_usd"] > 0).sum()),
+            "tokens_whose_destination_pool_was_not_reported": int(d["destination_inferred"].sum()),
+            # fees as a share of traded volume, on curves still in use with over $500 traded and a gap of $100 or more
+            "curve_fee_share_of_volume": {
+                pad: {"curves": int(len(g)), "median": float(g["curve_fee_share"].median()), "p10": float(g["curve_fee_share"].quantile(0.1)), "p90": float(g["curve_fee_share"].quantile(0.9))}
+                for pad, g in fee.groupby("launchpad", sort=True)
+            },
+        }
     if "control" in d:
-        # Control tokens that would otherwise have been cut at the reported last trade: did anything follow it?
-        ctl = d[d["control"] & ~d["left_launch_pool"]]
+        # Did anything follow the reported last trade? Checked on every token whose trades were asked for
+        # right up to the snapshot: all of them in a full round, the control sample otherwise.
+        full_round = bool(diag.get("full_history"))
         left = d[d["left_launch_pool"]]
-        silent = d[d["last_trade_reported"].isna() & ~d["left_launch_pool"]]
-        late = ctl[ctl["trades_after_reported_last"] > 0]
-        out["last_trade_rule"] = {
-            "tokens_pulled_to_the_snapshot_because_they_left_the_launch_pool": int(len(left)),
+        on_pool = d[~d["left_launch_pool"]]
+        checked = on_pool[(on_pool["control"] | full_round) & on_pool["last_trade_reported"].notna()]
+        silent = on_pool[on_pool["last_trade_reported"].isna()]
+        out["last_trade_field"] = {
+            "full_history_round": full_round,
+            "tokens_checked": int(len(checked)),
+            "of_those_with_a_trade_row_after_it": int((checked["trades_after_reported_last"] > 0).sum()),
+            "by_launchpad": {
+                pad: {"tokens": int(len(g)), "with_a_later_trade": int((g["trades_after_reported_last"] > 0).sum())}
+                for pad, g in checked.groupby("launchpad", sort=True)
+            },
+            "tokens_that_left_their_launch_pool": int(len(left)),
             "of_those_with_a_trade_after_the_reported_last": int((left["trades_after_reported_last"] > 0).sum()),
-            "control_tokens_pulled_to_the_snapshot": int(len(ctl)),
-            "control_tokens_with_a_trade_after_the_reported_last": int(len(late)),
-            "control_tokens_by_launchpad": {k: int(v) for k, v in ctl["launchpad"].value_counts().sort_index().items()},
-            "late_trade_controls_by_launchpad": {k: int(v) for k, v in late["launchpad"].value_counts().sort_index().items()},
             "tokens_with_no_reported_trade": int(len(silent)),
             "of_those_with_trade_rows": int((silent["trades"] > 0).sum()),
         }
@@ -159,7 +177,9 @@ def build_tables(raw_root, plan, quotes: dict, committed: dict, work, out_dir) -
             continue
         tokens.to_parquet(out_dir / f"{cohort}_tokens.parquet", index=False)
         diag["tokens"].to_parquet(out_dir / f"{cohort}_diagnostics.parquet", index=False)
-        (out_dir / f"{cohort}_facts.json").write_text(json.dumps({k: v for k, v in diag.items() if k != "tokens"}, indent=1, sort_keys=True) + "\n")
+        (out_dir / f"{cohort}_facts.json").write_text(json.dumps({k: v for k, v in diag.items() if k not in ("tokens", "rows_only")}, indent=1, sort_keys=True) + "\n")
+        # Amendment 7: the headline again from rows alone, nothing squared with the reported balances.
+        diag["rows_only"].to_parquet(out_dir / f"{cohort}_rows_only_headline.parquet", index=False)
         if set(committed) != set(quotes):
             # Amendment 1: the headline again, counting only the quote assets first listed.
             narrow, _ = pipeline.build(raw_root, plan, committed, work / "variant_committed_quotes" / cohort, cohort=cohort)
@@ -180,9 +200,19 @@ def _cohort_block(tables_dir: Path, cohort: str, meta: dict, quotes: dict, commi
         alive = block["cells"][block["headline_cell"]]["all"]["survival"]
         audit["if_left_out_never_alive"] = {h: alive[h]["survival"] * share for h in ("7", "30") if alive[h].get("observable")}
     block["audit"] = analysis.round_floats(audit)
+    variants = {}
     narrow = tables_dir / f"{cohort}_narrow_headline.parquet"
     if narrow.exists():
-        block["variants"] = analysis.round_floats(quote_list_variant(tokens, pd.read_parquet(narrow), committed))
+        pads, meta_ = headline_variant(tokens, pd.read_parquet(narrow))
+        variants["committed_quote_list"] = pads
+        variants["committed_quote_list_meta"] = {"quote_assets": sorted(committed.values()), **meta_}
+    alone = tables_dir / f"{cohort}_rows_only_headline.parquet"
+    if alone.exists():
+        pads, meta_ = headline_variant(tokens, pd.read_parquet(alone))
+        variants["rows_only"] = pads
+        variants["rows_only_meta"] = meta_
+    if variants:
+        block["variants"] = analysis.round_floats(variants)
     return block, tokens, diag["tokens"]
 
 
@@ -230,12 +260,12 @@ def _headline_rows(tokens: pd.DataFrame) -> pd.DataFrame:
     return tokens[(tokens["floor_usd"] == f) & (tokens["silence_h"] == w) & (tokens["anomalous_included"] == a)]
 
 
-def quote_list_variant(tokens: pd.DataFrame, narrow: pd.DataFrame, committed: dict) -> dict:
-    """Headline-cell survival per launchpad when only the first-listed quote assets count as real liquidity.
+def headline_variant(tokens: pd.DataFrame, other: pd.DataFrame) -> tuple[dict, dict]:
+    """Headline-cell survival per launchpad from another set of token outcomes (the same tokens, judged differently).
 
     Launchpads are grouped exactly as in the headline, so the two sets of numbers line up."""
     main = _headline_rows(tokens).set_index("token")
-    var = _headline_rows(narrow).sort_values("token", kind="mergesort").reset_index(drop=True)
+    var = _headline_rows(other).sort_values("token", kind="mergesort").reset_index(drop=True)
     group_of, _ = analysis.assign_groups(main["launchpad"])
     var = var[var["token"].isin(group_of.index)].reset_index(drop=True)
     groups = pd.Series(group_of.reindex(var["token"]).values, index=var.index)
@@ -248,12 +278,20 @@ def quote_list_variant(tokens: pd.DataFrame, narrow: pd.DataFrame, committed: di
             "7": s7.get("survival"), "7_ci95": [s7.get("ci_low"), s7.get("ci_high")],
             "30": s30.get("survival"), "30_ci95": [s30.get("ci_low"), s30.get("ci_high")],
         }
-    both = var.set_index("token")[["ended", "cause", "duration_days"]].join(main[["ended", "cause", "duration_days"]], rsuffix="_main", how="inner")
+    both = var.set_index("token")[["ended", "cause", "duration_days"]].join(main[["ended", "cause", "duration_days", "launchpad"]], rsuffix="_main", how="inner")
     differs = (both["ended"] != both["ended_main"]) | (both["ended"] & (both["cause"] != both["cause_main"])) | ((both["duration_days"] - both["duration_days_main"]).abs() > 1e-9)
-    return {
-        "committed_quote_list": pads,
-        "committed_quote_list_meta": {"quote_assets": sorted(committed.values()), "tokens_compared": int(len(both)), "tokens_with_a_different_outcome": int(differs.sum())},
+    meta = {
+        "tokens_compared": int(len(both)),
+        "tokens_with_a_different_outcome": int(differs.sum()),
+        "different_outcomes_by_launchpad": {k: int(v) for k, v in both.loc[differs, "launchpad"].value_counts().sort_index().items()},
     }
+    return pads, meta
+
+
+def quote_list_variant(tokens: pd.DataFrame, narrow: pd.DataFrame, committed: dict) -> dict:
+    """Headline-cell survival per launchpad when only the first-listed quote assets count as real liquidity."""
+    pads, meta = headline_variant(tokens, narrow)
+    return {"committed_quote_list": pads, "committed_quote_list_meta": {"quote_assets": sorted(committed.values()), **meta}}
 
 
 def write_results(result: dict, path: str | Path = RESULTS) -> None:

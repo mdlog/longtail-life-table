@@ -25,6 +25,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from . import chain
+from .analysis import HEADLINE
 from .adapters import LP_EVENT_DEXES, Flow, build_events, liquidity_flow, parse_ts, trade_flow
 from .lifecycle import LP_ADD, SWAP
 from .outcomes import outcome_rows
@@ -906,7 +907,7 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
     wanted = set(sample["token"])
     paths, cover = _bucket_flows(raw_root, work / "flows", quotes, wanted, plan.raw_until)
     meta_of = sample.set_index("token").to_dict("index")
-    rows, diag_tokens = [], []
+    rows, rows_only, diag_tokens = [], [], []
     excluded: dict[str, str] = dict(cover["incomplete"])
     done: set[str] = set()
 
@@ -930,18 +931,19 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
         # happened up to the snapshot is then judged.
         flows = [f for f in flows if f.t <= max(plan.snapshot, st["at"])]
         asked = pool_balances.get(token) or {"balances": {}, "calls": set()}
-        events, info = build_events(
-            flows, curve_pool=m["pool"], completed_at=st["completed_at"], destination_pool=st["destination_pool"],
-            end_balances={**asked["balances"], **st["end_balances"]},
-        )
+        shape = {"curve_pool": m["pool"], "completed_at": st["completed_at"], "destination_pool": st["destination_pool"]}
+        events, info = build_events(flows, end_balances={**asked["balances"], **st["end_balances"]}, **shape)
         events = [e for e in events if e.t <= plan.snapshot]
+        # The same token judged from its rows alone, with nothing squared against the reported balances.
+        alone = [e for e in build_events(flows, adjust=False, **shape)[0] if e.t <= plan.snapshot] if info["reconciled"] else events
         flows = [f for f in flows if f.t <= plan.snapshot]
         t0 = min([m["t0"]] + [e.t for e in events[:1]])
         quote = m["quote"] or (st.get("quote_of") or {}).get(m["pool"])
         reconciled_usd = sum(abs(r["usd"]) for r in info["reconciled"])
-        rows.extend(
-            outcome_rows(token, m["launchpad"], t0, events, plan.snapshot, weight=m["weight"], lp_observable=not info["lp_unobservable_pools"])
-        )
+        observable = not info["lp_unobservable_pools"]
+        rows.extend(outcome_rows(token, m["launchpad"], t0, events, plan.snapshot, weight=m["weight"], lp_observable=observable))
+        rows_only.extend(outcome_rows(token, m["launchpad"], t0, alone, plan.snapshot, weight=m["weight"], lp_observable=observable, cells=[HEADLINE]))
+        fees = [r for r in info["reconciled"] if r["kind"] == "fees"]
         diag_tokens.append(
             {
                 "token": token, "launchpad": m["launchpad"], "t0": t0, "quote": quote, "quote_counts": quote in quotes,
@@ -954,6 +956,11 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
                 "reported_liquidity_usd": info.get("reported_liquidity_usd"),
                 "pools_without_reported_balance": len(info.get("pools_without_reported_balance", [])),
                 "carried_usd_missing": info["curve_rows_after_completion_usd"], "destination_inferred": info["destination_inferred"],
+                # what was squared with the reported balances, by kind
+                "fees_usd": -sum(r["usd"] for r in fees), "curve_fee_share": info["fee_share"].get(m["pool"]),
+                "opening_from_reported_usd": sum(r["usd"] for r in info["reconciled"] if r["kind"] == "unseen_deposit"),
+                "unseen_withdrawal_usd": -sum(r["usd"] for r in info["reconciled"] if r["kind"] == "unseen_withdrawal"),
+                "curve_volume_usd": info["curve_volume_usd"],
                 "last_trade_reported": st["last_trade"], "last_trade_in_rows": max((f.t for f in flows if f.kind == SWAP), default=None),
                 "pool": m["pool"], "completed_at": st["completed_at"], "weight": float(m["weight"]),
                 # the test of the last-trade rule: control tokens are pulled to the snapshot
@@ -977,6 +984,7 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
     tokens = pd.DataFrame(rows)
     diag = {
         "cohort": cohort,
+        "full_history": bool(plan.full_history),
         "cohort_tokens": int(sum(launched.values())),
         "sampled_tokens": int(len(sample)),
         "analysed_tokens": int(len(diag_tokens)),
@@ -992,5 +1000,6 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
             for (pad, d), g in sample.groupby([sample["launchpad"], (sample["t0"] // DAY).astype(int)], sort=True)
         ],
         "tokens": pd.DataFrame(diag_tokens),
+        "rows_only": pd.DataFrame(rows_only),
     }
     return tokens, diag

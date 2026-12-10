@@ -155,9 +155,13 @@ def test_a_reported_balance_above_what_the_rows_explain_was_there_from_the_first
     assert info["reconciled"] == [{"pool": "Seeded", "usd": pytest.approx(3000.0), "dated_at": T0 + 300, "kind": "unseen_deposit"}]
     # the gap is what the rows alone were short of, before the adjustment
     assert info["reported_liquidity_usd"] == pytest.approx(3480.0) and info["gap_to_reported_usd"] == pytest.approx(3000.0)
-    # the curve is not adjusted: it starts from zero, and the gap is only reported
+    # a curve still in use is squared the same way: buys with no rows
     events, info = build_events(flows([trade(1, 1, "buy", 10.0)]), curve_pool=CURVE, end_balances={CURVE: 60.0})
-    assert events[-1].liq_after == 600.0 and info["reconciled"] == []
+    assert [e.liq_after for e in events] == [3000.0, 3600.0] and info["reconciled"][0]["kind"] == "unseen_deposit"
+    # a curve that has moved on is empty by then: nothing to square it with
+    rows = [trade(1, 1, "buy", 85.0), trade(2, 30, "sell", 5.0, pool=AMM, dex="pumpswap")]
+    events, info = build_events(flows(rows), curve_pool=CURVE, completed_at=T0 + 600, destination_pool=AMM, end_balances={CURVE: 0.0, AMM: 80.0})
+    assert info["reconciled"] == [] and events[-1].liq_after == 4800.0
 
 
 def test_a_reported_balance_below_the_rows_is_an_unseen_withdrawal_only_where_withdrawals_have_no_rows():
@@ -165,10 +169,37 @@ def test_a_reported_balance_below_the_rows_is_an_unseen_withdrawal_only_where_wi
     events, info = build_events(flows(rows), curve_pool=CURVE, end_balances={"Ray": 20.0})
     assert [round(e.liq_after) for e in events] == [6000, 1200]          # dated at the pool's last row, the latest it can be
     assert info["reconciled"][0]["kind"] == "unseen_withdrawal" and info["lp_unobservable_pools"] == ["Ray"]
-    # on a DEX whose withdrawals do have rows the difference is fees and rounding: reported, not applied
+    # under $100 the difference is left alone
     rows = [trade(1, 5, "buy", 100.0, pool=AMM, dex="pumpswap"), trade(2, 50, "buy", 1.0, pool=AMM, dex="pumpswap")]
-    events, info = build_events(flows(rows), curve_pool=CURVE, end_balances={AMM: 97.0})
-    assert events[-1].liq_after == 6060.0 and info["reconciled"] == [] and info["gap_to_reported_usd"] == pytest.approx(-240.0)
+    events, info = build_events(flows(rows), curve_pool=CURVE, end_balances={AMM: 100.0})
+    assert events[-1].liq_after == 6060.0 and info["reconciled"] == [] and info["gap_to_reported_usd"] == pytest.approx(-60.0)
+
+
+def test_fees_that_left_the_pool_are_taken_off_across_its_trades_in_proportion_to_the_amount_traded():
+    # A curve whose trade rows include a 1% fee the curve does not keep: 300 units traded, 3 units of fees.
+    rows = [trade(1, 1, "buy", 100.0), trade(2, 2, "sell", 50.0), trade(3, 3, "buy", 150.0)]
+    events, info = build_events(flows(rows), curve_pool=CURVE, end_balances={CURVE: 197.0})
+    assert [e.liq_after for e in events] == pytest.approx([99.0 * 60, 48.5 * 60, 197.0 * 60])
+    assert info["fee_share"] == {CURVE: pytest.approx(0.01)}
+    assert info["reconciled"] == [{"pool": CURVE, "usd": pytest.approx(-180.0), "share_of_volume": pytest.approx(0.01), "kind": "fees"}]
+    assert info["gap_to_reported_usd"] == pytest.approx(-180.0)          # what the rows alone were off by
+    # the same rows judged alone
+    events, info = build_events(flows(rows), curve_pool=CURVE, end_balances={CURVE: 197.0}, adjust=False)
+    assert events[-1].liq_after == 200.0 * 60 and info["reconciled"] == [] and info["gap_to_reported_usd"] == pytest.approx(-180.0)
+    # the same on a PumpSwap pool the curve moved to: what the curve carried is not touched
+    rows = [trade(1, 1, "buy", 85.0), trade(2, 30, "buy", 100.0, pool=AMM, dex="pumpswap"), trade(3, 31, "sell", 100.0, pool=AMM, dex="pumpswap")]
+    events, info = build_events(flows(rows), curve_pool=CURVE, completed_at=T0 + 600, destination_pool=AMM, end_balances={AMM: 81.0, CURVE: 0.0})
+    assert [e.liq_after for e in events] == pytest.approx([85.0 * 60, 183.0 * 60, 81.0 * 60])
+    assert info["fee_share"] == {AMM: pytest.approx(0.02)}
+
+
+def test_fees_and_an_opening_deposit_with_no_row_are_found_together():
+    # Opened with 50 units that have no row; trades carry a 2% fee; the owner withdraws 40; 10.6 units are left.
+    rows = [trade(1, 5, "buy", 20.0, pool="Seeded", dex="pumpswap"), trade(2, 6, "sell", 10.0, pool="Seeded", dex="pumpswap")]
+    events, info = build_events(flows(rows, [lp(1, 9, "remove", 40.0)], pool="Seeded"), curve_pool=CURVE, end_balances={"Seeded": 19.4})
+    # 50 + 20 - 0.4 = 69.6; - 10 - 0.2 = 59.4; - 40 = 19.4
+    assert [e.liq_after for e in events] == pytest.approx([50.0 * 60, 69.6 * 60, 59.4 * 60, 19.4 * 60], abs=100.0)
+    assert events[-1].liq_after == pytest.approx(19.4 * 60, abs=100.0)
 
 
 def test_a_pool_with_liquidity_rows_is_observable_even_when_its_first_row_names_no_dex():

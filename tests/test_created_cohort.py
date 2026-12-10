@@ -187,12 +187,18 @@ def test_both_cohorts_are_published_side_by_side_with_the_cross_check_between_th
     assert set(tokens["cohort"]) == {"listed", "created"} and set(diag["cohort"]) == {"listed", "created"}
     # a machine that has only the token tables computes exactly the same results
     tables = tmp_path / "work" / "tables"
-    assert {p.name for p in tables.iterdir()} == {f"{c}_{f}" for c in ("listed", "created") for f in ("tokens.parquet", "diagnostics.parquet", "facts.json")}
+    assert {p.name for p in tables.iterdir()} == {f"{c}_{f}" for c in ("listed", "created") for f in ("tokens.parquet", "diagnostics.parquet", "facts.json", "rows_only_headline.parquet")}
     again, _, _ = report.results_from_tables(tables, tmp_path / "plan.json", quotes_path=tmp_path / "quotes.json", manifest_path=tmp_path / "none.json", n_boot=50)
     assert report.differences(result, again) == []
     assert set(report.tables_manifest(tables)) == {p.name for p in tables.iterdir()}
     json.dumps(result)                                                         # everything published is plain JSON
     # the control sample for the last-trade rule: no trade after the reported last trade in a consistent source
-    rule = result["audit"]["last_trade_rule"]
-    assert rule["control_tokens_pulled_to_the_snapshot"] > 5 and rule["control_tokens_with_a_trade_after_the_reported_last"] == 0
-    assert rule["tokens_pulled_to_the_snapshot_because_they_left_the_launch_pool"] > 10
+    rule = result["audit"]["last_trade_field"]
+    assert not rule["full_history_round"] and rule["tokens_checked"] > 5 and rule["of_those_with_a_trade_row_after_it"] == 0
+    assert rule["tokens_that_left_their_launch_pool"] > 10
+    # what was squared with the reported balances is counted, and the headline is there from rows alone too
+    assert result["audit"]["balances"]["tokens_with_a_pool_that_had_no_reported_balance"] == 0
+    assert result["audit"]["balances"]["tokens_with_an_unseen_withdrawal"] > 0
+    alone, meta = result["variants"]["rows_only"], result["variants"]["rows_only_meta"]
+    assert set(alone) == set(result["cells"][result["headline_cell"]]["launchpads"]) and meta["tokens_compared"] == result["meta"]["tokens"]
+    assert 0 < meta["tokens_with_a_different_outcome"] < 0.2 * meta["tokens_compared"]
