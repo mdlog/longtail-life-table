@@ -73,7 +73,8 @@ def test_conclusion_follows_the_committed_rule(result):
     c = result["conclusion"]
     assert c["headline_significant"] is True and c["cells_checked"] == 24
     assert c["separates"] == (c["headline_significant"] and not c["cells_where_30d_ordering_differs"])
-    assert c["pairs"] == [{"a": "pad_a", "b": "pad_b", "p_holm": c["pairs"][0]["p_holm"], "significant": True, "same_order_in_every_cell": True}]
+    assert c["pairs"] == [{"a": "pad_a", "b": "pad_b", "p_holm": c["pairs"][0]["p_holm"], "significant": True, "same_order_in_every_cell": True, "separated": True}]
+    assert c["separated_pairs"] == [["pad_a", "pad_b"]]
 
 
 def test_identical_launchpads_are_reported_as_not_separated():
@@ -85,7 +86,7 @@ def test_identical_launchpads_are_reported_as_not_separated():
             events, observable = synth_history(float(t_end[i]), cause[i], float(followup[i]), rng)
             rows += outcome_rows(f"{name}-{i}", name, 0.0, events, followup[i] + W, lp_observable=observable)
     res = analysis.analyse(pd.DataFrame(rows), {}, n_boot=50)
-    assert res["conclusion"]["separates"] is False
+    assert res["conclusion"]["separates"] is False and res["conclusion"]["separated_pairs"] == []
 
 
 def test_result_is_plain_json_and_rebuilds_identically(tokens, result):

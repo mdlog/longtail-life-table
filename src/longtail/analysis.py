@@ -151,9 +151,13 @@ def conclusion(cells: dict, headline_key: str) -> dict:
             o = c["ordering_30d"]
             if a in o and b in o:
                 orders.add(o.index(a) < o.index(b))
-        pairs.append({"a": a, "b": b, "p_holm": p["p_holm"], "significant": p["p_holm"] < ALPHA, "same_order_in_every_cell": len(orders) == 1})
+        sig = p["p_holm"] < ALPHA
+        pairs.append({"a": a, "b": b, "p_holm": p["p_holm"], "significant": sig, "same_order_in_every_cell": len(orders) == 1, "separated": bool(sig and len(orders) == 1)})
     return {
+        # The rule as first written: all launchpads at once (kept for the record).
         "separates": bool(significant and not flips),
+        # The rule as applied (METHODS amendment 3, made before outcome data): pair by pair.
+        "separated_pairs": [[p["a"], p["b"]] for p in pairs if p["separated"]],
         "headline_logrank_p": head["logrank"]["overall_p"],
         "headline_significant": bool(significant),
         "ordering_30d_headline": base,

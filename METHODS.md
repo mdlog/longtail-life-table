@@ -229,4 +229,91 @@ A check that fails is published as a failure.
 
 ## Amendments
 
-None yet.
+Everything below was written on 10 December 2026, **before any outcome data
+was pulled**. At that point the only data in hand was: lists of newly created
+pools from the public endpoint (which pool, which DEX, which quote asset, when),
+a few bonding-curve accounts read from Solana RPC, and simulated tokens. None
+of it says how any real token fared. The original text above is unchanged.
+
+### Amendment 1 — quote assets are set by a rule, not a list of six
+
+**What was seen.** Of 322 new pump.fun pools recorded on 10 December, 80% were
+paired with SOL, 15% with WBTC, about 1% each with USDC and DJT, and the rest
+with tokenized stocks (NVDAx, SPCX), TRUMP and a few pump.fun coins. Under the
+six-asset list a fifth of pump.fun launches could never hold real liquidity by
+definition, whatever happened to them.
+
+**The rule.** A quote asset is one whose value does not depend on the token or
+on any other launchpad token. Operationally: the six assets already listed,
+plus any asset a launch pool is paired with that (i) CoinGecko lists as a coin
+(`coingecko_coin_id` present) and (ii) was not itself launched on a launchpad
+(no `launchpad_details`). Each is valued at its USD price in the same trade or
+liquidity row. Pairs against anything else, including other launchpad coins,
+still contribute zero, as first written.
+
+**How it is applied.** After the probe, the rule is run once over the quote
+assets seen in the launch windows; the resulting additions go into
+`config/quote_assets.json` with the API response that justified each. The
+headline is also recomputed with the original six only, and both are published.
+
+### Amendment 2 — how the definitions are computed from rows (clarifications)
+
+The definitions above do not change. These are the readings the code applies.
+
+1. **Rebuilding `L(t)`.** Real liquidity is rebuilt from rows, never read from
+   a reserve total: a buy of the token adds its quote amount to the pool, a sell
+   removes it, a liquidity event adds or removes its quote amount. A bonding
+   curve starts with zero real quote. This is necessary: for a pump.fun curve
+   CoinGecko's `reserve_in_usd` also counts the value of the token's own unsold
+   supply. A coin with no buys at all showed about $1,355 there while the
+   on-chain account held `real_quote_reserves = 0` (18 curves compared on 10
+   December). The limit above about "taking the quote side as half" is
+   therefore not used.
+2. **Valuation.** `L` is evaluated at each row and held until the next. Quote
+   units are valued at the quote asset's USD price in the latest row.
+3. **Graduation.** When a curve completes, the quote it holds leaves the curve.
+   If the destination pool's opening deposit appears as a liquidity row, that
+   row is used; if not, the units the curve held are carried to the destination
+   pool. Either way the token's `L` is continuous across the move.
+4. **Pools with no liquidity rows.** Liquidity events exist only for PumpSwap
+   and Meteora DAMM v2. For a pool on any other DEX the rebuilt balance is
+   compared with the balance reported at the snapshot. A surplus is an unseen
+   deposit and is dated at the pool's first row. A shortfall is an unseen
+   withdrawal and is dated at the pool's **last trade**, the latest it can have
+   happened, so such a token is never declared dead earlier than the rows can
+   support. Its cause can only be *sold down*, *trading stopped* or *mechanism
+   not observed*. The number of tokens treated this way is published.
+5. **"The fall" in the cause rule** is measured from the highest `L` in the 24
+   hours before `T` (or since launch) down to `L` just after `T`. If neither
+   withdrawals nor net selling account for more than half, the larger of the
+   two decides and the token is flagged; the count of flagged tokens is
+   published.
+6. **Incomplete histories.** A token whose trade history could not be pulled in
+   full up to the snapshot is left out and counted, by reason.
+7. **Launch time** is the creation time of the token's first launchpad pool as
+   CoinGecko reports it; check (b) compares it with the creation transaction.
+
+### Amendment 3 — the "no difference" rule is applied pair by pair
+
+As first written, the rule is all-or-nothing: one swap of places anywhere in the
+ranking at 30 days would make the published finding "the data does not separate
+the launchpads", even if one launchpad stood clearly apart from the rest. A
+rehearsal on simulated launchpads showed exactly that: two launchpads planted
+with identical survival swapped places in 6 of 24 cells, and a third, planted
+three times higher, would have been reported as indistinguishable from them.
+
+**As applied:** two launchpads are reported as different only if (i) their
+pairwise log-rank test is significant at 0.05 after Holm correction in the
+headline cell and (ii) their order at 30 days is the same in all 24 cells. If
+no pair meets both, the finding is "the data does not separate the launchpads".
+The all-or-nothing verdict is still computed and published next to it.
+
+### Amendment 4 — one more check
+
+| | Check | What is published |
+|---|---|---|
+| g | Every pump.fun curve seen in the public new-pools list from 10 December is re-read on-chain at 10 minutes, 1, 6, 24 and 72 hours of age (`real_quote_reserves`, `complete`) | Agreement between "has reached the floor" from CoinGecko rows and from the chain, for thousands of tokens |
+
+Check (d) is also run through the whole pipeline, not only the estimator: a
+stand-in API serves simulated tokens with planted outcomes and the pipeline has
+to return them.

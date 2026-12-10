@@ -111,6 +111,91 @@ def cmd_probe(args) -> int:
     return 0
 
 
+def cmd_plan(args) -> int:
+    from datetime import datetime, timezone
+
+    from .pipeline import Plan
+
+    def ts(day: str) -> float:
+        return datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp()
+
+    start, end = ts(args.start), ts(args.end)
+    hours = sorted(int(h) for h in args.hours.split(",")) if args.hours else list(range(24))
+    windows = [[d + h * 3600.0, d + (h + 1) * 3600.0] for d in range(int(start), int(end), 86_400) for h in hours]
+    per = {k: (None if v == "all" else int(v)) for k, v in (kv.split("=") for kv in args.per_day.split(","))} if args.per_day else {}
+    plan = Plan(launchpads=args.launchpads.split(","), windows=windows, per_stratum=per, seed=args.seed)
+    plan.save(args.out)
+    print(f"{len(windows)} launch windows x {len(plan.launchpads)} launchpads -> {args.out}")
+    return 0
+
+
+def cmd_pull(args) -> int:
+    import time
+    from datetime import datetime, timezone
+
+    from .pipeline import Plan, pull
+    from .store import build_manifest
+
+    store = _store(flush_rows=200, flush_seconds=120.0)
+    cg = _client_factory(store)()
+    if cg.tier != "pro":
+        print("pulling needs the Analyst key in .env", file=sys.stderr)
+        return 2
+    plan = Plan.load(args.plan)
+    tag = args.round or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    try:
+        out = pull(cg, plan, RAW, WORK, round_tag=tag, workers=args.workers)
+    finally:
+        store.close()
+    plan.snapshot, plan.raw_until = out["pulled_to"], time.time()
+    plan.save(args.plan)
+    manifest = build_manifest(RAW)
+    Path("snapshot").mkdir(exist_ok=True)
+    Path("snapshot/raw_manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+    print(f"round {tag}: cohort {out['cohort']}, sample {out['sample']}; credits used so far {cg.budget.credits:.0f}; manifest {len(manifest)} files")
+    return 0
+
+
+def cmd_build(args) -> int:
+    from .report import build_results, differences, write_results
+
+    result, tokens, diag = build_results(RAW, args.plan, WORK, n_boot=args.boot)
+    if args.check:
+        committed = json.loads(Path(args.out).read_text())
+        diffs = differences(committed, result)
+        for d in diffs:
+            print(d)
+        print("rebuilt results match the committed file" if not diffs else f"{len(diffs)} differences (first 40 shown)")
+        return 1 if diffs else 0
+    WORK.mkdir(parents=True, exist_ok=True)
+    tokens.to_parquet(WORK / "tokens.parquet", index=False)
+    diag.to_parquet(WORK / "token_diagnostics.parquet", index=False)
+    write_results(result, args.out)
+    print(f"{result['meta']['tokens']} tokens -> {args.out}")
+    return 0
+
+
+def cmd_trace(args) -> int:
+    import pandas as pd
+
+    from .store import read_rows
+
+    diag = pd.read_parquet(WORK / "token_diagnostics.parquet")
+    tokens = pd.read_parquet(WORK / "tokens.parquet")
+    row = diag[diag["token"] == args.token]
+    if row.empty:
+        print("token not in the analysed set", file=sys.stderr)
+        return 1
+    print(row.drop(columns=["calls"]).iloc[0].to_string())
+    print(tokens[tokens["token"] == args.token][["floor_usd", "silence_h", "anomalous_included", "ended", "duration_days", "cause"]].to_string(index=False))
+    calls = set(row.iloc[0]["calls"])
+    t = read_rows(RAW, columns=["call_id", "fetched_at", "kind", "url", "params", "body_sha256"])
+    for r in t.to_pylist():
+        if r["call_id"] in calls:
+            print(r["fetched_at"].isoformat(), r["kind"], r["url"], r["params"][:80], r["body_sha256"][:16])
+    return 0
+
+
 def cmd_manifest(args) -> int:
     from .store import build_manifest
 
@@ -179,6 +264,33 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("probe", help="step 2: record what the API can and cannot do (Analyst key)")
     p.add_argument("--out", default="probe/probe.json")
     p.set_defaults(fn=cmd_probe)
+
+    p = sub.add_parser("plan", help="write the launch windows and sample sizes (after the probe, before outcomes)")
+    p.add_argument("--start", required=True, help="first launch day, UTC, YYYY-MM-DD")
+    p.add_argument("--end", required=True, help="day after the last launch day")
+    p.add_argument("--hours", default=None, help="UTC hours of each day to list, e.g. 3,11,19; default all")
+    p.add_argument("--launchpads", required=True, help="CoinGecko DEX ids, comma-separated")
+    p.add_argument("--per-day", default=None, help="tokens per launch day by launchpad, e.g. pump-fun=800,meteora-dbc=all")
+    p.add_argument("--seed", type=int, default=20261210)
+    p.add_argument("--out", default="snapshot/plan.json")
+    p.set_defaults(fn=cmd_plan)
+
+    p = sub.add_parser("pull", help="fetch one round: list launches, refresh status, pull histories (Analyst key)")
+    p.add_argument("--plan", default="snapshot/plan.json")
+    p.add_argument("--round", default=None, help="label of this round; default today's UTC date")
+    p.add_argument("--workers", type=int, default=8)
+    p.set_defaults(fn=cmd_pull)
+
+    p = sub.add_parser("build", help="rebuild the token table and results from the raw store (no key needed)")
+    p.add_argument("--plan", default="snapshot/plan.json")
+    p.add_argument("--out", default="results/results.json")
+    p.add_argument("--boot", type=int, default=2000)
+    p.add_argument("--check", action="store_true", help="compare with the committed results instead of writing; exit 1 on any difference")
+    p.set_defaults(fn=cmd_build)
+
+    p = sub.add_parser("trace", help="show a token's outcome and the stored responses it came from")
+    p.add_argument("token")
+    p.set_defaults(fn=cmd_trace)
 
     p = sub.add_parser("manifest", help="write the hash manifest of the raw store")
     p.add_argument("--out", default="snapshot/raw_manifest.json")

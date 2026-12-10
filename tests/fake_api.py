@@ -27,15 +27,15 @@ def iso(ts: float) -> str:
     return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def make_universe(n_per_pad: int, seed: int = 5, window_days: float = 40.0) -> dict:
+def make_universe(n_per_pad: int, seed: int = 5, window_days: float = 40.0, pads=PADS) -> dict:
     rng = np.random.default_rng(seed)
     tokens = {}
-    for pad, truth in PADS:
+    for pad, truth in pads:
         t_end, cause, followup = draw_truth(truth, n_per_pad, rng, window_days)
         for i in range(n_per_pad):
             events, observable = synth_history(float(t_end[i]), cause[i], float(followup[i]), rng)
             t0 = NOW - (float(followup[i]) + W)
-            mint = f"{pad[:2].upper()}mint{i:05d}"
+            mint = f"{pad[:2].upper()}{len(pad)}mint{i:05d}"
             curve, amm = f"{mint}Curve", f"{mint}Amm"
             on_curve = cause[i] == NEVER
             pool, dex = (curve, pad) if on_curve else (amm, "pumpswap" if observable else "raydium")
