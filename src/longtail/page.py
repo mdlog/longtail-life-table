@@ -130,6 +130,8 @@ def _day(ts: float) -> str:
 def _ci(s: dict) -> str:
     if not s.get("observable"):
         return "<td>not followed this long yet</td>"
+    if s.get("every_token_ended_before"):
+        return f"<td><b>none</b><small>every token sampled had ended; 95% bound: at most {pct(s['ci_high'])}</small></td>"
     return f"<td><b>{pct(s['survival'])}</b><small>{pct(s['ci_low'])} to {pct(s['ci_high'])}, {s['at_risk']:,} followed further</small></td>"
 
 

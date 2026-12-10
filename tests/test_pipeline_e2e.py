@@ -85,8 +85,12 @@ def test_published_numbers_recover_the_planted_survival(run):
         s = head[pad]["survival"]["7"]
         assert s["ci_low"] - 0.02 <= truth.survival(7) <= s["ci_high"] + 0.02
     assert res["cells"][res["headline_cell"]]["ordering_7d"] == ["meteora-dbc", "pump-fun"]
-    # With 700 tokens nobody on the weaker launchpad was followed past 30 days: reported as such, not extrapolated.
-    assert head["pump-fun"]["survival"]["30"] == {"observable": False}
+    # With 700 tokens every one on the weaker launchpad ended before 30 days, and some were launched long enough
+    # before the cut-off to have been followed that far: read as zero, with an exact bound that holds the truth.
+    s30 = head["pump-fun"]["survival"]["30"]
+    assert s30["observable"] and s30["every_token_ended_before"] and s30["survival"] == 0.0
+    truth_30 = PADS[0][1].survival(30)
+    assert 0.0 < truth_30 <= s30["ci_high"] == s30["bootstrap"]["ci_high"]
 
 
 def test_rebuilding_from_the_raw_store_gives_identical_numbers(run):

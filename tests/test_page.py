@@ -1,5 +1,6 @@
 """The figure and the page, built from a simulated results file."""
 
+import html
 import copy
 import json
 import re
@@ -47,7 +48,7 @@ def test_both_cohorts_are_drawn_and_every_number_of_the_chain_cohort_is_from_the
     assert "pump.fun, all launches" in svg and f"n = {g['n']:,}" in svg
     for h in ("7", "30"):
         if g["survival"][h].get("observable"):
-            assert f">{figure.pct(g['survival'][h]['survival'])}<" in svg
+            assert f">{html.escape(figure.alive_text(g['survival'][h], short=True))}<" in svg
     assert f"sampled from {chain['audit']['chain_listing']['launches']:,}" in svg
 
 

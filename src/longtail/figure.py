@@ -83,6 +83,13 @@ def pct(x: float, digits: int | None = None) -> str:
     return f"{v:.{digits}f}%"
 
 
+def alive_text(s: dict, short: bool = False) -> str:
+    """A survival share as words: a curve that reached zero reads as none, with its exact upper bound (METHODS amendment 10)."""
+    if s.get("every_token_ended_before"):
+        return f"0 (at most {pct(s['ci_high'])})" if short else f"none (95% bound: at most {pct(s['ci_high'])})"
+    return pct(s["survival"])
+
+
 def _nice_max(x: float) -> tuple[float, float]:
     """Axis maximum and tick step for a share scale that must reach x."""
     for top, step in ((0.01, 0.0025), (0.02, 0.005), (0.05, 0.01), (0.10, 0.02), (0.20, 0.05), (0.30, 0.10), (0.50, 0.10), (1.0, 0.25)):
@@ -144,10 +151,12 @@ def headline(results: dict) -> str:
     tail = ""
     if chain is not None:
         c = chain["cells"][chain["headline_cell"]]["all"]["survival"]
-        if c["30"].get("observable"):
+        if c["30"].get("observable") and c["30"].get("every_token_ended_before"):
+            tail = f" Of every pump.fun launch, none sampled still had real liquidity after 30 days (at most {pct(c['30']['ci_high'])})."
+        elif c["30"].get("observable"):
             tail = f" Of every pump.fun launch, {pct(c['30']['survival'])} still do after 30 days."
         elif c["7"].get("observable") and chain is not results:
-            tail = f" Counting every pump.fun launch, traded or not: {pct(c['7']['survival'])}."
+            tail = f" Counting every pump.fun launch, traded or not: {alive_text(c['7'])}."
     if chain is results:
         c = head["all"]["survival"]
         if not c["7"].get("observable"):
@@ -297,13 +306,14 @@ def build_svg(results: dict) -> str:
                 if not s.get("observable"):
                     out.append(_t(ax0 + 8, ys + 4, "not followed this long yet", "lt-ink2", 12.5, extra=' font-style="italic"'))
                     continue
-                tip = f"{name}, {h} days: {pct(s['survival'])} still alive (95% interval {pct(s['ci_low'])} to {pct(s['ci_high'])}; {s['at_risk']:,} tokens followed past day {h})"
+                tip = (f"{name}, {h} days: every token sampled had ended before day {h} (95% bound: at most {pct(s['ci_high'])})" if s.get("every_token_ended_before")
+                       else f"{name}, {h} days: {pct(s['survival'])} still alive (95% interval {pct(s['ci_low'])} to {pct(s['ci_high'])}; {s['at_risk']:,} tokens followed past day {h})")
                 x_lo, x_hi, x = ax(s["ci_low"]), ax(s["ci_high"]), ax(s["survival"])
                 out.append(f'<g tabindex="0" data-tip="{html.escape(tip, quote=True)}"><title>{html.escape(tip)}</title>')
                 out.append(f'<rect x="{x_lo:.1f}" y="{ys - 3}" width="{max(x_hi - x_lo, 2):.1f}" height="6" rx="3" class="lt-band"/>')
                 out.append(f'<circle cx="{x:.1f}" cy="{ys}" r="6.5" class="{dot} lt-ring"/>')
                 out.append(f'<rect x="{x_lo - 8:.1f}" y="{ys - 13}" width="{x_hi - x_lo + 16:.1f}" height="26" fill="transparent"/></g>')
-                out.append(_t(max(x_hi, x + 6.5) + 9, ys + 5, pct(s["survival"]), "lt-ink", 14, 600))
+                out.append(_t(max(x_hi, x + 6.5) + 9, ys + 5, alive_text(s, short=True), "lt-ink", 14, 600))
             # right panel: one bar, the whole of this launchpad's launches
             horizon = b["bar"]
             if not g["survival"][horizon].get("observable"):
@@ -341,7 +351,7 @@ def build_svg(results: dict) -> str:
     y += 16
     out.append(f'<line x1="{left}" y1="{y - 22}" x2="{right}" y2="{y - 22}" class="lt-axis"/>')
     out.append(_t(left, y, "Data by CoinGecko API", "lt-ink", 15, 700))
-    foot = f"Snapshot {meta['snapshot_utc'][:16].replace('T', ' ')} UTC. Definitions and tests were fixed before any outcome was pulled."
+    foot = f"Snapshot {meta['snapshot_utc'][:16].replace('T', ' ')} UTC. Definitions were fixed before any outcome was pulled; later changes are dated in METHODS.md."
     out.append(_t(right, y, foot, "lt-ink2", 12.5, anchor="end"))
     height = y + 30
     title = html.escape(headline(results))

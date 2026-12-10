@@ -41,11 +41,43 @@ def km_fit(durations, ended, weights=None, label: str = "") -> KaplanMeierFitter
     return kmf
 
 
-def km_summary(durations, ended, weights=None, horizons=HORIZONS) -> dict:
+def effective_weights(weights):
+    """Sampling weights scaled to sum to the Kish effective sample size, (sum w)^2 / sum w^2.
+
+    lifelines reads weights as counts: weights summing to the number of launches
+    they stand for make intervals and tests as sure as if every launch had been
+    pulled. Scaled like this, point estimates are unchanged and the variances
+    are those of the tokens actually sampled (METHODS amendment 10).
+    """
+    if weights is None:
+        return None
+    w = np.asarray(weights, float)
+    if not w.size or w.sum() <= 0:
+        return w
+    return w * (w.sum() / float((w ** 2).sum()))
+
+
+def zero_upper_bound(m: float) -> float:
+    """Exact (Clopper-Pearson) 95% upper bound on a share when 0 of m are alive."""
+    return float(1.0 - 0.025 ** (1.0 / m)) if m >= 1 else 1.0
+
+
+def all_ended(durations, ended) -> bool:
+    """True when the Kaplan-Meier curve reaches zero: every token at the longest duration ended there."""
+    durations = np.asarray(durations, float)
+    ended = np.asarray(ended, bool)
+    return bool(len(durations)) and bool(ended[durations == durations.max()].all())
+
+
+def km_summary(durations, ended, weights=None, horizons=HORIZONS, followed=None) -> dict:
     """Survival at each horizon with its 95% interval and the number still at risk.
 
     A horizon beyond the longest follow-up in the group is reported as not
-    observable, never extrapolated.
+    observable, never extrapolated. The one exception (METHODS amendment 10):
+    when every token of the group has ended, the curve is zero from the last end
+    on, and a horizon that some tokens could have been followed to is read as
+    zero. `followed[h]` gives the effective number of tokens launched at least
+    h before the cut-off; the upper bound is the exact one for 0 alive of them.
     """
     durations = np.asarray(durations, float)
     ended = np.asarray(ended, bool)
@@ -53,9 +85,17 @@ def km_summary(durations, ended, weights=None, horizons=HORIZONS) -> dict:
     sf = kmf.survival_function_.iloc[:, 0]
     ci = kmf.confidence_interval_survival_function_
     out = {"n": int(len(durations)), "events": int(ended.sum()), "max_followup_days": float(durations.max()), "horizons": {}}
+    zero = all_ended(durations, ended)
     for h in horizons:
         if durations.max() < h:
-            out["horizons"][h] = {"observable": False}
+            m = (followed or {}).get(h, 0.0)
+            if zero and m >= 1:
+                out["horizons"][h] = {
+                    "observable": True, "survival": 0.0, "ci_low": 0.0, "ci_high": zero_upper_bound(m),
+                    "at_risk": 0, "every_token_ended_before": True, "followed_to_horizon": float(m),
+                }
+            else:
+                out["horizons"][h] = {"observable": False}
             continue
         out["horizons"][h] = {
             "observable": True,
@@ -98,6 +138,11 @@ def logrank(durations, ended, groups, weights=None) -> dict:
     ended = np.asarray(ended, bool)
     groups = np.asarray(groups)
     names = sorted(set(groups.tolist()))
+    if weights is not None:
+        # each group's weights scaled to its own effective sample size (METHODS amendment 10)
+        weights = np.asarray(weights, float).copy()
+        for g in names:
+            weights[groups == g] = effective_weights(weights[groups == g])
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         overall = multivariate_logrank_test(durations, groups, ended, weights=weights)
@@ -145,11 +190,13 @@ def cumulative_incidence_exact(durations, causes, horizons=HORIZONS, weights=Non
         out[k] = {}
         for h in horizons:
             pos = np.searchsorted(times, h, side="right") - 1
-            out[k][h] = float(cif[pos]) if pos >= 0 and durations.max() >= h else (0.0 if pos < 0 else float("nan"))
+            # past the last time it is known only if the curve reached zero there (every token ended)
+            known = durations.max() >= h or surv_after[-1] <= 1e-12
+            out[k][h] = float(cif[pos]) if pos >= 0 and known else (0.0 if pos < 0 else float("nan"))
     return out
 
 
-def cumulative_incidence(durations, causes, horizons=HORIZONS, weights=None, with_intervals: bool = True) -> dict:
+def cumulative_incidence(durations, causes, horizons=HORIZONS, weights=None, with_intervals: bool = True, observable=None) -> dict:
     """Cumulative incidence by cause from lifelines' Aalen-Johansen fitter.
 
     lifelines cannot take two different causes at exactly the same time and
@@ -171,7 +218,7 @@ def cumulative_incidence(durations, causes, horizons=HORIZONS, weights=None, wit
         cif = ajf.cumulative_density_.iloc[:, 0]
         out[k] = {}
         for h in horizons:
-            if durations.max() < h:
+            if durations.max() < h and not (observable or {}).get(h):
                 out[k][h] = {"observable": False}
                 continue
             row = {"observable": True, "incidence": _step_at(cif, h + len(labels) * _TIE_EPS)}

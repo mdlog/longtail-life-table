@@ -555,7 +555,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("which", choices=["a", "b", "e", "g"])
     p.add_argument("--plan", default="snapshot/plan.json")
     p.add_argument("--hours", type=int, default=24, help="check a: hours drawn at random")
-    p.add_argument("--sample", type=int, default=20, help="check a: creations looked up per hour; check b: tokens drawn (default 50)")
+    p.add_argument("--sample", type=int, default=None, help="check b: tokens drawn (default 50)")
     p.add_argument("--floor-sol", type=float, default=None, help="check b: the liquidity floor in SOL at the snapshot price")
     p.add_argument("--target", default="2026-12-15T12:00:00", help="check e: the moment predicted, UTC")
     p.add_argument("--rps", type=float, default=2.0, help="Solana RPC requests per second")

@@ -4429,23 +4429,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.0,
        "7": 0.0
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.001828,
        "7": 0.001828
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.976234,
        "7": 0.976234
       },
       "sold_down": {
-       "30": null,
+       "30": 0.02011,
        "7": 0.013528
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.001828,
        "7": 0.001828
       }
      },
@@ -4453,7 +4453,13 @@
      "n": 547,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.01538,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 238.0,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 3,
@@ -4497,7 +4503,8 @@
    },
    "ordering_30d": [
     "meteora-dbc",
-    "pump-fun"
+    "pump-fun",
+    "raydium-launchlab"
    ],
    "ordering_7d": [
     "meteora-dbc",
@@ -4680,23 +4687,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.0,
        "7": 0.0
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.001828,
        "7": 0.001828
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.976234,
        "7": 0.976234
       },
       "sold_down": {
-       "30": null,
+       "30": 0.02011,
        "7": 0.013528
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.001828,
        "7": 0.001828
       }
      },
@@ -4704,7 +4711,13 @@
      "n": 547,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.01538,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 238.0,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 3,
@@ -4748,7 +4761,8 @@
    },
    "ordering_30d": [
     "meteora-dbc",
-    "pump-fun"
+    "pump-fun",
+    "raydium-launchlab"
    ],
    "ordering_7d": [
     "meteora-dbc",
@@ -4931,23 +4945,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.0,
        "7": 0.0
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.001667,
        "7": 0.001667
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.973333,
        "7": 0.973333
       },
       "sold_down": {
-       "30": null,
+       "30": 0.01481,
        "7": 0.012524
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.01019,
        "7": 0.003333
       }
      },
@@ -4955,7 +4969,13 @@
      "n": 600,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.011944,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 307.0,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 4,
@@ -4999,7 +5019,8 @@
    },
    "ordering_30d": [
     "meteora-dbc",
-    "pump-fun"
+    "pump-fun",
+    "raydium-launchlab"
    ],
    "ordering_7d": [
     "meteora-dbc",
@@ -5182,23 +5203,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.0,
        "7": 0.0
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.001667,
        "7": 0.001667
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.973333,
        "7": 0.973333
       },
       "sold_down": {
-       "30": null,
+       "30": 0.01481,
        "7": 0.012524
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.01019,
        "7": 0.003333
       }
      },
@@ -5206,7 +5227,13 @@
      "n": 600,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.011944,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 307.0,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 4,
@@ -5250,7 +5277,8 @@
    },
    "ordering_30d": [
     "meteora-dbc",
-    "pump-fun"
+    "pump-fun",
+    "raydium-launchlab"
    ],
    "ordering_7d": [
     "meteora-dbc",
@@ -5433,23 +5461,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.0,
        "7": 0.0
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.001718,
        "7": 0.001718
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.974227,
        "7": 0.974227
       },
       "sold_down": {
-       "30": null,
+       "30": 0.016285,
        "7": 0.013345
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.00777,
        "7": 0.00189
       }
      },
@@ -5457,7 +5485,13 @@
      "n": 582,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.013277,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 276.0,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 4,
@@ -5501,7 +5535,8 @@
    },
    "ordering_30d": [
     "meteora-dbc",
-    "pump-fun"
+    "pump-fun",
+    "raydium-launchlab"
    ],
    "ordering_7d": [
     "meteora-dbc",
@@ -5684,23 +5719,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.0,
        "7": 0.0
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.001718,
        "7": 0.001718
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.974227,
        "7": 0.974227
       },
       "sold_down": {
-       "30": null,
+       "30": 0.016285,
        "7": 0.013345
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.00777,
        "7": 0.00189
       }
      },
@@ -5708,7 +5743,13 @@
      "n": 582,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.013277,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 276.0,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 4,
@@ -5752,7 +5793,8 @@
    },
    "ordering_30d": [
     "meteora-dbc",
-    "pump-fun"
+    "pump-fun",
+    "raydium-launchlab"
    ],
    "ordering_7d": [
     "meteora-dbc",
@@ -12555,23 +12597,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.004318,
        "7": 0.004318
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.020707,
        "7": 0.01375
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.880937,
        "7": 0.880937
       },
       "sold_down": {
-       "30": null,
+       "30": 0.065096,
        "7": 0.060336
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.028941,
        "7": 0.021251
       }
      },
@@ -12579,12 +12621,18 @@
      "n": 316,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.027536,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 132.110545,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.035443,
-       "ci_low": 0.009532,
+       "ci_high": 0.043077,
+       "ci_low": 0.007143,
        "observable": true,
        "survival": 0.019407
       }
@@ -12604,23 +12652,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.004318,
         "7": 0.004318
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.020707,
         "7": 0.01375
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.880937,
         "7": 0.880937
        },
        "sold_down": {
-        "30": null,
+        "30": 0.065096,
         "7": 0.060336
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.028941,
         "7": 0.021251
        }
       },
@@ -12628,12 +12676,18 @@
       "n": 316,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.027536,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 132.110545,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.035443,
-        "ci_low": 0.009532,
+        "ci_high": 0.043077,
+        "ci_low": 0.007143,
         "observable": true,
         "survival": 0.019407
        }
@@ -12642,7 +12696,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -12665,23 +12721,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.004318,
        "7": 0.004318
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.020707,
        "7": 0.01375
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.880937,
        "7": 0.880937
       },
       "sold_down": {
-       "30": null,
+       "30": 0.065096,
        "7": 0.060336
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.028941,
        "7": 0.021251
       }
      },
@@ -12689,12 +12745,18 @@
      "n": 316,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.027536,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 132.110545,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.035443,
-       "ci_low": 0.009532,
+       "ci_high": 0.043077,
+       "ci_low": 0.007143,
        "observable": true,
        "survival": 0.019407
       }
@@ -12714,23 +12776,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.004318,
         "7": 0.004318
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.020707,
         "7": 0.01375
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.880937,
         "7": 0.880937
        },
        "sold_down": {
-        "30": null,
+        "30": 0.065096,
         "7": 0.060336
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.028941,
         "7": 0.021251
        }
       },
@@ -12738,12 +12800,18 @@
       "n": 316,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.027536,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 132.110545,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.035443,
-        "ci_low": 0.009532,
+        "ci_high": 0.043077,
+        "ci_low": 0.007143,
         "observable": true,
         "survival": 0.019407
        }
@@ -12752,7 +12820,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -12775,23 +12845,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.003959,
        "7": 0.003959
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.019188,
        "7": 0.012193
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.871948,
        "7": 0.871948
       },
       "sold_down": {
-       "30": null,
+       "30": 0.073121,
        "7": 0.068335
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.031785,
        "7": 0.024053
       }
      },
@@ -12799,12 +12869,18 @@
      "n": 351,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.022249,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 163.951597,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.035271,
-       "ci_low": 0.009721,
+       "ci_high": 0.043655,
+       "ci_low": 0.007091,
        "observable": true,
        "survival": 0.019513
       }
@@ -12824,23 +12900,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.003959,
         "7": 0.003959
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.019188,
         "7": 0.012193
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.871948,
         "7": 0.871948
        },
        "sold_down": {
-        "30": null,
+        "30": 0.073121,
         "7": 0.068335
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.031785,
         "7": 0.024053
        }
       },
@@ -12848,12 +12924,18 @@
       "n": 351,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.022249,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 163.951597,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.035271,
-        "ci_low": 0.009721,
+        "ci_high": 0.043655,
+        "ci_low": 0.007091,
         "observable": true,
         "survival": 0.019513
        }
@@ -12862,7 +12944,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -12885,23 +12969,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.003959,
        "7": 0.003959
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.019188,
        "7": 0.012193
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.871948,
        "7": 0.871948
       },
       "sold_down": {
-       "30": null,
+       "30": 0.073121,
        "7": 0.068335
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.031785,
        "7": 0.024053
       }
      },
@@ -12909,12 +12993,18 @@
      "n": 351,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.022249,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 163.951597,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.035271,
-       "ci_low": 0.009721,
+       "ci_high": 0.043655,
+       "ci_low": 0.007091,
        "observable": true,
        "survival": 0.019513
       }
@@ -12934,23 +13024,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.003959,
         "7": 0.003959
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.019188,
         "7": 0.012193
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.871948,
         "7": 0.871948
        },
        "sold_down": {
-        "30": null,
+        "30": 0.073121,
         "7": 0.068335
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.031785,
         "7": 0.024053
        }
       },
@@ -12958,12 +13048,18 @@
       "n": 351,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.022249,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 163.951597,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.035271,
-        "ci_low": 0.009721,
+        "ci_high": 0.043655,
+        "ci_low": 0.007091,
         "observable": true,
         "survival": 0.019513
        }
@@ -12972,7 +13068,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -12995,23 +13093,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.004624,
        "7": 0.004624
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.021468,
        "7": 0.013676
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.868244,
        "7": 0.868244
       },
       "sold_down": {
-       "30": null,
+       "30": 0.076231,
        "7": 0.0709
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.029432,
        "7": 0.02082
       }
      },
@@ -13019,12 +13117,18 @@
      "n": 342,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.023737,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 153.553884,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.038896,
-       "ci_low": 0.010943,
+       "ci_high": 0.047493,
+       "ci_low": 0.00814,
        "observable": true,
        "survival": 0.021735
       }
@@ -13044,23 +13148,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.004624,
         "7": 0.004624
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.021468,
         "7": 0.013676
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.868244,
         "7": 0.868244
        },
        "sold_down": {
-        "30": null,
+        "30": 0.076231,
         "7": 0.0709
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.029432,
         "7": 0.02082
        }
       },
@@ -13068,12 +13172,18 @@
       "n": 342,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.023737,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 153.553884,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.038896,
-        "ci_low": 0.010943,
+        "ci_high": 0.047493,
+        "ci_low": 0.00814,
         "observable": true,
         "survival": 0.021735
        }
@@ -13082,7 +13192,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -13105,23 +13217,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.004624,
        "7": 0.004624
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.021468,
        "7": 0.013676
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.868244,
        "7": 0.868244
       },
       "sold_down": {
-       "30": null,
+       "30": 0.076231,
        "7": 0.0709
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.029432,
        "7": 0.02082
       }
      },
@@ -13129,12 +13241,18 @@
      "n": 342,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.023737,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 153.553884,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.038896,
-       "ci_low": 0.010943,
+       "ci_high": 0.047493,
+       "ci_low": 0.00814,
        "observable": true,
        "survival": 0.021735
       }
@@ -13154,23 +13272,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.004624,
         "7": 0.004624
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.021468,
         "7": 0.013676
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.868244,
         "7": 0.868244
        },
        "sold_down": {
-        "30": null,
+        "30": 0.076231,
         "7": 0.0709
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.029432,
         "7": 0.02082
        }
       },
@@ -13178,12 +13296,18 @@
       "n": 342,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.023737,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 153.553884,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.038896,
-        "ci_low": 0.010943,
+        "ci_high": 0.047493,
+        "ci_low": 0.00814,
         "observable": true,
         "survival": 0.021735
        }
@@ -13192,7 +13316,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -13215,23 +13341,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.004627,
        "7": 0.004627
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.006674,
        "7": 0.004117
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.336922,
        "7": 0.336922
       },
       "sold_down": {
-       "30": null,
+       "30": 0.367121,
        "7": 0.367121
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.284656,
        "7": 0.264624
       }
      },
@@ -13239,12 +13365,18 @@
      "n": 316,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.027536,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 132.110545,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.040849,
-       "ci_low": 0.011193,
+       "ci_high": 0.049511,
+       "ci_low": 0.008396,
        "observable": true,
        "survival": 0.022589
       }
@@ -13264,23 +13396,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.004627,
         "7": 0.004627
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.006674,
         "7": 0.004117
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.336922,
         "7": 0.336922
        },
        "sold_down": {
-        "30": null,
+        "30": 0.367121,
         "7": 0.367121
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.284656,
         "7": 0.264624
        }
       },
@@ -13288,12 +13420,18 @@
       "n": 316,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.027536,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 132.110545,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.040849,
-        "ci_low": 0.011193,
+        "ci_high": 0.049511,
+        "ci_low": 0.008396,
         "observable": true,
         "survival": 0.022589
        }
@@ -13302,7 +13440,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -13325,23 +13465,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.004627,
        "7": 0.004627
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.006674,
        "7": 0.004117
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.336922,
        "7": 0.336922
       },
       "sold_down": {
-       "30": null,
+       "30": 0.367121,
        "7": 0.367121
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.284656,
        "7": 0.264624
       }
      },
@@ -13349,12 +13489,18 @@
      "n": 316,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.027536,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 132.110545,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.040849,
-       "ci_low": 0.011193,
+       "ci_high": 0.049511,
+       "ci_low": 0.008396,
        "observable": true,
        "survival": 0.022589
       }
@@ -13374,23 +13520,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.004627,
         "7": 0.004627
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.006674,
         "7": 0.004117
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.336922,
         "7": 0.336922
        },
        "sold_down": {
-        "30": null,
+        "30": 0.367121,
         "7": 0.367121
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.284656,
         "7": 0.264624
        }
       },
@@ -13398,12 +13544,18 @@
       "n": 316,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.027536,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 132.110545,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.040849,
-        "ci_low": 0.011193,
+        "ci_high": 0.049511,
+        "ci_low": 0.008396,
         "observable": true,
         "survival": 0.022589
        }
@@ -13412,7 +13564,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -13435,23 +13589,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.003909,
        "7": 0.003909
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.011593,
        "7": 0.008803
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.333049,
        "7": 0.333049
       },
       "sold_down": {
-       "30": null,
+       "30": 0.368108,
        "7": 0.368108
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.283341,
        "7": 0.261488
       }
      },
@@ -13459,12 +13613,18 @@
      "n": 351,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.022249,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 163.951597,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 6,
-       "ci_high": 0.041258,
-       "ci_low": 0.013542,
+       "ci_high": 0.048761,
+       "ci_low": 0.010674,
        "observable": true,
        "survival": 0.024642
       }
@@ -13484,23 +13644,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.003909,
         "7": 0.003909
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.011593,
         "7": 0.008803
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.333049,
         "7": 0.333049
        },
        "sold_down": {
-        "30": null,
+        "30": 0.368108,
         "7": 0.368108
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.283341,
         "7": 0.261488
        }
       },
@@ -13508,12 +13668,18 @@
       "n": 351,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.022249,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 163.951597,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 6,
-        "ci_high": 0.041258,
-        "ci_low": 0.013542,
+        "ci_high": 0.048761,
+        "ci_low": 0.010674,
         "observable": true,
         "survival": 0.024642
        }
@@ -13522,7 +13688,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -13545,23 +13713,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.003909,
        "7": 0.003909
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.011593,
        "7": 0.008803
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.333049,
        "7": 0.333049
       },
       "sold_down": {
-       "30": null,
+       "30": 0.368108,
        "7": 0.368108
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.283341,
        "7": 0.261488
       }
      },
@@ -13569,12 +13737,18 @@
      "n": 351,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.022249,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 163.951597,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 6,
-       "ci_high": 0.041258,
-       "ci_low": 0.013542,
+       "ci_high": 0.048761,
+       "ci_low": 0.010674,
        "observable": true,
        "survival": 0.024642
       }
@@ -13594,23 +13768,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.003909,
         "7": 0.003909
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.011593,
         "7": 0.008803
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.333049,
         "7": 0.333049
        },
        "sold_down": {
-        "30": null,
+        "30": 0.368108,
         "7": 0.368108
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.283341,
         "7": 0.261488
        }
       },
@@ -13618,12 +13792,18 @@
       "n": 351,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.022249,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 163.951597,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 6,
-        "ci_high": 0.041258,
-        "ci_low": 0.013542,
+        "ci_high": 0.048761,
+        "ci_low": 0.010674,
         "observable": true,
         "survival": 0.024642
        }
@@ -13632,7 +13812,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -13655,23 +13837,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.004367,
        "7": 0.004367
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.012391,
        "7": 0.009582
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.330412,
        "7": 0.330412
       },
       "sold_down": {
-       "30": null,
+       "30": 0.369355,
        "7": 0.369355
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.283475,
        "7": 0.261471
       }
      },
@@ -13679,12 +13861,18 @@
      "n": 342,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.023737,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 153.553884,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.043087,
-       "ci_low": 0.012971,
+       "ci_high": 0.052356,
+       "ci_low": 0.009735,
        "observable": true,
        "survival": 0.024814
       }
@@ -13704,23 +13892,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.004367,
         "7": 0.004367
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.012391,
         "7": 0.009582
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.330412,
         "7": 0.330412
        },
        "sold_down": {
-        "30": null,
+        "30": 0.369355,
         "7": 0.369355
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.283475,
         "7": 0.261471
        }
       },
@@ -13728,12 +13916,18 @@
       "n": 342,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.023737,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 153.553884,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.043087,
-        "ci_low": 0.012971,
+        "ci_high": 0.052356,
+        "ci_low": 0.009735,
         "observable": true,
         "survival": 0.024814
        }
@@ -13742,7 +13936,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -13765,23 +13961,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.004367,
        "7": 0.004367
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.012391,
        "7": 0.009582
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.330412,
        "7": 0.330412
       },
       "sold_down": {
-       "30": null,
+       "30": 0.369355,
        "7": 0.369355
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.283475,
        "7": 0.261471
       }
      },
@@ -13789,12 +13985,18 @@
      "n": 342,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.023737,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 153.553884,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.043087,
-       "ci_low": 0.012971,
+       "ci_high": 0.052356,
+       "ci_low": 0.009735,
        "observable": true,
        "survival": 0.024814
       }
@@ -13814,23 +14016,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.004367,
         "7": 0.004367
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.012391,
         "7": 0.009582
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.330412,
         "7": 0.330412
        },
        "sold_down": {
-        "30": null,
+        "30": 0.369355,
         "7": 0.369355
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.283475,
         "7": 0.261471
        }
       },
@@ -13838,12 +14040,18 @@
       "n": 342,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.023737,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 153.553884,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.043087,
-        "ci_low": 0.012971,
+        "ci_high": 0.052356,
+        "ci_low": 0.009735,
         "observable": true,
         "survival": 0.024814
        }
@@ -13852,7 +14060,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -13875,34 +14085,46 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
-       "7": null
+       "30": 0.0,
+       "7": 0.0
       },
       "liquidity_pulled": {
-       "30": null,
-       "7": null
+       "30": 0.0,
+       "7": 0.0
       },
       "never_reached_floor": {
-       "30": null,
-       "7": null
+       "30": 0.992717,
+       "7": 0.992717
       },
       "sold_down": {
-       "30": null,
-       "7": null
+       "30": 0.002217,
+       "7": 0.002217
       },
       "trading_stopped": {
-       "30": null,
-       "7": null
+       "30": 0.005066,
+       "7": 0.005066
       }
      },
      "max_followup_days": 0.32022,
      "n": 316,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.027536,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 132.110545,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.014308,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 255.96659,
+       "observable": true,
+       "survival": 0.0
       }
      },
      "weighted": true
@@ -13920,42 +14142,58 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
-        "7": null
+        "30": 0.0,
+        "7": 0.0
        },
        "liquidity_pulled": {
-        "30": null,
-        "7": null
+        "30": 0.0,
+        "7": 0.0
        },
        "never_reached_floor": {
-        "30": null,
-        "7": null
+        "30": 0.992717,
+        "7": 0.992717
        },
        "sold_down": {
-        "30": null,
-        "7": null
+        "30": 0.002217,
+        "7": 0.002217
        },
        "trading_stopped": {
-        "30": null,
-        "7": null
+        "30": 0.005066,
+        "7": 0.005066
        }
       },
       "max_followup_days": 0.32022,
       "n": 316,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.027536,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 132.110545,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.014308,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 255.96659,
+        "observable": true,
+        "survival": 0.0
        }
       },
       "weighted": true
      }
     },
     "logrank": null,
-    "ordering_30d": [],
-    "ordering_7d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
+    "ordering_7d": [
+     "pump-fun"
+    ],
     "settings": {
      "anomalous_included": false,
      "floor_usd": 50000.0,
@@ -13975,34 +14213,46 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
-       "7": null
+       "30": 0.0,
+       "7": 0.0
       },
       "liquidity_pulled": {
-       "30": null,
-       "7": null
+       "30": 0.0,
+       "7": 0.0
       },
       "never_reached_floor": {
-       "30": null,
-       "7": null
+       "30": 0.992717,
+       "7": 0.992717
       },
       "sold_down": {
-       "30": null,
-       "7": null
+       "30": 0.002217,
+       "7": 0.002217
       },
       "trading_stopped": {
-       "30": null,
-       "7": null
+       "30": 0.005066,
+       "7": 0.005066
       }
      },
      "max_followup_days": 0.32022,
      "n": 316,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.027536,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 132.110545,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.014308,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 255.96659,
+       "observable": true,
+       "survival": 0.0
       }
      },
      "weighted": true
@@ -14020,42 +14270,58 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
-        "7": null
+        "30": 0.0,
+        "7": 0.0
        },
        "liquidity_pulled": {
-        "30": null,
-        "7": null
+        "30": 0.0,
+        "7": 0.0
        },
        "never_reached_floor": {
-        "30": null,
-        "7": null
+        "30": 0.992717,
+        "7": 0.992717
        },
        "sold_down": {
-        "30": null,
-        "7": null
+        "30": 0.002217,
+        "7": 0.002217
        },
        "trading_stopped": {
-        "30": null,
-        "7": null
+        "30": 0.005066,
+        "7": 0.005066
        }
       },
       "max_followup_days": 0.32022,
       "n": 316,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.027536,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 132.110545,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.014308,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 255.96659,
+        "observable": true,
+        "survival": 0.0
        }
       },
       "weighted": true
      }
     },
     "logrank": null,
-    "ordering_30d": [],
-    "ordering_7d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
+    "ordering_7d": [
+     "pump-fun"
+    ],
     "settings": {
      "anomalous_included": true,
      "floor_usd": 50000.0,
@@ -14475,23 +14741,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.008913,
        "7": 0.008913
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.02279,
        "7": 0.014515
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.858455,
        "7": 0.858455
       },
       "sold_down": {
-       "30": null,
+       "30": 0.076642,
        "7": 0.07098
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.0332,
        "7": 0.024054
       }
      },
@@ -14499,12 +14765,18 @@
      "n": 316,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.027536,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 132.110545,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.041446,
-       "ci_low": 0.011543,
+       "ci_high": 0.050155,
+       "ci_low": 0.008687,
        "observable": true,
        "survival": 0.023082
       }
@@ -14524,23 +14796,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.008913,
         "7": 0.008913
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.02279,
         "7": 0.014515
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.858455,
         "7": 0.858455
        },
        "sold_down": {
-        "30": null,
+        "30": 0.076642,
         "7": 0.07098
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.0332,
         "7": 0.024054
        }
       },
@@ -14548,12 +14820,18 @@
       "n": 316,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.027536,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 132.110545,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.041446,
-        "ci_low": 0.011543,
+        "ci_high": 0.050155,
+        "ci_low": 0.008687,
         "observable": true,
         "survival": 0.023082
        }
@@ -14562,7 +14840,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -14585,23 +14865,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.008913,
        "7": 0.008913
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.02279,
        "7": 0.014515
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.858455,
        "7": 0.858455
       },
       "sold_down": {
-       "30": null,
+       "30": 0.076642,
        "7": 0.07098
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.0332,
        "7": 0.024054
       }
      },
@@ -14609,12 +14889,18 @@
      "n": 316,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.027536,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 132.110545,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.041446,
-       "ci_low": 0.011543,
+       "ci_high": 0.050155,
+       "ci_low": 0.008687,
        "observable": true,
        "survival": 0.023082
       }
@@ -14634,23 +14920,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.008913,
         "7": 0.008913
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.02279,
         "7": 0.014515
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.858455,
         "7": 0.858455
        },
        "sold_down": {
-        "30": null,
+        "30": 0.076642,
         "7": 0.07098
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.0332,
         "7": 0.024054
        }
       },
@@ -14658,12 +14944,18 @@
       "n": 316,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.027536,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 132.110545,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.041446,
-        "ci_low": 0.011543,
+        "ci_high": 0.050155,
+        "ci_low": 0.008687,
         "observable": true,
         "survival": 0.023082
        }
@@ -14672,7 +14964,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -14706,972 +15000,972 @@
       [
        0.0,
        0.148211,
-       0.120845,
-       0.178225
+       0.111732,
+       0.189568
       ],
       [
        0.000694,
        0.148211,
-       0.120845,
-       0.178225
+       0.111732,
+       0.189568
       ],
       [
        0.00074,
        0.148211,
-       0.120845,
-       0.178225
+       0.111732,
+       0.189568
       ],
       [
        0.00079,
        0.148211,
-       0.120845,
-       0.178225
+       0.111732,
+       0.189568
       ],
       [
        0.000842,
        0.148211,
-       0.120845,
-       0.178225
+       0.111732,
+       0.189568
       ],
       [
        0.000898,
        0.148211,
-       0.120845,
-       0.178225
+       0.111732,
+       0.189568
       ],
       [
        0.000957,
        0.148211,
-       0.120845,
-       0.178225
+       0.111732,
+       0.189568
       ],
       [
        0.001021,
        0.148211,
-       0.120845,
-       0.178225
+       0.111732,
+       0.189568
       ],
       [
        0.001089,
        0.148211,
-       0.120845,
-       0.178225
+       0.111732,
+       0.189568
       ],
       [
        0.001161,
        0.148211,
-       0.120845,
-       0.178225
+       0.111732,
+       0.189568
       ],
       [
        0.001238,
        0.148211,
-       0.120845,
-       0.178225
+       0.111732,
+       0.189568
       ],
       [
        0.00132,
        0.148211,
-       0.120845,
-       0.178225
+       0.111732,
+       0.189568
       ],
       [
        0.001407,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.001501,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.0016,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.001706,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.001819,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.00194,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.002069,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.002206,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.002352,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.002508,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.002674,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.002852,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.003041,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.003243,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.003458,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.003687,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.003931,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.004192,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.00447,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.004767,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.005083,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.00542,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.005779,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.006162,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.006571,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.007007,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.007471,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.007967,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.008495,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.009059,
        0.141965,
-       0.115148,
-       0.171514
+       0.106229,
+       0.182739
       ],
       [
        0.009659,
        0.139693,
-       0.113078,
-       0.169071
+       0.104234,
+       0.18025
       ],
       [
        0.0103,
        0.139693,
-       0.113078,
-       0.169071
+       0.104234,
+       0.18025
       ],
       [
        0.010983,
        0.139693,
-       0.113078,
-       0.169071
+       0.104234,
+       0.18025
       ],
       [
        0.011711,
        0.139693,
-       0.113078,
-       0.169071
+       0.104234,
+       0.18025
       ],
       [
        0.012488,
        0.139693,
-       0.113078,
-       0.169071
+       0.104234,
+       0.18025
       ],
       [
        0.013316,
        0.139693,
-       0.113078,
-       0.169071
+       0.104234,
+       0.18025
       ],
       [
        0.014199,
        0.139693,
-       0.113078,
-       0.169071
+       0.104234,
+       0.18025
       ],
       [
        0.015141,
        0.139693,
-       0.113078,
-       0.169071
+       0.104234,
+       0.18025
       ],
       [
        0.016145,
        0.139693,
-       0.113078,
-       0.169071
+       0.104234,
+       0.18025
       ],
       [
        0.017215,
        0.139693,
-       0.113078,
-       0.169071
+       0.104234,
+       0.18025
       ],
       [
        0.018357,
        0.139693,
-       0.113078,
-       0.169071
+       0.104234,
+       0.18025
       ],
       [
        0.019574,
        0.137138,
-       0.110756,
-       0.166318
+       0.102005,
+       0.177431
       ],
       [
        0.020872,
        0.137138,
-       0.110756,
-       0.166318
+       0.102005,
+       0.177431
       ],
       [
        0.022256,
        0.137138,
-       0.110756,
-       0.166318
+       0.102005,
+       0.177431
       ],
       [
        0.023732,
        0.137138,
-       0.110756,
-       0.166318
+       0.102005,
+       0.177431
       ],
       [
        0.025306,
        0.137138,
-       0.110756,
-       0.166318
+       0.102005,
+       0.177431
       ],
       [
        0.026984,
        0.133447,
-       0.107402,
-       0.162341
+       0.098784,
+       0.173364
       ],
       [
        0.028774,
        0.131175,
-       0.105343,
-       0.159889
+       0.096813,
+       0.170848
       ],
       [
        0.030682,
        0.131175,
-       0.105343,
-       0.159889
+       0.096813,
+       0.170848
       ],
       [
        0.032717,
        0.131175,
-       0.105343,
-       0.159889
+       0.096813,
+       0.170848
       ],
       [
        0.034886,
        0.131175,
-       0.105343,
-       0.159889
+       0.096813,
+       0.170848
       ],
       [
        0.0372,
        0.131175,
-       0.105343,
-       0.159889
+       0.096813,
+       0.170848
       ],
       [
        0.039666,
        0.131175,
-       0.105343,
-       0.159889
+       0.096813,
+       0.170848
       ],
       [
        0.042297,
        0.131175,
-       0.105343,
-       0.159889
+       0.096813,
+       0.170848
       ],
       [
        0.045102,
        0.131175,
-       0.105343,
-       0.159889
+       0.096813,
+       0.170848
       ],
       [
        0.048093,
        0.129188,
-       0.103545,
-       0.157739
+       0.095088,
+       0.168649
       ],
       [
        0.051282,
        0.129188,
-       0.103545,
-       0.157739
+       0.095088,
+       0.168649
       ],
       [
        0.054683,
        0.129188,
-       0.103545,
-       0.157739
+       0.095088,
+       0.168649
       ],
       [
        0.058309,
        0.129188,
-       0.103545,
-       0.157739
+       0.095088,
+       0.168649
       ],
       [
        0.062176,
        0.125497,
-       0.100203,
-       0.153753
+       0.091882,
+       0.16457
       ],
       [
        0.066299,
        0.125497,
-       0.100203,
-       0.153753
+       0.091882,
+       0.16457
       ],
       [
        0.070696,
        0.125497,
-       0.100203,
-       0.153753
+       0.091882,
+       0.16457
       ],
       [
        0.075384,
        0.125497,
-       0.100203,
-       0.153753
+       0.091882,
+       0.16457
       ],
       [
        0.080383,
        0.125497,
-       0.100203,
-       0.153753
+       0.091882,
+       0.16457
       ],
       [
        0.085714,
        0.125497,
-       0.100203,
-       0.153753
+       0.091882,
+       0.16457
       ],
       [
        0.091398,
        0.125497,
-       0.100203,
-       0.153753
+       0.091882,
+       0.16457
       ],
       [
        0.097459,
        0.125497,
-       0.100203,
-       0.153753
+       0.091882,
+       0.16457
       ],
       [
        0.103922,
        0.125497,
-       0.100203,
-       0.153753
+       0.091882,
+       0.16457
       ],
       [
        0.110813,
        0.125497,
-       0.100203,
-       0.153753
+       0.091882,
+       0.16457
       ],
       [
        0.118162,
        0.12067,
-       0.095847,
-       0.148525
+       0.087712,
+       0.159213
       ],
       [
        0.125998,
        0.12067,
-       0.095847,
-       0.148525
+       0.087712,
+       0.159213
       ],
       [
        0.134353,
        0.12067,
-       0.095847,
-       0.148525
+       0.087712,
+       0.159213
       ],
       [
        0.143263,
        0.12067,
-       0.095847,
-       0.148525
+       0.087712,
+       0.159213
       ],
       [
        0.152763,
        0.118966,
-       0.094311,
-       0.146678
+       0.086252,
+       0.157309
       ],
       [
        0.162894,
        0.118966,
-       0.094311,
-       0.146678
+       0.086252,
+       0.157309
       ],
       [
        0.173696,
        0.118966,
-       0.094311,
-       0.146678
+       0.086252,
+       0.157309
       ],
       [
        0.185215,
        0.116127,
-       0.091757,
-       0.143596
+       0.083814,
+       0.154143
       ],
       [
        0.197497,
        0.116127,
-       0.091757,
-       0.143596
+       0.083814,
+       0.154143
       ],
       [
        0.210594,
        0.116127,
-       0.091757,
-       0.143596
+       0.083814,
+       0.154143
       ],
       [
        0.22456,
        0.116127,
-       0.091757,
-       0.143596
+       0.083814,
+       0.154143
       ],
       [
        0.239451,
        0.116127,
-       0.091757,
-       0.143596
+       0.083814,
+       0.154143
       ],
       [
        0.255331,
        0.116127,
-       0.091757,
-       0.143596
+       0.083814,
+       0.154143
       ],
       [
        0.272263,
        0.116127,
-       0.091757,
-       0.143596
+       0.083814,
+       0.154143
       ],
       [
        0.290318,
        0.116127,
-       0.091757,
-       0.143596
+       0.083814,
+       0.154143
       ],
       [
        0.30957,
        0.116127,
-       0.091757,
-       0.143596
+       0.083814,
+       0.154143
       ],
       [
        0.3301,
        0.11414,
-       0.089976,
-       0.14143
+       0.08211,
+       0.151926
       ],
       [
        0.35199,
        0.11414,
-       0.089976,
-       0.14143
+       0.08211,
+       0.151926
       ],
       [
        0.375332,
        0.11414,
-       0.089976,
-       0.14143
+       0.08211,
+       0.151926
       ],
       [
        0.400222,
        0.11414,
-       0.089976,
-       0.14143
+       0.08211,
+       0.151926
       ],
       [
        0.426763,
        0.11414,
-       0.089976,
-       0.14143
+       0.08211,
+       0.151926
       ],
       [
        0.455064,
        0.110449,
-       0.086678,
-       0.137399
+       0.078943,
+       0.147814
       ],
       [
        0.485241,
        0.107893,
-       0.084392,
-       0.134613
+       0.076762,
+       0.144955
       ],
       [
        0.51742,
        0.107893,
-       0.084392,
-       0.134613
+       0.076762,
+       0.144955
       ],
       [
        0.551733,
        0.107893,
-       0.084392,
-       0.134613
+       0.076762,
+       0.144955
       ],
       [
        0.588321,
        0.10619,
-       0.082874,
-       0.132749
+       0.075309,
+       0.14305
       ],
       [
        0.627336,
        0.10619,
-       0.082874,
-       0.132749
+       0.075309,
+       0.14305
       ],
       [
        0.668937,
        0.104486,
-       0.081357,
-       0.130883
+       0.073867,
+       0.14113
       ],
       [
        0.713298,
        0.104486,
-       0.081357,
-       0.130883
+       0.073867,
+       0.14113
       ],
       [
        0.7606,
        0.104486,
-       0.081357,
-       0.130883
+       0.073867,
+       0.14113
       ],
       [
        0.811039,
        0.100795,
-       0.078079,
-       0.126834
+       0.070737,
+       0.136985
       ],
       [
        0.864823,
        0.100795,
-       0.078079,
-       0.126834
+       0.070737,
+       0.136985
       ],
       [
        0.922174,
        0.100795,
-       0.078079,
-       0.126834
+       0.070737,
+       0.136985
       ],
       [
        0.983328,
        0.09682,
-       0.074563,
-       0.122459
+       0.067388,
+       0.132496
       ],
       [
        1.048537,
        0.08745,
-       0.066311,
-       0.11212
+       0.059555,
+       0.121867
       ],
       [
        1.118071,
        0.08745,
-       0.066311,
-       0.11212
+       0.059555,
+       0.121867
       ],
       [
        1.192216,
        0.084611,
-       0.063828,
-       0.108968
+       0.057213,
+       0.118609
       ],
       [
        1.271277,
        0.080068,
-       0.05987,
-       0.103914
+       0.053482,
+       0.113386
       ],
       [
        1.355582,
        0.076377,
-       0.056678,
-       0.099781
+       0.050448,
+       0.109162
       ],
       [
        1.445477,
        0.076377,
-       0.056678,
-       0.099781
+       0.050448,
+       0.109162
       ],
       [
        1.541334,
        0.076377,
-       0.056678,
-       0.099781
+       0.050448,
+       0.109162
       ],
       [
        1.643548,
        0.076377,
-       0.056678,
-       0.099781
+       0.050448,
+       0.109162
       ],
       [
        1.752539,
        0.076377,
-       0.056678,
-       0.099781
+       0.050448,
+       0.109162
       ],
       [
        1.868759,
        0.076377,
-       0.056678,
-       0.099781
+       0.050448,
+       0.109162
       ],
       [
        1.992686,
        0.072686,
-       0.053482,
-       0.09566
+       0.047443,
+       0.104906
       ],
       [
        2.12483,
        0.068765,
-       0.050091,
-       0.091288
+       0.044267,
+       0.100376
       ],
       [
        2.265738,
        0.068765,
-       0.050091,
-       0.091288
+       0.044267,
+       0.100376
       ],
       [
        2.415991,
        0.065749,
-       0.047501,
-       0.087905
+       0.041802,
+       0.096945
       ],
       [
        2.576207,
        0.05459,
-       0.038016,
-       0.075312
+       0.032917,
+       0.083995
       ],
       [
        2.747048,
        0.050367,
-       0.034491,
-       0.070486
+       0.02963,
+       0.079036
       ],
       [
        2.929218,
        0.050367,
-       0.034491,
-       0.070486
+       0.02963,
+       0.079036
       ],
       [
        3.123469,
        0.050367,
-       0.034491,
-       0.070486
+       0.02963,
+       0.079036
       ],
       [
        3.330602,
        0.04524,
-       0.030223,
-       0.064643
+       0.025743,
+       0.072889
       ],
       [
        3.551471,
        0.04524,
-       0.030223,
-       0.064643
+       0.025743,
+       0.072889
       ],
       [
        3.786986,
        0.04524,
-       0.030223,
-       0.064643
+       0.025743,
+       0.072889
       ],
       [
        4.03812,
        0.04524,
-       0.030223,
-       0.064643
+       0.025743,
+       0.072889
       ],
       [
        4.305908,
        0.040966,
-       0.026638,
-       0.059862
+       0.022365,
+       0.068142
       ],
       [
        4.591454,
        0.040966,
-       0.026638,
-       0.059862
+       0.022365,
+       0.068142
       ],
       [
        4.895936,
        0.040966,
-       0.026638,
-       0.059862
+       0.022365,
+       0.068142
       ],
       [
        5.220609,
        0.03776,
-       0.023994,
-       0.056236
+       0.019908,
+       0.064504
       ],
       [
        5.566814,
        0.033129,
-       0.0202,
-       0.051028
+       0.016422,
+       0.059284
       ],
       [
        5.935977,
        0.033129,
-       0.0202,
-       0.051028
+       0.016422,
+       0.059284
       ],
       [
        6.32962,
        0.024936,
-       0.013815,
-       0.041487
+       0.01075,
+       0.049476
       ],
       [
        6.749369,
        0.024936,
-       0.013815,
-       0.041487
+       0.01075,
+       0.049476
       ],
       [
        7.0,
        0.024936,
-       0.013815,
-       0.041487
+       0.01075,
+       0.049476
       ],
       [
        7.196953,
        0.024936,
-       0.013815,
-       0.041487
+       0.01075,
+       0.049476
       ],
       [
        7.674218,
        0.024936,
-       0.013815,
-       0.041487
+       0.01075,
+       0.049476
       ],
       [
        8.183134,
        0.024936,
-       0.013815,
-       0.041487
+       0.01075,
+       0.049476
       ],
       [
        8.725798,
        0.024936,
-       0.013815,
-       0.041487
+       0.01075,
+       0.049476
       ],
       [
        9.304448,
        0.024936,
-       0.013815,
-       0.041487
+       0.01075,
+       0.049476
       ],
       [
        9.921472,
        0.012703,
-       0.004581,
-       0.02904
+       0.0026,
+       0.040669
       ],
       [
        10.579414,
        0.007057,
-       0.001511,
-       0.022864
+       0.000559,
+       0.037763
       ],
       [
        11.280987,
        0.007057,
-       0.001511,
-       0.022864
+       0.000559,
+       0.037763
       ],
       [
        12.029085,
        0.007057,
-       0.001511,
-       0.022864
+       0.000559,
+       0.037763
       ],
       [
        12.826794,
        0.004234,
-       0.000419,
-       0.021511
+       8e-05,
+       0.04226
       ],
       [
        13.677402,
        0.004234,
-       0.000419,
-       0.021511
+       8e-05,
+       0.04226
       ],
       [
        14.584418,
        0.004234,
-       0.000419,
-       0.021511
+       8e-05,
+       0.04226
       ],
       [
        15.551582,
        0.004234,
-       0.000419,
-       0.021511
+       8e-05,
+       0.04226
       ],
       [
        16.582885,
        0.004234,
-       0.000419,
-       0.021511
+       8e-05,
+       0.04226
       ],
       [
        17.682578,
        0.004234,
-       0.000419,
-       0.021511
+       8e-05,
+       0.04226
       ],
       [
        18.855197,
-       0.0,
+       0.004234,
        1.0,
        1.0
       ]
@@ -15687,55 +15981,70 @@
      "incidence": {
       "liquidity_gone_unobserved": {
        "30": {
-        "observable": false
+        "ci_high": 0.023236,
+        "ci_low": 0.001791,
+        "incidence": 0.007612,
+        "observable": true
        },
        "7": {
-        "ci_high": 0.017864,
-        "ci_low": 0.002707,
+        "ci_high": 0.023154,
+        "ci_low": 0.001801,
         "incidence": 0.007612,
         "observable": true
        }
       },
       "liquidity_pulled": {
        "30": {
-        "observable": false
+        "ci_high": 0.050595,
+        "ci_low": 0.011758,
+        "incidence": 0.026221,
+        "observable": true
        },
        "7": {
-        "ci_high": 0.03068,
-        "ci_low": 0.008857,
+        "ci_high": 0.036706,
+        "ci_low": 0.006853,
         "incidence": 0.017282,
         "observable": true
        }
       },
       "never_reached_floor": {
        "30": {
-        "observable": false
+        "ci_high": 0.88617,
+        "ci_low": 0.808202,
+        "incidence": 0.851789,
+        "observable": true
        },
        "7": {
-        "ci_high": 0.878109,
-        "ci_low": 0.820392,
+        "ci_high": 0.88617,
+        "ci_low": 0.808202,
         "incidence": 0.851789,
         "observable": true
        }
       },
       "sold_down": {
        "30": {
-        "observable": false
+        "ci_high": 0.115652,
+        "ci_low": 0.050528,
+        "incidence": 0.079052,
+        "observable": true
        },
        "7": {
-        "ci_high": 0.096318,
-        "ci_low": 0.053435,
+        "ci_high": 0.105316,
+        "ci_low": 0.047571,
         "incidence": 0.072936,
         "observable": true
        }
       },
       "trading_stopped": {
        "30": {
-        "observable": false
+        "ci_high": 0.062438,
+        "ci_low": 0.01778,
+        "incidence": 0.035326,
+        "observable": true
        },
        "7": {
-        "ci_high": 0.04131,
-        "ci_low": 0.014561,
+        "ci_high": 0.048118,
+        "ci_low": 0.011771,
         "incidence": 0.025446,
         "observable": true
        }
@@ -15743,23 +16052,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.007612,
        "7": 0.007612
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.026221,
        "7": 0.017282
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.851789,
        "7": 0.851789
       },
       "sold_down": {
-       "30": null,
+       "30": 0.079052,
        "7": 0.072936
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.035326,
        "7": 0.025446
       }
      },
@@ -15768,7 +16077,17 @@
      "revived_share": 0.0,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "bootstrap": {
+        "ci_high": 0.022249,
+        "ci_low": 0.0
+       },
+       "ci_high": 0.022249,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 163.951597,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 6,
@@ -15776,8 +16095,8 @@
         "ci_high": 0.045305,
         "ci_low": 0.008894
        },
-       "ci_high": 0.041487,
-       "ci_low": 0.013815,
+       "ci_high": 0.049476,
+       "ci_low": 0.01075,
        "observable": true,
        "survival": 0.024936
       }
@@ -15808,972 +16127,972 @@
        [
         0.0,
         0.148211,
-        0.120845,
-        0.178225
+        0.111732,
+        0.189568
        ],
        [
         0.000694,
         0.148211,
-        0.120845,
-        0.178225
+        0.111732,
+        0.189568
        ],
        [
         0.00074,
         0.148211,
-        0.120845,
-        0.178225
+        0.111732,
+        0.189568
        ],
        [
         0.00079,
         0.148211,
-        0.120845,
-        0.178225
+        0.111732,
+        0.189568
        ],
        [
         0.000842,
         0.148211,
-        0.120845,
-        0.178225
+        0.111732,
+        0.189568
        ],
        [
         0.000898,
         0.148211,
-        0.120845,
-        0.178225
+        0.111732,
+        0.189568
        ],
        [
         0.000957,
         0.148211,
-        0.120845,
-        0.178225
+        0.111732,
+        0.189568
        ],
        [
         0.001021,
         0.148211,
-        0.120845,
-        0.178225
+        0.111732,
+        0.189568
        ],
        [
         0.001089,
         0.148211,
-        0.120845,
-        0.178225
+        0.111732,
+        0.189568
        ],
        [
         0.001161,
         0.148211,
-        0.120845,
-        0.178225
+        0.111732,
+        0.189568
        ],
        [
         0.001238,
         0.148211,
-        0.120845,
-        0.178225
+        0.111732,
+        0.189568
        ],
        [
         0.00132,
         0.148211,
-        0.120845,
-        0.178225
+        0.111732,
+        0.189568
        ],
        [
         0.001407,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.001501,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.0016,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.001706,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.001819,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.00194,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.002069,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.002206,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.002352,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.002508,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.002674,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.002852,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.003041,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.003243,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.003458,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.003687,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.003931,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.004192,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.00447,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.004767,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.005083,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.00542,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.005779,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.006162,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.006571,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.007007,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.007471,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.007967,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.008495,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.009059,
         0.141965,
-        0.115148,
-        0.171514
+        0.106229,
+        0.182739
        ],
        [
         0.009659,
         0.139693,
-        0.113078,
-        0.169071
+        0.104234,
+        0.18025
        ],
        [
         0.0103,
         0.139693,
-        0.113078,
-        0.169071
+        0.104234,
+        0.18025
        ],
        [
         0.010983,
         0.139693,
-        0.113078,
-        0.169071
+        0.104234,
+        0.18025
        ],
        [
         0.011711,
         0.139693,
-        0.113078,
-        0.169071
+        0.104234,
+        0.18025
        ],
        [
         0.012488,
         0.139693,
-        0.113078,
-        0.169071
+        0.104234,
+        0.18025
        ],
        [
         0.013316,
         0.139693,
-        0.113078,
-        0.169071
+        0.104234,
+        0.18025
        ],
        [
         0.014199,
         0.139693,
-        0.113078,
-        0.169071
+        0.104234,
+        0.18025
        ],
        [
         0.015141,
         0.139693,
-        0.113078,
-        0.169071
+        0.104234,
+        0.18025
        ],
        [
         0.016145,
         0.139693,
-        0.113078,
-        0.169071
+        0.104234,
+        0.18025
        ],
        [
         0.017215,
         0.139693,
-        0.113078,
-        0.169071
+        0.104234,
+        0.18025
        ],
        [
         0.018357,
         0.139693,
-        0.113078,
-        0.169071
+        0.104234,
+        0.18025
        ],
        [
         0.019574,
         0.137138,
-        0.110756,
-        0.166318
+        0.102005,
+        0.177431
        ],
        [
         0.020872,
         0.137138,
-        0.110756,
-        0.166318
+        0.102005,
+        0.177431
        ],
        [
         0.022256,
         0.137138,
-        0.110756,
-        0.166318
+        0.102005,
+        0.177431
        ],
        [
         0.023732,
         0.137138,
-        0.110756,
-        0.166318
+        0.102005,
+        0.177431
        ],
        [
         0.025306,
         0.137138,
-        0.110756,
-        0.166318
+        0.102005,
+        0.177431
        ],
        [
         0.026984,
         0.133447,
-        0.107402,
-        0.162341
+        0.098784,
+        0.173364
        ],
        [
         0.028774,
         0.131175,
-        0.105343,
-        0.159889
+        0.096813,
+        0.170848
        ],
        [
         0.030682,
         0.131175,
-        0.105343,
-        0.159889
+        0.096813,
+        0.170848
        ],
        [
         0.032717,
         0.131175,
-        0.105343,
-        0.159889
+        0.096813,
+        0.170848
        ],
        [
         0.034886,
         0.131175,
-        0.105343,
-        0.159889
+        0.096813,
+        0.170848
        ],
        [
         0.0372,
         0.131175,
-        0.105343,
-        0.159889
+        0.096813,
+        0.170848
        ],
        [
         0.039666,
         0.131175,
-        0.105343,
-        0.159889
+        0.096813,
+        0.170848
        ],
        [
         0.042297,
         0.131175,
-        0.105343,
-        0.159889
+        0.096813,
+        0.170848
        ],
        [
         0.045102,
         0.131175,
-        0.105343,
-        0.159889
+        0.096813,
+        0.170848
        ],
        [
         0.048093,
         0.129188,
-        0.103545,
-        0.157739
+        0.095088,
+        0.168649
        ],
        [
         0.051282,
         0.129188,
-        0.103545,
-        0.157739
+        0.095088,
+        0.168649
        ],
        [
         0.054683,
         0.129188,
-        0.103545,
-        0.157739
+        0.095088,
+        0.168649
        ],
        [
         0.058309,
         0.129188,
-        0.103545,
-        0.157739
+        0.095088,
+        0.168649
        ],
        [
         0.062176,
         0.125497,
-        0.100203,
-        0.153753
+        0.091882,
+        0.16457
        ],
        [
         0.066299,
         0.125497,
-        0.100203,
-        0.153753
+        0.091882,
+        0.16457
        ],
        [
         0.070696,
         0.125497,
-        0.100203,
-        0.153753
+        0.091882,
+        0.16457
        ],
        [
         0.075384,
         0.125497,
-        0.100203,
-        0.153753
+        0.091882,
+        0.16457
        ],
        [
         0.080383,
         0.125497,
-        0.100203,
-        0.153753
+        0.091882,
+        0.16457
        ],
        [
         0.085714,
         0.125497,
-        0.100203,
-        0.153753
+        0.091882,
+        0.16457
        ],
        [
         0.091398,
         0.125497,
-        0.100203,
-        0.153753
+        0.091882,
+        0.16457
        ],
        [
         0.097459,
         0.125497,
-        0.100203,
-        0.153753
+        0.091882,
+        0.16457
        ],
        [
         0.103922,
         0.125497,
-        0.100203,
-        0.153753
+        0.091882,
+        0.16457
        ],
        [
         0.110813,
         0.125497,
-        0.100203,
-        0.153753
+        0.091882,
+        0.16457
        ],
        [
         0.118162,
         0.12067,
-        0.095847,
-        0.148525
+        0.087712,
+        0.159213
        ],
        [
         0.125998,
         0.12067,
-        0.095847,
-        0.148525
+        0.087712,
+        0.159213
        ],
        [
         0.134353,
         0.12067,
-        0.095847,
-        0.148525
+        0.087712,
+        0.159213
        ],
        [
         0.143263,
         0.12067,
-        0.095847,
-        0.148525
+        0.087712,
+        0.159213
        ],
        [
         0.152763,
         0.118966,
-        0.094311,
-        0.146678
+        0.086252,
+        0.157309
        ],
        [
         0.162894,
         0.118966,
-        0.094311,
-        0.146678
+        0.086252,
+        0.157309
        ],
        [
         0.173696,
         0.118966,
-        0.094311,
-        0.146678
+        0.086252,
+        0.157309
        ],
        [
         0.185215,
         0.116127,
-        0.091757,
-        0.143596
+        0.083814,
+        0.154143
        ],
        [
         0.197497,
         0.116127,
-        0.091757,
-        0.143596
+        0.083814,
+        0.154143
        ],
        [
         0.210594,
         0.116127,
-        0.091757,
-        0.143596
+        0.083814,
+        0.154143
        ],
        [
         0.22456,
         0.116127,
-        0.091757,
-        0.143596
+        0.083814,
+        0.154143
        ],
        [
         0.239451,
         0.116127,
-        0.091757,
-        0.143596
+        0.083814,
+        0.154143
        ],
        [
         0.255331,
         0.116127,
-        0.091757,
-        0.143596
+        0.083814,
+        0.154143
        ],
        [
         0.272263,
         0.116127,
-        0.091757,
-        0.143596
+        0.083814,
+        0.154143
        ],
        [
         0.290318,
         0.116127,
-        0.091757,
-        0.143596
+        0.083814,
+        0.154143
        ],
        [
         0.30957,
         0.116127,
-        0.091757,
-        0.143596
+        0.083814,
+        0.154143
        ],
        [
         0.3301,
         0.11414,
-        0.089976,
-        0.14143
+        0.08211,
+        0.151926
        ],
        [
         0.35199,
         0.11414,
-        0.089976,
-        0.14143
+        0.08211,
+        0.151926
        ],
        [
         0.375332,
         0.11414,
-        0.089976,
-        0.14143
+        0.08211,
+        0.151926
        ],
        [
         0.400222,
         0.11414,
-        0.089976,
-        0.14143
+        0.08211,
+        0.151926
        ],
        [
         0.426763,
         0.11414,
-        0.089976,
-        0.14143
+        0.08211,
+        0.151926
        ],
        [
         0.455064,
         0.110449,
-        0.086678,
-        0.137399
+        0.078943,
+        0.147814
        ],
        [
         0.485241,
         0.107893,
-        0.084392,
-        0.134613
+        0.076762,
+        0.144955
        ],
        [
         0.51742,
         0.107893,
-        0.084392,
-        0.134613
+        0.076762,
+        0.144955
        ],
        [
         0.551733,
         0.107893,
-        0.084392,
-        0.134613
+        0.076762,
+        0.144955
        ],
        [
         0.588321,
         0.10619,
-        0.082874,
-        0.132749
+        0.075309,
+        0.14305
        ],
        [
         0.627336,
         0.10619,
-        0.082874,
-        0.132749
+        0.075309,
+        0.14305
        ],
        [
         0.668937,
         0.104486,
-        0.081357,
-        0.130883
+        0.073867,
+        0.14113
        ],
        [
         0.713298,
         0.104486,
-        0.081357,
-        0.130883
+        0.073867,
+        0.14113
        ],
        [
         0.7606,
         0.104486,
-        0.081357,
-        0.130883
+        0.073867,
+        0.14113
        ],
        [
         0.811039,
         0.100795,
-        0.078079,
-        0.126834
+        0.070737,
+        0.136985
        ],
        [
         0.864823,
         0.100795,
-        0.078079,
-        0.126834
+        0.070737,
+        0.136985
        ],
        [
         0.922174,
         0.100795,
-        0.078079,
-        0.126834
+        0.070737,
+        0.136985
        ],
        [
         0.983328,
         0.09682,
-        0.074563,
-        0.122459
+        0.067388,
+        0.132496
        ],
        [
         1.048537,
         0.08745,
-        0.066311,
-        0.11212
+        0.059555,
+        0.121867
        ],
        [
         1.118071,
         0.08745,
-        0.066311,
-        0.11212
+        0.059555,
+        0.121867
        ],
        [
         1.192216,
         0.084611,
-        0.063828,
-        0.108968
+        0.057213,
+        0.118609
        ],
        [
         1.271277,
         0.080068,
-        0.05987,
-        0.103914
+        0.053482,
+        0.113386
        ],
        [
         1.355582,
         0.076377,
-        0.056678,
-        0.099781
+        0.050448,
+        0.109162
        ],
        [
         1.445477,
         0.076377,
-        0.056678,
-        0.099781
+        0.050448,
+        0.109162
        ],
        [
         1.541334,
         0.076377,
-        0.056678,
-        0.099781
+        0.050448,
+        0.109162
        ],
        [
         1.643548,
         0.076377,
-        0.056678,
-        0.099781
+        0.050448,
+        0.109162
        ],
        [
         1.752539,
         0.076377,
-        0.056678,
-        0.099781
+        0.050448,
+        0.109162
        ],
        [
         1.868759,
         0.076377,
-        0.056678,
-        0.099781
+        0.050448,
+        0.109162
        ],
        [
         1.992686,
         0.072686,
-        0.053482,
-        0.09566
+        0.047443,
+        0.104906
        ],
        [
         2.12483,
         0.068765,
-        0.050091,
-        0.091288
+        0.044267,
+        0.100376
        ],
        [
         2.265738,
         0.068765,
-        0.050091,
-        0.091288
+        0.044267,
+        0.100376
        ],
        [
         2.415991,
         0.065749,
-        0.047501,
-        0.087905
+        0.041802,
+        0.096945
        ],
        [
         2.576207,
         0.05459,
-        0.038016,
-        0.075312
+        0.032917,
+        0.083995
        ],
        [
         2.747048,
         0.050367,
-        0.034491,
-        0.070486
+        0.02963,
+        0.079036
        ],
        [
         2.929218,
         0.050367,
-        0.034491,
-        0.070486
+        0.02963,
+        0.079036
        ],
        [
         3.123469,
         0.050367,
-        0.034491,
-        0.070486
+        0.02963,
+        0.079036
        ],
        [
         3.330602,
         0.04524,
-        0.030223,
-        0.064643
+        0.025743,
+        0.072889
        ],
        [
         3.551471,
         0.04524,
-        0.030223,
-        0.064643
+        0.025743,
+        0.072889
        ],
        [
         3.786986,
         0.04524,
-        0.030223,
-        0.064643
+        0.025743,
+        0.072889
        ],
        [
         4.03812,
         0.04524,
-        0.030223,
-        0.064643
+        0.025743,
+        0.072889
        ],
        [
         4.305908,
         0.040966,
-        0.026638,
-        0.059862
+        0.022365,
+        0.068142
        ],
        [
         4.591454,
         0.040966,
-        0.026638,
-        0.059862
+        0.022365,
+        0.068142
        ],
        [
         4.895936,
         0.040966,
-        0.026638,
-        0.059862
+        0.022365,
+        0.068142
        ],
        [
         5.220609,
         0.03776,
-        0.023994,
-        0.056236
+        0.019908,
+        0.064504
        ],
        [
         5.566814,
         0.033129,
-        0.0202,
-        0.051028
+        0.016422,
+        0.059284
        ],
        [
         5.935977,
         0.033129,
-        0.0202,
-        0.051028
+        0.016422,
+        0.059284
        ],
        [
         6.32962,
         0.024936,
-        0.013815,
-        0.041487
+        0.01075,
+        0.049476
        ],
        [
         6.749369,
         0.024936,
-        0.013815,
-        0.041487
+        0.01075,
+        0.049476
        ],
        [
         7.0,
         0.024936,
-        0.013815,
-        0.041487
+        0.01075,
+        0.049476
        ],
        [
         7.196953,
         0.024936,
-        0.013815,
-        0.041487
+        0.01075,
+        0.049476
        ],
        [
         7.674218,
         0.024936,
-        0.013815,
-        0.041487
+        0.01075,
+        0.049476
        ],
        [
         8.183134,
         0.024936,
-        0.013815,
-        0.041487
+        0.01075,
+        0.049476
        ],
        [
         8.725798,
         0.024936,
-        0.013815,
-        0.041487
+        0.01075,
+        0.049476
        ],
        [
         9.304448,
         0.024936,
-        0.013815,
-        0.041487
+        0.01075,
+        0.049476
        ],
        [
         9.921472,
         0.012703,
-        0.004581,
-        0.02904
+        0.0026,
+        0.040669
        ],
        [
         10.579414,
         0.007057,
-        0.001511,
-        0.022864
+        0.000559,
+        0.037763
        ],
        [
         11.280987,
         0.007057,
-        0.001511,
-        0.022864
+        0.000559,
+        0.037763
        ],
        [
         12.029085,
         0.007057,
-        0.001511,
-        0.022864
+        0.000559,
+        0.037763
        ],
        [
         12.826794,
         0.004234,
-        0.000419,
-        0.021511
+        8e-05,
+        0.04226
        ],
        [
         13.677402,
         0.004234,
-        0.000419,
-        0.021511
+        8e-05,
+        0.04226
        ],
        [
         14.584418,
         0.004234,
-        0.000419,
-        0.021511
+        8e-05,
+        0.04226
        ],
        [
         15.551582,
         0.004234,
-        0.000419,
-        0.021511
+        8e-05,
+        0.04226
        ],
        [
         16.582885,
         0.004234,
-        0.000419,
-        0.021511
+        8e-05,
+        0.04226
        ],
        [
         17.682578,
         0.004234,
-        0.000419,
-        0.021511
+        8e-05,
+        0.04226
        ],
        [
         18.855197,
-        0.0,
+        0.004234,
         1.0,
         1.0
        ]
@@ -16789,55 +17108,70 @@
       "incidence": {
        "liquidity_gone_unobserved": {
         "30": {
-         "observable": false
+         "ci_high": 0.023236,
+         "ci_low": 0.001791,
+         "incidence": 0.007612,
+         "observable": true
         },
         "7": {
-         "ci_high": 0.017864,
-         "ci_low": 0.002707,
+         "ci_high": 0.023154,
+         "ci_low": 0.001801,
          "incidence": 0.007612,
          "observable": true
         }
        },
        "liquidity_pulled": {
         "30": {
-         "observable": false
+         "ci_high": 0.050595,
+         "ci_low": 0.011758,
+         "incidence": 0.026221,
+         "observable": true
         },
         "7": {
-         "ci_high": 0.03068,
-         "ci_low": 0.008857,
+         "ci_high": 0.036706,
+         "ci_low": 0.006853,
          "incidence": 0.017282,
          "observable": true
         }
        },
        "never_reached_floor": {
         "30": {
-         "observable": false
+         "ci_high": 0.88617,
+         "ci_low": 0.808202,
+         "incidence": 0.851789,
+         "observable": true
         },
         "7": {
-         "ci_high": 0.878109,
-         "ci_low": 0.820392,
+         "ci_high": 0.88617,
+         "ci_low": 0.808202,
          "incidence": 0.851789,
          "observable": true
         }
        },
        "sold_down": {
         "30": {
-         "observable": false
+         "ci_high": 0.115652,
+         "ci_low": 0.050528,
+         "incidence": 0.079052,
+         "observable": true
         },
         "7": {
-         "ci_high": 0.096318,
-         "ci_low": 0.053435,
+         "ci_high": 0.105316,
+         "ci_low": 0.047571,
          "incidence": 0.072936,
          "observable": true
         }
        },
        "trading_stopped": {
         "30": {
-         "observable": false
+         "ci_high": 0.062438,
+         "ci_low": 0.01778,
+         "incidence": 0.035326,
+         "observable": true
         },
         "7": {
-         "ci_high": 0.04131,
-         "ci_low": 0.014561,
+         "ci_high": 0.048118,
+         "ci_low": 0.011771,
          "incidence": 0.025446,
          "observable": true
         }
@@ -16845,23 +17179,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.007612,
         "7": 0.007612
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.026221,
         "7": 0.017282
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.851789,
         "7": 0.851789
        },
        "sold_down": {
-        "30": null,
+        "30": 0.079052,
         "7": 0.072936
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.035326,
         "7": 0.025446
        }
       },
@@ -16870,7 +17204,17 @@
       "revived_share": 0.0,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "bootstrap": {
+         "ci_high": 0.022249,
+         "ci_low": 0.0
+        },
+        "ci_high": 0.022249,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 163.951597,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 6,
@@ -16878,8 +17222,8 @@
          "ci_high": 0.045305,
          "ci_low": 0.008894
         },
-        "ci_high": 0.041487,
-        "ci_low": 0.013815,
+        "ci_high": 0.049476,
+        "ci_low": 0.01075,
         "observable": true,
         "survival": 0.024936
        }
@@ -16888,7 +17232,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -16911,23 +17257,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.007612,
        "7": 0.007612
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.026221,
        "7": 0.017282
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.851789,
        "7": 0.851789
       },
       "sold_down": {
-       "30": null,
+       "30": 0.079052,
        "7": 0.072936
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.035326,
        "7": 0.025446
       }
      },
@@ -16935,12 +17281,18 @@
      "n": 351,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.022249,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 163.951597,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 6,
-       "ci_high": 0.041487,
-       "ci_low": 0.013815,
+       "ci_high": 0.049476,
+       "ci_low": 0.01075,
        "observable": true,
        "survival": 0.024936
       }
@@ -16960,23 +17312,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.007612,
         "7": 0.007612
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.026221,
         "7": 0.017282
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.851789,
         "7": 0.851789
        },
        "sold_down": {
-        "30": null,
+        "30": 0.079052,
         "7": 0.072936
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.035326,
         "7": 0.025446
        }
       },
@@ -16984,12 +17336,18 @@
       "n": 351,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.022249,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 163.951597,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 6,
-        "ci_high": 0.041487,
-        "ci_low": 0.013815,
+        "ci_high": 0.049476,
+        "ci_low": 0.01075,
         "observable": true,
         "survival": 0.024936
        }
@@ -16998,7 +17356,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -17021,23 +17381,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.008563,
        "7": 0.008563
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.028662,
        "7": 0.019289
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.847502,
        "7": 0.847502
       },
       "sold_down": {
-       "30": null,
+       "30": 0.082485,
        "7": 0.076072
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.032787,
        "7": 0.022428
       }
      },
@@ -17045,12 +17405,18 @@
      "n": 342,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.023737,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 153.553884,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.044346,
-       "ci_low": 0.014095,
+       "ci_high": 0.053814,
+       "ci_low": 0.010629,
        "observable": true,
        "survival": 0.026146
       }
@@ -17070,23 +17436,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.008563,
         "7": 0.008563
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.028662,
         "7": 0.019289
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.847502,
         "7": 0.847502
        },
        "sold_down": {
-        "30": null,
+        "30": 0.082485,
         "7": 0.076072
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.032787,
         "7": 0.022428
        }
       },
@@ -17094,12 +17460,18 @@
       "n": 342,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.023737,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 153.553884,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.044346,
-        "ci_low": 0.014095,
+        "ci_high": 0.053814,
+        "ci_low": 0.010629,
         "observable": true,
         "survival": 0.026146
        }
@@ -17108,7 +17480,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -17131,23 +17505,23 @@
      },
      "incidence_exact": {
       "liquidity_gone_unobserved": {
-       "30": null,
+       "30": 0.008563,
        "7": 0.008563
       },
       "liquidity_pulled": {
-       "30": null,
+       "30": 0.028662,
        "7": 0.019289
       },
       "never_reached_floor": {
-       "30": null,
+       "30": 0.847502,
        "7": 0.847502
       },
       "sold_down": {
-       "30": null,
+       "30": 0.082485,
        "7": 0.076072
       },
       "trading_stopped": {
-       "30": null,
+       "30": 0.032787,
        "7": 0.022428
       }
      },
@@ -17155,12 +17529,18 @@
      "n": 342,
      "survival": {
       "30": {
-       "observable": false
+       "at_risk": 0,
+       "ci_high": 0.023737,
+       "ci_low": 0.0,
+       "every_token_ended_before": true,
+       "followed_to_horizon": 153.553884,
+       "observable": true,
+       "survival": 0.0
       },
       "7": {
        "at_risk": 5,
-       "ci_high": 0.044346,
-       "ci_low": 0.014095,
+       "ci_high": 0.053814,
+       "ci_low": 0.010629,
        "observable": true,
        "survival": 0.026146
       }
@@ -17180,23 +17560,23 @@
       },
       "incidence_exact": {
        "liquidity_gone_unobserved": {
-        "30": null,
+        "30": 0.008563,
         "7": 0.008563
        },
        "liquidity_pulled": {
-        "30": null,
+        "30": 0.028662,
         "7": 0.019289
        },
        "never_reached_floor": {
-        "30": null,
+        "30": 0.847502,
         "7": 0.847502
        },
        "sold_down": {
-        "30": null,
+        "30": 0.082485,
         "7": 0.076072
        },
        "trading_stopped": {
-        "30": null,
+        "30": 0.032787,
         "7": 0.022428
        }
       },
@@ -17204,12 +17584,18 @@
       "n": 342,
       "survival": {
        "30": {
-        "observable": false
+        "at_risk": 0,
+        "ci_high": 0.023737,
+        "ci_low": 0.0,
+        "every_token_ended_before": true,
+        "followed_to_horizon": 153.553884,
+        "observable": true,
+        "survival": 0.0
        },
        "7": {
         "at_risk": 5,
-        "ci_high": 0.044346,
-        "ci_low": 0.014095,
+        "ci_high": 0.053814,
+        "ci_low": 0.010629,
         "observable": true,
         "survival": 0.026146
        }
@@ -17218,7 +17604,9 @@
      }
     },
     "logrank": null,
-    "ordering_30d": [],
+    "ordering_30d": [
+     "pump-fun"
+    ],
     "ordering_7d": [
      "pump-fun"
     ],
@@ -17295,15 +17683,15 @@
   "variants": {
    "rows_only": {
     "pump-fun": {
-     "30": null,
+     "30": 0.0,
      "30_ci95": [
-      null,
-      null
+      0.0,
+      0.022249
      ],
      "7": 0.024936,
      "7_ci95": [
-      0.013815,
-      0.041487
+      0.01075,
+      0.049476
      ],
      "n": 351
     }
@@ -17320,20 +17708,20 @@
  "two_launch_lists": {
   "chain_list_every_launch": {
    "30": {
-    "alive": null,
-    "at_risk": null,
+    "alive": 0.0,
+    "at_risk": 0,
     "ci95": [
-     null,
-     null
+     0.0,
+     0.022249
     ],
-    "observable": false
+    "observable": true
    },
    "7": {
     "alive": 0.024936,
     "at_risk": 6,
     "ci95": [
-     0.013815,
-     0.041487
+     0.01075,
+     0.049476
     ],
     "observable": true
    },
@@ -17341,20 +17729,20 @@
   },
   "chain_list_traded_at_least_once": {
    "30": {
-    "alive": null,
-    "at_risk": null,
+    "alive": 0.0,
+    "at_risk": 0,
     "ci95": [
-     null,
-     null
+     0.0,
+     0.022377
     ],
-    "observable": false
+    "observable": true
    },
    "7": {
     "alive": 0.025028,
     "at_risk": 6,
     "ci95": [
-     0.013859,
-     0.041654
+     0.010787,
+     0.049663
     ],
     "observable": true
    },

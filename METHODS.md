@@ -604,3 +604,41 @@ launch. The check is now:
    never did; and the share of launches that traded that the list carries,
    with its interval. The check passes if that last share is at least 95% and
    every missed launch could be read. Otherwise it is published as failed.
+
+### Amendment 10 — two corrections to the estimates, found in the first real build (10 December 2026)
+
+Written after the first build on real data (snapshot 10 December 08:07 UTC),
+so after its numbers had been seen. Neither change touches a definition, a
+threshold or the rule for calling launchpads different. Both fix how the
+estimates were computed. Each is a mistake that would have shown up whatever
+the data said.
+
+1. **Sampling weights were read as counts.** Each sampled token carries a
+   weight: the number of launches it stands for (pump.fun about 9, the chain
+   sample of every pump.fun launch about 1,200). lifelines reads weights as
+   frequencies. Its Greenwood and Aalen-Johansen intervals and the log-rank
+   tests were therefore as sure as if every launch had been pulled. The
+   intervals were too narrow by up to the square root of the weight, and the
+   p-values far too small. From now on, weights are scaled to sum to the
+   **Kish effective sample size**, (Σw)²/Σw²:
+   - in each launchpad's curve, within that launchpad;
+   - in the log-rank tests, within each group.
+
+   Point estimates do not change. Intervals and tests now reflect the tokens
+   actually pulled. The bootstrap intervals were already right, because they
+   resample the tokens pulled, and they are unchanged.
+
+2. **A curve that had reached zero was "not observable" past its last end.** A
+   horizon past the longest follow-up in a group was not read off. That is
+   right when the last token is still alive at the cut-off. It is wrong when
+   every token of the group has ended, because then the curve is zero from the
+   last end onward. The chain sample of pump.fun launches (from 1 November) is
+   the case in point: every sampled token had ended within three days, and
+   `S(7 d)` and `S(30 d)` were reported as not observable instead of zero.
+   - Such a horizon is now read as **zero**, but only when some tokens were
+     launched at least that long before the cut-off.
+   - The interval is the exact (Clopper-Pearson) 95% bound for 0 alive out of
+     the effective number of those tokens. This replaces the Greenwood interval,
+     which collapses at zero.
+   - The cumulative incidence by cause is read at the same horizon from its
+     last value.

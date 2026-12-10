@@ -71,9 +71,16 @@ def _group_block(g: pd.DataFrame, *, full: bool, n_boot: int) -> dict:
     d = g["duration_days"].to_numpy(float)
     e = g["ended"].to_numpy(bool)
     w = g["weight"].to_numpy(float)
-    weights = None if np.allclose(w, w[0]) else w
+    weights = None if np.allclose(w, w[0]) else sv.effective_weights(w)
     causes = [c if en else None for c, en in zip(g["cause"], e)]
-    km = sv.km_summary(d, e, weights, HORIZONS)
+    # how many tokens (an effective number, under their weights) could have been followed to each horizon
+    followed = {}
+    for h in HORIZONS:
+        col = f"alive_at_{int(h)}d"
+        if col in g:
+            reach = g[col].notna().to_numpy()
+            followed[h] = 0.0 if not reach.any() else float(reach.sum()) if weights is None else float(sv.effective_weights(w[reach]).sum())
+    km = sv.km_summary(d, e, weights, HORIZONS, followed=followed)
     exact = sv.cumulative_incidence_exact(d, causes, HORIZONS, weights)
     block = {
         "n": int(len(g)),
@@ -92,9 +99,11 @@ def _group_block(g: pd.DataFrame, *, full: bool, n_boot: int) -> dict:
         return block
     boot = sv.bootstrap_km(d, e, HORIZONS, n_boot=n_boot, weights=weights)
     for h in HORIZONS:
-        if km["horizons"][h]["observable"]:
-            block["survival"][str(int(h))]["bootstrap"] = boot[h]
-    lifelines_cif = sv.cumulative_incidence(d, causes, HORIZONS, weights)
+        s = km["horizons"][h]
+        if s["observable"]:
+            # every resample of a curve that reached zero is zero: the exact bound is the honest interval
+            block["survival"][str(int(h))]["bootstrap"] = {"ci_low": 0.0, "ci_high": s["ci_high"]} if s.get("every_token_ended_before") else boot[h]
+    lifelines_cif = sv.cumulative_incidence(d, causes, HORIZONS, weights, observable={h: km["horizons"][h]["observable"] for h in HORIZONS})
     block["incidence"] = {
         c: {str(int(h)): lifelines_cif.get(c, {}).get(h, {"observable": km["horizons"][h]["observable"], "incidence": 0.0}) for h in HORIZONS}
         for c in CAUSES
@@ -126,7 +135,8 @@ def analyse_cell(df: pd.DataFrame, groups: pd.Series, *, full: bool = False, n_b
     if len(named) >= 2:
         sub = df[df["group"].isin(named)]
         w = sub["weight"].to_numpy(float)
-        out["logrank"] = sv.logrank(sub["duration_days"], sub["ended"], sub["group"], None if np.allclose(w, w[0]) else w)
+        same = all(np.allclose(x, x[0]) for x in (sub.loc[sub["group"] == n, "weight"].to_numpy(float) for n in named))
+        out["logrank"] = sv.logrank(sub["duration_days"], sub["ended"], sub["group"], None if same else w)
     else:
         out["logrank"] = None
     for h in HORIZONS:

@@ -3,7 +3,8 @@ import pytest
 from lifelines import AalenJohansenFitter, KaplanMeierFitter
 
 from longtail.survival import (
-    bootstrap_km, cumulative_incidence, cumulative_incidence_exact, holm, km_at, km_summary, logrank,
+    bootstrap_km, cumulative_incidence, cumulative_incidence_exact, effective_weights, holm, km_at, km_summary, logrank,
+    zero_upper_bound,
 )
 
 
@@ -133,3 +134,32 @@ def test_bootstrap_interval_brackets_the_estimate_and_is_reproducible():
     est = km_at(d, e, (7.0,))[0]
     assert a == b
     assert a[7.0]["ci_low"] < est < a[7.0]["ci_high"]
+
+
+def test_weights_standing_for_many_launches_do_not_narrow_the_interval_or_the_test():
+    rng = np.random.default_rng(3)
+    d = np.round(rng.exponential(3, 600), 2)
+    e = rng.random(600) < 0.8
+    w = rng.choice([1.0, 2.0, 3.0], 600)
+    a = km_summary(d, e, effective_weights(w), horizons=(2,))["horizons"][2]
+    b = km_summary(d, e, effective_weights(w * 5000), horizons=(2,))["horizons"][2]
+    assert a["survival"] == pytest.approx(b["survival"]) and a["ci_low"] == pytest.approx(b["ci_low"]) and a["ci_high"] == pytest.approx(b["ci_high"])
+    # the interval is about as wide as with equal weights on the same 600 tokens, not 5,000 times narrower
+    u = km_summary(d, e, horizons=(2,))["horizons"][2]
+    assert 0.8 < (a["ci_high"] - a["ci_low"]) / (u["ci_high"] - u["ci_low"]) < 1.5
+    g = np.array(["a"] * 300 + ["b"] * 300)
+    assert logrank(d, e, g, w)["overall_p"] == pytest.approx(logrank(d, e, g, w * 5000)["overall_p"])
+    # effective size: equal weights give n, unequal ones less
+    assert effective_weights(np.full(10, 7.0)).sum() == pytest.approx(10)
+    assert effective_weights(np.array([1.0] * 9 + [10.0])).sum() < 10
+
+
+def test_a_curve_that_reached_zero_is_read_as_zero_only_where_tokens_could_have_been_followed():
+    d, e = [0, 0, 0.5, 1.2, 2.0], [1, 1, 1, 1, 1]
+    s = km_summary(d, e, horizons=(7, 30), followed={7: 5, 30: 0})
+    assert s["horizons"][7]["observable"] and s["horizons"][7]["survival"] == 0.0
+    assert s["horizons"][7]["ci_high"] == pytest.approx(zero_upper_bound(5)) == pytest.approx(1 - 0.025 ** 0.2)
+    assert s["horizons"][30] == {"observable": False}
+    # one token still alive at the cut-off: the curve never reaches zero, nothing past it is read
+    s = km_summary([0, 0.5, 2.0], [1, 1, 0], horizons=(7,), followed={7: 3})
+    assert s["horizons"][7] == {"observable": False}

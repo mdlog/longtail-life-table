@@ -54,6 +54,7 @@
    1797120000.0
   ]
  ],
+ "full_history": true,
  "launchpads": [
   "pump-fun",
   "meteora-dbc",
@@ -87,9 +88,9 @@
   "pump-fun": 2000,
   "stonkfun": 1500
  },
- "raw_until": null,
+ "raw_until": 1796909535.5899105,
  "seed": 20261210,
- "snapshot": null,
+ "snapshot": 1796890063.9426076,
  "windows": [
   [
    1796320800.0,

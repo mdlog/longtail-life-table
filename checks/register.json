@@ -17,12 +17,38 @@
   "updated_utc": "2026-12-10T02:01:00Z"
  },
  "b": {
-  "evidence": null,
-  "numbers": {},
-  "result": "Runs after the first data pull: 50 tokens drawn with a recorded seed, each checked against its creation, last-trade and withdrawal transactions.",
-  "status": "not_run",
+  "evidence": "checks/6b_handcheck.json",
+  "numbers": {
+   "end": {
+    "agree": 24,
+    "agreement_rate": 1.0,
+    "disagree": 0,
+    "disagreements": [],
+    "not_checked": 26
+   },
+   "launch": {
+    "agree": 48,
+    "agreement_rate": 0.96,
+    "disagree": 2,
+    "disagreements": [
+     "AYiJZUKXv9VoctSvow2eyX21PbbBGeDVnsD6HYV9bonk",
+     "Es82YqKxAjKF59N7iDxFKeihyJsEMgTyYhufrQZ67NYB"
+    ],
+    "not_checked": 0
+   },
+   "status": {
+    "agree": 24,
+    "agreement_rate": 1.0,
+    "disagree": 0,
+    "disagreements": [],
+    "not_checked": 26
+   },
+   "tokens": 50
+  },
+  "result": "50 tokens drawn at random. Launch time agreed with the creation transaction for 48 and disagreed for 2; status agreed for 24 and disagreed for 0; the recorded end agreed for 24 and disagreed for 0. Not checkable from RPC alone: 0 launch times, 26 statuses, 26 ends; their explorer links are in the worksheet.",
+  "status": "failed",
   "title": "50 random tokens verified by transaction signature",
-  "updated_utc": "2026-12-10T02:01:00Z"
+  "updated_utc": "2026-12-10T14:12:58Z"
  },
  "c": {
   "evidence": null,
@@ -49,12 +75,100 @@
   "updated_utc": "2026-12-10T02:01:00Z"
  },
  "e": {
-  "evidence": null,
-  "numbers": {},
-  "result": "The prediction for the newest cohort is committed with the first data pull and scored on 15 December.",
+  "evidence": "checks/6e_prediction.json",
+  "numbers": {
+   "launchpads": {
+    "bags-fm": {
+     "ages_at_target_beyond_the_curve": 227,
+     "alive_at_snapshot": 1,
+     "curve_followed_days": 3.4886104468476993,
+     "fitted_on": 453,
+     "interval90_alive": [
+      0.0,
+      1.3225
+     ],
+     "predicted_alive": 0.5,
+     "predicted_share": 0.0022026431718061676,
+     "tail_hazard_per_day": 0.0,
+     "tokens": 227
+    },
+    "letsbonk-fun": {
+     "ages_at_target_beyond_the_curve": 97,
+     "alive_at_snapshot": 0,
+     "curve_followed_days": 0.9183449074074074,
+     "fitted_on": 224,
+     "interval90_alive": [
+      0.0,
+      0.0
+     ],
+     "predicted_alive": 0.0,
+     "predicted_share": 0.0,
+     "tail_hazard_per_day": 0.0,
+     "tokens": 97
+    },
+    "meteora-dbc": {
+     "ages_at_target_beyond_the_curve": 3027,
+     "alive_at_snapshot": 19,
+     "curve_followed_days": 5.419003965366218,
+     "fitted_on": 5429,
+     "interval90_alive": [
+      2.9905035966453712,
+      9.679928657288704
+     ],
+     "predicted_alive": 6.335216126967038,
+     "predicted_share": 0.0020929025857175545,
+     "tail_hazard_per_day": 0.2027325540540823,
+     "tokens": 3027
+    },
+    "pump-fun": {
+     "ages_at_target_beyond_the_curve": 5399,
+     "alive_at_snapshot": 7,
+     "curve_followed_days": 3.7998720209217733,
+     "fitted_on": 8593,
+     "interval90_alive": [
+      0.0,
+      1.877226718719058
+     ],
+     "predicted_alive": 0.6710298473456366,
+     "predicted_share": 0.00012428780280526703,
+     "tail_hazard_per_day": 0.0,
+     "tokens": 5399
+    },
+    "raydium-launchlab": {
+     "ages_at_target_beyond_the_curve": 935,
+     "alive_at_snapshot": 6,
+     "curve_followed_days": 4.715334983884737,
+     "fitted_on": 1167,
+     "interval90_alive": [
+      2.7552140174221953,
+      6.244785982577806
+     ],
+     "predicted_alive": 4.500000000000001,
+     "predicted_share": 0.004812834224598932,
+     "tail_hazard_per_day": -0.0,
+     "tokens": 935
+    },
+    "stonkfun": {
+     "ages_at_target_beyond_the_curve": 573,
+     "alive_at_snapshot": 3,
+     "curve_followed_days": 5.579628965366218,
+     "fitted_on": 1464,
+     "interval90_alive": [
+      0.0,
+      2.4932799930856566
+     ],
+     "predicted_alive": 1.1179681273069497,
+     "predicted_share": 0.001951078756207591,
+     "tail_hazard_per_day": 0.2694982503663437,
+     "tokens": 573
+    }
+   },
+   "sha256": "8328a2e6ac73423fc19a2c27a60bae7bc67bf5fb048842094d91d254ffe8b513"
+  },
+  "result": "Committed with the first data pull: of the tokens launched in the three days before it, the number predicted to be alive at 2026-12-15T00:00:00 UTC is bags-fm: 0 of 227 (90% interval 0 to 1); letsbonk-fun: 0 of 97 (90% interval 0 to 0); meteora-dbc: 6 of 3,027 (90% interval 3 to 10); pump-fun: 1 of 5,399 (90% interval 0 to 2); raydium-launchlab: 5 of 935 (90% interval 3 to 6); stonkfun: 1 of 573 (90% interval 0 to 2). Scored on 15 December.",
   "status": "pending",
   "title": "A prediction committed in advance, scored on 15 December",
-  "updated_utc": "2026-12-10T02:01:00Z"
+  "updated_utc": "2026-12-10T14:05:59Z"
  },
  "f": {
   "evidence": "https://github.com/mdlog/longtail-life-table/actions/runs/48454518594",
