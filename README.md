@@ -37,13 +37,17 @@ silence window:
     within minutes (median life 6.6 minutes; 949 ended by a liquidity
     withdrawal).
   - Alive one day after launch: 0% (Letsbonk, 321 tokens) to 0.74% (Stonk.fun); pump.fun 0.09%.
-- **Checks so far.** Check b: launch time agreed with the creation transaction
+- **Checks so far.** Check a (passed): in 24 random hours Solana shows 43,178
+  pump.fun launches and CoinGecko's pool list carries 40,815. Of 325 launches
+  drawn from those hours, the list misses 19: 13 never traded, 6 did. It
+  carries 98.1% of launches that traded (95% interval 95.9% to 99.1%).
+  Check b: launch time agreed with the creation transaction
   for 48 of 50 random tokens. The two disagreements are real. One letsbonk
   token was created on-chain in July 2025 and first listed as a pool in
   December 2026. One Meteora DBC launch is 30 s off. Status and end agreed for
   all 24 tokens checkable from RPC; 26 need the explorer. Check e's prediction
-  for 15 December is committed. Checks a and g need data still being
-  collected. Check c needs a Dune key and has not been run.
+  for 15 December is committed. Check g needs data still being collected.
+  Check c needs a Dune key and has not been run.
 
 | Screenshot | What it shows |
 |---|---|

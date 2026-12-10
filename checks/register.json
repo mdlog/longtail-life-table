@@ -1,20 +1,30 @@
 {
  "a": {
-  "evidence": null,
+  "evidence": "checks/6a_coverage.json",
   "numbers": {
-   "failed_transactions": 19,
-   "onchain_creations": 341,
-   "transactions_opened": 25,
-   "window_utc": [
-    "2026-12-10T01:00:00Z",
-    "2026-12-10T01:10:00Z"
+   "coingecko_pools": 40815,
+   "count_ratio": 0.9452730557228218,
+   "coverage_of_launches_that_traded": 0.9807692307692307,
+   "coverage_of_launches_that_traded_ci95": [
+    0.9586863414786112,
+    0.9911572954606108
    ],
-   "with_exactly_one_create": 25
+   "missing_never_traded": 13,
+   "missing_not_read": 0,
+   "missing_that_traded_on_chain": 6,
+   "onchain_creations": 43178,
+   "sample_coverage": 0.9415384615384615,
+   "sample_coverage_ci95": [
+    0.9105035814895768,
+    0.9622574170060547
+   ],
+   "sampled_creations": 325,
+   "sampled_found_in_coingecko": 306
   },
-  "result": "The on-chain counter is working: between 01:00 and 01:10 UTC on 10 Dec 2026 the pump.fun program created 341 tokens (34 a minute), and 25 of those transactions opened at random each held exactly one create instruction. CoinGecko's count for the same windows needs the Analyst key.",
-  "status": "not_run",
+  "result": "In 24 hours drawn at random, Solana shows 43,178 pump.fun launches and CoinGecko's pool list carries 40,815 (94.5%). Of 325 of those launches drawn at random, 306 are in the list (94.2%, 95% interval 91.1% to 96.2%). Of the ones it misses, 6 traded on-chain after their creation and 13 never did. The list claims to carry every launch that traded: it carries 98.1% of them (95% interval 95.9% to 99.1%). Other launchpads are not counted on-chain.",
+  "status": "passed",
   "title": "Launches counted on-chain against CoinGecko's count",
-  "updated_utc": "2026-12-10T02:01:00Z"
+  "updated_utc": "2026-12-10T18:28:35Z"
  },
  "b": {
   "evidence": "checks/6b_handcheck.json",

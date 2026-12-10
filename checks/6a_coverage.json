@@ -1,0 +1,359 @@
+{
+ "coingecko_pools": 40815,
+ "count_ratio": 0.9452730557228218,
+ "coverage_of_launches_that_traded": 0.9807692307692307,
+ "coverage_of_launches_that_traded_ci95": [
+  0.9586863414786112,
+  0.9911572954606108
+ ],
+ "hours": [
+  {
+   "coingecko_pools": 1629,
+   "end": 1796349600.0,
+   "onchain_creations": 1812,
+   "sampled": 17,
+   "sampled_in_list": 13,
+   "start": 1796346000.0
+  },
+  {
+   "coingecko_pools": 1411,
+   "end": 1796371200.0,
+   "onchain_creations": 1458,
+   "sampled": 7,
+   "sampled_in_list": 7,
+   "start": 1796367600.0
+  },
+  {
+   "coingecko_pools": 1256,
+   "end": 1796382000.0,
+   "onchain_creations": 1353,
+   "sampled": 7,
+   "sampled_in_list": 7,
+   "start": 1796378400.0
+  },
+  {
+   "coingecko_pools": 1682,
+   "end": 1796400000.0,
+   "onchain_creations": 1804,
+   "sampled": 10,
+   "sampled_in_list": 10,
+   "start": 1796396400.0
+  },
+  {
+   "coingecko_pools": 1103,
+   "end": 1796454000.0,
+   "onchain_creations": 1137,
+   "sampled": 9,
+   "sampled_in_list": 9,
+   "start": 1796450400.0
+  },
+  {
+   "coingecko_pools": 1585,
+   "end": 1796457600.0,
+   "onchain_creations": 1589,
+   "sampled": 12,
+   "sampled_in_list": 12,
+   "start": 1796454000.0
+  },
+  {
+   "coingecko_pools": 813,
+   "end": 1796464800.0,
+   "onchain_creations": 879,
+   "sampled": 10,
+   "sampled_in_list": 10,
+   "start": 1796461200.0
+  },
+  {
+   "coingecko_pools": 1609,
+   "end": 1796490000.0,
+   "onchain_creations": 1727,
+   "sampled": 14,
+   "sampled_in_list": 14,
+   "start": 1796486400.0
+  },
+  {
+   "coingecko_pools": 1444,
+   "end": 1796529600.0,
+   "onchain_creations": 1504,
+   "sampled": 13,
+   "sampled_in_list": 13,
+   "start": 1796526000.0
+  },
+  {
+   "coingecko_pools": 950,
+   "end": 1796551200.0,
+   "onchain_creations": 993,
+   "sampled": 8,
+   "sampled_in_list": 7,
+   "start": 1796547600.0
+  },
+  {
+   "coingecko_pools": 1572,
+   "end": 1796572800.0,
+   "onchain_creations": 1689,
+   "sampled": 8,
+   "sampled_in_list": 8,
+   "start": 1796569200.0
+  },
+  {
+   "coingecko_pools": 2110,
+   "end": 1796587200.0,
+   "onchain_creations": 2237,
+   "sampled": 18,
+   "sampled_in_list": 15,
+   "start": 1796583600.0
+  },
+  {
+   "coingecko_pools": 2329,
+   "end": 1796601600.0,
+   "onchain_creations": 2420,
+   "sampled": 20,
+   "sampled_in_list": 20,
+   "start": 1796598000.0
+  },
+  {
+   "coingecko_pools": 1517,
+   "end": 1796616000.0,
+   "onchain_creations": 1576,
+   "sampled": 10,
+   "sampled_in_list": 10,
+   "start": 1796612400.0
+  },
+  {
+   "coingecko_pools": 1466,
+   "end": 1796626800.0,
+   "onchain_creations": 1489,
+   "sampled": 8,
+   "sampled_in_list": 8,
+   "start": 1796623200.0
+  },
+  {
+   "coingecko_pools": 2034,
+   "end": 1796644800.0,
+   "onchain_creations": 2113,
+   "sampled": 17,
+   "sampled_in_list": 16,
+   "start": 1796641200.0
+  },
+  {
+   "coingecko_pools": 1348,
+   "end": 1796652000.0,
+   "onchain_creations": 1431,
+   "sampled": 8,
+   "sampled_in_list": 8,
+   "start": 1796648400.0
+  },
+  {
+   "coingecko_pools": 2020,
+   "end": 1796677200.0,
+   "onchain_creations": 2122,
+   "sampled": 14,
+   "sampled_in_list": 14,
+   "start": 1796673600.0
+  },
+  {
+   "coingecko_pools": 1726,
+   "end": 1796691600.0,
+   "onchain_creations": 1895,
+   "sampled": 13,
+   "sampled_in_list": 12,
+   "start": 1796688000.0
+  },
+  {
+   "coingecko_pools": 1398,
+   "end": 1796706000.0,
+   "onchain_creations": 1510,
+   "sampled": 21,
+   "sampled_in_list": 19,
+   "start": 1796702400.0
+  },
+  {
+   "coingecko_pools": 2370,
+   "end": 1796756400.0,
+   "onchain_creations": 2761,
+   "sampled": 14,
+   "sampled_in_list": 11,
+   "start": 1796752800.0
+  },
+  {
+   "coingecko_pools": 3107,
+   "end": 1796760000.0,
+   "onchain_creations": 3258,
+   "sampled": 33,
+   "sampled_in_list": 31,
+   "start": 1796756400.0
+  },
+  {
+   "coingecko_pools": 2872,
+   "end": 1796767200.0,
+   "onchain_creations": 2892,
+   "sampled": 17,
+   "sampled_in_list": 15,
+   "start": 1796763600.0
+  },
+  {
+   "coingecko_pools": 1464,
+   "end": 1796792400.0,
+   "onchain_creations": 1529,
+   "sampled": 17,
+   "sampled_in_list": 17,
+   "start": 1796788800.0
+  }
+ ],
+ "hours_drawn_from": [
+  [
+   1796320800.0,
+   1796601600.0
+  ],
+  [
+   1796601600.0,
+   1796800996.308797
+  ]
+ ],
+ "missing": [
+  {
+   "pool": "HhetuPVywFvARMbVLzXR99wsAVdrgtejK6nwu9BoKq1D",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796347549.0,
+   "token": "9T8G4BFeTMg34FaxY9ygkG9E3BNpUwDJc2HqHdUHi53",
+   "traded_on_chain": false
+  },
+  {
+   "pool": "9BHBm63JAYsibGaVS69Qsm9wMBeedNvvc3zNomkwEiap",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796347234.0,
+   "token": "DDv8e11ivkj9VEKjCztMGE6Wojac753YtVPc2eKT2JwF",
+   "traded_on_chain": false
+  },
+  {
+   "pool": "8mSCv8jjsToiB44itpvStN74akvcj2y787fVYzDquN5M",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796348085.0,
+   "token": "DPM7fcqM14jRYT4PywAypjEQV1hp2z9bk1WVftoEpump",
+   "traded_on_chain": false
+  },
+  {
+   "pool": "9UTk1C9sbKefv7crLDGd6htBpS9iq1U8cpJ8WWrSYwQZ",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796347810.0,
+   "token": "DqzLWiojn68TVoDhJ4zyd9mxTmL9w1bGGPZyy5xcQDz3",
+   "traded_on_chain": false
+  },
+  {
+   "pool": "BgRbrTcZRgT5x3mVZ2AqL2ynNPgvQiV3R5UTSwur1vrH",
+   "successful_transactions_on_curve": 25,
+   "t0": 1796549510.0,
+   "token": "FCWJvh1wxSvSUUvjQTSxq9p2uQxZ1wUT46Ns6o47pump",
+   "traded_on_chain": true
+  },
+  {
+   "pool": "6pB6PkHUz1t5K5tLEEnuYZEVkQuiXwpZ4U7heZ7MP3Yj",
+   "successful_transactions_on_curve": 4,
+   "t0": 1796584469.0,
+   "token": "ATC36eS4X3dCGFD2BhREsGzggud4iJJZMvhqWYYLpump",
+   "traded_on_chain": true
+  },
+  {
+   "pool": "EpT2jQbaJiX7ZWrmkgHjWmCZhDFXvQ3Ne6RLgZfgEEVa",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796584734.0,
+   "token": "BsopVxnJaD7bN2FkL7KjRBuuj6VLpdyLu1TXJv5zHdXJ",
+   "traded_on_chain": false
+  },
+  {
+   "pool": "7aEo7TUUBwtdpWpYVepC6xwwGtuN5zkTpcJgf1a3vKfo",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796585266.0,
+   "token": "CEGfndgxTsoS1ApRycwq3vVC75bGvDFUGsz9F66NCLde",
+   "traded_on_chain": false
+  },
+  {
+   "pool": "DuGLaoA7vpo7cqpLK7xyMtrDbd5Ba49EFDk2MyyJWfSL",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796642895.0,
+   "token": "39xKJEX4WaGX2QgRdt4ssVKUV8JWmWRnmyW95TUdSx3x",
+   "traded_on_chain": false
+  },
+  {
+   "pool": "9x4UHi6YDsWC8hXvMZWC8KL5LpYrbxiCP4FmUDDvsCBN",
+   "successful_transactions_on_curve": 9,
+   "t0": 1796690889.0,
+   "token": "AjqFdE9whGNbeZ3246BPj3E5DNCRKf8VUEnfMK7TZd5s",
+   "traded_on_chain": true
+  },
+  {
+   "pool": "9ewZHcSy6M5zH8RPcwrHv9LhYy4HdLa5naUxmEPbQaKW",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796704540.0,
+   "token": "78Q1WRD8roDWidJjB4vZo8NZwHrUn5q3xL6AVBCwAkjz",
+   "traded_on_chain": false
+  },
+  {
+   "pool": "2sLVTwx3UFNi4cDryEPxSA2i1LoowuGVbVfhp2EtddZs",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796703828.0,
+   "token": "DzM6ckevaq2SXLrhcuCCnzfgJ2QRj2uVpGQjnp6DVDs6",
+   "traded_on_chain": false
+  },
+  {
+   "pool": "DHkq12rzHY8x4uEWsbSU6dnXNdAi4jGu5PRkg5iLjDpA",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796755531.0,
+   "token": "DdgBzadyNeQq9RHuiKihyyShUBhke5NHoRYMFZ4usdBL",
+   "traded_on_chain": false
+  },
+  {
+   "pool": "64o6DFDK3mTUKgN3LMcuvq57hwicumPcnDP9jw4ok2xz",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796755564.0,
+   "token": "GLW9Fb27fsh3FNrkJcVzsS6n6GFiVB6AtudWVhsbpump",
+   "traded_on_chain": false
+  },
+  {
+   "pool": "BCAU5gpKA8Pqp1rdF5LCG5HoEnKNnYYg961FrdNuSv9m",
+   "successful_transactions_on_curve": 50,
+   "t0": 1796753089.0,
+   "token": "HTZnM32wYqfjLfmVnkaqzcN6VTW8huxQBZvT8WcLpump",
+   "traded_on_chain": true
+  },
+  {
+   "pool": "6e7ZuMmJJojBjawEXTwcumgBqwtuXPnmgny2xWzUKNfw",
+   "successful_transactions_on_curve": 29,
+   "t0": 1796759757.0,
+   "token": "6fyRT48c29UnPiTU9Ji6vYPx9uAWhP4NZchdf6Rfpump",
+   "traded_on_chain": true
+  },
+  {
+   "pool": "2HaVF9m4q4JprG8LmZsZsbwKXTyLpdDWiCtCc59fN2wv",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796759961.0,
+   "token": "ARQzTjmJr8HegswCvucwn7dv6r35FdroKJs5s96PgENG",
+   "traded_on_chain": false
+  },
+  {
+   "pool": "9cUbCP3MR31kAQCuonhwE8pLWcULoeWgkqfAhpyu9vto",
+   "successful_transactions_on_curve": 22,
+   "t0": 1796765217.0,
+   "token": "9JLFinUAFWQpmYNH3R6vFauCaThRk593f6krAZSDpump",
+   "traded_on_chain": true
+  },
+  {
+   "pool": "G7HqMVSB1whYAhi9Hua6TePQf7y8jAzAray4LRv3K5kJ",
+   "successful_transactions_on_curve": 1,
+   "t0": 1796763632.0,
+   "token": "G2HeEfNjcbH79Fc61oxtmPeXU99kXKhBYnkUmVjcpump",
+   "traded_on_chain": false
+  }
+ ],
+ "missing_never_traded": 13,
+ "missing_not_read": 0,
+ "missing_that_traded_on_chain": 6,
+ "onchain_creations": 43178,
+ "sample_coverage": 0.9415384615384615,
+ "sample_coverage_ci95": [
+  0.9105035814895768,
+  0.9622574170060547
+ ],
+ "sampled_creations": 325,
+ "sampled_found_in_coingecko": 306
+}
