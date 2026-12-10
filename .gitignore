@@ -22,3 +22,4 @@ node_modules/
 data/recorder/**/seen_pools.json
 data/recorder/**/*.tmp
 data/recorder/**/state.json
+/data

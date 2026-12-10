@@ -1,0 +1,12 @@
+[Unit]
+Description=Long Tail on-chain panel (re-reads recorded pump.fun curves at fixed ages)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/home/mdlog/Project-MDlabs/superteam/longTail
+ExecStart=/var/tmp/longtail/venv/bin/longtail panel
+Restart=always
+RestartSec=20
+
+[Install]
+WantedBy=default.target

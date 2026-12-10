@@ -1,0 +1,12 @@
+[Unit]
+Description=Long Tail new-pools poller (stopgap record of Solana pool creations)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/home/mdlog/Project-MDlabs/superteam/longTail
+ExecStart=/var/tmp/longtail/venv/bin/longtail poll
+Restart=always
+RestartSec=20
+
+[Install]
+WantedBy=default.target

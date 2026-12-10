@@ -200,15 +200,20 @@ def km_at(durations, ended, horizons=HORIZONS, weights=None) -> np.ndarray:
     return out
 
 
-def bootstrap_km(durations, ended, horizons=HORIZONS, n_boot: int = 2000, seed: int = 20261210) -> dict:
-    """Percentile intervals from resampling tokens with replacement."""
+def bootstrap_km(durations, ended, horizons=HORIZONS, n_boot: int = 2000, seed: int = 20261210, weights=None) -> dict:
+    """Percentile intervals from resampling tokens with replacement.
+
+    `weights` are sampling weights; a resample multiplies them by how many
+    times each token was drawn.
+    """
     durations = np.asarray(durations, float)
     ended = np.asarray(ended, bool)
+    base = np.ones(len(durations)) if weights is None else np.asarray(weights, float)
     rng = np.random.default_rng(seed)
     n = len(durations)
     draws = np.empty((n_boot, len(horizons)))
     for b in range(n_boot):
         counts = rng.multinomial(n, np.full(n, 1.0 / n))
-        draws[b] = km_at(durations, ended, horizons, weights=counts)
+        draws[b] = km_at(durations, ended, horizons, weights=counts * base)
     lo, hi = np.percentile(draws, [2.5, 97.5], axis=0)
     return {h: {"ci_low": float(lo[i]), "ci_high": float(hi[i])} for i, h in enumerate(horizons)}

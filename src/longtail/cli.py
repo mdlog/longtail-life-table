@@ -181,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(fn=cmd_probe)
 
     p = sub.add_parser("manifest", help="write the hash manifest of the raw store")
-    p.add_argument("--out", default="data/manifest/raw_manifest.json")
+    p.add_argument("--out", default="snapshot/raw_manifest.json")
     p.set_defaults(fn=cmd_manifest)
 
     p = sub.add_parser("verify", help="re-hash the raw store, optionally against a manifest")
