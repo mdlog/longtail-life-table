@@ -1,8 +1,13 @@
 """A stand-in for the CoinGecko on-chain API, serving a synthetic universe with planted outcomes.
 
 Responses follow the shapes in the published OpenAPI document: megafilter
-(20 pools a page, filtered by pool age), tokens/multi, token trades by time
-range with cursor paging, and pool liquidity events.
+(20 pools a page, filtered by pool age), tokens/multi, pools/multi, token
+trades by time range with cursor paging, and pool liquidity events.
+
+Two habits of the real API, found in the pilot pull, are copied here:
+the deposit that opens a pool has no liquidity row (every other token whose
+liquidity is later pulled), and a token's status can list only its launch
+pool although it now trades elsewhere (one moved token in three).
 """
 
 from __future__ import annotations
@@ -57,7 +62,7 @@ def make_universe(n_per_pad: int, seed: int = 5, window_days: float = 40.0, pads
                             "volume_in_usd": repr(abs(e.dq_usd)), "is_anomalous": False,
                         },
                     })
-                else:
+                elif not (k == 0 and e.kind == LP_ADD and i % 2 == 0):      # the opening deposit has no row
                     lps.append({
                         "id": f"solana_{mint}_lp{k}", "type": "liquidity_event",
                         "attributes": {
@@ -71,6 +76,7 @@ def make_universe(n_per_pad: int, seed: int = 5, window_days: float = 40.0, pads
                 "trades": sorted(trades, key=lambda r: r["attributes"]["block_timestamp"], reverse=True), "lps": lps,
                 "final_units": (events[-1].liq_after if events else 0.0) / PRICE,
                 "events": events, "observable": observable, "cause": cause[i], "t_end": float(t_end[i]), "followup": float(followup[i]),
+                "status_lists_launch_pool_only": not on_curve and i % 3 == 0,
             }
     return tokens
 
@@ -103,6 +109,8 @@ class FakeCoinGecko:
             if parts[4] not in self.tokens:
                 return httpx.Response(404, json={"errors": [{"status": "404", "title": "Not Found"}]})
             return self._json(self.page(self.trades(parts[4], float(q["from"]), float(q["to"])), q, int(q.get("per_page", 100))))
+        if parts[3] == "pools" and parts[4] == "multi":
+            return self._json(self.pools_multi(parts[5].split(",")))
         if parts[3] == "pools" and parts[5:] == ["liquidity_events"]:
             token, dex = self.pools[parts[4]]
             if dex != "pumpswap":
@@ -150,15 +158,22 @@ class FakeCoinGecko:
                     "completed_at": None if t["on_curve"] else iso(t["t0"] + 10).replace("Z", ".000Z"),
                     "migrated_destination_pool_address": None if t["on_curve"] else t["amm"],
                 }
-            pools = [t["curve"]] + ([] if t["on_curve"] else [t["amm"]])
+            pools = [t["curve"]] + ([] if t["on_curve"] or t["status_lists_launch_pool_only"] else [t["amm"]])
             data.append({"id": f"solana_{a}", "type": "token", "attributes": attrs, "relationships": {"top_pools": {"data": [{"id": f"solana_{p}", "type": "pool"} for p in pools]}}})
             for p in pools:
-                included.append({
-                    "id": f"solana_{p}", "type": "pool",
-                    "attributes": {"address": p, "base_token_balance": "1000.0", "quote_token_balance": repr(t["final_units"] if p == t["pool"] else 0.0)},
-                    "relationships": {"base_token": {"data": {"id": f"solana_{a}", "type": "token"}}, "quote_token": {"data": {"id": f"solana_{SOL}", "type": "token"}}, "dex": {"data": {"id": self.pools[p][1], "type": "dex"}}},
-                })
+                included.append(self._pool(p))
         return {"data": data, "included": included}
+
+    def _pool(self, p: str) -> dict:
+        t, dex = self.pools[p]
+        return {
+            "id": f"solana_{p}", "type": "pool",
+            "attributes": {"address": p, "base_token_balance": "1000.0", "quote_token_balance": repr(t["final_units"] if p == t["pool"] else 0.0)},
+            "relationships": {"base_token": {"data": {"id": f"solana_{t['mint']}", "type": "token"}}, "quote_token": {"data": {"id": f"solana_{SOL}", "type": "token"}}, "dex": {"data": {"id": dex, "type": "dex"}}},
+        }
+
+    def pools_multi(self, addresses: list[str]) -> dict:
+        return {"data": [self._pool(p) for p in addresses if p in self.pools]}      # an unknown address is left out
 
     def trades(self, token: str, lo: float, hi: float) -> list:
         return [r for r in self.tokens[token]["trades"] if lo <= datetime.fromisoformat(r["attributes"]["block_timestamp"].replace("Z", "+00:00")).timestamp() <= hi]

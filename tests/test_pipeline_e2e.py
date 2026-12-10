@@ -58,6 +58,25 @@ def test_each_token_gets_the_outcome_planted_in_its_history(run):
     assert checked > 1200 and hidden > 5
 
 
+def test_opening_deposits_with_no_row_and_pools_the_status_leaves_out_are_recovered(run):
+    d = run["diag"]["tokens"].set_index("token")
+    u = run["universe"]
+    # a pool opened by a deposit that has no row: the rows and the reported balance give it back in full
+    seeded = [m for m, t in u.items() if m in d.index and t["events"] and t["events"][0].kind == 1 and not any(r["attributes"]["kind"] == "add" for r in t["lps"][:1]) and t["observable"]]
+    assert len(seeded) > 8
+    for m in seeded:        # to within the $100 below which a gap to the reported balance is left alone
+        assert d.loc[m, "unseen_inflow_usd"] == pytest.approx(u[m]["events"][0].dq_usd, abs=100.0), m
+        assert d.loc[m, "final_liquidity_usd"] == pytest.approx(u[m]["events"][-1].liq_after, abs=100.0), m
+    # a pool the status did not list is asked for by address, and its balance is then known
+    left_out = [m for m, t in u.items() if m in d.index and t["status_lists_launch_pool_only"] and t["trades"]]
+    assert len(left_out) > 50
+    asked = [c for c in run["api"].calls if "/pools/multi/" in c]
+    assert len(asked) == len(left_out)
+    assert (d.loc[left_out, "pools_without_reported_balance"] == 0).all()
+    for m in left_out:
+        assert d.loc[m, "reported_liquidity_usd"] == pytest.approx(u[m]["final_units"] * 50.0, abs=0.01), m
+
+
 def test_published_numbers_recover_the_planted_survival(run):
     res = analysis.analyse(run["tokens"], {"snapshot_utc": NOW}, n_boot=100)
     head = res["cells"][res["headline_cell"]]["launchpads"]
@@ -206,3 +225,32 @@ def test_trades_stop_an_hour_after_the_reported_last_trade():
     assert pipeline.trades_end(t0, now, None) == t0 + 7 * DAY          # never traded: the first week confirms it
     assert pipeline.trades_end(t0, now, t0 + 120) == t0 + 120 + 3600
     assert pipeline.trades_end(t0, now, now - 10) == now
+
+
+def test_a_full_round_asks_for_every_token_up_to_the_data_time_and_the_build_then_requires_it(tmp_path):
+    universe = make_universe(60, seed=3)
+    plan = pipeline.Plan(launchpads=[p for p, _ in PADS], windows=[[NOW - 45 * DAY, NOW - 3600.0]], **ANY_AGE)
+
+    def spans(full: bool, where) -> tuple[dict, dict]:
+        api = FakeCoinGecko(universe)
+        store = RawStore(where / "raw", flush_rows=400)
+        cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
+        out = pipeline.pull(cg, plan, where / "raw", where / "work", round_tag="r1", workers=2, clock=lambda: NOW, log=lambda *_: None, full=full)
+        store.close()
+        reach = {}
+        for line in (where / "work" / "progress.jsonl").read_text().splitlines():
+            d = json.loads(line)
+            if d["task"].startswith("history_latest|"):
+                reach[d["task"].split("|")[1]] = d["to"]
+        return reach, out
+
+    cut, _ = spans(False, tmp_path / "cut")
+    full, out = spans(True, tmp_path / "full")
+    assert min(full.values()) >= out["pulled_to"]                       # every token reaches the data time
+    assert sum(1 for v in cut.values() if v < out["pulled_to"]) > 20   # without it, quiet tokens stop at their last trade
+    plan.snapshot, plan.full_history = out["pulled_to"], True
+    _, diag = pipeline.build(tmp_path / "full" / "raw", plan, QUOTES, tmp_path / "full" / "work")
+    assert diag["excluded"] == {}
+    # the same requirement on the histories that were cut short leaves those tokens out, by name of the reason
+    _, short = pipeline.build(tmp_path / "cut" / "raw", plan, QUOTES, tmp_path / "cut" / "work")
+    assert set(short["excluded"]) == {"trade history does not reach the snapshot"} and short["excluded"]["trade history does not reach the snapshot"] > 20

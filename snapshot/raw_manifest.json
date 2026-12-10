@@ -544,6 +544,14 @@
   "sha256": "e0ac33227768238aa27e50c574b64b0b284bcb093469102cbc3414feaa1be4b1"
  },
  {
+  "body_bytes": 283,
+  "first_fetched_at": "2026-12-10T07:25:19.110667+00:00",
+  "last_fetched_at": "2026-12-10T07:25:19.110667+00:00",
+  "path": "source=coingecko-pro/kind=key/dt=2026-12-10/part-20261210T072519624069-9690d461.parquet",
+  "rows": 1,
+  "sha256": "ae7db4371d7b93115e704ee76bbe9cbd5f9b171ebf78bf47e7ae83d59524ebd0"
+ },
+ {
   "body_bytes": 925,
   "first_fetched_at": "2026-12-10T06:16:04.387574+00:00",
   "last_fetched_at": "2026-12-10T06:16:04.387574+00:00",
@@ -598,6 +606,78 @@
   "path": "source=coingecko-pro/kind=liquidity_events/dt=2026-12-10/part-20261210T072146562247-4e6c4347.parquet",
   "rows": 15,
   "sha256": "e2cc883b9cc827d461d8d8b3035f0ff6d884985e0ceae2ce0367af7ff8d980ff"
+ },
+ {
+  "body_bytes": 52706,
+  "first_fetched_at": "2026-12-10T07:27:36.224929+00:00",
+  "last_fetched_at": "2026-12-10T07:28:52.724920+00:00",
+  "path": "source=coingecko-pro/kind=liquidity_events/dt=2026-12-10/part-20261210T072958780217-0e744344.parquet",
+  "rows": 38,
+  "sha256": "13538201f0fcdd345422d167b94a2e8c6c59ecd1a19c3c281184df36333d075c"
+ },
+ {
+  "body_bytes": 64784,
+  "first_fetched_at": "2026-12-10T07:29:59.275133+00:00",
+  "last_fetched_at": "2026-12-10T07:31:58.309318+00:00",
+  "path": "source=coingecko-pro/kind=liquidity_events/dt=2026-12-10/part-20261210T073159444251-ea4c7d4c.parquet",
+  "rows": 36,
+  "sha256": "096b4ff4e625f98d667201b75e13d76127c68627194458d5acfdd9f475b498cf"
+ },
+ {
+  "body_bytes": 54634,
+  "first_fetched_at": "2026-12-10T07:32:02.059331+00:00",
+  "last_fetched_at": "2026-12-10T07:33:59.584248+00:00",
+  "path": "source=coingecko-pro/kind=liquidity_events/dt=2026-12-10/part-20261210T073359979547-bc5fbfae.parquet",
+  "rows": 32,
+  "sha256": "f63262b0a59d6a3ba3ce69c93a5376d806b61177f42a913c371e8b219ee595b7"
+ },
+ {
+  "body_bytes": 42837,
+  "first_fetched_at": "2026-12-10T07:34:00.334246+00:00",
+  "last_fetched_at": "2026-12-10T07:36:00.165431+00:00",
+  "path": "source=coingecko-pro/kind=liquidity_events/dt=2026-12-10/part-20261210T073600520099-479f4be2.parquet",
+  "rows": 27,
+  "sha256": "b01f1c57e17556f80348c1e3ef7b51d8737af499229ff02b5610c17b13a9bff0"
+ },
+ {
+  "body_bytes": 9002,
+  "first_fetched_at": "2026-12-10T07:36:02.415445+00:00",
+  "last_fetched_at": "2026-12-10T07:36:08.415447+00:00",
+  "path": "source=coingecko-pro/kind=liquidity_events/dt=2026-12-10/part-20261210T073608775354-2f82b786.parquet",
+  "rows": 5,
+  "sha256": "9fd78b460acaa6b6c5eced89573a245f7ba25764471e417570df621d78f61004"
+ },
+ {
+  "body_bytes": 60568,
+  "first_fetched_at": "2026-12-10T07:53:39.916784+00:00",
+  "last_fetched_at": "2026-12-10T07:54:38.049566+00:00",
+  "path": "source=coingecko-pro/kind=liquidity_events/dt=2026-12-10/part-20261210T075438551123-89ee4371.parquet",
+  "rows": 45,
+  "sha256": "1417cd5c577e4a48d6e5b80d5f7fef5c09be23f1233f62eae23e8b0b79e3cccf"
+ },
+ {
+  "body_bytes": 100646,
+  "first_fetched_at": "2026-12-10T07:54:38.349562+00:00",
+  "last_fetched_at": "2026-12-10T07:55:37.353923+00:00",
+  "path": "source=coingecko-pro/kind=liquidity_events/dt=2026-12-10/part-20261210T075539289370-b9319f23.parquet",
+  "rows": 53,
+  "sha256": "e1d8af60262fe5a03c697651039e71e90cc998f34753bbced2fe6810f80ae5b2"
+ },
+ {
+  "body_bytes": 44342,
+  "first_fetched_at": "2026-12-10T07:55:58.301379+00:00",
+  "last_fetched_at": "2026-12-10T07:56:41.807814+00:00",
+  "path": "source=coingecko-pro/kind=liquidity_events/dt=2026-12-10/part-20261210T075643489428-44d5a937.parquet",
+  "rows": 27,
+  "sha256": "babda327b647eeb158d0e6bc6bf6a0152f60b944ef8550cf15d3be006f4b291a"
+ },
+ {
+  "body_bytes": 84943,
+  "first_fetched_at": "2026-12-10T07:56:43.007814+00:00",
+  "last_fetched_at": "2026-12-10T07:57:49.762970+00:00",
+  "path": "source=coingecko-pro/kind=liquidity_events/dt=2026-12-10/part-20261210T075750113053-899a2aaa.parquet",
+  "rows": 44,
+  "sha256": "de015aeddae24363a7c6d0fda3ecb6debb6f171c7fd22c5025fb915aac3a16ab"
  },
  {
   "body_bytes": 655086,
@@ -1424,6 +1504,358 @@
   "sha256": "e107acbcc5253a16440f221f08424a79cd046333e42ee3eff009e2310d38ce4e"
  },
  {
+  "body_bytes": 6157087,
+  "first_fetched_at": "2026-12-10T07:23:16.314961+00:00",
+  "last_fetched_at": "2026-12-10T07:23:42.848365+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T072343210911-ee546544.parquet",
+  "rows": 200,
+  "sha256": "ebfe1e5d2861eb3ae27f038107164ba67f5a3cac06a912391541bc2e84ed427e"
+ },
+ {
+  "body_bytes": 6730825,
+  "first_fetched_at": "2026-12-10T07:23:42.981703+00:00",
+  "last_fetched_at": "2026-12-10T07:24:09.648367+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T072410034542-f9f93b76.parquet",
+  "rows": 200,
+  "sha256": "9154dcff002b151bf16f9ad514056a4692989935257bdfc1156f979e8b0a56be"
+ },
+ {
+  "body_bytes": 6441719,
+  "first_fetched_at": "2026-12-10T07:24:09.515037+00:00",
+  "last_fetched_at": "2026-12-10T07:24:36.181694+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T072436768132-0613920e.parquet",
+  "rows": 200,
+  "sha256": "d55256b1eb0ef4fa38bfb9bc7d627d138865bfb5cf79024aba71af9d1cfa74a3"
+ },
+ {
+  "body_bytes": 6549711,
+  "first_fetched_at": "2026-12-10T07:24:36.315051+00:00",
+  "last_fetched_at": "2026-12-10T07:25:02.848371+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T072503397310-60b33405.parquet",
+  "rows": 200,
+  "sha256": "d60c2d60dbcb99ece7b6976a74d2489a82ff49e6cd90c55346baa1ec827ecd10"
+ },
+ {
+  "body_bytes": 6199713,
+  "first_fetched_at": "2026-12-10T07:25:02.981698+00:00",
+  "last_fetched_at": "2026-12-10T07:25:29.648357+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T072530145968-2d0a39e9.parquet",
+  "rows": 200,
+  "sha256": "0b8254e7cf21180764f4eb04d54d4c6242196ebc318a409d1c09ffee05883469"
+ },
+ {
+  "body_bytes": 6656991,
+  "first_fetched_at": "2026-12-10T07:25:29.381982+00:00",
+  "last_fetched_at": "2026-12-10T07:25:56.181701+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T072556690383-76a0479f.parquet",
+  "rows": 200,
+  "sha256": "9b752361df57176b9cfba4ec8cdd52bdddcb05dbb2b30ecd314f4199dc2e3ca5"
+ },
+ {
+  "body_bytes": 6898089,
+  "first_fetched_at": "2026-12-10T07:25:56.315025+00:00",
+  "last_fetched_at": "2026-12-10T07:26:22.848367+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T072623396471-34952e3e.parquet",
+  "rows": 200,
+  "sha256": "11d19cc0ed3596fe6601abd1f45956ddfb687bb4adc1bbcf12734743c27d7aec"
+ },
+ {
+  "body_bytes": 6934581,
+  "first_fetched_at": "2026-12-10T07:26:22.981702+00:00",
+  "last_fetched_at": "2026-12-10T07:26:49.515047+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T072650049144-a0a9e783.parquet",
+  "rows": 200,
+  "sha256": "9f38a33b747276df5c4953d4652efb20216e7d7ecd49ca512c9896b9411bf2f5"
+ },
+ {
+  "body_bytes": 6600524,
+  "first_fetched_at": "2026-12-10T07:26:49.648362+00:00",
+  "last_fetched_at": "2026-12-10T07:27:16.315033+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T072716828900-f97c4bd8.parquet",
+  "rows": 200,
+  "sha256": "9a655db6b219355ac667ab47669fc8c146bb2542e089f1cd0cf9c8fb829654c9"
+ },
+ {
+  "body_bytes": 6671858,
+  "first_fetched_at": "2026-12-10T07:27:16.048364+00:00",
+  "last_fetched_at": "2026-12-10T07:27:42.848357+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T072743353683-66247652.parquet",
+  "rows": 200,
+  "sha256": "2aad9cacaddc087874c5d5ed1cbfdb6ad830ea793da5d4cdb7e393779f50ec52"
+ },
+ {
+  "body_bytes": 6950472,
+  "first_fetched_at": "2026-12-10T07:27:42.981698+00:00",
+  "last_fetched_at": "2026-12-10T07:28:09.515029+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T072810093574-c0a7d66f.parquet",
+  "rows": 200,
+  "sha256": "2014f987c1219342ac3f1a567b378058665b6278f44d06d2b6017df8ca730b70"
+ },
+ {
+  "body_bytes": 6909198,
+  "first_fetched_at": "2026-12-10T07:28:09.648357+00:00",
+  "last_fetched_at": "2026-12-10T07:28:36.181706+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T072836748310-0d0fb6cc.parquet",
+  "rows": 200,
+  "sha256": "c1543a8e6ed2d21bcc9f83855b731c5467aeb809423cbfc3a446c94d4f42ea7f"
+ },
+ {
+  "body_bytes": 6773531,
+  "first_fetched_at": "2026-12-10T07:28:36.315031+00:00",
+  "last_fetched_at": "2026-12-10T07:30:03.203903+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073003634772-f35840b3.parquet",
+  "rows": 200,
+  "sha256": "01a68a6f69b989c79a984234fe98f3d07a3a95cdcc8fd04d54c93af1ecf875d7"
+ },
+ {
+  "body_bytes": 6920852,
+  "first_fetched_at": "2026-12-10T07:30:03.070557+00:00",
+  "last_fetched_at": "2026-12-10T07:30:29.737249+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073030300221-0820f0dc.parquet",
+  "rows": 200,
+  "sha256": "ad7ab30a66a0166f6be81a6c0d77239368b04c3e3141d64d2cf205e1b460e04b"
+ },
+ {
+  "body_bytes": 6791188,
+  "first_fetched_at": "2026-12-10T07:30:29.870570+00:00",
+  "last_fetched_at": "2026-12-10T07:30:56.537231+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073056869888-fa0b524d.parquet",
+  "rows": 200,
+  "sha256": "c4e615e9df270e783e549d0eb4aa1d0d42bd076ed76aa10cb8453534e53ac109"
+ },
+ {
+  "body_bytes": 6704892,
+  "first_fetched_at": "2026-12-10T07:30:56.137233+00:00",
+  "last_fetched_at": "2026-12-10T07:32:23.304919+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073223711424-ae4257cc.parquet",
+  "rows": 200,
+  "sha256": "fe1fb7db8a9d0691c27ce286fb3ec851f474cf0893aa051ad1b37bfb59907445"
+ },
+ {
+  "body_bytes": 6243022,
+  "first_fetched_at": "2026-12-10T07:32:23.438260+00:00",
+  "last_fetched_at": "2026-12-10T07:32:49.971587+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073250521873-f93409d8.parquet",
+  "rows": 200,
+  "sha256": "9f341b054bd4ae3cd62084711b12735682a7aaadc1a64d36cf9ef0e76ed54603"
+ },
+ {
+  "body_bytes": 6486811,
+  "first_fetched_at": "2026-12-10T07:32:50.104907+00:00",
+  "last_fetched_at": "2026-12-10T07:34:16.862841+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073417289449-6d538d24.parquet",
+  "rows": 200,
+  "sha256": "51070ee3c762a7766488eaef89bbfa01161e0b2f71194fcf65e3cf5f8cf168e3"
+ },
+ {
+  "body_bytes": 6737901,
+  "first_fetched_at": "2026-12-10T07:34:16.996175+00:00",
+  "last_fetched_at": "2026-12-10T07:34:43.529525+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073444118024-8aa68b0b.parquet",
+  "rows": 200,
+  "sha256": "e94c9524443780b7f6c81bc5f49b4ddde757fc6a10cc4cd791a704f2cf9282b1"
+ },
+ {
+  "body_bytes": 6774746,
+  "first_fetched_at": "2026-12-10T07:34:43.662826+00:00",
+  "last_fetched_at": "2026-12-10T07:36:10.416526+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073610858608-a00b2799.parquet",
+  "rows": 200,
+  "sha256": "60ae37f4c7141ca5c44ef814ed5248c0cf7284db565c7222b27e22ad21e7f399"
+ },
+ {
+  "body_bytes": 6660000,
+  "first_fetched_at": "2026-12-10T07:36:10.549861+00:00",
+  "last_fetched_at": "2026-12-10T07:36:37.083191+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073637691275-02f36358.parquet",
+  "rows": 200,
+  "sha256": "030a20ad97bbe78060df4ebe71168a0b2a91d9a286da974cd73cff6ac25502b8"
+ },
+ {
+  "body_bytes": 6773597,
+  "first_fetched_at": "2026-12-10T07:36:37.216518+00:00",
+  "last_fetched_at": "2026-12-10T07:37:03.883186+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073704565842-f403a251.parquet",
+  "rows": 200,
+  "sha256": "47ed2133ebb4062e0bb957462cd4948916755e9a51c7c0d79974919df51e3ee2"
+ },
+ {
+  "body_bytes": 5860435,
+  "first_fetched_at": "2026-12-10T07:37:03.749822+00:00",
+  "last_fetched_at": "2026-12-10T07:37:30.416534+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073730972552-1b80dd8b.parquet",
+  "rows": 200,
+  "sha256": "84a79d635aea61c8ceeb509125e981e266e0767a4d5bca8582a46c3b0d6f6b6f"
+ },
+ {
+  "body_bytes": 6497464,
+  "first_fetched_at": "2026-12-10T07:37:30.549830+00:00",
+  "last_fetched_at": "2026-12-10T07:37:57.083195+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073757613024-a606b3bd.parquet",
+  "rows": 200,
+  "sha256": "bd63a39c219c99d6306a05736867829c3423ff3805a28ded493c2349a28706fa"
+ },
+ {
+  "body_bytes": 6540898,
+  "first_fetched_at": "2026-12-10T07:37:57.216573+00:00",
+  "last_fetched_at": "2026-12-10T07:38:23.749854+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073824204570-8e043c97.parquet",
+  "rows": 200,
+  "sha256": "bba6af05485258bad8931a3e33c774bfbc806fdc23f05ce4c37b6a398a61ea17"
+ },
+ {
+  "body_bytes": 5985320,
+  "first_fetched_at": "2026-12-10T07:38:23.883199+00:00",
+  "last_fetched_at": "2026-12-10T07:38:50.416527+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073850990754-44a5d5e6.parquet",
+  "rows": 200,
+  "sha256": "a36654a8691d7fe85664d20cb6c61056381ec5a4104fdac1371e55c9545b82a7"
+ },
+ {
+  "body_bytes": 6654056,
+  "first_fetched_at": "2026-12-10T07:38:50.549866+00:00",
+  "last_fetched_at": "2026-12-10T07:39:17.083199+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073917568144-89b7679c.parquet",
+  "rows": 200,
+  "sha256": "6818caf7f401a1199d75c9cf4f55f2e717a3a948405c69f59f2cbcf06ca3d573"
+ },
+ {
+  "body_bytes": 6929640,
+  "first_fetched_at": "2026-12-10T07:39:17.216521+00:00",
+  "last_fetched_at": "2026-12-10T07:39:43.749827+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T073944421044-1af510b1.parquet",
+  "rows": 200,
+  "sha256": "fe47dbd84bb9b0b2a2277baf579e58484837400bbd2160fc667af5b336f5256a"
+ },
+ {
+  "body_bytes": 6808755,
+  "first_fetched_at": "2026-12-10T07:39:43.883206+00:00",
+  "last_fetched_at": "2026-12-10T07:40:10.549861+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074011028060-a27ad893.parquet",
+  "rows": 200,
+  "sha256": "dbc209ebeb98ab24d66fa467b5ca06c4c8f4216dc6d3adf4a59e467ff39e4a62"
+ },
+ {
+  "body_bytes": 6961962,
+  "first_fetched_at": "2026-12-10T07:40:10.416525+00:00",
+  "last_fetched_at": "2026-12-10T07:40:37.083199+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074037516284-eb29296f.parquet",
+  "rows": 200,
+  "sha256": "2d1dc719b15ae9f155c5512b87905190522d0b84f0551a5fbbd69c8ac366b192"
+ },
+ {
+  "body_bytes": 6415626,
+  "first_fetched_at": "2026-12-10T07:40:37.216543+00:00",
+  "last_fetched_at": "2026-12-10T07:41:04.026256+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074104545461-f85d31ad.parquet",
+  "rows": 200,
+  "sha256": "d3e5d7f1dbe8a78aee4e2e27eab0742443b3ea9ac9860b7353bc014759bd1967"
+ },
+ {
+  "body_bytes": 6835970,
+  "first_fetched_at": "2026-12-10T07:41:03.892918+00:00",
+  "last_fetched_at": "2026-12-10T07:41:30.559587+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074131110362-4a8033dc.parquet",
+  "rows": 200,
+  "sha256": "8c351c9b21475a941db36aae885bf43c0ec2f3264e0f4260f413e70a2a906b66"
+ },
+ {
+  "body_bytes": 6856645,
+  "first_fetched_at": "2026-12-10T07:41:30.692919+00:00",
+  "last_fetched_at": "2026-12-10T07:41:57.226265+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074157864657-833b93ea.parquet",
+  "rows": 200,
+  "sha256": "136582306dca93d1859b9fecea57cfe64cd0331d4f35cb96f5ed3739c0d73183"
+ },
+ {
+  "body_bytes": 7109275,
+  "first_fetched_at": "2026-12-10T07:41:57.359585+00:00",
+  "last_fetched_at": "2026-12-10T07:42:24.026352+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074224481555-a1f0bd56.parquet",
+  "rows": 200,
+  "sha256": "45cd92c56167244931a98e5bd03066dd846805c1451ecd9ae7306dd6b78683c0"
+ },
+ {
+  "body_bytes": 6938526,
+  "first_fetched_at": "2026-12-10T07:42:23.892908+00:00",
+  "last_fetched_at": "2026-12-10T07:42:50.559601+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074251232574-8f3f886f.parquet",
+  "rows": 200,
+  "sha256": "fddc50f647dd1d45db9f23c526b06e5ef9e8c5c0af5718c5aaf1a81854a030f8"
+ },
+ {
+  "body_bytes": 6936355,
+  "first_fetched_at": "2026-12-10T07:42:50.692930+00:00",
+  "last_fetched_at": "2026-12-10T07:43:17.226254+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074317747889-f4ca9f14.parquet",
+  "rows": 200,
+  "sha256": "f5a9ba8cd5a76cae4987405bec22c546c1f6ed0e98eda2e6c82c18721c122255"
+ },
+ {
+  "body_bytes": 6691642,
+  "first_fetched_at": "2026-12-10T07:43:17.359598+00:00",
+  "last_fetched_at": "2026-12-10T07:43:43.892908+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074344329236-5e322517.parquet",
+  "rows": 200,
+  "sha256": "19bce22433b330def4c8d0eb6839946a4de25c50fbc38db8657fd1e7dc2d2994"
+ },
+ {
+  "body_bytes": 6350694,
+  "first_fetched_at": "2026-12-10T07:43:44.026244+00:00",
+  "last_fetched_at": "2026-12-10T07:44:10.559579+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074411296317-66f0e207.parquet",
+  "rows": 200,
+  "sha256": "04bcd92bb2adafb5cb50076452e347a6aca408c9adb3340b88507a81087f9ab1"
+ },
+ {
+  "body_bytes": 6915818,
+  "first_fetched_at": "2026-12-10T07:44:10.692913+00:00",
+  "last_fetched_at": "2026-12-10T07:44:37.359593+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074437792205-575f34da.parquet",
+  "rows": 200,
+  "sha256": "19dd561cd85f7a7037aea5c652b5302b6d14110cefee607c5429eab9d551f650"
+ },
+ {
+  "body_bytes": 6965466,
+  "first_fetched_at": "2026-12-10T07:44:37.226245+00:00",
+  "last_fetched_at": "2026-12-10T07:45:04.084943+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074504597899-f2da4ad5.parquet",
+  "rows": 200,
+  "sha256": "1814a60a0e2fecce012b87bdb9c09181a5bf6b1b7b4dea87e6370d9f1d615b8c"
+ },
+ {
+  "body_bytes": 6953858,
+  "first_fetched_at": "2026-12-10T07:45:03.818273+00:00",
+  "last_fetched_at": "2026-12-10T07:45:30.618271+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074531208098-c948ab11.parquet",
+  "rows": 200,
+  "sha256": "4b516a94fc79615c3c3ef318d741b04f08f9f560237b7283d145d8d24cb5df1e"
+ },
+ {
+  "body_bytes": 6735915,
+  "first_fetched_at": "2026-12-10T07:45:30.751627+00:00",
+  "last_fetched_at": "2026-12-10T07:45:57.284932+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074557900838-bb208dd3.parquet",
+  "rows": 200,
+  "sha256": "93ba17f501666021d75d68d49444813d936a53c673b41f41935ed032a37e1da7"
+ },
+ {
+  "body_bytes": 6227782,
+  "first_fetched_at": "2026-12-10T07:45:57.418269+00:00",
+  "last_fetched_at": "2026-12-10T07:46:24.084936+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074624413490-f8c85fca.parquet",
+  "rows": 200,
+  "sha256": "0145cebe61850589552535d7c72112541197c6fe6cb5accf82fb02981c237263"
+ },
+ {
+  "body_bytes": 5372067,
+  "first_fetched_at": "2026-12-10T07:46:23.951604+00:00",
+  "last_fetched_at": "2026-12-10T07:46:49.341595+00:00",
+  "path": "source=coingecko-pro/kind=megafilter/dt=2026-12-10/part-20261210T074649690329-02fd3c09.parquet",
+  "rows": 164,
+  "sha256": "76abaccca918eb36373686733931d176d009cd93d5da5df09594787520bf3002"
+ },
+ {
   "body_bytes": 662648,
   "first_fetched_at": "2026-12-10T06:10:15.896409+00:00",
   "last_fetched_at": "2026-12-10T06:14:55.913010+00:00",
@@ -1480,6 +1912,54 @@
   "sha256": "0a0b3e42c700c440f46cfc679d5f19efcb0cec0034c72e32856152ff6100c6e6"
  },
  {
+  "body_bytes": 743154,
+  "first_fetched_at": "2026-12-10T07:23:48.471135+00:00",
+  "last_fetched_at": "2026-12-10T07:28:48.493760+00:00",
+  "path": "source=coingecko-pro/kind=new_pools/dt=2026-12-10/part-20261210T072848661142-836f5513.parquet",
+  "rows": 19,
+  "sha256": "2f74f3bb956234ed7537c6f12a6189317da794919bf6f02f43286e70ef2faa6f"
+ },
+ {
+  "body_bytes": 586601,
+  "first_fetched_at": "2026-12-10T07:29:08.495298+00:00",
+  "last_fetched_at": "2026-12-10T07:33:48.515907+00:00",
+  "path": "source=coingecko-pro/kind=new_pools/dt=2026-12-10/part-20261210T073349140544-d4636e43.parquet",
+  "rows": 15,
+  "sha256": "178eae56b28099491213909d8e9d8cd8635f502af1d083dab66d17847785b803"
+ },
+ {
+  "body_bytes": 624519,
+  "first_fetched_at": "2026-12-10T07:34:08.517265+00:00",
+  "last_fetched_at": "2026-12-10T07:39:08.539948+00:00",
+  "path": "source=coingecko-pro/kind=new_pools/dt=2026-12-10/part-20261210T073909133836-f75d4fea.parquet",
+  "rows": 16,
+  "sha256": "155739cdb54911c870101a00ce7131a89d33d0fdc26856aa8316eb61c0ed70ee"
+ },
+ {
+  "body_bytes": 666115,
+  "first_fetched_at": "2026-12-10T07:39:28.541389+00:00",
+  "last_fetched_at": "2026-12-10T07:44:28.564326+00:00",
+  "path": "source=coingecko-pro/kind=new_pools/dt=2026-12-10/part-20261210T074429238745-5d88cf31.parquet",
+  "rows": 17,
+  "sha256": "30e54277ec0a6af40982cc22e4b5514b9bd4e2b621e02e92615449ee3d6a2710"
+ },
+ {
+  "body_bytes": 655440,
+  "first_fetched_at": "2026-12-10T07:44:48.565887+00:00",
+  "last_fetched_at": "2026-12-10T07:49:48.589263+00:00",
+  "path": "source=coingecko-pro/kind=new_pools/dt=2026-12-10/part-20261210T074949226009-b79ede83.parquet",
+  "rows": 17,
+  "sha256": "242ab8fc95dcf053cff41d17d76cda759a528b87ad19e46d61929325313cc3b8"
+ },
+ {
+  "body_bytes": 737912,
+  "first_fetched_at": "2026-12-10T07:49:49.234531+00:00",
+  "last_fetched_at": "2026-12-10T07:55:08.620297+00:00",
+  "path": "source=coingecko-pro/kind=new_pools/dt=2026-12-10/part-20261210T075509250545-143b1585.parquet",
+  "rows": 19,
+  "sha256": "295ca8625c8ffe94260e1c555ea0b92f6a569420a8632f8a841e8dc2cac36654"
+ },
+ {
   "body_bytes": 1710,
   "first_fetched_at": "2026-12-10T06:30:17.290240+00:00",
   "last_fetched_at": "2026-12-10T06:30:17.290240+00:00",
@@ -1534,6 +2014,46 @@
   "path": "source=coingecko-pro/kind=pools_multi/dt=2026-12-10/part-20261210T062812010857-395bc7e7.parquet",
   "rows": 2,
   "sha256": "cc1a4c8fdc88c6d78dd6ccb34f4cbfa45dcdae0581364881cc4cbfc703071dee"
+ },
+ {
+  "body_bytes": 88226,
+  "first_fetched_at": "2026-12-10T07:53:41.416779+00:00",
+  "last_fetched_at": "2026-12-10T07:54:37.749566+00:00",
+  "path": "source=coingecko-pro/kind=pools_multi/dt=2026-12-10/part-20261210T075438553073-b05b174c.parquet",
+  "rows": 38,
+  "sha256": "46b47cd8067ea77d64f3ba803c943626e6acecabcab3e5cded47e4239942cf5f"
+ },
+ {
+  "body_bytes": 101499,
+  "first_fetched_at": "2026-12-10T07:54:38.949566+00:00",
+  "last_fetched_at": "2026-12-10T07:55:37.953915+00:00",
+  "path": "source=coingecko-pro/kind=pools_multi/dt=2026-12-10/part-20261210T075539454982-e4d6509a.parquet",
+  "rows": 46,
+  "sha256": "3c49f07cd00e969c2197758db2fcb6adf1c2f23d36a5fd6abea24b07496ef830"
+ },
+ {
+  "body_bytes": 50610,
+  "first_fetched_at": "2026-12-10T07:55:59.595091+00:00",
+  "last_fetched_at": "2026-12-10T07:56:41.507832+00:00",
+  "path": "source=coingecko-pro/kind=pools_multi/dt=2026-12-10/part-20261210T075643491106-412d60b4.parquet",
+  "rows": 21,
+  "sha256": "7028f0932c9e6ccb4ec125938b5c0da701968807c7ac331fcb25f836edd477e6"
+ },
+ {
+  "body_bytes": 83135,
+  "first_fetched_at": "2026-12-10T07:56:42.707822+00:00",
+  "last_fetched_at": "2026-12-10T07:57:40.319306+00:00",
+  "path": "source=coingecko-pro/kind=pools_multi/dt=2026-12-10/part-20261210T075750108474-887d07f8.parquet",
+  "rows": 36,
+  "sha256": "a7d8a3295ce62aebb2e80fcd48edfd289fc77ca566208ad68b735b785fe55781"
+ },
+ {
+  "body_bytes": 5625,
+  "first_fetched_at": "2026-12-10T07:57:50.368160+00:00",
+  "last_fetched_at": "2026-12-10T07:57:50.368160+00:00",
+  "path": "source=coingecko-pro/kind=pools_multi/dt=2026-12-10/part-20261210T075750729568-5d526d11.parquet",
+  "rows": 1,
+  "sha256": "1c462b946217cd2536142ce5dc2e449aafed8b44e371e22f9d3339bc4d68490c"
  },
  {
   "body_bytes": 326145,
@@ -1624,6 +2144,78 @@
   "sha256": "b264e54c38a7bb362207a5b651db4b1a31e1f347494f8f144aef4ba93e07f3d4"
  },
  {
+  "body_bytes": 6370372,
+  "first_fetched_at": "2026-12-10T07:27:33.974922+00:00",
+  "last_fetched_at": "2026-12-10T07:29:57.759926+00:00",
+  "path": "source=coingecko-pro/kind=token_trades_range/dt=2026-12-10/part-20261210T072958668762-af5bcd77.parquet",
+  "rows": 75,
+  "sha256": "c490e97cf48a01a8ad3eecb841d58e165a428f348c8813f17c426514a3ebc284"
+ },
+ {
+  "body_bytes": 1998867,
+  "first_fetched_at": "2026-12-10T07:29:58.525062+00:00",
+  "last_fetched_at": "2026-12-10T07:31:59.059321+00:00",
+  "path": "source=coingecko-pro/kind=token_trades_range/dt=2026-12-10/part-20261210T073159408986-7719f186.parquet",
+  "rows": 46,
+  "sha256": "73d1241e9266ca3e5c80ba77775263d461a831f49db1bd9384e077347d4911ad"
+ },
+ {
+  "body_bytes": 3139297,
+  "first_fetched_at": "2026-12-10T07:31:59.809317+00:00",
+  "last_fetched_at": "2026-12-10T07:33:58.834242+00:00",
+  "path": "source=coingecko-pro/kind=token_trades_range/dt=2026-12-10/part-20261210T073359925991-d39f4b80.parquet",
+  "rows": 49,
+  "sha256": "1ee303305a877579734ec69a0765224d298e61407dca5cb55fdb1dd3d65d64a8"
+ },
+ {
+  "body_bytes": 8126854,
+  "first_fetched_at": "2026-12-10T07:34:01.084247+00:00",
+  "last_fetched_at": "2026-12-10T07:35:59.415450+00:00",
+  "path": "source=coingecko-pro/kind=token_trades_range/dt=2026-12-10/part-20261210T073600524280-94db2fa9.parquet",
+  "rows": 54,
+  "sha256": "e7cf4c967bb82a97101e2ecb34be7ff6537b159b971805f902d71f9600060035"
+ },
+ {
+  "body_bytes": 87736,
+  "first_fetched_at": "2026-12-10T07:36:00.915429+00:00",
+  "last_fetched_at": "2026-12-10T07:36:06.915428+00:00",
+  "path": "source=coingecko-pro/kind=token_trades_range/dt=2026-12-10/part-20261210T073608773149-f6e129dc.parquet",
+  "rows": 6,
+  "sha256": "897bc49f0cf6efe64c83e4180847be6579b9c0b929b36b2f41460384a6025464"
+ },
+ {
+  "body_bytes": 15570870,
+  "first_fetched_at": "2026-12-10T07:53:38.116693+00:00",
+  "last_fetched_at": "2026-12-10T07:54:37.449564+00:00",
+  "path": "source=coingecko-pro/kind=token_trades_range/dt=2026-12-10/part-20261210T075438358893-d0c864b4.parquet",
+  "rows": 117,
+  "sha256": "5fd7b8b2fc6ddb13653f1deeaaf244f58766f1deeb9ca7266063a639e9820aa1"
+ },
+ {
+  "body_bytes": 13760232,
+  "first_fetched_at": "2026-12-10T07:54:38.649565+00:00",
+  "last_fetched_at": "2026-12-10T07:55:38.553905+00:00",
+  "path": "source=coingecko-pro/kind=token_trades_range/dt=2026-12-10/part-20261210T075539293884-4ce20e27.parquet",
+  "rows": 101,
+  "sha256": "c83d9da5826c22e3cbe8a388f71326fb8418ac84b1ec52dc26bfcb8e74b5cbdb"
+ },
+ {
+  "body_bytes": 37554436,
+  "first_fetched_at": "2026-12-10T07:55:38.253911+00:00",
+  "last_fetched_at": "2026-12-10T07:56:42.407828+00:00",
+  "path": "source=coingecko-pro/kind=token_trades_range/dt=2026-12-10/part-20261210T075643037794-4290120d.parquet",
+  "rows": 152,
+  "sha256": "4e230bee5df0e3bb0103858d31de52d99371cfc155068b3e04272178ee8028b8"
+ },
+ {
+  "body_bytes": 20619238,
+  "first_fetched_at": "2026-12-10T07:56:43.307823+00:00",
+  "last_fetched_at": "2026-12-10T07:57:48.483773+00:00",
+  "path": "source=coingecko-pro/kind=token_trades_range/dt=2026-12-10/part-20261210T075750115386-652753eb.parquet",
+  "rows": 120,
+  "sha256": "60d99b84c87c8472dd0c4325f5fe1790d62ae9e9acb18b9b7d23b5830de08780"
+ },
+ {
   "body_bytes": 222563,
   "first_fetched_at": "2026-12-10T06:10:33.266916+00:00",
   "last_fetched_at": "2026-12-10T06:10:38.206019+00:00",
@@ -1662,6 +2254,22 @@
   "path": "source=coingecko-pro/kind=tokens_multi/dt=2026-12-10/part-20261210T071135722533-51704485.parquet",
   "rows": 8,
   "sha256": "0057c2dfb5913853e2163df998d4d1f994569970cbb238b0b3e6df7cf9dad2bb"
+ },
+ {
+  "body_bytes": 1081274,
+  "first_fetched_at": "2026-12-10T07:27:26.829104+00:00",
+  "last_fetched_at": "2026-12-10T07:27:33.224844+00:00",
+  "path": "source=coingecko-pro/kind=tokens_multi/dt=2026-12-10/part-20261210T072733796230-8db3c6b8.parquet",
+  "rows": 9,
+  "sha256": "1499559eb75a5d8b3beb3a1968a533cb03a2a955fda7fad113579a4fc570a239"
+ },
+ {
+  "body_bytes": 1290860,
+  "first_fetched_at": "2026-12-10T07:53:29.919214+00:00",
+  "last_fetched_at": "2026-12-10T07:53:37.596612+00:00",
+  "path": "source=coingecko-pro/kind=tokens_multi/dt=2026-12-10/part-20261210T075338032361-63ab2911.parquet",
+  "rows": 11,
+  "sha256": "203ca48b9d5ef0e1931d1e0b484451920270cca421f82d402ec745f83e22c68b"
  },
  {
   "body_bytes": 3389,
@@ -2800,6 +3408,590 @@
   "sha256": "422045efa960c3b73b0f544897b8f6805a3f8c8b31cd445946e4eec5e02ad6d1"
  },
  {
+  "body_bytes": 2817,
+  "first_fetched_at": "2026-12-10T07:21:17.124392+00:00",
+  "last_fetched_at": "2026-12-10T07:21:45.061692+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072147067038-47d86f23.parquet",
+  "rows": 16,
+  "sha256": "67693abf158a3c11bb5feb9bcc45f6da3cf3441cd2fe9faad610c858403bcdfe"
+ },
+ {
+  "body_bytes": 2572,
+  "first_fetched_at": "2026-12-10T07:21:50.713206+00:00",
+  "last_fetched_at": "2026-12-10T07:22:16.628477+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072217069246-4075b26a.parquet",
+  "rows": 15,
+  "sha256": "3c443261f2bf0e5af4bc2d52c8d55a25a50a1159f07522881d8ad504e190e8a0"
+ },
+ {
+  "body_bytes": 2375,
+  "first_fetched_at": "2026-12-10T07:22:18.460319+00:00",
+  "last_fetched_at": "2026-12-10T07:22:43.887280+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072247074095-4c8c4fdb.parquet",
+  "rows": 14,
+  "sha256": "85c4834c36448c344917191afba6d08d5ab299dea5f66dec035b4d9183c33d7a"
+ },
+ {
+  "body_bytes": 1550,
+  "first_fetched_at": "2026-12-10T07:22:47.624381+00:00",
+  "last_fetched_at": "2026-12-10T07:23:13.889273+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072317080837-38f0dc2e.parquet",
+  "rows": 10,
+  "sha256": "97c664fb79b4544e81a8bf79782e54f49e136696c88dfc2f9a60199657c89713"
+ },
+ {
+  "body_bytes": 4063,
+  "first_fetched_at": "2026-12-10T07:23:18.932828+00:00",
+  "last_fetched_at": "2026-12-10T07:23:46.375321+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072347084036-2522f4c5.parquet",
+  "rows": 22,
+  "sha256": "be138955766d760aefa3e904bfdcd4b9dc27a42ea9adb1511d17185387703ba2"
+ },
+ {
+  "body_bytes": 215,
+  "first_fetched_at": "2026-12-10T07:23:52.361564+00:00",
+  "last_fetched_at": "2026-12-10T07:23:52.361564+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072352666127-3a4cbfbb.parquet",
+  "rows": 1,
+  "sha256": "3ca0a33636b8bb0f83afd3e165804962da40f2519160a45f6ff775d6de995176"
+ },
+ {
+  "body_bytes": 1789,
+  "first_fetched_at": "2026-12-10T07:23:53.968356+00:00",
+  "last_fetched_at": "2026-12-10T07:24:20.934674+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072422940090-c8e700be.parquet",
+  "rows": 13,
+  "sha256": "37cc0289b2d7ca91d956b26e262dc240f352b72dda57aacdeae83b0bf9a4ed9f"
+ },
+ {
+  "body_bytes": 2232,
+  "first_fetched_at": "2026-12-10T07:24:25.261222+00:00",
+  "last_fetched_at": "2026-12-10T07:24:51.642912+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072453116036-6d14f8fd.parquet",
+  "rows": 13,
+  "sha256": "089aac5c1201d4714f15d557c09e1b997657ac7afe4ab89d037123b73a7b8777"
+ },
+ {
+  "body_bytes": 932,
+  "first_fetched_at": "2026-12-10T07:24:55.262779+00:00",
+  "last_fetched_at": "2026-12-10T07:25:15.267308+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072523126075-5b4894bf.parquet",
+  "rows": 7,
+  "sha256": "f32685a33a6de091d8fd11cbf3ec2403b0b588e49b65dd791cd715f106475e3b"
+ },
+ {
+  "body_bytes": 108,
+  "first_fetched_at": "2026-12-10T07:25:25.265454+00:00",
+  "last_fetched_at": "2026-12-10T07:25:45.264258+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072553129936-0da25b31.parquet",
+  "rows": 3,
+  "sha256": "e2fa50b2a4f92495903e0125b9471b4700bf32617f6799de1c129dc441d32f47"
+ },
+ {
+  "body_bytes": 108,
+  "first_fetched_at": "2026-12-10T07:25:55.265485+00:00",
+  "last_fetched_at": "2026-12-10T07:26:15.266296+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072623135941-7ba61297.parquet",
+  "rows": 3,
+  "sha256": "4e2204ecdff3e7400ef68b64f1153a75ee22600b466f84a7ffa3c7b0d3149639"
+ },
+ {
+  "body_bytes": 108,
+  "first_fetched_at": "2026-12-10T07:26:25.266251+00:00",
+  "last_fetched_at": "2026-12-10T07:26:45.266291+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072653146486-fe9beeb2.parquet",
+  "rows": 3,
+  "sha256": "a3dfbebc93ee8f48b4ac74e5beb0aa17048e785033292faf949674c5c08917d6"
+ },
+ {
+  "body_bytes": 4694,
+  "first_fetched_at": "2026-12-10T07:26:55.270329+00:00",
+  "last_fetched_at": "2026-12-10T07:27:22.361748+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072723149922-f3d2eb3a.parquet",
+  "rows": 25,
+  "sha256": "def9ad94f5f236d8d5bdf43551700412b872286d285382d6d6e49659a6764b7b"
+ },
+ {
+  "body_bytes": 5534,
+  "first_fetched_at": "2026-12-10T07:27:23.531850+00:00",
+  "last_fetched_at": "2026-12-10T07:27:51.057582+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072753153075-00848624.parquet",
+  "rows": 29,
+  "sha256": "c5a4689e0b0454f1fe194b2771bb6cfaaa7c61d758f17f1a43e6f750b5c1e487"
+ },
+ {
+  "body_bytes": 3006,
+  "first_fetched_at": "2026-12-10T07:27:55.275771+00:00",
+  "last_fetched_at": "2026-12-10T07:28:20.451507+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072823157600-db831b51.parquet",
+  "rows": 17,
+  "sha256": "11c9cb8e743a5bf12a4cc383685f99d973a5e2052c93be7473676d59fa607b74"
+ },
+ {
+  "body_bytes": 931,
+  "first_fetched_at": "2026-12-10T07:28:25.277488+00:00",
+  "last_fetched_at": "2026-12-10T07:28:49.562753+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072853163041-fa1e329d.parquet",
+  "rows": 7,
+  "sha256": "90405c7cf12bc3541f1c04b8259ac7bf8cea87eb51478ef59c5fcaed0258e037"
+ },
+ {
+  "body_bytes": 2375,
+  "first_fetched_at": "2026-12-10T07:28:55.280000+00:00",
+  "last_fetched_at": "2026-12-10T07:29:19.503562+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072923169523-e325b411.parquet",
+  "rows": 14,
+  "sha256": "0c98425217c9c1d82bd6bb1ebf24d007f2d487db3c014b5236b376a652f228dd"
+ },
+ {
+  "body_bytes": 2891,
+  "first_fetched_at": "2026-12-10T07:29:24.193538+00:00",
+  "last_fetched_at": "2026-12-10T07:29:48.351546+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T072953176071-c35fb7ae.parquet",
+  "rows": 16,
+  "sha256": "f90421a9a03e8843283a735a14c58a0e7972a0c531d9e700b89e061f48e66bb9"
+ },
+ {
+  "body_bytes": 2236,
+  "first_fetched_at": "2026-12-10T07:29:55.283907+00:00",
+  "last_fetched_at": "2026-12-10T07:30:17.934795+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073023183379-e40c9fa5.parquet",
+  "rows": 13,
+  "sha256": "9359a3e7efbb6e12eac96c6cf3a5158e2726f8daefc154266fc634810c54537e"
+ },
+ {
+  "body_bytes": 2161,
+  "first_fetched_at": "2026-12-10T07:30:24.331335+00:00",
+  "last_fetched_at": "2026-12-10T07:30:48.402139+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073053190091-e0ba2794.parquet",
+  "rows": 13,
+  "sha256": "11c031fb88cf1abb8d9d143bc0e3d8e17b61b5dc9c06058eb68ae929616d027e"
+ },
+ {
+  "body_bytes": 1960,
+  "first_fetched_at": "2026-12-10T07:30:53.999678+00:00",
+  "last_fetched_at": "2026-12-10T07:31:15.287298+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073123200552-65b8fa7c.parquet",
+  "rows": 12,
+  "sha256": "1efa51db10be35ce83d7e738eb4fe21310a153be5c468af8ee9e7934e6ea2e71"
+ },
+ {
+  "body_bytes": 3299,
+  "first_fetched_at": "2026-12-10T07:31:24.127687+00:00",
+  "last_fetched_at": "2026-12-10T07:31:46.284013+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073153211247-0731d027.parquet",
+  "rows": 18,
+  "sha256": "48b2cde1c69f3dcfe455cf4dda5c8960858f37a8f6eb6c40f7b3aaee93d3004d"
+ },
+ {
+  "body_bytes": 1955,
+  "first_fetched_at": "2026-12-10T07:31:55.290142+00:00",
+  "last_fetched_at": "2026-12-10T07:32:16.456071+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073223221138-18f2d40c.parquet",
+  "rows": 12,
+  "sha256": "fd26e1397474592d3e7121c743c17dc73d1108d923129c86562fea763cd8d91c"
+ },
+ {
+  "body_bytes": 2680,
+  "first_fetched_at": "2026-12-10T07:32:23.785033+00:00",
+  "last_fetched_at": "2026-12-10T07:32:52.942069+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073253223661-bb63b6cc.parquet",
+  "rows": 15,
+  "sha256": "cd6c0ff1e42396dcdbb216fd0d9ea8ea39d39c3a036990912544a6c084cacbc0"
+ },
+ {
+  "body_bytes": 1339,
+  "first_fetched_at": "2026-12-10T07:32:55.292694+00:00",
+  "last_fetched_at": "2026-12-10T07:33:15.296996+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073323233068-f2572260.parquet",
+  "rows": 9,
+  "sha256": "dbb042bcef12847dc1c689096f858ce68d67e65adeb8cba3733afc19b3a0858d"
+ },
+ {
+  "body_bytes": 5662,
+  "first_fetched_at": "2026-12-10T07:33:25.295332+00:00",
+  "last_fetched_at": "2026-12-10T07:33:50.586091+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073353238090-b97b3352.parquet",
+  "rows": 29,
+  "sha256": "c91e5cfbd7a7aff901e410adf2d1b1df7a5708797ab14e3c676128f23d261a9d"
+ },
+ {
+  "body_bytes": 1971,
+  "first_fetched_at": "2026-12-10T07:33:55.297689+00:00",
+  "last_fetched_at": "2026-12-10T07:34:15.298282+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073423247003-bd3d0aff.parquet",
+  "rows": 12,
+  "sha256": "a95532ef34f5cbf2bd5341276d987146994e56bfbcad61ececc88d69ddc9eb8b"
+ },
+ {
+  "body_bytes": 2634,
+  "first_fetched_at": "2026-12-10T07:34:25.299507+00:00",
+  "last_fetched_at": "2026-12-10T07:34:52.876420+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073453249044-d8f608f4.parquet",
+  "rows": 15,
+  "sha256": "864f82356cd2498d3203b09dd4346b17fbe472efd372b2d91ec28b61f10ed445"
+ },
+ {
+  "body_bytes": 2466,
+  "first_fetched_at": "2026-12-10T07:34:54.211956+00:00",
+  "last_fetched_at": "2026-12-10T07:35:15.302055+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073523258394-f307cfe3.parquet",
+  "rows": 14,
+  "sha256": "bb6b4564e11dde22f10bc218aa764ff8c4384746205fa65ddb49b2733e422953"
+ },
+ {
+  "body_bytes": 1763,
+  "first_fetched_at": "2026-12-10T07:35:24.906738+00:00",
+  "last_fetched_at": "2026-12-10T07:35:45.304690+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073553268084-b137968d.parquet",
+  "rows": 11,
+  "sha256": "dbaf3886d7a0d0e2df65e63dabb8cd496eef15f7b81391abcd081c1d7696e9fe"
+ },
+ {
+  "body_bytes": 108,
+  "first_fetched_at": "2026-12-10T07:35:55.303823+00:00",
+  "last_fetched_at": "2026-12-10T07:36:15.303434+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073623277928-75e8a18c.parquet",
+  "rows": 3,
+  "sha256": "bc919069de0bead418b9daf63bca1b845f7d92b9635071f57e2502057e4e91f0"
+ },
+ {
+  "body_bytes": 4311,
+  "first_fetched_at": "2026-12-10T07:36:25.002287+00:00",
+  "last_fetched_at": "2026-12-10T07:36:51.699578+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073653281111-11182dda.parquet",
+  "rows": 23,
+  "sha256": "37509e4c0d333dcdfdf51fec30550b773e9ad0ba0ff3c32e508e1b79be8ec280"
+ },
+ {
+  "body_bytes": 1144,
+  "first_fetched_at": "2026-12-10T07:36:55.307043+00:00",
+  "last_fetched_at": "2026-12-10T07:37:15.308767+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073723293015-10dd8ee0.parquet",
+  "rows": 8,
+  "sha256": "bd04741a5645b416f70f1efd857de57ba562c7cceec800d03a1b0a4bd45f44cf"
+ },
+ {
+  "body_bytes": 3103,
+  "first_fetched_at": "2026-12-10T07:37:23.448037+00:00",
+  "last_fetched_at": "2026-12-10T07:37:47.051174+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073753300699-a5fee5e8.parquet",
+  "rows": 17,
+  "sha256": "15acbb784eea5c83cee1be0973aa3d916fab84c6ee62d9644000d31ee31751c6"
+ },
+ {
+  "body_bytes": 2175,
+  "first_fetched_at": "2026-12-10T07:37:55.246522+00:00",
+  "last_fetched_at": "2026-12-10T07:38:19.304538+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073823306870-39954238.parquet",
+  "rows": 13,
+  "sha256": "43669197ca3b0da4e3c636d13d63dfbab90cce24fc3b24ff6d6f409f7c586149"
+ },
+ {
+  "body_bytes": 2603,
+  "first_fetched_at": "2026-12-10T07:38:25.312753+00:00",
+  "last_fetched_at": "2026-12-10T07:38:49.141767+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073853313031-67166eb1.parquet",
+  "rows": 15,
+  "sha256": "74476302fea4594dab869fe1e2c9a8aed1b262c5282992cae1d771bdf9f2653c"
+ },
+ {
+  "body_bytes": 1879,
+  "first_fetched_at": "2026-12-10T07:38:55.315701+00:00",
+  "last_fetched_at": "2026-12-10T07:39:15.315027+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073923323396-6e3b45e9.parquet",
+  "rows": 11,
+  "sha256": "cec89c5194aecb53105ddf4dc9c1471db4cc3a42ae15f060e926d84eab1f233d"
+ },
+ {
+  "body_bytes": 2639,
+  "first_fetched_at": "2026-12-10T07:39:25.316242+00:00",
+  "last_fetched_at": "2026-12-10T07:39:48.015856+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T073953332082-ae23b2ec.parquet",
+  "rows": 15,
+  "sha256": "536fb0947ea0ee0e61613536394d18cd66f9112a5c75704a3425b9aa266bbadd"
+ },
+ {
+  "body_bytes": 2841,
+  "first_fetched_at": "2026-12-10T07:39:54.550334+00:00",
+  "last_fetched_at": "2026-12-10T07:40:22.460605+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074023335041-0c490969.parquet",
+  "rows": 16,
+  "sha256": "4a69279595c325e7f50cccc6aeda1a82db1bd2e75ea163b60bbf21086a22bbd1"
+ },
+ {
+  "body_bytes": 4811,
+  "first_fetched_at": "2026-12-10T07:40:23.491848+00:00",
+  "last_fetched_at": "2026-12-10T07:40:51.329175+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074053339563-c3071e2d.parquet",
+  "rows": 25,
+  "sha256": "54bdea27f67cd8004af133639072fb61a6ad423763a66951ab16ed07167bbd21"
+ },
+ {
+  "body_bytes": 1557,
+  "first_fetched_at": "2026-12-10T07:40:55.321963+00:00",
+  "last_fetched_at": "2026-12-10T07:41:22.930059+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074123343754-d33ada89.parquet",
+  "rows": 10,
+  "sha256": "2f27431f9906944122cd8b5231625ec5143a0f274ca758d4ea0373623387a717"
+ },
+ {
+  "body_bytes": 3585,
+  "first_fetched_at": "2026-12-10T07:41:23.993542+00:00",
+  "last_fetched_at": "2026-12-10T07:41:52.030639+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074153347328-bd64cad2.parquet",
+  "rows": 20,
+  "sha256": "a5c08eae9ef2da92c07a118195bbbbdb5400281085e2d034c825d78dbbfff9fe"
+ },
+ {
+  "body_bytes": 3629,
+  "first_fetched_at": "2026-12-10T07:41:53.522351+00:00",
+  "last_fetched_at": "2026-12-10T07:42:21.145316+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074223351018-a8170e01.parquet",
+  "rows": 19,
+  "sha256": "ae480e0979271b9326e2843de8a5230e73c529188d3f9f29befaa644f18935c7"
+ },
+ {
+  "body_bytes": 2781,
+  "first_fetched_at": "2026-12-10T07:42:25.328581+00:00",
+  "last_fetched_at": "2026-12-10T07:42:52.265911+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074253354295-6bbba266.parquet",
+  "rows": 16,
+  "sha256": "a98cd219ffe415d97b6f392e9d927b48448123836abc21299804eb713fe66b35"
+ },
+ {
+  "body_bytes": 5233,
+  "first_fetched_at": "2026-12-10T07:42:54.118336+00:00",
+  "last_fetched_at": "2026-12-10T07:43:23.201799+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074323356297-4b8b247d.parquet",
+  "rows": 27,
+  "sha256": "1a13c6c99217f49edf1c5198a2f335a27b730c90edfa77ff175082467d0ba37f"
+ },
+ {
+  "body_bytes": 6419,
+  "first_fetched_at": "2026-12-10T07:43:23.796344+00:00",
+  "last_fetched_at": "2026-12-10T07:43:52.135925+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074353359481-9fea35d4.parquet",
+  "rows": 33,
+  "sha256": "a2944157a1c0ca00fb8bb299142c37dec7176ae128d6489179394cfd3fdc6170"
+ },
+ {
+  "body_bytes": 4321,
+  "first_fetched_at": "2026-12-10T07:43:53.561378+00:00",
+  "last_fetched_at": "2026-12-10T07:44:23.172733+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074423362071-aaae7c4f.parquet",
+  "rows": 21,
+  "sha256": "cb981d99c49be4ccb885cfd29f268c3d7bdf73ad5be13ae9480f7a50cb0539b7"
+ },
+ {
+  "body_bytes": 2781,
+  "first_fetched_at": "2026-12-10T07:44:25.339587+00:00",
+  "last_fetched_at": "2026-12-10T07:44:52.908849+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074453364641-63512797.parquet",
+  "rows": 16,
+  "sha256": "441a90fbfe8a95a1a13bc79b94b4bafd764b56557a124572dd072b7edd637ed0"
+ },
+ {
+  "body_bytes": 2623,
+  "first_fetched_at": "2026-12-10T07:44:54.241032+00:00",
+  "last_fetched_at": "2026-12-10T07:45:22.401716+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074523367023-0354647a.parquet",
+  "rows": 15,
+  "sha256": "f323339f512cf954a1084fd9962649cc9026ae1a3bbd75c87b61a3fcde62af23"
+ },
+ {
+  "body_bytes": 108,
+  "first_fetched_at": "2026-12-10T07:45:25.345579+00:00",
+  "last_fetched_at": "2026-12-10T07:45:45.344895+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074553378178-486fef2c.parquet",
+  "rows": 3,
+  "sha256": "90bcb8614cf32d40da27da51a4c9751e0c1c1ff22be9be22911deb3ecaf1b36e"
+ },
+ {
+  "body_bytes": 108,
+  "first_fetched_at": "2026-12-10T07:45:55.344984+00:00",
+  "last_fetched_at": "2026-12-10T07:46:15.349478+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074623387789-5476c93d.parquet",
+  "rows": 3,
+  "sha256": "c65840dab96eefc96b66e433c0e1962aaf7e2a97a86775065994f6842c7b668f"
+ },
+ {
+  "body_bytes": 108,
+  "first_fetched_at": "2026-12-10T07:46:25.347096+00:00",
+  "last_fetched_at": "2026-12-10T07:46:45.349187+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074653394929-c7082177.parquet",
+  "rows": 3,
+  "sha256": "6fc51a93b9197b6e4bafc67866267764fb0f56415f2290ff3c98d64ff3635fdc"
+ },
+ {
+  "body_bytes": 108,
+  "first_fetched_at": "2026-12-10T07:46:55.350096+00:00",
+  "last_fetched_at": "2026-12-10T07:47:15.352908+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074723405257-eaca1e8e.parquet",
+  "rows": 3,
+  "sha256": "5beed9939f56c8c945ff4a2bca0dd1993769b6bc85d40d5332bab5fb314e20cd"
+ },
+ {
+  "body_bytes": 304,
+  "first_fetched_at": "2026-12-10T07:47:25.353817+00:00",
+  "last_fetched_at": "2026-12-10T07:47:45.352425+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074753415768-46aa8e44.parquet",
+  "rows": 4,
+  "sha256": "af85b870f7102bdc8e101ecf7c5439097494c4de527072ffa5254b16ff051536"
+ },
+ {
+  "body_bytes": 2486,
+  "first_fetched_at": "2026-12-10T07:47:55.360123+00:00",
+  "last_fetched_at": "2026-12-10T07:48:22.472785+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074823420045-d350b3ce.parquet",
+  "rows": 14,
+  "sha256": "85ee076f2cef3f34d50affd6540718dde6f38b7fd518e0238732aad3220c8e1c"
+ },
+ {
+  "body_bytes": 8706,
+  "first_fetched_at": "2026-12-10T07:48:25.354590+00:00",
+  "last_fetched_at": "2026-12-10T07:48:52.194915+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074853423546-693d363d.parquet",
+  "rows": 44,
+  "sha256": "32283357d65ca2508a594aa407160313f609b70e658c356c902291e6aa79cb27"
+ },
+ {
+  "body_bytes": 13850,
+  "first_fetched_at": "2026-12-10T07:48:53.948414+00:00",
+  "last_fetched_at": "2026-12-10T07:49:23.244373+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074923427120-57027ce6.parquet",
+  "rows": 68,
+  "sha256": "acc0aef5252d2661cd7abdb20043480a6aad489491b142c8d40c04e7ce13721e"
+ },
+ {
+  "body_bytes": 4782,
+  "first_fetched_at": "2026-12-10T07:49:23.481218+00:00",
+  "last_fetched_at": "2026-12-10T07:49:53.424518+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T074953430841-83ffeb5d.parquet",
+  "rows": 26,
+  "sha256": "a26dab95b0f916c22966e53b63aeb7f6b1bec8004edc01593ab6e03854414d0c"
+ },
+ {
+  "body_bytes": 4776,
+  "first_fetched_at": "2026-12-10T07:49:53.701592+00:00",
+  "last_fetched_at": "2026-12-10T07:50:18.426190+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075023437622-dd84cb19.parquet",
+  "rows": 26,
+  "sha256": "0bd61cc966150a0207033748f31b40492047a33fce210cdc09068cc88f6f1190"
+ },
+ {
+  "body_bytes": 2426,
+  "first_fetched_at": "2026-12-10T07:50:24.008343+00:00",
+  "last_fetched_at": "2026-12-10T07:50:50.906781+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075053442617-cac4adea.parquet",
+  "rows": 14,
+  "sha256": "91805b58ce90a4b25765d2ea516f270fe3f10fa5c36d26b2c624667f5200576f"
+ },
+ {
+  "body_bytes": 4768,
+  "first_fetched_at": "2026-12-10T07:50:55.049135+00:00",
+  "last_fetched_at": "2026-12-10T07:51:23.343052+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075123445485-44040a17.parquet",
+  "rows": 25,
+  "sha256": "b3c5b50c68464b754131d945315982f48327a2813f8036bf370cf31b42a70569"
+ },
+ {
+  "body_bytes": 4177,
+  "first_fetched_at": "2026-12-10T07:51:24.387350+00:00",
+  "last_fetched_at": "2026-12-10T07:51:52.984147+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075153447895-ea5db156.parquet",
+  "rows": 22,
+  "sha256": "839eb22f4680927ad35157a6867c4dce160ce9f8b7dc2be927cdaa77f20f5f86"
+ },
+ {
+  "body_bytes": 3443,
+  "first_fetched_at": "2026-12-10T07:51:54.098951+00:00",
+  "last_fetched_at": "2026-12-10T07:52:21.937224+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075223451051-865ccfaa.parquet",
+  "rows": 19,
+  "sha256": "83cadc309c52755376168e300e5a28044068ce823b4481d3b19d324e954d6b37"
+ },
+ {
+  "body_bytes": 3211,
+  "first_fetched_at": "2026-12-10T07:52:25.368146+00:00",
+  "last_fetched_at": "2026-12-10T07:52:49.113563+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075253457167-6679ecdb.parquet",
+  "rows": 18,
+  "sha256": "0fb19f9a4259f77ad3bfd4d69d632d87f4064a2f8fb9e151edf96dea00e5ccde"
+ },
+ {
+  "body_bytes": 4933,
+  "first_fetched_at": "2026-12-10T07:52:55.373118+00:00",
+  "last_fetched_at": "2026-12-10T07:53:23.210991+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075323459541-ba20e7c2.parquet",
+  "rows": 26,
+  "sha256": "61dc820b3872611184636b14e62de413de33b9cb3f0bc2e233921bd999ea95db"
+ },
+ {
+  "body_bytes": 2186,
+  "first_fetched_at": "2026-12-10T07:53:25.375268+00:00",
+  "last_fetched_at": "2026-12-10T07:53:50.867750+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075353463659-edec5d0d.parquet",
+  "rows": 13,
+  "sha256": "8c627f6504ca2bbb35db46cb9cbf6e2ac0c34e052f4bf12d172d66685654d502"
+ },
+ {
+  "body_bytes": 3005,
+  "first_fetched_at": "2026-12-10T07:53:55.378676+00:00",
+  "last_fetched_at": "2026-12-10T07:54:22.816150+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075423466153-48eecd75.parquet",
+  "rows": 17,
+  "sha256": "da4cc6d4bcd737a737add326a4ac737a39b0ead119f52babf55e104ca8e92580"
+ },
+ {
+  "body_bytes": 2358,
+  "first_fetched_at": "2026-12-10T07:54:24.285615+00:00",
+  "last_fetched_at": "2026-12-10T07:54:49.137535+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075453473158-f5fd4b2c.parquet",
+  "rows": 14,
+  "sha256": "bbc823775bf1bd58d22a83c65852ef78b50cd7f6b29a7a81d38dd85831b7dca6"
+ },
+ {
+  "body_bytes": 3085,
+  "first_fetched_at": "2026-12-10T07:54:54.666022+00:00",
+  "last_fetched_at": "2026-12-10T07:55:20.142594+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075523478298-a665e02d.parquet",
+  "rows": 17,
+  "sha256": "87a0d3f175f0cfe5ca88fd23e7d8ae7220ddd3e80582fe4418853d39bdabd5aa"
+ },
+ {
+  "body_bytes": 3591,
+  "first_fetched_at": "2026-12-10T07:55:25.381923+00:00",
+  "last_fetched_at": "2026-12-10T07:55:53.032239+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075553480999-d55f0f5d.parquet",
+  "rows": 20,
+  "sha256": "2866b2a0fc1a421566cf4b909f815868a6f55c76648ca3ff711ac13dfd86cb94"
+ },
+ {
+  "body_bytes": 2987,
+  "first_fetched_at": "2026-12-10T07:55:53.933094+00:00",
+  "last_fetched_at": "2026-12-10T07:56:15.794656+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075623490659-20d7e6f8.parquet",
+  "rows": 17,
+  "sha256": "89127a7bd17c0db2a4b7f690531caa9d3a361455f47f1739f44a5611ffcd0b45"
+ },
+ {
+  "body_bytes": 2763,
+  "first_fetched_at": "2026-12-10T07:56:23.716726+00:00",
+  "last_fetched_at": "2026-12-10T07:56:52.818736+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075653493733-8eac4ca8.parquet",
+  "rows": 16,
+  "sha256": "e44b5fcfc2f4e0a10bac918f4183ea170e228a9cde568f01543b476cf35e82c8"
+ },
+ {
+  "body_bytes": 2985,
+  "first_fetched_at": "2026-12-10T07:56:54.113282+00:00",
+  "last_fetched_at": "2026-12-10T07:57:23.151249+00:00",
+  "path": "source=coingecko-ws/kind=onchain_new_token/dt=2026-12-10/part-20261210T075723495919-83a87dcb.parquet",
+  "rows": 17,
+  "sha256": "7adee2aef0486f41318482113637f11f8e13c4001bc39a15baf2ca8dae01522e"
+ },
+ {
   "body_bytes": 8031,
   "first_fetched_at": "2026-12-10T06:10:39.083893+00:00",
   "last_fetched_at": "2026-12-10T06:10:46.033148+00:00",
@@ -2952,6 +4144,62 @@
   "sha256": "3ed6017f0bdbf3da2d201a55dcb4e7d6a85e7906abf1b3386a9f37eb511744cb"
  },
  {
+  "body_bytes": 3600,
+  "first_fetched_at": "2026-12-10T07:22:36.679819+00:00",
+  "last_fetched_at": "2026-12-10T07:24:14.840527+00:00",
+  "path": "source=solana-rpc/kind=getBlockTime/dt=2026-12-10/part-20261210T072436505054-aae8708e.parquet",
+  "rows": 80,
+  "sha256": "8cda27ac8d3282cf4dbfd084292c7051d87741daed61773d27c7c985690d9eef"
+ },
+ {
+  "body_bytes": 585,
+  "first_fetched_at": "2026-12-10T07:30:32.409290+00:00",
+  "last_fetched_at": "2026-12-10T07:31:00.852691+00:00",
+  "path": "source=solana-rpc/kind=getBlockTime/dt=2026-12-10/part-20261210T073102371752-2de1982e.parquet",
+  "rows": 13,
+  "sha256": "b6065e5974f88ea76baec9f66a857080222555c9bc089f445be25d0fd3eac33e"
+ },
+ {
+  "body_bytes": 630,
+  "first_fetched_at": "2026-12-10T07:31:02.944478+00:00",
+  "last_fetched_at": "2026-12-10T07:31:33.335467+00:00",
+  "path": "source=solana-rpc/kind=getBlockTime/dt=2026-12-10/part-20261210T073134931971-ff2b7d1a.parquet",
+  "rows": 14,
+  "sha256": "0d6098cd9c952121a5678524d6f11847d5e95cec33347bcdbde9916ab0d008ce"
+ },
+ {
+  "body_bytes": 1665,
+  "first_fetched_at": "2026-12-10T07:31:35.626601+00:00",
+  "last_fetched_at": "2026-12-10T07:32:49.049966+00:00",
+  "path": "source=solana-rpc/kind=getBlockTime/dt=2026-12-10/part-20261210T073250716618-544b5fb2.parquet",
+  "rows": 37,
+  "sha256": "7cb5e29da67ab7035a3617a59974b120dab0da9f1bdf65b94e5bb684fea3706f"
+ },
+ {
+  "body_bytes": 180,
+  "first_fetched_at": "2026-12-10T07:38:31.751622+00:00",
+  "last_fetched_at": "2026-12-10T07:38:38.975058+00:00",
+  "path": "source=solana-rpc/kind=getBlockTime/dt=2026-12-10/part-20261210T073840643023-0fd13f6c.parquet",
+  "rows": 4,
+  "sha256": "1078ddac96237cf9ddc179bcebdc5f95c0bdf2e7328e7c8ed4534ab5b78c4165"
+ },
+ {
+  "body_bytes": 990,
+  "first_fetched_at": "2026-12-10T07:38:41.387743+00:00",
+  "last_fetched_at": "2026-12-10T07:39:32.613262+00:00",
+  "path": "source=solana-rpc/kind=getBlockTime/dt=2026-12-10/part-20261210T073934261213-ec634f25.parquet",
+  "rows": 22,
+  "sha256": "3964f90d9c3f181c41c17883d47946e4aff90d3120a643498df4725ec034883b"
+ },
+ {
+  "body_bytes": 990,
+  "first_fetched_at": "2026-12-10T07:39:38.221877+00:00",
+  "last_fetched_at": "2026-12-10T07:40:29.705240+00:00",
+  "path": "source=solana-rpc/kind=getBlockTime/dt=2026-12-10/part-20261210T074031505979-e172a6ec.parquet",
+  "rows": 22,
+  "sha256": "993164741113e88e9f9987518066aa4eaf369f3d7cf51779e09a949f0a801543"
+ },
+ {
   "body_bytes": 24573,
   "first_fetched_at": "2026-12-10T01:26:22.412727+00:00",
   "last_fetched_at": "2026-12-10T01:26:22.412727+00:00",
@@ -3046,6 +4294,38 @@
   "path": "source=solana-rpc/kind=getBlock_signatures/dt=2026-12-10/part-20261210T071425563328-337290ac.parquet",
   "rows": 1,
   "sha256": "1d5891904a6bc8618b57be88b1886c4a329060c4c3a99ca2c004561ba8885db8"
+ },
+ {
+  "body_bytes": 77293,
+  "first_fetched_at": "2026-12-10T07:24:06.713035+00:00",
+  "last_fetched_at": "2026-12-10T07:24:12.661060+00:00",
+  "path": "source=solana-rpc/kind=getBlock_signatures/dt=2026-12-10/part-20261210T072436507079-7b7265a6.parquet",
+  "rows": 2,
+  "sha256": "119d24e58de896afa0fe5d038adfd8e76d2c7ad8b3c17b41612a88e7774bf771"
+ },
+ {
+  "body_bytes": 72056,
+  "first_fetched_at": "2026-12-10T07:31:49.646880+00:00",
+  "last_fetched_at": "2026-12-10T07:32:46.755673+00:00",
+  "path": "source=solana-rpc/kind=getBlock_signatures/dt=2026-12-10/part-20261210T073250719455-8293e5b4.parquet",
+  "rows": 2,
+  "sha256": "d119063f5cc60440da8359948baf379022e57ce6d4f746cc5c8baddc221f73d5"
+ },
+ {
+  "body_bytes": 28496,
+  "first_fetched_at": "2026-12-10T07:39:30.277863+00:00",
+  "last_fetched_at": "2026-12-10T07:39:30.277863+00:00",
+  "path": "source=solana-rpc/kind=getBlock_signatures/dt=2026-12-10/part-20261210T073934325311-1eb102bb.parquet",
+  "rows": 1,
+  "sha256": "f2c1b703a08540fef67130bf28f039f6de8ba29e6b3dcf2b33b9134a6c58a2bf"
+ },
+ {
+  "body_bytes": 12144,
+  "first_fetched_at": "2026-12-10T07:40:27.390154+00:00",
+  "last_fetched_at": "2026-12-10T07:40:27.390154+00:00",
+  "path": "source=solana-rpc/kind=getBlock_signatures/dt=2026-12-10/part-20261210T074031506639-8fc18ff1.parquet",
+  "rows": 1,
+  "sha256": "034b18fe39e213d4889e43dd788dcae3bdd32c2e581a6a6c4c7df74a68c4c4c7"
  },
  {
   "body_bytes": 225691,
@@ -3182,6 +4462,54 @@
   "path": "source=solana-rpc/kind=getSlot/dt=2026-12-10/part-20261210T071355308061-7d61629f.parquet",
   "rows": 1,
   "sha256": "b0c708ae4e92a12c88ad2355011a33f963f1e0be832cfff4ef4e12852e789f22"
+ },
+ {
+  "body_bytes": 44,
+  "first_fetched_at": "2026-12-10T07:22:34.349317+00:00",
+  "last_fetched_at": "2026-12-10T07:22:34.349317+00:00",
+  "path": "source=solana-rpc/kind=getSlot/dt=2026-12-10/part-20261210T072236323790-a252ea98.parquet",
+  "rows": 1,
+  "sha256": "cb57ed62e3bf638d25098437483ee17f28e3c1b4351f2d73cb97a7a2f2cab478"
+ },
+ {
+  "body_bytes": 44,
+  "first_fetched_at": "2026-12-10T07:22:37.879020+00:00",
+  "last_fetched_at": "2026-12-10T07:22:37.879020+00:00",
+  "path": "source=solana-rpc/kind=getSlot/dt=2026-12-10/part-20261210T072436506420-78ab0d18.parquet",
+  "rows": 1,
+  "sha256": "544f27dad1a993c812c7b298885c47fef2d731a4f2756d0a3c66688aa5e9983e"
+ },
+ {
+  "body_bytes": 44,
+  "first_fetched_at": "2026-12-10T07:30:30.087201+00:00",
+  "last_fetched_at": "2026-12-10T07:30:30.087201+00:00",
+  "path": "source=solana-rpc/kind=getSlot/dt=2026-12-10/part-20261210T073102370689-0c9999bf.parquet",
+  "rows": 1,
+  "sha256": "2a7b68225bec9ffba76e47fa5dfe15375c5cc68ac746b5220ece668b243c1a64"
+ },
+ {
+  "body_bytes": 44,
+  "first_fetched_at": "2026-12-10T07:31:36.542417+00:00",
+  "last_fetched_at": "2026-12-10T07:31:36.542417+00:00",
+  "path": "source=solana-rpc/kind=getSlot/dt=2026-12-10/part-20261210T073250718362-ac906bdd.parquet",
+  "rows": 1,
+  "sha256": "3d00024033aef936ce86280ab55d038ad59d1cb228b4c5ea51f23b8c8892ab59"
+ },
+ {
+  "body_bytes": 44,
+  "first_fetched_at": "2026-12-10T07:38:29.417633+00:00",
+  "last_fetched_at": "2026-12-10T07:38:29.417633+00:00",
+  "path": "source=solana-rpc/kind=getSlot/dt=2026-12-10/part-20261210T073840642162-fd21599d.parquet",
+  "rows": 1,
+  "sha256": "450f8cbbab8d1e400208264828d4bfc16ac106ed787f86c1606e2d11b683773f"
+ },
+ {
+  "body_bytes": 44,
+  "first_fetched_at": "2026-12-10T07:39:35.887374+00:00",
+  "last_fetched_at": "2026-12-10T07:39:35.887374+00:00",
+  "path": "source=solana-rpc/kind=getSlot/dt=2026-12-10/part-20261210T074031505237-459a012b.parquet",
+  "rows": 1,
+  "sha256": "b4133eb6f0e640dca6dc372d494063b6ef6dc612f6af14f5ae7b6f8b3ae43ed8"
  },
  {
   "body_bytes": 35326,
@@ -3374,6 +4702,126 @@
   "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T072018976312-2d95496c.parquet",
   "rows": 1,
   "sha256": "873d368d7a6283975bf03c06dfb2b85d4966d08f60937871f7c0a9c0d2db93c8"
+ },
+ {
+  "body_bytes": 6642,
+  "first_fetched_at": "2026-12-10T07:23:18.998873+00:00",
+  "last_fetched_at": "2026-12-10T07:23:18.998873+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T072319001197-cf0e29f8.parquet",
+  "rows": 1,
+  "sha256": "3aa8e404cf1c9beac7daf412e09dbf1be22b5f4becef41bcd41cb3fee179e050"
+ },
+ {
+  "body_bytes": 1407,
+  "first_fetched_at": "2026-12-10T07:24:18.999283+00:00",
+  "last_fetched_at": "2026-12-10T07:24:18.999283+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T072419001400-533e19f3.parquet",
+  "rows": 1,
+  "sha256": "6d64e8bdb9a7a62e78254604a116e7a9dab6f991d04b2dda2f6de945b12a557d"
+ },
+ {
+  "body_bytes": 538,
+  "first_fetched_at": "2026-12-10T07:27:19.015637+00:00",
+  "last_fetched_at": "2026-12-10T07:27:19.015637+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T072719017105-04c9d0bb.parquet",
+  "rows": 1,
+  "sha256": "df884f0415417f0a9ee89a60bb2c7565d225931588597d046e3497bdebb6a52a"
+ },
+ {
+  "body_bytes": 7962,
+  "first_fetched_at": "2026-12-10T07:28:19.028661+00:00",
+  "last_fetched_at": "2026-12-10T07:28:19.028661+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T072819030827-9e7d6b53.parquet",
+  "rows": 1,
+  "sha256": "fc08465228b37456d8065aaefefb947f31a853a2291fe65bfddaf3c3be8c2937"
+ },
+ {
+  "body_bytes": 7952,
+  "first_fetched_at": "2026-12-10T07:30:19.023896+00:00",
+  "last_fetched_at": "2026-12-10T07:30:19.023896+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T073019026405-3a1bee57.parquet",
+  "rows": 1,
+  "sha256": "b0b0344b5fd3de0a3524c8145cf131adc62992bda50a948ed4b364bce1a9c23a"
+ },
+ {
+  "body_bytes": 5776,
+  "first_fetched_at": "2026-12-10T07:33:20.055682+00:00",
+  "last_fetched_at": "2026-12-10T07:33:20.055682+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T073320058339-d2b844ea.parquet",
+  "rows": 1,
+  "sha256": "1498c9977e808948b49951a80d80d770b6bffd4a014d65f9d029dde588fff3d2"
+ },
+ {
+  "body_bytes": 3159,
+  "first_fetched_at": "2026-12-10T07:34:20.060851+00:00",
+  "last_fetched_at": "2026-12-10T07:34:20.060851+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T073420063336-7dc01a2d.parquet",
+  "rows": 1,
+  "sha256": "cef7a3dc9fec39e8065178dcc75626f9d2e482cf89949cacb9b7a041f84bd44d"
+ },
+ {
+  "body_bytes": 974,
+  "first_fetched_at": "2026-12-10T07:36:20.048875+00:00",
+  "last_fetched_at": "2026-12-10T07:36:20.048875+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T073620051374-6c804532.parquet",
+  "rows": 1,
+  "sha256": "af5c8da8ad57201a2e2a84315e152b323136b9197923c35e09c7249e3bb0df36"
+ },
+ {
+  "body_bytes": 6648,
+  "first_fetched_at": "2026-12-10T07:37:20.053565+00:00",
+  "last_fetched_at": "2026-12-10T07:37:20.053565+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T073720056042-60586b0a.parquet",
+  "rows": 1,
+  "sha256": "31adb0ad2184b27148605285f88d6b332e8092a305c513158e3a6f2eb7abdcf9"
+ },
+ {
+  "body_bytes": 3591,
+  "first_fetched_at": "2026-12-10T07:40:20.067349+00:00",
+  "last_fetched_at": "2026-12-10T07:40:20.067349+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T074020073269-53a237ad.parquet",
+  "rows": 1,
+  "sha256": "1c8dadef6411c87a81aee5a318adfc0d04f5a8c28cff90606dde1891877b32e4"
+ },
+ {
+  "body_bytes": 2288,
+  "first_fetched_at": "2026-12-10T07:41:20.083389+00:00",
+  "last_fetched_at": "2026-12-10T07:41:20.083389+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T074120085693-83a49518.parquet",
+  "rows": 1,
+  "sha256": "2396a8bcbadd44461fb4e4757a50597dca2c9e1b72e6eface34081b73b5d3ddd"
+ },
+ {
+  "body_bytes": 6198,
+  "first_fetched_at": "2026-12-10T07:43:19.088644+00:00",
+  "last_fetched_at": "2026-12-10T07:43:19.088644+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T074319090741-3ebda8fb.parquet",
+  "rows": 1,
+  "sha256": "29d1f012f47297e499af230fa7b5f2226eaf5c005c79e9a90ec62844f98a2a7a"
+ },
+ {
+  "body_bytes": 3152,
+  "first_fetched_at": "2026-12-10T07:53:19.138643+00:00",
+  "last_fetched_at": "2026-12-10T07:53:19.138643+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T075319140112-5a0e1ade.parquet",
+  "rows": 1,
+  "sha256": "69bc8b79b50b5c2553961c5912153258b623503b3999aa5a6b6e3b1382640166"
+ },
+ {
+  "body_bytes": 3154,
+  "first_fetched_at": "2026-12-10T07:54:19.155613+00:00",
+  "last_fetched_at": "2026-12-10T07:54:19.155613+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T075419157122-e21e6f0a.parquet",
+  "rows": 1,
+  "sha256": "7b98f1176cbec1f5e83bc0f4707e24f4817ed2843f16c9e35909eb042b0eab8f"
+ },
+ {
+  "body_bytes": 6647,
+  "first_fetched_at": "2026-12-10T07:55:19.166758+00:00",
+  "last_fetched_at": "2026-12-10T07:55:19.166758+00:00",
+  "path": "source=solana-rpc/kind=panel_age_21600/dt=2026-12-10/part-20261210T075519168370-1cb128f8.parquet",
+  "rows": 1,
+  "sha256": "5d09b41de8586932ae4c41202dca009ea58a67193e319d027b097249fe16aacd"
  },
  {
   "body_bytes": 7944,
@@ -4598,6 +6046,174 @@
   "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T072118183832-177418f1.parquet",
   "rows": 1,
   "sha256": "b83b9c3223769ddc4ea29c482c4338a90ced109a2b3af697714c847d7aa8f763"
+ },
+ {
+  "body_bytes": 14929,
+  "first_fetched_at": "2026-12-10T07:22:18.113189+00:00",
+  "last_fetched_at": "2026-12-10T07:22:18.113189+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T072218113613-bdd2eec8.parquet",
+  "rows": 1,
+  "sha256": "47145761a3a12b1a0d2add6eeb0bfb613c4c833b1adbe6b429ef8946c3cd4035"
+ },
+ {
+  "body_bytes": 13632,
+  "first_fetched_at": "2026-12-10T07:23:18.113960+00:00",
+  "last_fetched_at": "2026-12-10T07:23:18.113960+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T072318999231-18530756.parquet",
+  "rows": 1,
+  "sha256": "f408f4268eaa944b9e6f763c6d64d889c9dd3e4cc67083935ce9e399e1923795"
+ },
+ {
+  "body_bytes": 9259,
+  "first_fetched_at": "2026-12-10T07:24:18.154930+00:00",
+  "last_fetched_at": "2026-12-10T07:24:18.154930+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T072418999592-a364dcd5.parquet",
+  "rows": 1,
+  "sha256": "25d5bdf5e1b63c99ef99201cb962ebe44d2cdaab9f3e366503618a20c15b1c87"
+ },
+ {
+  "body_bytes": 8822,
+  "first_fetched_at": "2026-12-10T07:25:18.203176+00:00",
+  "last_fetched_at": "2026-12-10T07:25:18.203176+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T072518203566-daad3918.parquet",
+  "rows": 1,
+  "sha256": "0af44bebfb2b5902d2f032d0412e27de55f1c1ccbfd89dfb5b503c61f1258ccb"
+ },
+ {
+  "body_bytes": 11006,
+  "first_fetched_at": "2026-12-10T07:26:18.143167+00:00",
+  "last_fetched_at": "2026-12-10T07:26:18.143167+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T072618143589-54485355.parquet",
+  "rows": 1,
+  "sha256": "14b9db75d62c6cd2a42a29ab6e66f9dc6b8629f6c84b10101ca2da7962a4a209"
+ },
+ {
+  "body_bytes": 7951,
+  "first_fetched_at": "2026-12-10T07:27:18.169414+00:00",
+  "last_fetched_at": "2026-12-10T07:27:18.169414+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T072719015908-e1de316b.parquet",
+  "rows": 1,
+  "sha256": "af1079f98c502d135a8b4c08a3ba0405f95dce16275cbd3316d967f9bc8fa357"
+ },
+ {
+  "body_bytes": 7080,
+  "first_fetched_at": "2026-12-10T07:28:18.203522+00:00",
+  "last_fetched_at": "2026-12-10T07:28:18.203522+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T072819029061-88a2e1cd.parquet",
+  "rows": 1,
+  "sha256": "e17f14063dcda5fc3349fee39a608da482103d642d814a21679d40becc900f25"
+ },
+ {
+  "body_bytes": 9268,
+  "first_fetched_at": "2026-12-10T07:29:18.216348+00:00",
+  "last_fetched_at": "2026-12-10T07:29:18.216348+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T072918216647-19e4dc5c.parquet",
+  "rows": 1,
+  "sha256": "0102c68ff15120e78fa27b806b6216182c63bd6871d694849b73ce09151cb1f8"
+ },
+ {
+  "body_bytes": 7517,
+  "first_fetched_at": "2026-12-10T07:30:18.182309+00:00",
+  "last_fetched_at": "2026-12-10T07:30:18.182309+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T073019024296-8cfaf4b1.parquet",
+  "rows": 1,
+  "sha256": "6791cfda62b3f66c49064b439d4a85d6a37a186d6ecf476f0b950cb770111a4b"
+ },
+ {
+  "body_bytes": 8823,
+  "first_fetched_at": "2026-12-10T07:31:18.162722+00:00",
+  "last_fetched_at": "2026-12-10T07:31:18.162722+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T073118163020-d092ecc7.parquet",
+  "rows": 1,
+  "sha256": "415c4b7116ba86db390a000703b87614f9146023c2e1828a11bedf97bf75ab28"
+ },
+ {
+  "body_bytes": 10564,
+  "first_fetched_at": "2026-12-10T07:32:19.052061+00:00",
+  "last_fetched_at": "2026-12-10T07:32:19.052061+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T073219054172-1c22642b.parquet",
+  "rows": 1,
+  "sha256": "a9223fa6603685c5785744d3a040326d1b7db913f1649695719161145956827c"
+ },
+ {
+  "body_bytes": 10996,
+  "first_fetched_at": "2026-12-10T07:33:19.052515+00:00",
+  "last_fetched_at": "2026-12-10T07:33:19.052515+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T073320057259-268346d1.parquet",
+  "rows": 1,
+  "sha256": "a5f3ade73d0e7fa4ced37ca37e87b3f14e299b5d20b65584964d05dd1625deb9"
+ },
+ {
+  "body_bytes": 9707,
+  "first_fetched_at": "2026-12-10T07:34:19.058741+00:00",
+  "last_fetched_at": "2026-12-10T07:34:19.058741+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T073420062376-71f021bc.parquet",
+  "rows": 1,
+  "sha256": "0d4b3e3c0eb58625e2122fcaaddbca35b228c69782194c26a4ca46a4f347c129"
+ },
+ {
+  "body_bytes": 10142,
+  "first_fetched_at": "2026-12-10T07:35:19.053048+00:00",
+  "last_fetched_at": "2026-12-10T07:35:19.053048+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T073519054485-688e9c6f.parquet",
+  "rows": 1,
+  "sha256": "142a3b8713ba88b4074380c95f7796c5548ed9e6ed46802b81dde11848e0d0b1"
+ },
+ {
+  "body_bytes": 9272,
+  "first_fetched_at": "2026-12-10T07:36:19.045568+00:00",
+  "last_fetched_at": "2026-12-10T07:36:19.045568+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T073620050435-6001281d.parquet",
+  "rows": 1,
+  "sha256": "bb100227eb52e3d2d1ac9c4d93cd5361236d831cc898f1030e2f0ab4f6f6b66f"
+ },
+ {
+  "body_bytes": 14057,
+  "first_fetched_at": "2026-12-10T07:37:19.050200+00:00",
+  "last_fetched_at": "2026-12-10T07:37:19.050200+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T073720054990-8ee95786.parquet",
+  "rows": 1,
+  "sha256": "7b19fecd229b7899da53dd1be1917754f655e53473166bd090a41cd76a4f4ec2"
+ },
+ {
+  "body_bytes": 11880,
+  "first_fetched_at": "2026-12-10T07:38:19.112059+00:00",
+  "last_fetched_at": "2026-12-10T07:38:19.112059+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T073819114302-f0140dba.parquet",
+  "rows": 1,
+  "sha256": "59c0f41cce2247c7ba2bd373591096b81411651211b629b0b4c3bd4b214ec71a"
+ },
+ {
+  "body_bytes": 11427,
+  "first_fetched_at": "2026-12-10T07:39:19.064850+00:00",
+  "last_fetched_at": "2026-12-10T07:39:19.064850+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T073919066311-f2eae9c3.parquet",
+  "rows": 1,
+  "sha256": "4049ea92137786d977aa445c4aec21bbbf78bfc662eb49be4f7f9968cd64ec22"
+ },
+ {
+  "body_bytes": 7078,
+  "first_fetched_at": "2026-12-10T07:40:19.059412+00:00",
+  "last_fetched_at": "2026-12-10T07:40:19.059412+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T074020068900-a89a60c1.parquet",
+  "rows": 1,
+  "sha256": "336ceb556de42e770705300df9783dbe705f9138dceac0f99b6ecd9f37c16273"
+ },
+ {
+  "body_bytes": 10131,
+  "first_fetched_at": "2026-12-10T07:41:19.079822+00:00",
+  "last_fetched_at": "2026-12-10T07:41:19.079822+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T074120084783-801887d5.parquet",
+  "rows": 1,
+  "sha256": "aab80a67004084409a779a7d3fcdf185712b86f7a35e32b56a056e4ddc296e0e"
+ },
+ {
+  "body_bytes": 6206,
+  "first_fetched_at": "2026-12-10T07:42:19.095087+00:00",
+  "last_fetched_at": "2026-12-10T07:42:19.095087+00:00",
+  "path": "source=solana-rpc/kind=panel_age_3600/dt=2026-12-10/part-20261210T074219097218-4edf7c7c.parquet",
+  "rows": 1,
+  "sha256": "33afb594ffb507f1b0acbbe7499ed768549c9e3645a8c55351d93942ccff4597"
  },
  {
   "body_bytes": 4036,
@@ -5848,6 +7464,214 @@
   "sha256": "fbe56d1b80295a756bcf74b3176ea9665202343176dc03da5ac7f670cf0e6205"
  },
  {
+  "body_bytes": 2719,
+  "first_fetched_at": "2026-12-10T07:32:18.172008+00:00",
+  "last_fetched_at": "2026-12-10T07:32:18.172008+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T073219052460-5bd05ef1.parquet",
+  "rows": 1,
+  "sha256": "45cdd095bc546c19c45c713607489ea06695332c84c3e844cba9e09737ef4865"
+ },
+ {
+  "body_bytes": 9269,
+  "first_fetched_at": "2026-12-10T07:33:18.166293+00:00",
+  "last_fetched_at": "2026-12-10T07:33:18.166293+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T073320055984-fcfede30.parquet",
+  "rows": 1,
+  "sha256": "a39f6e1f21dc2922b415deb9a79a79035c8e53f0a47b6e5ec5b97279cf6c2bdc"
+ },
+ {
+  "body_bytes": 6646,
+  "first_fetched_at": "2026-12-10T07:34:18.245558+00:00",
+  "last_fetched_at": "2026-12-10T07:34:18.245558+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T073420061097-b55e565d.parquet",
+  "rows": 1,
+  "sha256": "25887cd6a3db0e4dc66ee0739055d335728a9880764c167f6a08ad12c6412134"
+ },
+ {
+  "body_bytes": 7080,
+  "first_fetched_at": "2026-12-10T07:35:18.189608+00:00",
+  "last_fetched_at": "2026-12-10T07:35:18.189608+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T073519053341-35f135d7.parquet",
+  "rows": 1,
+  "sha256": "38338d7ef8daccab63f0c91b755994c1a9da62a0b3786024653dd0f9f056d6aa"
+ },
+ {
+  "body_bytes": 7522,
+  "first_fetched_at": "2026-12-10T07:36:18.195217+00:00",
+  "last_fetched_at": "2026-12-10T07:36:18.195217+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T073620049106-70c20ed9.parquet",
+  "rows": 1,
+  "sha256": "86ec4baadf2557406b2d07b91a493c7c3cc7877a040547c3bf87d0e3feb9804e"
+ },
+ {
+  "body_bytes": 5335,
+  "first_fetched_at": "2026-12-10T07:37:18.156065+00:00",
+  "last_fetched_at": "2026-12-10T07:37:18.156065+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T073720053857-f42cccac.parquet",
+  "rows": 1,
+  "sha256": "73a6f3d9cff63a8da15b4409cad5f39f51ed091c937dec89471d0ebe50d45df0"
+ },
+ {
+  "body_bytes": 9694,
+  "first_fetched_at": "2026-12-10T07:38:18.230036+00:00",
+  "last_fetched_at": "2026-12-10T07:38:18.230036+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T073819112479-1d7d9910.parquet",
+  "rows": 1,
+  "sha256": "9349dbf9157471a319496cd14938b494b629b4592a21073a13ee49081ba86c8d"
+ },
+ {
+  "body_bytes": 5331,
+  "first_fetched_at": "2026-12-10T07:39:18.180836+00:00",
+  "last_fetched_at": "2026-12-10T07:39:18.180836+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T073919065170-729ba24d.parquet",
+  "rows": 1,
+  "sha256": "fe20381cffd0e8a1d0fa68bccd13ec215ea64375d76212ca8b1d3c85a736ff04"
+ },
+ {
+  "body_bytes": 7516,
+  "first_fetched_at": "2026-12-10T07:40:18.212887+00:00",
+  "last_fetched_at": "2026-12-10T07:40:18.212887+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T074020067615-25f7cb19.parquet",
+  "rows": 1,
+  "sha256": "dfc8140d7b65bffd1206428f9e298c5ea105d73b5d347c6b718a6a0a6d85d055"
+ },
+ {
+  "body_bytes": 7521,
+  "first_fetched_at": "2026-12-10T07:41:18.207419+00:00",
+  "last_fetched_at": "2026-12-10T07:41:18.207419+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T074120083618-7728cafc.parquet",
+  "rows": 1,
+  "sha256": "08ffd94dc6c54e69653794d8c6f02715cade3b28ad069c5b72b763e054c710b5"
+ },
+ {
+  "body_bytes": 8835,
+  "first_fetched_at": "2026-12-10T07:42:18.215482+00:00",
+  "last_fetched_at": "2026-12-10T07:42:18.215482+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T074219095437-350d8fca.parquet",
+  "rows": 1,
+  "sha256": "f94b4bac6dd64c0a265d227614c481ca619e98d01f7a0bf6d2173d6f1de1cbea"
+ },
+ {
+  "body_bytes": 6646,
+  "first_fetched_at": "2026-12-10T07:43:18.203848+00:00",
+  "last_fetched_at": "2026-12-10T07:43:18.203848+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T074319089011-6278512b.parquet",
+  "rows": 1,
+  "sha256": "0ceda4af8333a35683699ecef3beb2f332e1ca841f91652fa329f34a576d4eef"
+ },
+ {
+  "body_bytes": 7943,
+  "first_fetched_at": "2026-12-10T07:44:18.275481+00:00",
+  "last_fetched_at": "2026-12-10T07:44:18.275481+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T074418275891-dec696d5.parquet",
+  "rows": 1,
+  "sha256": "c0e80935e3f5bfd124a67155c055ddbc67b41fcef8a0b89a0ba1de14200d2ba3"
+ },
+ {
+  "body_bytes": 5784,
+  "first_fetched_at": "2026-12-10T07:45:18.217856+00:00",
+  "last_fetched_at": "2026-12-10T07:45:18.217856+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T074518218201-6961c617.parquet",
+  "rows": 1,
+  "sha256": "8b7f3f41778dc40886f105acd325bf47187ecfda86bf94c9e2077ee3ad58250e"
+ },
+ {
+  "body_bytes": 7953,
+  "first_fetched_at": "2026-12-10T07:46:18.221738+00:00",
+  "last_fetched_at": "2026-12-10T07:46:18.221738+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T074618222121-c37a2472.parquet",
+  "rows": 1,
+  "sha256": "c594cee8721a61502f6804933e30d77d7318d5efce8f274a91c18854578bd4f7"
+ },
+ {
+  "body_bytes": 4904,
+  "first_fetched_at": "2026-12-10T07:47:18.292827+00:00",
+  "last_fetched_at": "2026-12-10T07:47:18.292827+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T074718293184-f76bd4e7.parquet",
+  "rows": 1,
+  "sha256": "98a77d0521a3a5a11c0e2132cb574823c2d476ae7ee1b0001a496fe40dad80ab"
+ },
+ {
+  "body_bytes": 7515,
+  "first_fetched_at": "2026-12-10T07:48:18.225307+00:00",
+  "last_fetched_at": "2026-12-10T07:48:18.225307+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T074818225617-2d167893.parquet",
+  "rows": 1,
+  "sha256": "430a531d7a35af04700d2d73c0649b62b7f35a1b7bdf582fe9999ad2cee50cb7"
+ },
+ {
+  "body_bytes": 7941,
+  "first_fetched_at": "2026-12-10T07:49:18.230914+00:00",
+  "last_fetched_at": "2026-12-10T07:49:18.230914+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T074918231209-4858cc28.parquet",
+  "rows": 1,
+  "sha256": "9713c484d766c3c21031681b826c7d31d089298f2373f29f0ec33911e3ef70fb"
+ },
+ {
+  "body_bytes": 7517,
+  "first_fetched_at": "2026-12-10T07:50:18.251495+00:00",
+  "last_fetched_at": "2026-12-10T07:50:18.251495+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T075018251781-66113709.parquet",
+  "rows": 1,
+  "sha256": "8e8e00da3d5f888097d0cbdf986a7d73f2d3656c465476efb8ea9c60632f66ac"
+ },
+ {
+  "body_bytes": 4903,
+  "first_fetched_at": "2026-12-10T07:51:18.246369+00:00",
+  "last_fetched_at": "2026-12-10T07:51:18.246369+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T075118246637-082cca7d.parquet",
+  "rows": 1,
+  "sha256": "deb30bf1afe7c6fd181b6eea9db853223868457e1ab972b13ac1a7b2261cae7e"
+ },
+ {
+  "body_bytes": 9694,
+  "first_fetched_at": "2026-12-10T07:52:18.284599+00:00",
+  "last_fetched_at": "2026-12-10T07:52:18.284599+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T075218284898-2704d9e2.parquet",
+  "rows": 1,
+  "sha256": "2b84772fa1c894866e4bdf59c8b7aefad1abe6ebc1c6cfaa20d64864012929c2"
+ },
+ {
+  "body_bytes": 8821,
+  "first_fetched_at": "2026-12-10T07:53:18.260866+00:00",
+  "last_fetched_at": "2026-12-10T07:53:18.260866+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T075319138906-f37ee286.parquet",
+  "rows": 1,
+  "sha256": "094f83e74239744bbdd63457ec64798f17e15efe763b862368ec8320d7ec58fd"
+ },
+ {
+  "body_bytes": 10994,
+  "first_fetched_at": "2026-12-10T07:54:18.279224+00:00",
+  "last_fetched_at": "2026-12-10T07:54:18.279224+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T075419155874-7b80e489.parquet",
+  "rows": 1,
+  "sha256": "5f24117ccf309c406c10b663c830e5eec79b11f99697851a9bd42c7b734658c5"
+ },
+ {
+  "body_bytes": 9712,
+  "first_fetched_at": "2026-12-10T07:55:18.307346+00:00",
+  "last_fetched_at": "2026-12-10T07:55:18.307346+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T075519167080-e6cd1950.parquet",
+  "rows": 1,
+  "sha256": "90f0f66a85ac401b5daa42004ac0830857926d67cf634aaf621f68b9a56987b6"
+ },
+ {
+  "body_bytes": 9263,
+  "first_fetched_at": "2026-12-10T07:56:18.326398+00:00",
+  "last_fetched_at": "2026-12-10T07:56:18.326398+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T075618326680-41a53a1b.parquet",
+  "rows": 1,
+  "sha256": "bab942152e8f038945a3293ed61003a87865a73750d5bc886cdb1fef55a03e77"
+ },
+ {
+  "body_bytes": 8388,
+  "first_fetched_at": "2026-12-10T07:57:18.245046+00:00",
+  "last_fetched_at": "2026-12-10T07:57:18.245046+00:00",
+  "path": "source=solana-rpc/kind=panel_age_600/dt=2026-12-10/part-20261210T075718245344-146052d4.parquet",
+  "rows": 1,
+  "sha256": "2cf113b04e32e339969242ff36be047f4966128d381b9f397a765e82c2e4a04b"
+ },
+ {
   "body_bytes": 22249,
   "first_fetched_at": "2026-12-10T06:24:56.768640+00:00",
   "last_fetched_at": "2026-12-10T06:25:05.603510+00:00",
@@ -5862,6 +7686,46 @@
   "path": "source=solana-rpc/kind=probe_curves/dt=2026-12-10/part-20261210T062812014685-764c171b.parquet",
   "rows": 1,
   "sha256": "dabb7de6b761815126809c5dd9e7dd6553fc452de7039a3a9f0da49f0d4062a1"
+ },
+ {
+  "body_bytes": 1593314,
+  "first_fetched_at": "2026-12-10T07:47:50.968601+00:00",
+  "last_fetched_at": "2026-12-10T07:49:46.170469+00:00",
+  "path": "source=solana-rpc/kind=pump_creation_tx/dt=2026-12-10/part-20261210T074946171108-17b2500b.parquet",
+  "rows": 87,
+  "sha256": "10f5e3f966bbfc095d0e1f5f525f02d6efb6a9c5e5812b98c8c62fc8a8dc0c4e"
+ },
+ {
+  "body_bytes": 1657606,
+  "first_fetched_at": "2026-12-10T07:49:47.420504+00:00",
+  "last_fetched_at": "2026-12-10T07:51:46.751284+00:00",
+  "path": "source=solana-rpc/kind=pump_creation_tx/dt=2026-12-10/part-20261210T075146751785-e9a07a30.parquet",
+  "rows": 90,
+  "sha256": "a76c101ffb7af84857d5f31338eb77430e614fe9d833f7f1b195e539a642e928"
+ },
+ {
+  "body_bytes": 1681481,
+  "first_fetched_at": "2026-12-10T07:51:48.122053+00:00",
+  "last_fetched_at": "2026-12-10T07:53:47.593812+00:00",
+  "path": "source=solana-rpc/kind=pump_creation_tx/dt=2026-12-10/part-20261210T075347594138-827b8b93.parquet",
+  "rows": 89,
+  "sha256": "0ffb5fe5fa3a3a615852368ee1a0ab9517764032e416caa011731e41b56be94f"
+ },
+ {
+  "body_bytes": 1757490,
+  "first_fetched_at": "2026-12-10T07:53:47.599740+00:00",
+  "last_fetched_at": "2026-12-10T07:55:48.180443+00:00",
+  "path": "source=solana-rpc/kind=pump_creation_tx/dt=2026-12-10/part-20261210T075548180906-dc209d56.parquet",
+  "rows": 91,
+  "sha256": "9ddbe1a6f92b1691af31b0c21e449e47c24ad8991c211cd4f794bcd4427984b3"
+ },
+ {
+  "body_bytes": 1623014,
+  "first_fetched_at": "2026-12-10T07:55:49.544575+00:00",
+  "last_fetched_at": "2026-12-10T07:57:48.784039+00:00",
+  "path": "source=solana-rpc/kind=pump_creation_tx/dt=2026-12-10/part-20261210T075748784380-b8742541.parquet",
+  "rows": 90,
+  "sha256": "1b7f0765c9492cd4d3bc16a8a64ff9486cb394edf99d62e37bfd8ed0bfc9e5e5"
  },
  {
   "body_bytes": 5653185,
@@ -6086,5 +7950,397 @@
   "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072120384184-069b21fc.parquet",
   "rows": 13,
   "sha256": "ea25e9c761f7317b3b2ecdd60e224d2a1b3d62876350fa9f8a7848413bfe0ee1"
+ },
+ {
+  "body_bytes": 8360691,
+  "first_fetched_at": "2026-12-10T07:21:21.560530+00:00",
+  "last_fetched_at": "2026-12-10T07:22:03.664211+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072203667133-033271a4.parquet",
+  "rows": 37,
+  "sha256": "0ebf5053bbd28dcba74b76b402a70193181a2a8accb02202bfe5c49cfe577b76"
+ },
+ {
+  "body_bytes": 2929130,
+  "first_fetched_at": "2026-12-10T07:22:04.802062+00:00",
+  "last_fetched_at": "2026-12-10T07:22:18.811050+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072218814044-969d0232.parquet",
+  "rows": 13,
+  "sha256": "2e6df541eac35ad6c8d25cda91efd0dc6c5951e7210c03af4463225f8e971e6c"
+ },
+ {
+  "body_bytes": 2704047,
+  "first_fetched_at": "2026-12-10T07:22:19.883393+00:00",
+  "last_fetched_at": "2026-12-10T07:22:32.723664+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072232725601-6181be8f.parquet",
+  "rows": 12,
+  "sha256": "a496fc0d15f30f605c0ef10c3496838ffbb69df626097071204c664dac908447"
+ },
+ {
+  "body_bytes": 453067,
+  "first_fetched_at": "2026-12-10T07:22:34.076881+00:00",
+  "last_fetched_at": "2026-12-10T07:22:36.309710+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072236312552-754acab4.parquet",
+  "rows": 2,
+  "sha256": "bd84079ab63094bbe466d0bb9c78fa0fdb2630feafaa8a24e8aa849bf8bbe3ed"
+ },
+ {
+  "body_bytes": 4512819,
+  "first_fetched_at": "2026-12-10T07:24:11.844285+00:00",
+  "last_fetched_at": "2026-12-10T07:24:36.504590+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072436509273-64c3b0c3.parquet",
+  "rows": 20,
+  "sha256": "561ec731cefd2bbb719aa0d8333e256307ada4fe0314b92272f168404e2d8fc2"
+ },
+ {
+  "body_bytes": 6094080,
+  "first_fetched_at": "2026-12-10T07:24:37.476327+00:00",
+  "last_fetched_at": "2026-12-10T07:25:07.817053+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072507818912-f8e2aeb0.parquet",
+  "rows": 27,
+  "sha256": "1959087e4541ca8b0a00e7136f7db47ef992692a0b835d87661d66dfcb612f57"
+ },
+ {
+  "body_bytes": 1125605,
+  "first_fetched_at": "2026-12-10T07:25:09.022920+00:00",
+  "last_fetched_at": "2026-12-10T07:25:13.623374+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072513625161-c3f15025.parquet",
+  "rows": 5,
+  "sha256": "52e3fbd822e2695ae9e7d219a4fe9079243be97b806b108dd788eae5d1b1a21c"
+ },
+ {
+  "body_bytes": 10131072,
+  "first_fetched_at": "2026-12-10T07:25:14.774136+00:00",
+  "last_fetched_at": "2026-12-10T07:26:06.035869+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072606037800-5b7d4105.parquet",
+  "rows": 45,
+  "sha256": "ab78bdae8643053c1ee155ac05e3a6765b2c9cee98b4cc00f25157c5c633b999"
+ },
+ {
+  "body_bytes": 1127788,
+  "first_fetched_at": "2026-12-10T07:26:07.218234+00:00",
+  "last_fetched_at": "2026-12-10T07:26:11.989091+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072611991994-329958ff.parquet",
+  "rows": 5,
+  "sha256": "98bc8077e20a522da52ad4366e03626ea1862f92261b8ca01930986b03011e02"
+ },
+ {
+  "body_bytes": 10184071,
+  "first_fetched_at": "2026-12-10T07:26:13.317583+00:00",
+  "last_fetched_at": "2026-12-10T07:27:04.609397+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072704612654-0f1ec1a5.parquet",
+  "rows": 45,
+  "sha256": "6f7962842b73086439533106f2e0a3208d7c9cdf3873e2be85ff88ecce1a504f"
+ },
+ {
+  "body_bytes": 1125069,
+  "first_fetched_at": "2026-12-10T07:27:05.635296+00:00",
+  "last_fetched_at": "2026-12-10T07:27:10.289336+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072710292215-fa9e12ce.parquet",
+  "rows": 5,
+  "sha256": "c5935b1e1883e63d716fee2a585df11b49decd8e243d2021c3cd5e1a690d1c3b"
+ },
+ {
+  "body_bytes": 10148716,
+  "first_fetched_at": "2026-12-10T07:27:11.438968+00:00",
+  "last_fetched_at": "2026-12-10T07:28:02.771089+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072802774075-fc4ae7df.parquet",
+  "rows": 45,
+  "sha256": "fcd94aa22908e0b0818bd0a93506deaeb062799901e283f2b08b53f4f94b0294"
+ },
+ {
+  "body_bytes": 1126749,
+  "first_fetched_at": "2026-12-10T07:28:04.102050+00:00",
+  "last_fetched_at": "2026-12-10T07:28:08.607567+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072808609422-18f19c61.parquet",
+  "rows": 5,
+  "sha256": "740d368b095f420937c3a898a99e3199f62cb94ab51146e754a7eaf594089126"
+ },
+ {
+  "body_bytes": 10154266,
+  "first_fetched_at": "2026-12-10T07:28:09.722381+00:00",
+  "last_fetched_at": "2026-12-10T07:29:01.258628+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072901262925-adffcfd2.parquet",
+  "rows": 45,
+  "sha256": "ec66cb5eaf7771955a7bbc130dec42316137db4bb1546704c711fd5641c1dd56"
+ },
+ {
+  "body_bytes": 1127544,
+  "first_fetched_at": "2026-12-10T07:29:02.473831+00:00",
+  "last_fetched_at": "2026-12-10T07:29:06.842545+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T072906845330-acd1cec1.parquet",
+  "rows": 5,
+  "sha256": "a901f5fc0d59bbee1c5aaf254d59a429a2d988fa1f7e9851fda5daf85eadbccd"
+ },
+ {
+  "body_bytes": 10361908,
+  "first_fetched_at": "2026-12-10T07:29:07.997510+00:00",
+  "last_fetched_at": "2026-12-10T07:30:00.552900+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073000555871-17a4e257.parquet",
+  "rows": 46,
+  "sha256": "ebf9abcb16e5b39030ac612f18d5db56ad94bafadfe735af86e68e7289c5089b"
+ },
+ {
+  "body_bytes": 673872,
+  "first_fetched_at": "2026-12-10T07:30:01.868649+00:00",
+  "last_fetched_at": "2026-12-10T07:30:04.101250+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073004103668-605bc4f0.parquet",
+  "rows": 3,
+  "sha256": "9b350964c143e8e368001aea26c0cedcd3c2eb7c0361ea61018f269fe7072410"
+ },
+ {
+  "body_bytes": 4744386,
+  "first_fetched_at": "2026-12-10T07:30:05.110349+00:00",
+  "last_fetched_at": "2026-12-10T07:30:28.523787+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073028527038-493c2844.parquet",
+  "rows": 21,
+  "sha256": "ec7fde89ea1f1c4879e171b10c4bcaf2113111bf9d323b4eb08c9f887b50e024"
+ },
+ {
+  "body_bytes": 3380004,
+  "first_fetched_at": "2026-12-10T07:30:29.603527+00:00",
+  "last_fetched_at": "2026-12-10T07:31:02.289426+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073102292280-dd50eba4.parquet",
+  "rows": 15,
+  "sha256": "6df55abcd97f317a7134238ef86aa7cd5441b7cd7875f8207f2e377b3d7dee17"
+ },
+ {
+  "body_bytes": 3148884,
+  "first_fetched_at": "2026-12-10T07:31:04.651578+00:00",
+  "last_fetched_at": "2026-12-10T07:31:34.929029+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073134933384-d594462e.parquet",
+  "rows": 14,
+  "sha256": "20fca3d57714f8ed13f590b6b994c70575642384dde122bc0d26aa9eaed35af3"
+ },
+ {
+  "body_bytes": 5633706,
+  "first_fetched_at": "2026-12-10T07:31:54.881970+00:00",
+  "last_fetched_at": "2026-12-10T07:32:50.713719+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073250723368-63e335f3.parquet",
+  "rows": 25,
+  "sha256": "3e14670197d871ddb9066bcb8a1eae94258307a18b1074988d2d2ecdc89f1edf"
+ },
+ {
+  "body_bytes": 11052218,
+  "first_fetched_at": "2026-12-10T07:32:51.941917+00:00",
+  "last_fetched_at": "2026-12-10T07:33:47.897394+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073347901338-945742b1.parquet",
+  "rows": 49,
+  "sha256": "1059d25d9035ef62d60d899c067884a884e9ae94ded5335f064b3df4a5073006"
+ },
+ {
+  "body_bytes": 224886,
+  "first_fetched_at": "2026-12-10T07:33:48.995722+00:00",
+  "last_fetched_at": "2026-12-10T07:33:48.995722+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073348998879-3300ee67.parquet",
+  "rows": 1,
+  "sha256": "2b332aa99a747d5e3ede36a005e63e30766e5959b4fc6146f8721383871133b2"
+ },
+ {
+  "body_bytes": 11061699,
+  "first_fetched_at": "2026-12-10T07:33:50.209277+00:00",
+  "last_fetched_at": "2026-12-10T07:34:46.110230+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073446112222-f21e5c8c.parquet",
+  "rows": 49,
+  "sha256": "c0fad78bd9a57b5ca70122adee6e1775fb3264fa4301ad5557fdb18682763b8b"
+ },
+ {
+  "body_bytes": 224533,
+  "first_fetched_at": "2026-12-10T07:34:47.279168+00:00",
+  "last_fetched_at": "2026-12-10T07:34:47.279168+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073447281119-5b131554.parquet",
+  "rows": 1,
+  "sha256": "31e387361ec7f60e8f27f95edd61fdc704b7978b5fa3d09c29f7d3bde6aabee8"
+ },
+ {
+  "body_bytes": 11053930,
+  "first_fetched_at": "2026-12-10T07:34:48.508661+00:00",
+  "last_fetched_at": "2026-12-10T07:35:44.398495+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073544401257-769a05d8.parquet",
+  "rows": 49,
+  "sha256": "00fff7dced950c3780bd6e42112492e54752331df51ad01237c52829730c709d"
+ },
+ {
+  "body_bytes": 225156,
+  "first_fetched_at": "2026-12-10T07:35:45.587478+00:00",
+  "last_fetched_at": "2026-12-10T07:35:45.587478+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073545589416-2e409bfc.parquet",
+  "rows": 1,
+  "sha256": "d301a1f5934035ccb994759ad824132ae59d9f26d7127795af242390ab48bc0e"
+ },
+ {
+  "body_bytes": 11047583,
+  "first_fetched_at": "2026-12-10T07:35:46.762084+00:00",
+  "last_fetched_at": "2026-12-10T07:36:42.786513+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073642789614-22772d11.parquet",
+  "rows": 49,
+  "sha256": "d632f3eddc0ac19690a8cf650865313f6fca049115805cb8949a8f4adce38e7c"
+ },
+ {
+  "body_bytes": 224935,
+  "first_fetched_at": "2026-12-10T07:36:43.891191+00:00",
+  "last_fetched_at": "2026-12-10T07:36:43.891191+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073643893109-8b6e9c98.parquet",
+  "rows": 1,
+  "sha256": "d76a9a93aa79432875757251750fdf8ccd7b00018d88fb7e54759f80fb8fa4bd"
+ },
+ {
+  "body_bytes": 11056658,
+  "first_fetched_at": "2026-12-10T07:36:45.092560+00:00",
+  "last_fetched_at": "2026-12-10T07:37:41.051544+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073741053647-8d4f8e7a.parquet",
+  "rows": 49,
+  "sha256": "d9b12e29f59d9e6e141424873b260d9cc9532ecddc6ee128dd816b8b64f90c42"
+ },
+ {
+  "body_bytes": 224223,
+  "first_fetched_at": "2026-12-10T07:37:42.185436+00:00",
+  "last_fetched_at": "2026-12-10T07:37:42.185436+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073742188416-7725a266.parquet",
+  "rows": 1,
+  "sha256": "65163a1897316948429651bd70d64947d13c0d7f5290834e520f37b692112df3"
+ },
+ {
+  "body_bytes": 8782849,
+  "first_fetched_at": "2026-12-10T07:37:43.340109+00:00",
+  "last_fetched_at": "2026-12-10T07:38:27.749640+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073827751691-289ec1c5.parquet",
+  "rows": 39,
+  "sha256": "0b732f549243c21bfe30e6a32f346e5435f84c4a62721973b180c0affadeead1"
+ },
+ {
+  "body_bytes": 1353307,
+  "first_fetched_at": "2026-12-10T07:38:28.945609+00:00",
+  "last_fetched_at": "2026-12-10T07:38:40.618727+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073840620696-09f0e219.parquet",
+  "rows": 6,
+  "sha256": "df7059d1cf722b4858ca0452924e2d05f0824c309ca735784cbe194440c6212c"
+ },
+ {
+  "body_bytes": 5183306,
+  "first_fetched_at": "2026-12-10T07:38:42.963448+00:00",
+  "last_fetched_at": "2026-12-10T07:39:34.259181+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T073934262329-170b163b.parquet",
+  "rows": 23,
+  "sha256": "d6544c578c06b44b03a38fcfe92c7f52c94892b1a7dc8f31cda7f2be3aad76be"
+ },
+ {
+  "body_bytes": 5635831,
+  "first_fetched_at": "2026-12-10T07:39:35.480314+00:00",
+  "last_fetched_at": "2026-12-10T07:40:31.431262+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074031433198-53e74967.parquet",
+  "rows": 25,
+  "sha256": "621339870af4369c980f42389b099f41693187d3b352c9dbed32e3263b1fd30b"
+ },
+ {
+  "body_bytes": 11042500,
+  "first_fetched_at": "2026-12-10T07:40:32.478313+00:00",
+  "last_fetched_at": "2026-12-10T07:41:31.115402+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074131117583-7e2cbb87.parquet",
+  "rows": 49,
+  "sha256": "e32cf64fcef0d8fd15f6d907bc7274a090b118876eda3fd76a9412ecf00b14e1"
+ },
+ {
+  "body_bytes": 225948,
+  "first_fetched_at": "2026-12-10T07:41:32.230070+00:00",
+  "last_fetched_at": "2026-12-10T07:41:32.230070+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074132232841-6a24c2bb.parquet",
+  "rows": 1,
+  "sha256": "b35a655631f78020d3ff0b1cff4022cd113e7ecb210f338eafeac19ecd03eec8"
+ },
+ {
+  "body_bytes": 9464373,
+  "first_fetched_at": "2026-12-10T07:41:32.745501+00:00",
+  "last_fetched_at": "2026-12-10T07:42:29.360735+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074229362838-19575b5e.parquet",
+  "rows": 43,
+  "sha256": "c0baf3f635e894d320fab7343a643790720e2ef62119102169a0e58a2141a62b"
+ },
+ {
+  "body_bytes": 3385910,
+  "first_fetched_at": "2026-12-10T07:42:30.684655+00:00",
+  "last_fetched_at": "2026-12-10T07:42:49.514217+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074249516178-daac9860.parquet",
+  "rows": 15,
+  "sha256": "dff07d840c382259d1d4ea8f0397ab6d417e36875137db482a696cc21507216b"
+ },
+ {
+  "body_bytes": 8036152,
+  "first_fetched_at": "2026-12-10T07:42:50.755463+00:00",
+  "last_fetched_at": "2026-12-10T07:43:36.450263+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074336452213-125b7422.parquet",
+  "rows": 35,
+  "sha256": "97ae1ecb7acd904d7d03459b42bd66ba96ee4f633fa2b6c10f6ecd6bca8e743c"
+ },
+ {
+  "body_bytes": 3628862,
+  "first_fetched_at": "2026-12-10T07:43:37.925193+00:00",
+  "last_fetched_at": "2026-12-10T07:43:56.517212+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074356519911-84c4f9af.parquet",
+  "rows": 15,
+  "sha256": "cdfd5322240720a9321965cb229c6f4ba5a2b341b5b1f4aa629fd00d30ae09f9"
+ },
+ {
+  "body_bytes": 8401295,
+  "first_fetched_at": "2026-12-10T07:43:57.761397+00:00",
+  "last_fetched_at": "2026-12-10T07:44:43.577034+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074443579849-ab98499a.parquet",
+  "rows": 35,
+  "sha256": "8d3b24946da55ae53c167e4eb005a42b72c768577ff506d23910c5ec13012d4d"
+ },
+ {
+  "body_bytes": 3626755,
+  "first_fetched_at": "2026-12-10T07:44:44.899224+00:00",
+  "last_fetched_at": "2026-12-10T07:45:03.658536+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074503661943-414f076d.parquet",
+  "rows": 15,
+  "sha256": "f5471cdf2e5ef80b7e57847ac88bbe60a625ecf2a1df8b6e489377781b886d66"
+ },
+ {
+  "body_bytes": 8217513,
+  "first_fetched_at": "2026-12-10T07:45:04.949138+00:00",
+  "last_fetched_at": "2026-12-10T07:45:50.502215+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074550504115-28653c20.parquet",
+  "rows": 35,
+  "sha256": "d549c386183b2d25d08522892e945f864205b76c8c2c8f39c1f05084dffdf583"
+ },
+ {
+  "body_bytes": 3377733,
+  "first_fetched_at": "2026-12-10T07:45:52.083304+00:00",
+  "last_fetched_at": "2026-12-10T07:46:10.661062+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074610663909-314b46ce.parquet",
+  "rows": 15,
+  "sha256": "f0a986155b804fd2ef56106f3523ffa0f4910933daf1a8ba1b2d04c7f853d388"
+ },
+ {
+  "body_bytes": 3377975,
+  "first_fetched_at": "2026-12-10T07:46:12.156320+00:00",
+  "last_fetched_at": "2026-12-10T07:46:30.905108+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074630907046-16db9d41.parquet",
+  "rows": 15,
+  "sha256": "7c6b8d25c10b0bccbaedbed7930650207dc70da16e99215758b501ba942daa7e"
+ },
+ {
+  "body_bytes": 4069504,
+  "first_fetched_at": "2026-12-10T07:46:32.160496+00:00",
+  "last_fetched_at": "2026-12-10T07:46:54.909251+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074654912285-bcf539b9.parquet",
+  "rows": 18,
+  "sha256": "76452c9c3ee9bdd0dbabde66903546d7d74e3b9c19eb7901c382977723d10afd"
+ },
+ {
+  "body_bytes": 5633878,
+  "first_fetched_at": "2026-12-10T07:46:56.232287+00:00",
+  "last_fetched_at": "2026-12-10T07:47:28.477996+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074728479912-9929e9a3.parquet",
+  "rows": 25,
+  "sha256": "d0f25ad3600bc69021c3e024733194d93da64c41f390ff4d3ec4bc9834b8b767"
+ },
+ {
+  "body_bytes": 2926293,
+  "first_fetched_at": "2026-12-10T07:47:29.796833+00:00",
+  "last_fetched_at": "2026-12-10T07:47:45.926507+00:00",
+  "path": "source=solana-rpc/kind=pump_creations_page/dt=2026-12-10/part-20261210T074745928437-41b48bf6.parquet",
+  "rows": 13,
+  "sha256": "deae756f1d04c1b5a90b7fc8d8afda097d0046bc03c07a2fca59bb0eed3620ae"
  }
 ]

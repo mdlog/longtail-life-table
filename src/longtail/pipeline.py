@@ -66,6 +66,8 @@ class Plan:
     list_min_age_s: float = LIST_MIN_AGE_S
     list_max_age_s: float = LIST_MAX_AGE_S
     list_slice_s: dict[str, float] = field(default_factory=dict)       # slice length by DEX, where it differs from the default
+    # the latest round asked for every token's trades right up to the snapshot (no cut at the reported last trade)
+    full_history: bool = False
 
     @classmethod
     def load(cls, path: str | Path) -> "Plan":
@@ -337,8 +339,38 @@ def trades_end(t0: float, t_to: float, last_trade: float | None, control: bool =
     return min(t_to, last_trade + TRADE_TAIL_S)
 
 
+POOLS_PER_CALL = 30
+
+
+def fetch_pools(cg, pools: list[str], token: str, tag: str) -> dict:
+    """Balances of pools the token's status did not list: it names only the token's top pools."""
+    answered = 0
+    complete = True
+
+    def ask(part: list[str]) -> None:
+        nonlocal answered, complete
+        r = cg.get(
+            f"/onchain/networks/{NET}/pools/multi/{','.join(part)}",
+            {"include": "dex", "include_composition": "true"},
+            kind="pools_multi",
+            meta={"stage": "pools", "tag": tag, "token": token, "pools": part},
+        )
+        if r.ok:
+            answered += len(r.json().get("data", []))
+        elif len(part) > 1 and r.status in (400, 414, 422):       # too many addresses for one call
+            ask(part[: len(part) // 2])
+            ask(part[len(part) // 2:])
+        else:
+            complete = False
+
+    for i in range(0, len(pools), POOLS_PER_CALL):
+        ask(pools[i:i + POOLS_PER_CALL])
+    return {"asked": len(pools), "answered": answered, "complete": complete}
+
+
 def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round_tag: str, max_pages: int, known_pools: dict | None = None, last_trade: float | None = None, full: bool = False) -> None:
-    """Trades, then liquidity events for each pool that has them. Resumes from the last finished pull.
+    """Trades, then liquidity events for each pool that has them, then the balance of every pool
+    the status did not report. Resumes from the last finished pull.
 
     Pools come from the trade rows and from the token's status: a pool can have
     deposits and withdrawals without a single trade.
@@ -355,6 +387,9 @@ def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round
     for pool, dex in sorted(pools.items()):
         if dex in LP_EVENT_DEXES:
             complete &= fetch_liquidity(cg, pool, token)["complete"]
+    unreported = sorted(p for p in pools if p not in (known_pools or {}))
+    if unreported:
+        complete &= fetch_pools(cg, unreported, token, round_tag)["complete"]
     progress.mark(task, complete=complete, rows=tr["rows"])
     if complete:
         progress.mark(f"history_latest|{token}", to=t_end, pools=pools)
@@ -415,12 +450,14 @@ def pull_created(rpc, plan: Plan, raw_root: str | Path, work: str | Path, *, wor
 STAGES = ("lists", "created", "outcomes")
 
 
-def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: str, workers: int = 8, clock=time.time, log=print, rpc=None, stages: tuple = STAGES) -> dict:
+def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: str, workers: int = 8, clock=time.time, log=print, rpc=None, stages: tuple = STAGES, full: bool = False) -> dict:
     """One fetch round: record the launch lists within reach, draw the samples, refresh status, pull histories.
 
     `stages` limits the round: "lists" (CoinGecko's pool list), "created" (the
     pump.fun launch list from the chain), "outcomes" (status, trades,
-    liquidity events of the sampled tokens).
+    liquidity events and pool balances of the sampled tokens). With `full`,
+    every token's trades are asked for right up to the round's data time; without
+    it a token still on its launch pool is cut an hour after its reported last trade.
     """
     progress = Progress(Path(work) / "progress.jsonl")
     now = clock()
@@ -462,14 +499,17 @@ def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: s
         fetch_status(cg, missing, round_tag)
     cg.store.flush()
     status = parse_status(raw_root)
+
+    def one(tok: str) -> None:
+        st = status.get(tok) or {}
+        # Trades run on to the moment the balances were reported, so that rows and balances describe the same instant.
+        pull_token(
+            cg, tok, t0[tok], max(t_to, st.get("at") or t_to), progress, round_tag, plan.max_trade_pages,
+            st.get("pools"), st.get("last_trade"), full or needs_full_history(status.get(tok)),
+        )
+
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        list(ex.map(
-            lambda tok: pull_token(
-                cg, tok, t0[tok], t_to, progress, round_tag, plan.max_trade_pages,
-                (status.get(tok) or {}).get("pools"), (status.get(tok) or {}).get("last_trade"), needs_full_history(status.get(tok)),
-            ),
-            tokens,
-        ))
+        list(ex.map(one, tokens))
     cg.store.flush()
     return {"cohort": len(cohort), "sample": len(sample), "created_sample": created_n, "pulled_to": t_to}
 
@@ -740,6 +780,30 @@ def parse_status(raw_root, until: float | None = None) -> dict[str, dict]:
     return latest
 
 
+def parse_pool_balances(raw_root, until: float | None = None) -> dict[str, dict]:
+    """Quote-side balance of the pools asked for one by one: the latest answer per token and pool."""
+    latest: dict[tuple[str, str], tuple[float, float, str]] = {}
+    for meta, body, call_id, at in _raw(raw_root, "pools_multi", until):
+        if meta.get("stage") != "pools":
+            continue
+        token = meta["token"]
+        for row in json.loads(body).get("data", []):
+            a, rel = row["attributes"], row.get("relationships", {})
+            base = (rel.get("base_token", {}).get("data") or {}).get("id", "").split("_", 1)[-1]
+            side = "quote_token_balance" if base == token else "base_token_balance"
+            if a.get(side) in (None, ""):
+                continue
+            key = (token, a["address"])
+            if key not in latest or latest[key][0] < at:
+                latest[key] = (at, float(a[side]), call_id)
+    out: dict[str, dict] = {}
+    for (token, pool), (_, units, call_id) in sorted(latest.items()):
+        entry = out.setdefault(token, {"balances": {}, "calls": set()})
+        entry["balances"][pool] = units
+        entry["calls"].add(call_id)
+    return out
+
+
 _FLOW_SCHEMA = pa.schema(
     [("token", pa.string()), ("t", pa.float64()), ("kind", pa.int8()), ("pool", pa.string()), ("dex", pa.string()),
      ("quote", pa.string()), ("dq", pa.float64()), ("price", pa.float64()), ("anomalous", pa.bool_()),
@@ -838,6 +902,7 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
         sample = draw_sample(listed, plan.per_stratum, plan.seed)
         launched = {k: int(v) for k, v in listed["launchpad"].value_counts().items()}
     status = parse_status(raw_root, plan.raw_until)
+    pool_balances = parse_pool_balances(raw_root, plan.raw_until)
     wanted = set(sample["token"])
     paths, cover = _bucket_flows(raw_root, work / "flows", quotes, wanted, plan.raw_until)
     meta_of = sample.set_index("token").to_dict("index")
@@ -856,15 +921,21 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
         # A token still on its launch pool is pulled to its reported last trade; one that has left it,
         # and every control token, right up to the snapshot. A token with no reported trade and no
         # sign of another pool has none to cover (it may still have deposits and withdrawals).
-        full = needs_full_history(st) or is_control(token)
+        full = plan.full_history or needs_full_history(st) or is_control(token)
         need = plan.snapshot if full else (min(plan.snapshot, st["last_trade"]) if st["last_trade"] is not None else None)
         if need is not None and not _covers(cover["covered"].get(token, []), m["t0"], need):
             excluded[token] = "trade history does not reach the snapshot" if full else "trade history does not reach the last reported trade"
             return
-        flows = [f for f in flows if f.t <= plan.snapshot]
+        # Rows up to the moment the balances were reported are used to square the two; only what
+        # happened up to the snapshot is then judged.
+        flows = [f for f in flows if f.t <= max(plan.snapshot, st["at"])]
+        asked = pool_balances.get(token) or {"balances": {}, "calls": set()}
         events, info = build_events(
-            flows, curve_pool=m["pool"], completed_at=st["completed_at"], destination_pool=st["destination_pool"], end_balances=st["end_balances"]
+            flows, curve_pool=m["pool"], completed_at=st["completed_at"], destination_pool=st["destination_pool"],
+            end_balances={**asked["balances"], **st["end_balances"]},
         )
+        events = [e for e in events if e.t <= plan.snapshot]
+        flows = [f for f in flows if f.t <= plan.snapshot]
         t0 = min([m["t0"]] + [e.t for e in events[:1]])
         quote = m["quote"] or (st.get("quote_of") or {}).get(m["pool"])
         reconciled_usd = sum(abs(r["usd"]) for r in info["reconciled"])
@@ -879,13 +950,17 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
                 "unseen_inflow_usd": info["unseen_inflow_usd"], "gap_to_reported_usd": info.get("gap_to_reported_usd"),
                 "final_liquidity_usd": info["final_liquidity_usd"], "lp_unobservable": bool(info["lp_unobservable_pools"]),
                 "reconciled_usd": reconciled_usd, "unreconciled_pools": len(info["unreconciled_pools"]),
+                # the same moment seen two ways: rebuilt from rows, and as the API reports each pool's balance
+                "reported_liquidity_usd": info.get("reported_liquidity_usd"),
+                "pools_without_reported_balance": len(info.get("pools_without_reported_balance", [])),
+                "carried_usd_missing": info["curve_rows_after_completion_usd"], "destination_inferred": info["destination_inferred"],
                 "last_trade_reported": st["last_trade"], "last_trade_in_rows": max((f.t for f in flows if f.kind == SWAP), default=None),
                 "pool": m["pool"], "completed_at": st["completed_at"], "weight": float(m["weight"]),
                 # the test of the last-trade rule: control tokens are pulled to the snapshot
                 "control": is_control(token), "left_launch_pool": needs_full_history(st),
                 "trades_after_reported_last": sum(1 for f in flows if f.kind == SWAP and (st["last_trade"] is None or f.t > st["last_trade"] + 60.0)),
                 "curve_units_at_ages": [_units_at(info["curve_units"], t0 + age) for age in PANEL_AGES],
-                "calls": sorted(calls | {st["call"], m["listed_by_call"]}),
+                "calls": sorted(calls | asked["calls"] | {st["call"], m["listed_by_call"]}),
             }
         )
 

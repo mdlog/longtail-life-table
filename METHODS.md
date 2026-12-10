@@ -489,3 +489,70 @@ differs. The step before that, from stored responses to token tables, is rerun
 on the machine that holds the responses at every daily run and compared with
 the same hashes. That second comparison is ours, not an outsider's, and the
 page says so.
+
+### Amendment 7 — what the pilot showed about balances, and how liquidity is rebuilt from here on (10 December 2026)
+
+Written after three pilot rounds (605 tokens sampled, 12 per launchpad and launch
+day; 451 built) and before the main pull. Like Amendment 6, this was learned
+from outcome data for those tokens, so every change is listed. The definitions
+of launch, alive, real liquidity and the causes of death do not change. What
+changes is how real liquidity is computed from rows: items 3 and 4 of
+Amendment 2 are replaced by the rules below.
+
+**What the pilot showed**
+
+1. *A token's status names only some of its pools.* One token's status listed
+   only its emptied launch pool while it traded on two others. Each pool's
+   balance can be asked for by address, and every one asked for was answered.
+2. *The move from a curve to its DEX pool has no row, and a deposit row on the
+   new pool is someone else's money.* Amendment 2 used a deposit row in place of
+   the carried units when there was one. Of 62 destination pools with a reported
+   balance, the curve had held something in 55. Carried units plus rows came
+   within 4% of the carried amount in 51 of the 55; rows alone in none, and in
+   53 they were short by 90% or more of it.
+3. *The deposit that opens a pool has no row.* 36 of 451 tokens had a pool that
+   paid out over $100 more than its rows ever brought in (25 of them among 61
+   Meteora DBC launches, median $5,477): a pool created with a deposit, traded,
+   then emptied by withdrawals that do have rows.
+4. *Trade rows report what the trader paid or received, not what the pool kept.*
+   On curves still in use, the sum of rows runs ahead of the reported balance by
+   a steady share of traded volume: 1.26% on letsbonk.fun (43 curves) and
+   Raydium LaunchLab (37), 1.01% on stonkfun (31), 0.39% on Moonshot (6), 0.00%
+   on pump.fun (20), and 50% on one Meteora DBC curve with a launch-time fee.
+   Left alone, a busy curve was rebuilt at $855 when it held $165.
+5. *The reported last trade is not always the last trade, even on the launch
+   pool.* Of 20 control tokens still on their launch pool, one had a trade (a
+   dust sell) two hours after it.
+
+**As applied from the main pull on**
+
+- **Balances.** The balance of every pool a token traded on is asked for at
+  each round: from the token's status where it is listed, by address otherwise.
+  Trades are asked for up to the moment the balances were reported, so rows and
+  balances describe the same instant; only what happened up to the snapshot is
+  judged.
+- **Migration.** When a curve completes, the units it holds move to the
+  destination pool, always. Deposit rows on that pool count on top. Rows on the
+  curve stamped in the second it completed are counted before the move. If the
+  destination is not reported, it is the first other pool seen after completion.
+- **Opening balance.** A pool cannot pay out what it does not hold. Where rows
+  show a pool paying out more than they brought in, the difference was in the
+  pool before its first row and is entered as a deposit dated at the pool's
+  first row. The same is done when a pool's reported balance is at least $100
+  above what its rows explain.
+- **Fees.** Where the reported balance of a curve still in use, a PumpSwap pool
+  or a Meteora DAMM v2 pool is at least $100 below what its rows explain, the
+  difference left the pool as fees: it is taken off across that pool's trades
+  in proportion to the amount traded. A curve that has already moved has no
+  balance to compare with; its rows are used as they are (item 2: within 4%).
+- **Pools on other DEXes** keep item 4 of Amendment 2: a reported balance below
+  the rows is an unseen withdrawal dated at the pool's last row.
+- **Rows only.** The headline is also computed with none of the three balance
+  adjustments above (opening balance from the reported balance, fees, unseen
+  withdrawal), and the page reports the difference.
+- **No cut at the reported last trade for published numbers.** The first round
+  and the final round ask for every token's trades right up to the snapshot.
+  Rounds in between may cut a token still on its launch pool an hour after its
+  reported last trade; the page says which kind of round its numbers come from,
+  and the final round counts every token that traded after its reported last
+  trade.

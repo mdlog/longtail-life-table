@@ -135,35 +135,107 @@ def build_events(
 ) -> tuple[list[Event], dict]:
     """Rebuild the token's real-liquidity path from its flows.
 
-    Migration: at `completed_at` the curve's quote units leave the curve. If the
-    destination pool's opening deposit is in the flows (a liquidity event at or
-    before its first trade) that deposit is used; otherwise the units the curve
-    held are carried over to the destination pool.
+    Migration: when the curve completes, the quote units it holds move to the
+    destination pool. Liquidity rows on the destination pool count on top of
+    them: the move itself has no row. A completed curve whose destination is
+    not reported moves to the first other pool seen after it completed.
+
+    Opening balances: a pool cannot pay out quote it does not hold. Where the
+    rows show a pool paying out more than they brought in, the difference was
+    in the pool before its first row (a deposit made when the pool was created
+    has no row) and is entered there, as a deposit dated at the pool's first
+    row. The same is done for a pool other than the curve whose balance
+    reported at the end (`end_balances`, quote units by pool) is above what its
+    rows explain.
 
     Pools on a DEX with no liquidity-event rows (anything but the curve,
-    PumpSwap and Meteora DAMM v2) are reconciled with the balance reported at
-    the end (`end_balances`, quote units by pool): a surplus is an unseen
-    deposit, dated at the pool's first row; a shortfall is an unseen withdrawal,
-    dated at the pool's last trade, the latest moment it can have happened. A
-    token with such a pool is classified with `lp_observable=False`.
+    PumpSwap and Meteora DAMM v2) whose reported balance is below what the rows
+    explain had an unseen withdrawal; it is dated at the pool's last row, the
+    latest moment it can have happened. A token with such a pool is classified
+    with `lp_observable=False`.
 
-    `info` records what could not be reconciled, for the audit section.
+    `info` records every inferred amount, for the audit section.
     """
     flows = dedupe(flows)
+    if curve_pool and completed_at is not None:
+        # Rows on the curve stamped in the second it completed came before the move (the sort is stable).
+        flows.sort(key=lambda f: (f.t, not (f.pool == curve_pool and f.t <= completed_at)))
+    opening: dict[str, float] = {}
+    for _ in range(6):
+        events, info, state = _replay(flows, opening, curve_pool, completed_at, destination_pool)
+        if not state["short"]:
+            break
+        for pool, units in state["short"].items():
+            opening[pool] = opening.get(pool, 0.0) + units
+
+    def usd_per_unit(pool: str) -> float:
+        return state["price"].get(state["quote_of"].get(pool), 0.0)
+
+    info["reconciled"] = []
+    info["unreconciled_pools"] = []
+    if end_balances is not None:
+        known = {p: u for p, u in info["final_units"].items() if p in end_balances}
+        # How far rows, carried units and opening balances alone are from the reported balances, before any is adjusted to them.
+        gap = sum((end_balances[p] - u) * usd_per_unit(p) for p, u in known.items())
+        first_row = {}
+        for f in flows:
+            first_row.setdefault(f.pool, f.t)
+        # Reported above what the rows explain: it was there from the start.
+        more = {
+            p: end_balances[p] - u
+            for p, u in known.items()
+            if p != curve_pool and p in first_row and (end_balances[p] - u) * usd_per_unit(p) >= RECONCILE_MIN_USD
+        }
+        if more:
+            for pool, units in more.items():
+                opening[pool] = opening.get(pool, 0.0) + units
+                info["reconciled"].append({"pool": pool, "usd": units * usd_per_unit(pool), "dated_at": first_row[pool], "kind": "unseen_deposit"})
+            reconciled = info["reconciled"]
+            events, info, state = _replay(flows, opening, curve_pool, completed_at, destination_pool)
+            info["reconciled"], info["unreconciled_pools"] = reconciled, []
+        info["gap_to_reported_usd"] = gap
+        info["pools_without_reported_balance"] = sorted(p for p in info["final_units"] if p not in end_balances)
+        # Reported below what the rows explain, on a DEX whose withdrawals have no rows.
+        shifts: list[tuple[int, float]] = []
+        for pool in info["lp_unobservable_pools"]:
+            if pool not in end_balances:
+                info["unreconciled_pools"].append(pool)
+                continue
+            usd = (end_balances[pool] - info["final_units"].get(pool, 0.0)) * usd_per_unit(pool)
+            if usd > -RECONCILE_MIN_USD:
+                continue
+            last = max(i for i, f in enumerate(flows) if f.pool == pool)
+            shifts.append((state["index"][last], usd))
+            info["reconciled"].append({"pool": pool, "usd": usd, "dated_at": flows[last].t, "kind": "unseen_withdrawal"})
+        if shifts:
+            events = [
+                Event(e.t, e.kind, e.dq_usd, max(0.0, e.liq_after + sum(usd for at, usd in shifts if at <= i)), e.anomalous)
+                for i, e in enumerate(events)
+            ]
+        info["reported_liquidity_usd"] = sum(end_balances[p] * usd_per_unit(p) for p in end_balances if p in state["quote_of"])
+    info["final_liquidity_usd"] = events[-1].liq_after if events else 0.0
+    return events, info
+
+
+def _replay(flows: list[Flow], opening: dict[str, float], curve_pool, completed_at, destination_pool) -> tuple[list[Event], dict, dict]:
+    """One pass over the rows with the given opening balances; reports what each pool was short of."""
     reserve: dict[str, float] = defaultdict(float)
     quote_of: dict[str, str] = {}
     price: dict[str, float] = {}
+    short: dict[str, float] = defaultdict(float)
     info = {
         "trades": 0,
         "lp_events": 0,
         "non_quote_trades": 0,
-        "unseen_inflow_usd": 0.0,
+        "unseen_inflow_usd": 0.0,       # opening balances with no row, valued when they are entered
+        "openings": [],
         "pools": {},
         "migrated": False,
         "migration_deposit_observed": None,
+        "carried_units": None,
+        "destination_inferred": False,
+        "curve_rows_after_completion_usd": 0.0,
         "lp_unobservable_pools": [],
-        "unreconciled_pools": [],
-        "reconciled": [],
         "curve_units": [],          # (time, quote units on the curve) after each row, until it completes
     }
 
@@ -175,82 +247,77 @@ def build_events(
         first_flow_in.setdefault(f.pool, f)
     migrated = False
     events: list[Event] = []
+    index: list[int] = []           # position in `events` of each flow
+    opened: set[str] = set()
 
-    def migrate() -> None:
+    def migrate(to: str | None) -> None:
         nonlocal migrated
         migrated = True
         info["migrated"] = True
-        moved = reserve.get(curve_pool, 0.0)
-        reserve[curve_pool] = 0.0
-        opening = first_flow_in.get(destination_pool)
-        observed = opening is not None and opening.kind == LP_ADD
-        info["migration_deposit_observed"] = observed
-        if not observed and destination_pool and curve_pool in quote_of:
-            quote_of.setdefault(destination_pool, quote_of[curve_pool])
-            reserve[destination_pool] += moved
+        first = first_flow_in.get(to)
+        info["migration_deposit_observed"] = first is not None and first.kind == LP_ADD
+        if to and curve_pool in quote_of:
+            moved = reserve.get(curve_pool, 0.0)
+            reserve[curve_pool] = 0.0
+            info["carried_units"] = moved
+            quote_of.setdefault(to, quote_of[curve_pool])
+            reserve[to] += moved
 
     for f in flows:
-        if curve_pool and not migrated and (
-            (completed_at is not None and f.t >= completed_at) or (destination_pool is not None and f.pool == destination_pool)
-        ):
-            migrate()
+        if curve_pool and not migrated:
+            on_curve = f.pool == curve_pool
+            after = completed_at is not None and f.t >= completed_at and not (on_curve and f.t <= completed_at)
+            if destination_pool is not None and (f.pool == destination_pool or after):
+                migrate(destination_pool)
+            elif destination_pool is None and after and not on_curve:
+                info["destination_inferred"] = True
+                migrate(f.pool)
         if f.kind == SWAP:
             info["trades"] += 1
             info["non_quote_trades"] += int(f.quote is None)
         else:
             info["lp_events"] += 1
-        pool_info = info["pools"].setdefault(f.pool, {"dex": f.dex, "quote": f.quote, "rows": 0})
+        pool_info = info["pools"].setdefault(f.pool, {"dex": f.dex, "quote": f.quote, "rows": 0, "lp_rows": 0})
         pool_info["rows"] += 1
+        pool_info["lp_rows"] += int(f.kind != SWAP)
+        if pool_info["dex"] is None and f.dex:
+            pool_info["dex"] = f.dex
+        if pool_info["quote"] is None and f.quote:
+            pool_info["quote"] = f.quote
         dq_usd = 0.0
         if f.quote is not None:
             quote_of.setdefault(f.pool, f.quote)
             if f.price:
                 price[f.quote] = f.price
             p = price.get(f.quote, 0.0)
+            if f.pool not in opened:
+                opened.add(f.pool)
+                units = opening.get(f.pool, 0.0)
+                if units > 0.0:
+                    reserve[f.pool] += units
+                    info["openings"].append({"pool": f.pool, "units": units, "usd": units * p, "dated_at": f.t})
+                    info["unseen_inflow_usd"] += units * p
+                    events.append(Event(f.t, LP_ADD, units * p, total(), False))
             new = reserve[f.pool] + f.dq
             if new < 0:
-                # The pool paid out quote it was never seen to receive: a deposit we have no row for.
-                info["unseen_inflow_usd"] += -new * p
+                # Paid out more than it holds. On the first pass this is how an opening balance is found.
+                if f.pool == curve_pool and migrated:
+                    info["curve_rows_after_completion_usd"] += -new * p
+                elif -new > 1e-9:
+                    short[f.pool] += -new
                 new = 0.0
             dq_usd = (new - reserve[f.pool]) * p
             reserve[f.pool] = new
         events.append(Event(f.t, f.kind, dq_usd, total(), f.anomalous))
+        index.append(len(events) - 1)
         if f.pool == curve_pool and not migrated:
             info["curve_units"].append((f.t, reserve[f.pool]))
 
     if curve_pool and not migrated and completed_at is not None and destination_pool is not None:
-        migrate()       # completed with nothing after it: the units now sit in the destination pool, total unchanged
+        migrate(destination_pool)   # completed with nothing after it: the units now sit in the destination pool, total unchanged
     info["lp_unobservable_pools"] = sorted(
-        p for p, d in info["pools"].items() if p != curve_pool and d["dex"] not in LP_EVENT_DEXES and d["quote"] is not None
+        p for p, d in info["pools"].items()
+        if p != curve_pool and d["dex"] not in LP_EVENT_DEXES and not d["lp_rows"] and d["quote"] is not None
     )
     info["final_units"] = {p: u for p, u in reserve.items() if p in quote_of}
-    if end_balances is not None:
-        gap = 0.0
-        for p in set(end_balances) | set(info["final_units"]):
-            q = quote_of.get(p)
-            if q is None:
-                continue
-            gap += (end_balances.get(p, 0.0) - reserve.get(p, 0.0)) * price.get(q, 0.0)
-        info["gap_to_reported_usd"] = gap
-        # Pools whose deposits and withdrawals have no rows: reconcile with the balance reported now.
-        shifts: list[tuple[int, float]] = []
-        for p in info["lp_unobservable_pools"]:
-            if p not in end_balances:
-                info["unreconciled_pools"].append(p)
-                continue
-            usd = (end_balances[p] - reserve.get(p, 0.0)) * price.get(quote_of[p], 0.0)
-            if abs(usd) < RECONCILE_MIN_USD:
-                continue
-            where = [i for i, f in enumerate(flows) if f.pool == p]
-            # More than the rows explain: an unseen deposit, dated at the pool's first row.
-            # Less: an unseen withdrawal, dated at the pool's last trade (the latest it can have been).
-            at = where[0] if usd > 0 else where[-1]
-            shifts.append((at, usd))
-            info["reconciled"].append({"pool": p, "usd": usd, "dated_at": flows[at].t, "kind": "unseen_deposit" if usd > 0 else "unseen_withdrawal"})
-        if shifts:
-            events = [
-                Event(e.t, e.kind, e.dq_usd, max(0.0, e.liq_after + sum(usd for at, usd in shifts if at <= i)), e.anomalous)
-                for i, e in enumerate(events)
-            ]
-    info["final_liquidity_usd"] = events[-1].liq_after if events else 0.0
-    return events, info
+    return events, info, {"short": dict(short), "index": index, "price": price, "quote_of": quote_of}

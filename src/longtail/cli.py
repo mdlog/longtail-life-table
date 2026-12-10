@@ -180,14 +180,14 @@ def cmd_pull(args) -> int:
     rpc = Rpc(store, per_second=args.rps) if plan.created_windows and "created" in stages else None
     tag = args.round or datetime.now(timezone.utc).strftime("%Y-%m-%d")
     try:
-        out = pull(cg, plan, RAW, WORK, round_tag=tag, workers=args.workers, rpc=rpc, stages=stages)
+        out = pull(cg, plan, RAW, WORK, round_tag=tag, workers=args.workers, rpc=rpc, stages=stages, full=args.full)
     finally:
         store.close()
     if out["pulled_to"] is None:
         print(f"stages {','.join(stages)}: listed cohort {out['cohort']}, sample {out['sample']}, chain sample {out['created_sample']}")
         return 0
     plan = Plan.load(args.plan)
-    plan.snapshot, plan.raw_until = out["pulled_to"], time.time()
+    plan.snapshot, plan.raw_until, plan.full_history = out["pulled_to"], time.time(), bool(args.full)
     plan.save(args.plan)
     manifest = build_manifest(RAW)
     Path("snapshot").mkdir(exist_ok=True)
@@ -533,6 +533,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--stages", default=None, help="comma-separated: lists, created, outcomes; default all three")
     p.add_argument("--rps", type=float, default=2.0, help="Solana RPC calls per second")
+    p.add_argument("--full", action="store_true", help="ask for every token's trades right up to the round's data time (no cut at the reported last trade)")
     p.set_defaults(fn=cmd_pull)
 
     p = sub.add_parser("build", help="rebuild the token table and results from the raw store (no key needed)")
