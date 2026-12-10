@@ -642,3 +642,20 @@ the data said.
      which collapses at zero.
    - The cumulative incidence by cause is read at the same horizon from its
      last value.
+
+## Limits found by the checks
+
+Written 10 December 2026, after check (b). Nothing above changes; this records
+what the checks showed the method cannot see.
+
+- **CoinGecko's pool creation time is not always the pool's creation.** In
+  check (b), Letsbonk pool `GNhDoQyzYprgxKnpGQfWKJdjJFEcBsoebxRxTa9dUPY` has its
+  first transaction on Solana on 5 July 2025, but CoinGecko dates its creation
+  4 December 2026. The pool list sorts and filters by that date, so an old
+  token that starts trading again can enter the side-by-side comparison as a
+  new launch. This one ended at once as "never reached the floor". One case in
+  50 is too few to correct for; the daily rerun does not try to. The pump.fun
+  count read from Solana is not affected: its launch times are block times.
+- **A 30-second gap in a launch time** (Meteora DBC, also in check (b)) is
+  outside the 10-second tolerance and published as a disagreement. It moves no
+  token across a 1-, 7- or 30-day horizon.

@@ -411,6 +411,7 @@ LIMITS = """
 <li>A token paired with another launchpad coin holds no real liquidity under these definitions, whatever its price says.</li>
 <li>A token that drops out and comes back is counted as alive in between. The section above says how many did.</li>
 <li>One curve per launchpad pools tokens launched on different days. If the odds of dying shifted during the launch window, the curve averages over that.</li>
+<li>A launch's time is the creation time CoinGecko gives its first launchpad pool. For an old pool that starts trading again, that can be when CoinGecko first saw it trade, not when it was made, so an old token can enter the comparison as a new launch. Check (b) below compares the two on Solana and lists every case it found.</li>
 <li>Tokens that reach the floor only after the snapshot are recorded as never having reached it for now. Each daily rerun corrects those it can see.</li>
 <li>Minute candles and top-holder lists are not used. No definition here depends on price or on who holds a token.</li>
 </ul>
