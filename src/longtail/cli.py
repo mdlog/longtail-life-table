@@ -82,6 +82,23 @@ def cmd_stream(args) -> int:
     return 0
 
 
+def cmd_probe(args) -> int:
+    from .chain import Rpc
+    from .probe import run_all
+
+    store = _store()
+    cg = _client_factory(store)()
+    if cg.tier != "pro":
+        print("the probe needs the Analyst key: megafilter, trades/range and liquidity_events are Analyst-only", file=sys.stderr)
+        return 2
+    try:
+        report = run_all(cg, Rpc(store), RAW, args.out)
+    finally:
+        store.close()
+    print(f"probe written to {args.out}; credits used so far: {report.get('credits_used_so_far')}")
+    return 0
+
+
 def cmd_manifest(args) -> int:
     from .store import build_manifest
 
@@ -142,6 +159,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--network", default="solana")
     p.add_argument("--wait-for-key", action="store_true", help="idle until the key appears in .env, then start")
     p.set_defaults(fn=cmd_stream)
+
+    p = sub.add_parser("probe", help="step 2: record what the API can and cannot do (Analyst key)")
+    p.add_argument("--out", default="probe/probe.json")
+    p.set_defaults(fn=cmd_probe)
 
     p = sub.add_parser("manifest", help="write the hash manifest of the raw store")
     p.add_argument("--out", default="data/manifest/raw_manifest.json")
