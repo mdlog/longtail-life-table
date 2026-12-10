@@ -84,6 +84,28 @@ class Budget:
                 self._state = state
 
 
+def _adopt(self, used: float) -> None:
+    """Take the API's own count as the total when it is higher than ours (calls booked by a process that lost a race)."""
+    import fcntl
+
+    with self._lock:
+        with open(self.path.with_suffix(".lock"), "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            state = self._read()
+            if used > state["credits"]:
+                gap = used - state["credits"]
+                k = state["by_kind"].setdefault("counted_by_the_api_only", {"calls": 0, "credits": 0.0})
+                k["credits"] += gap
+                state["credits"] = used
+                tmp = self.path.with_suffix(".tmp")
+                tmp.write_text(json.dumps(state, indent=1, sort_keys=True))
+                os.replace(tmp, self.path)
+            self._state = state
+
+
+Budget.adopt = _adopt
+
+
 def ledger_from_store(raw_root: str | Path) -> dict:
     """The ledger recomputed from what was actually stored: one credit per answered paid call, 0.1 per stream message."""
     import pyarrow.parquet as pq
@@ -96,7 +118,7 @@ def ledger_from_store(raw_root: str | Path) -> dict:
         for source, kind, status in zip(*(t.column(c).to_pylist() for c in t.column_names)):
             if source == "coingecko-pro":
                 per, name = 1.0, kind
-            elif source == "coingecko-ws" and kind == "frame":
+            elif source == "coingecko-ws":
                 per, name = 0.1, "ws_onchain_new_token"
             else:
                 continue

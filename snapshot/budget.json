@@ -1,22 +1,30 @@
 {
  "by_kind": {
+  "counted_by_the_api_only": {
+   "calls": 0,
+   "credits": 1048.0
+  },
+  "key": {
+   "calls": 1,
+   "credits": 1.0
+  },
   "liquidity_events": {
    "calls": 51,
    "credits": 51.0
   },
   "megafilter": {
-   "calls": 18707,
-   "credits": 18677.0
+   "calls": 19730,
+   "credits": 19700.0
   },
   "new_pools": {
-   "calls": 83,
-   "credits": 83.0
+   "calls": 90,
+   "credits": 90.0
   },
   "token_trades_range": {
    "calls": 361,
    "credits": 361.0
   }
  },
- "calls": 19202,
- "credits": 19172.0
+ "calls": 20233,
+ "credits": 21251.0
 }

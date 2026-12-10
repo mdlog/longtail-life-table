@@ -62,10 +62,10 @@
    "first_run": 48454518594,
    "rehearsal_matched": true
   },
-  "result": "On 10 Dec 2026 a fresh GitHub Actions machine ran the 95 tests and rebuilt the simulated rehearsal: every number matched the committed copy. The same job checks the real snapshot against its hash manifest and rebuilds the real results from it as soon as they exist.",
+  "result": "On 10 Dec 2026 a fresh GitHub Actions machine ran the tests and rebuilt the simulated rehearsal: every number matched the committed copy. As soon as real results exist, the same job downloads the frozen token tables, checks them against the hashes in git and rebuilds every published number from them. The stored API responses are not published, because CoinGecko's API terms do not allow it; the step from those responses to the token tables is rerun by us at each daily run, and only their hashes are public.",
   "status": "pending",
   "title": "Every number rebuilt from the frozen snapshot on a clean machine",
-  "updated_utc": "2026-12-10T02:13:33Z"
+  "updated_utc": "2026-12-10T07:25:33Z"
  },
  "g": {
   "evidence": null,

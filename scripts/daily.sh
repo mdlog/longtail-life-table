@@ -1,33 +1,37 @@
 #!/usr/bin/env bash
 # The daily rerun: one more round of data, rebuild, re-check, publish.
 #
-#   pull   - refresh every token's status, pull trades and liquidity events since the last round
-#   build  - token table and results/results.json from the stored responses
-#   check  - the on-chain panel comparison (g); the prediction (e) once its target time has passed
-#   upload - the stored responses, as the `snapshot` release (what the clean-machine job rebuilds from)
-#   push   - plan, hash manifest, credits used, results, checks
+#   pull    - record the launch lists that have come of age, list the chain days that are over,
+#             refresh every token's status, pull trades and liquidity events since the last round
+#   build   - token tables and results/results.json from the stored responses
+#   recheck - the same build a second time, compared with what the first one wrote
+#   check   - the on-chain panel comparison (g); the prediction (e) once its target time has passed
+#   upload  - the token tables, as the `snapshot` release (what the clean-machine job rebuilds from)
+#   push    - plan, hash manifests, credits used, results, checks
 #
-# The push starts the GitHub Actions job, which rebuilds every number from the
-# uploaded responses and publishes the page only if they match.
+# The stored API responses stay on this machine: CoinGecko's API terms do not allow republishing
+# them. Only their hashes (snapshot/raw_manifest.json) and the token tables built from them go out.
+# The push starts the GitHub Actions job, which rebuilds every number from the uploaded tables and
+# publishes the page only if they match.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 BIN=${LONGTAIL_BIN:-.venv/bin/longtail}
-OUT=${LONGTAIL_UPLOAD_DIR:-/var/tmp/longtail/upload}
+TABLES=${LONGTAIL_TABLES_DIR:-data/work/tables}
 
+"$BIN" budget --sync || echo "could not read the credit count from the API"
 "$BIN" pull
 "$BIN" build
+"$BIN" build --check
 "$BIN" check g || echo "check g did not complete"
 if [ -f checks/6e_prediction.json ]; then "$BIN" check e || echo "check e: not due yet"; fi
 "$BIN" manifest
 
-rm -rf "$OUT" && mkdir -p "$OUT"
-tar -cf - -C data raw | split -b 1900m - "$OUT/raw.tar.part-"
-gh release view snapshot >/dev/null 2>&1 || gh release create snapshot --title "Stored API responses" --notes "The append-only raw store the published numbers are rebuilt from. File hashes: snapshot/raw_manifest.json."
-# parts left over from a larger earlier upload would corrupt the archive: remove any not in this upload
+gh release view snapshot >/dev/null 2>&1 || gh release create snapshot --title "Frozen token tables" --notes "One row per token and definition (launch time, whether and when it ended, why) and one row of bookkeeping per token: what the published numbers are rebuilt from on a clean machine. File hashes: snapshot/tables_manifest.json. No API response is in here."
+# files left over from an earlier upload would fail the hash check: remove any not in this upload
 for old in $(gh release view snapshot --json assets --jq '.assets[].name'); do
-  [ -f "$OUT/$old" ] || gh release delete-asset snapshot "$old" --yes
+  [ -f "$TABLES/$old" ] || gh release delete-asset snapshot "$old" --yes
 done
-gh release upload snapshot "$OUT"/raw.tar.part-* --clobber
+gh release upload snapshot "$TABLES"/* --clobber
 
 git add snapshot results checks
 git commit -q -m "Daily run $(date -u +%F)" || echo "nothing new to commit"

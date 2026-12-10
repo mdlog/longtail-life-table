@@ -437,7 +437,7 @@ def build_page(results: dict | None, register: dict, history: list[dict], *, rep
 {audit}
 <section><h2>Limits</h2>{LIMITS}</section>
 <section><h2>Rebuild it</h2>
-<p>Every API response is stored unchanged with its SHA-256 hash. The numbers on this page are rebuilt from those stored responses each day by a scheduled job, and on every change by a second job that fails if any number differs from the published file.</p>
+<p>Every API response is stored unchanged with its SHA-256 hash, and the list of hashes is in the repository. The responses themselves are not published: CoinGecko's API terms do not allow that. Each day a scheduled job builds the token tables from them, one row per token with its launch time, whether and when it ended, and why. On a clean machine with no key and no stored responses, a second job rebuilds every number on this page from those tables and fails if any differs from the published file.</p>
 {_history(history)}
 <p>{repo_link}</p></section>
 <footer><b>Data by CoinGecko API</b><span>pump.fun's launch list is read from Solana. The checks also use a block explorer and Dune. No outcome comes from any of them.</span></footer>

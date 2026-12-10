@@ -400,6 +400,31 @@ def cmd_check(args) -> int:
     return 0
 
 
+def cmd_budget(args) -> int:
+    """Credits used: our ledger beside the count the API itself reports; --sync adopts the API's count."""
+    from .cg import load_env_file
+
+    load_env_file()
+    budget = _budget()
+    store = _store()
+    cg = _client_factory(store)()
+    try:
+        r = cg.get("/key", {}, kind="key", meta={"stage": "budget"})
+    finally:
+        store.close()
+        cg.close()
+    if not r.ok:
+        print(f"the API did not answer: HTTP {r.status}", file=sys.stderr)
+        return 1
+    d = r.json()
+    used, left = d.get("current_total_monthly_calls"), d.get("current_remaining_monthly_calls")
+    print(f"ledger {budget.credits:.0f} credits; the API reports {used} used, {left} left of {d.get('monthly_call_credit')}")
+    if args.sync and used is not None:
+        budget.adopt(float(used))
+        print(f"ledger set to {budget.credits:.0f}")
+    return 0
+
+
 def cmd_manifest(args) -> int:
     from .store import build_manifest
 
@@ -536,6 +561,10 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("trace", help="show a token's outcome and the stored responses it came from")
     p.add_argument("token")
     p.set_defaults(fn=cmd_trace)
+
+    p = sub.add_parser("budget", help="credits used: the ledger beside the API's own count")
+    p.add_argument("--sync", action="store_true", help="set the ledger total to the API's count when that is higher")
+    p.set_defaults(fn=cmd_budget)
 
     p = sub.add_parser("manifest", help="write the hash manifest of the raw store")
     p.add_argument("--out", default="snapshot/raw_manifest.json")

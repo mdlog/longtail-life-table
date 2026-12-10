@@ -3,11 +3,12 @@ name: Rebuild every number on a clean machine
 # Check (f). On every change, and once a day, a fresh machine:
 #   1. runs the tests;
 #   2. reruns the simulated rehearsal and fails if any number differs from the committed copy;
-#   3. if a real snapshot is published: downloads the stored API responses, checks every file
-#      against the hash manifest in git, rebuilds the results from them and fails if any
-#      number differs from results/results.json;
+#   3. if a real snapshot is published: downloads the frozen token tables, checks every file
+#      against the hashes in git, rebuilds every published number from them and fails if any
+#      differs from results/results.json;
 #   4. builds the page from the results and publishes it.
-# No API key is used anywhere in this workflow.
+# No API key is used anywhere in this workflow, and the stored API responses are not here:
+# CoinGecko's API terms do not allow republishing them. Their hashes are in snapshot/raw_manifest.json.
 
 on:
   push:
@@ -41,20 +42,17 @@ jobs:
         run: uv run pytest -q
       - name: Simulated rehearsal rebuilds to the committed numbers
         run: uv run python scripts/rehearse.py "$RUNNER_TEMP/rehearsal" --tokens 600 --boot 200 --check checks/6f_rehearsal_results.json
-      - name: Download the frozen snapshot
+      - name: Download the frozen token tables
         if: hashFiles('results/results.json') != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download snapshot --repo "$GITHUB_REPOSITORY" --pattern 'raw.tar.part-*' --dir "$RUNNER_TEMP/snapshot"
-          mkdir -p data
-          cat "$RUNNER_TEMP"/snapshot/raw.tar.part-* | tar -xf - -C data
-      - name: Every stored response matches the hash manifest in git
+        run: gh release download snapshot --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/tables"
+      - name: Every table matches the hash committed in git
         if: hashFiles('results/results.json') != ''
-        run: uv run longtail verify --manifest snapshot/raw_manifest.json
-      - name: Results rebuilt from the snapshot match the published file
+        run: uv run longtail verify --tables "$RUNNER_TEMP/tables"
+      - name: Results rebuilt from the token tables match the published file
         if: hashFiles('results/results.json') != ''
-        run: uv run longtail build --check
+        run: uv run longtail build --check --tables "$RUNNER_TEMP/tables"
       - name: Build the page
         run: |
           uv run longtail site --out site --repo-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
