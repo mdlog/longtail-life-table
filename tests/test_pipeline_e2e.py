@@ -305,7 +305,21 @@ def test_the_stream_shows_what_share_of_launches_the_pool_list_carries(tmp_path)
         assert x["announced"] == len(g) and x["in_pool_list"] == len(g) - ghosts_here     # only the ghosts are missing
         if "share_traded" in x:
             assert x["share_traded"] == pytest.approx((len(g) - ghosts_here) / len(g))
-    # asking again changes nothing and costs nothing
+    # a pool the API did not know yet is asked again next time, and only that one
+    late = "LateCurve"
+    store = RawStore(tmp_path / "raw", flush_rows=400)
+    frame(NOW - 3 * DAY, {"ty": "launchpad_new", "ta": "Late", "pa": late, "t": int(NOW - 3 * DAY), "n": "solana"})
+    store.flush(); store.close()
+    for known in (False, True):
+        store = RawStore(tmp_path / "raw", flush_rows=400)
+        cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
+        if known:
+            api.unlisted[late] = ({**traded[0], "mint": "Late", "curve": late, "pool": late, "final_units": 0.0}, traded[0]["pad"])
+        n = len(api.calls)
+        pipeline.fetch_stream_dexes(cg, tmp_path / "raw")
+        store.close()
+        assert [c for c in api.calls[n:] if "/pools/multi/" in c] == [f"/onchain/networks/solana/pools/multi/{late}"]
+    # once answered it is not asked for again
     n = len(api.calls)
     store = RawStore(tmp_path / "raw", flush_rows=400)
     cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)

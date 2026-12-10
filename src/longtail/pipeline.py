@@ -648,11 +648,24 @@ def stream_launches(raw_root, until: float | None = None) -> tuple[list[dict], l
     return sorted(events.values(), key=lambda e: (e["t"], e["token"])), stretches
 
 
+STREAM_DEX_TRIES = 3
+
+
 def fetch_stream_dexes(cg, raw_root, batch: int = POOLS_PER_CALL) -> dict:
-    """The launchpad of every pool the stream announced: the stream names the pool, not its DEX."""
-    known = {p for meta in _raw_meta(raw_root, "pools_multi") if meta.get("stage") == "stream_dex" for p in meta.get("pools", [])}
+    """The launchpad of every pool the stream announced: the stream names the pool, not its DEX.
+
+    A pool asked for in its first seconds may not be known yet; one left unanswered is asked
+    again at the next round, up to `STREAM_DEX_TRIES` times."""
+    asked: dict[str, int] = {}
+    answered: set[str] = set()
+    for meta, body, _, _ in _raw(raw_root, "pools_multi"):
+        if meta.get("stage") != "stream_dex":
+            continue
+        for pool in meta.get("pools", []):
+            asked[pool] = asked.get(pool, 0) + 1
+        answered.update(row["attributes"]["address"] for row in json.loads(body).get("data", []))
     events, _ = stream_launches(raw_root)
-    todo = sorted({e["pool"] for e in events} - known)
+    todo = sorted(p for p in {e["pool"] for e in events} if p not in answered and asked.get(p, 0) < STREAM_DEX_TRIES)
     for i in range(0, len(todo), batch):
         part = todo[i:i + batch]
         cg.get(f"/onchain/networks/{NET}/pools/multi/{','.join(part)}", {"include": "dex"}, kind="pools_multi", meta={"stage": "stream_dex", "pools": part})
