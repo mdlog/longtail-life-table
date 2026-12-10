@@ -23,7 +23,11 @@ flock 9
 TABLES=${LONGTAIL_TABLES_DIR:-data/work/tables}
 
 "$BIN" budget --sync || echo "could not read the credit count from the API"
-"$BIN" pull
+# The round on the submission day is the final one: every token's trades right up to its data time
+# (METHODS amendment 7). Earlier rounds cut a quiet token an hour after its reported last trade.
+FULL=""
+if [[ "$(date -u +%F)" > "${LONGTAIL_FINAL_DAY:-2026-12-14}" ]]; then FULL="--full"; fi
+"$BIN" pull $FULL
 "$BIN" build
 "$BIN" build --check
 "$BIN" check g || echo "check g did not complete"
