@@ -96,19 +96,26 @@ def poll_cycle(cg: CoinGecko, seen: SeenSet, network: str, max_pages: int, cycle
 
 def run(
     store: RawStore,
-    cg: CoinGecko,
+    make_client,
     work_dir: str | Path,
     network: str = "solana",
-    interval: float = 60.0,
-    max_pages: int = 4,
+    interval: float = 20.0,
+    max_pages: int | None = None,
     max_cycles: int | None = None,
+    env_file: str | Path = ".env",
     sleep=time.sleep,
 ) -> None:
+    """Poll until stopped. `make_client()` builds the API client from the environment.
+
+    The client is rebuilt whenever the env file changes, so a key added while
+    this is running takes effect on the next cycle without a restart.
+    """
     work = Path(work_dir)
     work.mkdir(parents=True, exist_ok=True)
     seen_path = work / "seen_pools.json"
     cycles_path = work / "cycles.jsonl"
     seen = SeenSet.load(seen_path)
+    env_file = Path(env_file)
 
     stop = {"now": False}
 
@@ -118,14 +125,26 @@ def run(
     signal.signal(signal.SIGTERM, _stop)
     signal.signal(signal.SIGINT, _stop)
 
+    def env_stamp():
+        return env_file.stat().st_mtime if env_file.exists() else None
+
+    cg = make_client()
+    stamp = env_stamp()
     cycle = 0
     while not stop["now"] and (max_cycles is None or cycle < max_cycles):
         started = time.monotonic()
         cycle += 1
+        if env_stamp() != stamp:
+            stamp = env_stamp()
+            cg.close()
+            cg = make_client()
+        # Without a key the API serves page 1 only, so more pages would just burn the rate limit.
+        pages = max_pages or (1 if cg.tier == "keyless" else 2)
         try:
-            summary = poll_cycle(cg, seen, network, max_pages, cycle)
+            summary = poll_cycle(cg, seen, network, pages, cycle)
         except Exception as e:  # keep recording through anything short of a kill
             summary = {"cycle": cycle, "at": utcnow().isoformat(), "crash": f"{type(e).__name__}: {e}"[:300]}
+        summary["tier"] = cg.tier
         with open(cycles_path, "a") as f:
             f.write(json.dumps(summary, sort_keys=True) + "\n")
         # The store flushes itself on a timer. Consecutive polls often return the same

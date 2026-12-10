@@ -11,6 +11,7 @@ dependencies = [
     "scipy>=1.11",
     "lifelines>=0.30",
     "websockets>=13",
+    "solders>=0.29.0",
 ]
 
 [dependency-groups]

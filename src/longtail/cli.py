@@ -19,34 +19,66 @@ def _store(flush_rows: int = 200, flush_seconds: float = 120.0):
     return RawStore(RAW, flush_rows=flush_rows, flush_seconds=flush_seconds)
 
 
+BUDGET_CAP = 480_000  # hackathon key: 500k calls; keep 20k in reserve
+
+
+def _budget():
+    from .cg import Budget
+
+    return Budget(WORK / "budget.json", cap=BUDGET_CAP)
+
+
+def _client_factory(store):
+    """Builds the API client from the current .env; paid calls are counted against the budget."""
+    from .cg import CoinGecko, load_env_file
+
+    def make():
+        load_env_file()
+        key = os.environ.get("COINGECKO_API_KEY") or None
+        return CoinGecko(
+            store,
+            api_key=key,
+            demo_key=os.environ.get("COINGECKO_DEMO_API_KEY") or None,
+            budget=_budget() if key else None,
+        )
+
+    return make
+
+
 def cmd_poll(args) -> int:
-    from .cg import CoinGecko
     from .poller import run
 
     store = _store(flush_rows=60, flush_seconds=300.0)
-    cg = CoinGecko.from_env(store)
-    # Without a key the API serves page 1 only (20 newest pools, 60 s shared cache),
-    # so the keyless record is a time-based sample of launches, not a full list.
-    max_pages = args.max_pages or (1 if cg.tier == "keyless" else 5)
-    print(
-        f"polling new pools on {args.network} via the {cg.tier} API every {args.interval:.0f}s, "
-        f"up to {max_pages} page(s) per cycle",
-        flush=True,
-    )
-    run(store, cg, DATA / "recorder" / "poller", args.network, args.interval, max_pages, args.max_cycles)
+    print(f"polling new pools on {args.network} every {args.interval:.0f}s", flush=True)
+    run(store, _client_factory(store), DATA / "recorder" / "poller", args.network, args.interval, args.max_pages, args.max_cycles)
     return 0
 
 
 def cmd_stream(args) -> int:
+    import time
+
     from .cg import load_env_file
     from .ws_recorder import run
 
     load_env_file()
-    key = os.environ.get("COINGECKO_API_KEY")
-    if not key:
-        print("COINGECKO_API_KEY is not set; the OnchainNewToken stream needs an Analyst key", file=sys.stderr)
-        return 2
-    run(_store(flush_rows=500, flush_seconds=60.0), key, DATA / "recorder" / "stream", args.network)
+    while not os.environ.get("COINGECKO_API_KEY"):
+        if not args.wait_for_key:
+            print("COINGECKO_API_KEY is not set; the OnchainNewToken stream needs an Analyst key", file=sys.stderr)
+            return 2
+        time.sleep(30)
+        load_env_file()
+    budget = _budget()
+    pending = {"n": 0}
+
+    def on_frame():
+        # The stream is billed at 0.1 credit per message; book it in batches of 100.
+        pending["n"] += 1
+        if pending["n"] >= 100:
+            budget.record("ws_onchain_new_token", 200, credits=0.1 * pending["n"])
+            pending["n"] = 0
+
+    print(f"recording the OnchainNewToken stream for {args.network}", flush=True)
+    run(_store(flush_rows=500, flush_seconds=60.0), os.environ["COINGECKO_API_KEY"], DATA / "recorder" / "stream", args.network, on_frame=on_frame)
     return 0
 
 
@@ -108,6 +140,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("stream", help="record the OnchainNewToken WebSocket stream (Analyst key)")
     p.add_argument("--network", default="solana")
+    p.add_argument("--wait-for-key", action="store_true", help="idle until the key appears in .env, then start")
     p.set_defaults(fn=cmd_stream)
 
     p = sub.add_parser("manifest", help="write the hash manifest of the raw store")
