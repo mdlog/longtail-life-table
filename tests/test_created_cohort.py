@@ -137,7 +137,21 @@ def test_one_token_in_fifty_is_pulled_to_the_snapshot_whatever_its_last_trade():
     assert pipeline.trades_end(t0, now, t0 + 120, control=True) == now
     assert pipeline.trades_end(t0, now, None, control=True) == now
     picked = sum(pipeline.is_control(f"mint{i}") for i in range(20_000))
-    assert 300 < picked < 500
+    assert 850 < picked < 1150
+
+
+def test_a_token_that_left_its_launch_pool_is_pulled_to_the_snapshot():
+    base = {"at": NOW, "last_trade": NOW - 5 * DAY, "completed": False, "completed_at": None, "destination_pool": None, "pools": {"curve": "pump-fun"}, "volume_h24": 0.0}
+    assert not pipeline.needs_full_history(base)
+    assert not pipeline.needs_full_history(None)
+    assert pipeline.needs_full_history({**base, "completed": True})
+    assert pipeline.needs_full_history({**base, "completed_at": NOW - 5 * DAY})
+    assert pipeline.needs_full_history({**base, "destination_pool": "amm"})
+    assert pipeline.needs_full_history({**base, "pools": {"curve": "pump-fun", "amm": "pumpswap"}})
+    assert pipeline.needs_full_history({**base, "pools": {}})
+    # volume in the last day that a five-day-old last trade cannot explain
+    assert pipeline.needs_full_history({**base, "volume_h24": 12.0})
+    assert not pipeline.needs_full_history({**base, "volume_h24": 12.0, "last_trade": NOW - 3600})
 
 
 def test_both_cohorts_are_published_side_by_side_with_the_cross_check_between_the_two_lists(tmp_path):
@@ -171,7 +185,14 @@ def test_both_cohorts_are_published_side_by_side_with_the_cross_check_between_th
     assert a["observable"] and b["observable"]
     assert b["ci95"][0] - 0.02 <= a["alive"] <= b["ci95"][1] + 0.02
     assert set(tokens["cohort"]) == {"listed", "created"} and set(diag["cohort"]) == {"listed", "created"}
+    # a machine that has only the token tables computes exactly the same results
+    tables = tmp_path / "work" / "tables"
+    assert {p.name for p in tables.iterdir()} == {f"{c}_{f}" for c in ("listed", "created") for f in ("tokens.parquet", "diagnostics.parquet", "facts.json")}
+    again, _, _ = report.results_from_tables(tables, tmp_path / "plan.json", quotes_path=tmp_path / "quotes.json", manifest_path=tmp_path / "none.json", n_boot=50)
+    assert report.differences(result, again) == []
+    assert set(report.tables_manifest(tables)) == {p.name for p in tables.iterdir()}
     json.dumps(result)                                                         # everything published is plain JSON
     # the control sample for the last-trade rule: no trade after the reported last trade in a consistent source
     rule = result["audit"]["last_trade_rule"]
     assert rule["control_tokens_pulled_to_the_snapshot"] > 5 and rule["control_tokens_with_a_trade_after_the_reported_last"] == 0
+    assert rule["tokens_pulled_to_the_snapshot_because_they_left_the_launch_pool"] > 10

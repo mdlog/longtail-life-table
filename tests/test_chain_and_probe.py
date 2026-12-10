@@ -110,3 +110,24 @@ def test_megafilter_paging_reports_a_page_cap_and_repeating_pages():
     same = [_pool(1, "2026-12-10T01:00:10Z")]
     repeating = megafilter_window(_FakeCG({1: same, 2: same, 3: same}), None, 2, 3, label="t")
     assert repeating["stop_reason"] == "page_repeats" and repeating["distinct_pools"] == 1
+
+
+def test_a_throttled_node_is_waited_for_and_asked_again_at_a_slower_pace():
+    import httpx
+
+    from longtail.chain import Rpc
+
+    seen, slept = [], []
+
+    def handler(request):
+        seen.append(1)
+        if len(seen) <= 3:
+            return httpx.Response(429, headers={"retry-after": "7"}, text="Too many requests")
+        return httpx.Response(200, json={"jsonrpc": "2.0", "id": 1, "result": 42})
+
+    rpc = Rpc(None, url="http://node.test", per_second=2.0, sleep=slept.append, client=httpx.Client(transport=httpx.MockTransport(handler)))
+    before = rpc._interval
+    assert rpc.call("getSlot", []) == 42
+    assert len(seen) == 4 and [w for w in slept if w >= 7] == [7.0, 8.0, 16.0][:0] + [w for w in slept if w >= 7]
+    assert sum(1 for w in slept if w >= 7) == 3                  # waited at least as long as the node asked, each time
+    assert rpc._interval > before                                 # and kept a slower pace afterwards

@@ -36,11 +36,14 @@ def _client_factory(store):
     def make():
         load_env_file()
         key = os.environ.get("COINGECKO_API_KEY") or None
+        # LONGTAIL_RPM lowers the pace of one process when several share the key's 500 calls a minute.
+        rpm = os.environ.get("LONGTAIL_RPM")
         return CoinGecko(
             store,
             api_key=key,
             demo_key=os.environ.get("COINGECKO_DEMO_API_KEY") or None,
             budget=_budget() if key else None,
+            per_minute=float(rpm) if rpm else None,
         )
 
     return make
@@ -213,21 +216,37 @@ def cmd_list(args) -> int:
     return 0
 
 
-def cmd_build(args) -> int:
-    from .report import build_results, differences, write_results
+TABLES = Path("snapshot") / "tables_manifest.json"
 
-    result, tokens, diag = build_results(RAW, args.plan, WORK, n_boot=args.boot)
+
+def cmd_build(args) -> int:
+    """Stored responses -> token tables -> results. With --tables, only the second step, from tables given."""
+    from .report import build_results, differences, results_from_tables, tables_manifest, write_results
+
+    if args.tables:
+        result, tokens, diag = results_from_tables(args.tables, args.plan, n_boot=args.boot)
+    else:
+        result, tokens, diag = build_results(RAW, args.plan, WORK, n_boot=args.boot)
     if args.check:
         committed = json.loads(Path(args.out).read_text())
         diffs = differences(committed, result)
         for d in diffs:
             print(d)
         print("rebuilt results match the committed file" if not diffs else f"{len(diffs)} differences (first 40 shown)")
+        if not args.tables and TABLES.exists():
+            # the first step too: the tables rebuilt from the stored responses against the hashes in git
+            now, then = tables_manifest(WORK / "tables"), json.loads(TABLES.read_text())
+            changed = sorted(k for k in set(now) | set(then) if now.get(k, {}).get("sha256") != then.get(k, {}).get("sha256"))
+            print("rebuilt token tables match the hashes in git" if not changed else f"token tables differ from the hashes in git: {', '.join(changed)}")
+            return 1 if diffs or changed else 0
         return 1 if diffs else 0
     WORK.mkdir(parents=True, exist_ok=True)
     tokens.to_parquet(WORK / "tokens.parquet", index=False)
     diag.to_parquet(WORK / "token_diagnostics.parquet", index=False)
     write_results(result, args.out)
+    if not args.tables:
+        TABLES.parent.mkdir(exist_ok=True)
+        TABLES.write_text(json.dumps(tables_manifest(WORK / "tables"), indent=1, sort_keys=True) + "\n")
     # one line per snapshot: the run history shown on the page
     hist = Path(args.out).parent / "history.jsonl"
     lines = hist.read_text().splitlines() if hist.exists() else []
@@ -277,11 +296,27 @@ def cmd_trace(args) -> int:
     return 0
 
 
-def _headline_tokens():
+def _one_cohort(t, cohort: str | None):
+    """Rows of one cohort; with none named, one row per token (the chain cohort's where a token is in both)."""
+    if "cohort" not in t:
+        return t
+    if cohort and (t["cohort"] == cohort).any():
+        return t[t["cohort"] == cohort]
+    keys = [k for k in ("token", "floor_usd", "silence_h", "anomalous_included") if k in t]
+    return t.sort_values("cohort", kind="mergesort").drop_duplicates(keys, keep="first")
+
+
+def _headline_tokens(cohort: str | None = None):
     import pandas as pd
 
-    t = pd.read_parquet(WORK / "tokens.parquet")
+    t = _one_cohort(pd.read_parquet(WORK / "tokens.parquet"), cohort)
     return t[(t.floor_usd == 5000) & (t.silence_h == 24) & ~t.anomalous_included].reset_index(drop=True)
+
+
+def _diagnostics(cohort: str | None = None):
+    import pandas as pd
+
+    return _one_cohort(pd.read_parquet(WORK / "token_diagnostics.parquet"), cohort).reset_index(drop=True)
 
 
 def cmd_check(args) -> int:
@@ -311,7 +346,7 @@ def cmd_check(args) -> int:
                 numbers={k: res[k] for k in ("onchain_creations", "coingecko_pools", "count_ratio", "sampled_creations", "sampled_found_in_coingecko", "sample_coverage", "sample_coverage_ci95")},
                 evidence="checks/6a_coverage.json")
         elif args.which == "b":
-            head, diag = _headline_tokens(), pd.read_parquet(WORK / "token_diagnostics.parquet").set_index("token")
+            head, diag = _headline_tokens(), _diagnostics().set_index("token")
             drawn = handcheck.draw(head, args.sample or 50, plan.seed)
             rows = [handcheck.check_token(rpc, r, {"pool": diag.loc[r["token"], "pool"], "migrated": bool(diag.loc[r["token"], "migrated"])}, plan.snapshot, args.floor_sol) for r in drawn.to_dict("records")]
             summ = handcheck.summarise(rows)
@@ -323,7 +358,7 @@ def cmd_check(args) -> int:
                 f"Not checkable from RPC alone: {summ['launch']['not_checked']} launch times, {summ['status']['not_checked']} statuses, {summ['end']['not_checked']} ends; their explorer links are in the worksheet.",
                 numbers=summ, evidence="checks/6b_handcheck.json")
         elif args.which == "e":
-            head = _headline_tokens()
+            head = _headline_tokens("listed")         # the launchpads side by side: the newest launches of each
             pred_path = out_dir / "6e_prediction.json"
             if not pred_path.exists():
                 from datetime import datetime, timezone
@@ -339,8 +374,7 @@ def cmd_check(args) -> int:
                 if plan.snapshot < pred["target"]:
                     print("the snapshot is still before the prediction's target time", file=sys.stderr)
                     return 2
-                full = pd.read_parquet(WORK / "tokens.parquet")
-                full = full[(full.floor_usd == 5000) & (full.silence_h == 24) & ~full.anomalous_included]
+                full = _headline_tokens("listed")
                 alive = {r.token: (not r.ended) or (r.t0 + r.duration_days * 86400.0 > pred["target"]) for r in full.itertuples()}
                 sc = predict.score(pred, alive)
                 (out_dir / "6e_score.json").write_text(json.dumps(sc, indent=1, sort_keys=True) + "\n")
@@ -350,7 +384,7 @@ def cmd_check(args) -> int:
                     f"Brier score {sc['brier']:.4f}, against {sc['brier_of_always_predicting_the_actual_share']:.4f} for a forecaster who knew the final share in advance and gave it to every token.",
                     numbers=sc, evidence="checks/6e_score.json")
         elif args.which == "g":
-            diag = pd.read_parquet(WORK / "token_diagnostics.parquet")
+            diag = _diagnostics()
             res = audit.panel_agreement(audit.panel_readings(RAW), diag)
             (out_dir / "6g_panel.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
             if not res["readings_compared"]:
@@ -381,6 +415,16 @@ def cmd_manifest(args) -> int:
 def cmd_verify(args) -> int:
     from .store import verify
 
+    if args.tables:
+        # the frozen token tables against the hashes committed in git
+        from .report import tables_manifest
+
+        want, have = json.loads(Path(args.manifest or TABLES).read_text()), tables_manifest(args.tables)
+        bad = sorted(k for k in set(want) | set(have) if want.get(k, {}).get("sha256") != have.get(k, {}).get("sha256"))
+        print(f"{len(have)} table files checked, {len(bad)} problems")
+        for k in bad:
+            print("  " + k + (": missing" if k not in have else ": not in the manifest" if k not in want else ": hash differs"))
+        return 1 if bad else 0
     manifest = json.loads(Path(args.manifest).read_text()) if args.manifest else None
     res = verify(RAW, manifest)
     print(f"{res['files']} part files, {res['rows']} rows checked, {len(res['problems'])} problems")
@@ -471,6 +515,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", default="results/results.json")
     p.add_argument("--boot", type=int, default=2000)
     p.add_argument("--check", action="store_true", help="compare with the committed results instead of writing; exit 1 on any difference")
+    p.add_argument("--tables", default=None, help="rebuild from these token tables only (what a clean machine has), not from the stored responses")
     p.set_defaults(fn=cmd_build)
 
     p = sub.add_parser("check", help="run one check (a, b, e or g) and record its result")
@@ -496,8 +541,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", default="snapshot/raw_manifest.json")
     p.set_defaults(fn=cmd_manifest)
 
-    p = sub.add_parser("verify", help="re-hash the raw store, optionally against a manifest")
+    p = sub.add_parser("verify", help="re-hash the raw store, optionally against a manifest; or the token tables with --tables")
     p.add_argument("--manifest", default=None)
+    p.add_argument("--tables", default=None, help="directory of token tables to check against snapshot/tables_manifest.json")
     p.set_defaults(fn=cmd_verify)
 
     p = sub.add_parser("check-sim", help="check 6d: recover a planted survival rate from simulated histories")

@@ -296,12 +296,32 @@ def fetch_liquidity(cg, pool: str, token: str, max_pages: int = 400) -> dict:
     return {"rows": rows, "pages": pages, "complete": complete}
 
 
-CONTROL_ONE_IN = 50
+CONTROL_ONE_IN = 20
 
 
 def is_control(token: str) -> bool:
-    """One token in fifty is pulled right up to the snapshot, to test the rule that nothing follows the reported last trade."""
+    """One token in twenty is pulled right up to the snapshot, to test the rule that nothing follows the reported last trade."""
     return zlib.crc32(token.encode()) % CONTROL_ONE_IN == 0
+
+
+def needs_full_history(st: dict | None) -> bool:
+    """Is the reported last trade no guide to where this token's trades end?
+
+    The pilot pull showed that `last_trade_timestamp` stops at the launch pool:
+    a token that has moved to a DEX pool keeps trading there while the field
+    stays at the migration. So a token whose curve is complete, that has a
+    destination pool, that has any number of pools other than one, or that
+    reports volume in the last day its last-trade time cannot account for, is
+    pulled right up to the snapshot.
+    """
+    if st is None:
+        return False
+    if st.get("completed") or st.get("completed_at") is not None or st.get("destination_pool"):
+        return True
+    if len(st.get("pools") or {}) != 1:
+        return True
+    last = st.get("last_trade")
+    return bool((st.get("volume_h24") or 0.0) > 0.0 and (last is None or last < st["at"] - DAY - 3600.0))
 
 
 def trades_end(t0: float, t_to: float, last_trade: float | None, control: bool = False) -> float:
@@ -317,7 +337,7 @@ def trades_end(t0: float, t_to: float, last_trade: float | None, control: bool =
     return min(t_to, last_trade + TRADE_TAIL_S)
 
 
-def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round_tag: str, max_pages: int, known_pools: dict | None = None, last_trade: float | None = None) -> None:
+def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round_tag: str, max_pages: int, known_pools: dict | None = None, last_trade: float | None = None, full: bool = False) -> None:
     """Trades, then liquidity events for each pool that has them. Resumes from the last finished pull.
 
     Pools come from the trade rows and from the token's status: a pool can have
@@ -328,7 +348,7 @@ def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round
         return
     prev = progress.get(f"history_latest|{token}") or {}
     t_from = prev.get("to", t0 - 60.0)
-    t_end = max(t_from, trades_end(t0, t_to, last_trade, is_control(token)))
+    t_end = max(t_from, trades_end(t0, t_to, last_trade, full or is_control(token)))
     tr = fetch_trades(cg, token, t_from, t_end, max_pages) if t_end > t_from else {"rows": 0, "complete": True, "pools": {}}
     pools = {**prev.get("pools", {}), **(known_pools or {}), **tr["pools"]}
     complete = tr["complete"]
@@ -340,7 +360,7 @@ def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round
         progress.mark(f"history_latest|{token}", to=t_end, pools=pools)
 
 
-def pull_created(rpc, plan: Plan, raw_root: str | Path, work: str | Path, *, workers: int = 3, clock=time.time, log=print) -> dict:
+def pull_created(rpc, plan: Plan, raw_root: str | Path, work: str | Path, *, workers: int = 2, clock=time.time, log=print) -> dict:
     """The pump.fun launch list from the chain: every signature page of each window, then the sampled transactions."""
     progress = Progress(Path(work) / "created_progress.jsonl")
     flush = threading.Lock()
@@ -446,7 +466,7 @@ def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: s
         list(ex.map(
             lambda tok: pull_token(
                 cg, tok, t0[tok], t_to, progress, round_tag, plan.max_trade_pages,
-                (status.get(tok) or {}).get("pools"), (status.get(tok) or {}).get("last_trade"),
+                (status.get(tok) or {}).get("pools"), (status.get(tok) or {}).get("last_trade"), needs_full_history(status.get(tok)),
             ),
             tokens,
         ))
@@ -709,6 +729,8 @@ def parse_status(raw_root, until: float | None = None) -> dict[str, dict]:
                 "at": at,
                 "call": call_id,
                 "last_trade": float(a["last_trade_timestamp"]) if a.get("last_trade_timestamp") else None,
+                "completed": bool(lp.get("completed")),
+                "volume_h24": float((a.get("volume_usd") or {}).get("h24") or 0.0),
                 "completed_at": parse_ts(lp["completed_at"]) if lp.get("completed_at") else None,
                 "destination_pool": lp.get("migrated_destination_pool_address"),
                 "end_balances": balances,
@@ -831,10 +853,13 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
         if st is None:
             excluded[token] = "no status row"
             return
-        # Trades are pulled to the token's reported last trade: nothing can follow it. A token with
-        # no reported trade has none to cover (it may still have deposits and withdrawals).
-        if st["last_trade"] is not None and not _covers(cover["covered"].get(token, []), m["t0"], min(plan.snapshot, st["last_trade"])):
-            excluded[token] = "trade history does not reach the last reported trade"
+        # A token still on its launch pool is pulled to its reported last trade; one that has left it,
+        # and every control token, right up to the snapshot. A token with no reported trade and no
+        # sign of another pool has none to cover (it may still have deposits and withdrawals).
+        full = needs_full_history(st) or is_control(token)
+        need = plan.snapshot if full else (min(plan.snapshot, st["last_trade"]) if st["last_trade"] is not None else None)
+        if need is not None and not _covers(cover["covered"].get(token, []), m["t0"], need):
+            excluded[token] = "trade history does not reach the snapshot" if full else "trade history does not reach the last reported trade"
             return
         flows = [f for f in flows if f.t <= plan.snapshot]
         events, info = build_events(
@@ -857,7 +882,7 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
                 "last_trade_reported": st["last_trade"], "last_trade_in_rows": max((f.t for f in flows if f.kind == SWAP), default=None),
                 "pool": m["pool"], "completed_at": st["completed_at"], "weight": float(m["weight"]),
                 # the test of the last-trade rule: control tokens are pulled to the snapshot
-                "control": is_control(token),
+                "control": is_control(token), "left_launch_pool": needs_full_history(st),
                 "trades_after_reported_last": sum(1 for f in flows if f.kind == SWAP and (st["last_trade"] is None or f.t > st["last_trade"] + 60.0)),
                 "curve_units_at_ages": [_units_at(info["curve_units"], t0 + age) for age in PANEL_AGES],
                 "calls": sorted(calls | {st["call"], m["listed_by_call"]}),

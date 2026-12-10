@@ -443,3 +443,49 @@ record the launch lists. The cap stays at 480,000 of the 500,000 calls.
 **Checks.** Check (a) now measures what the pool list misses for cohort B's
 launch hours. Checks (b), (e) and (g) are unchanged. Check (c), if a Dune key
 is available, recomputes cohort A's headline.
+
+### Amendment 6 — what a small pilot pull showed, and what a clean machine rebuilds from (10 December 2026)
+
+Written after a pilot pull of 357 tokens (12 per launchpad and launch day) and
+before the main pull. The pilot was run to exercise the parsers on real
+responses. It is outcome data for those tokens, so what it changed is listed
+here in full. No definition changed.
+
+**The reported last trade stops at the launch pool.** Amendment 5 pulled trades
+up to one hour past `last_trade_timestamp`. In the pilot, 15 of the first 164
+tokens built had trade rows later than that field, and all 15 had left their
+launch pool: the field stayed at the migration while the token went on trading
+on its DEX pool (in one control token, for five more days). Cut at that field,
+those tokens would have been recorded as silent when they were not. None of
+the 124 tokens still on their launch pool had a later trade.
+
+**As applied from the main pull on:**
+
+- A token is pulled right up to the snapshot if its launch curve is complete,
+  if it has a destination pool, if it has any number of pools other than one,
+  or if it reports volume in the last day that its last-trade time cannot
+  account for. Only a token still on its single launch pool is cut one hour
+  past its reported last trade.
+- The control sample is raised from one token in fifty to one in twenty. It is
+  reported by launchpad, counting only control tokens that would otherwise have
+  been cut. If any launchpad shows control tokens with a later trade, that
+  launchpad's tokens are all pulled to the snapshot and the change is recorded
+  here.
+
+**Check (f): what the clean machine rebuilds from.** The plan was to publish
+the stored API responses and rebuild from them on a clean machine. CoinGecko's
+API terms (version of 5 September 2025, sections 4.1.6 and 6.2) do not permit
+redistributing the data, so the stored responses are not published. What is
+published instead:
+
+- the SHA-256 of every stored part file (`snapshot/raw_manifest.json`);
+- the token tables built from them: one row per token and definition with its
+  launch time, whether and when it ended and why, and one row of bookkeeping
+  per token. Their hashes are in `snapshot/tables_manifest.json`.
+
+The clean machine downloads the token tables, checks them against the hashes in
+git, rebuilds every published number and the figure from them, and fails if any
+differs. The step before that, from stored responses to token tables, is rerun
+on the machine that holds the responses at every daily run and compared with
+the same hashes. That second comparison is ours, not an outsider's, and the
+page says so.

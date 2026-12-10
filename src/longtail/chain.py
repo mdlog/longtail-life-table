@@ -61,7 +61,10 @@ class Rpc:
 
     def call(self, method: str, params: list, *, kind: str | None = None, max_retries: int = 6, meta: dict | None = None):
         payload = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
-        for attempt in range(max_retries + 1):
+        throttled = 0
+        attempt = -1
+        while True:
+            attempt += 1
             with self._pace:                      # one slot per call, whichever thread asks
                 now = time.monotonic()
                 wait = max(0.0, self._next - now)
@@ -69,9 +72,11 @@ class Rpc:
             if wait:
                 self._sleep(wait)
             started = time.monotonic()
+            retry_after = None
             try:
                 r = self._client.post(self.url, json=payload)
                 status, body = r.status_code, r.content
+                retry_after = r.headers.get("retry-after")
             except httpx.HTTPError as e:
                 status, body = 0, json.dumps({"transport_error": type(e).__name__}).encode()
             if self.store is not None:
@@ -97,10 +102,24 @@ class Rpc:
                 # caller handles it.
                 if code not in (-32005, -32016) or attempt >= max_retries:
                     raise RpcError(json.dumps(d["error"]))
+            elif status == 429:
+                # The node asks for a slower pace: wait as long as it says, and keep that slower pace
+                # for the rest of the run. A throttled call is not an answer, so it is asked again.
+                throttled += 1
+                if throttled > 40:
+                    raise RpcError("HTTP 429")
+                with self._pace:
+                    self._interval = min(self._interval * 1.15, 4.0)
+                try:
+                    wait = float(retry_after) if retry_after else 0.0
+                except ValueError:
+                    wait = 0.0
+                self._sleep(max(wait, min(60.0, 2.0 * 2 ** min(throttled, 5))))
+                attempt -= 1
+                continue
             elif attempt >= max_retries:
                 raise RpcError(f"HTTP {status}")
             self._sleep(min(30.0, 1.5 * 2**attempt))
-        raise RpcError("unreachable")
 
     # -- helpers ---------------------------------------------------------
 

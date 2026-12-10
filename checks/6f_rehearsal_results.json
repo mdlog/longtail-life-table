@@ -18,10 +18,18 @@
    "tokens_compared": 1800
   },
   "last_trade_rule": {
-   "control_tokens_pulled_to_the_snapshot": 37,
+   "control_tokens_by_launchpad": {
+    "meteora-dbc": 21,
+    "pump-fun": 30,
+    "raydium-launchlab": 24
+   },
+   "control_tokens_pulled_to_the_snapshot": 75,
    "control_tokens_with_a_trade_after_the_reported_last": 0,
+   "late_trade_controls_by_launchpad": {},
+   "of_those_with_a_trade_after_the_reported_last": 0,
    "of_those_with_trade_rows": 0,
-   "tokens_with_no_reported_trade": 3
+   "tokens_pulled_to_the_snapshot_because_they_left_the_launch_pool": 356,
+   "tokens_with_no_reported_trade": 0
   },
   "last_trade_time_rows_vs_status": {
    "share_within_60s": 1.0,
@@ -12119,10 +12127,16 @@
     "tokens_compared": 351
    },
    "last_trade_rule": {
-    "control_tokens_pulled_to_the_snapshot": 7,
+    "control_tokens_by_launchpad": {
+     "pump-fun": 12
+    },
+    "control_tokens_pulled_to_the_snapshot": 12,
     "control_tokens_with_a_trade_after_the_reported_last": 0,
+    "late_trade_controls_by_launchpad": {},
+    "of_those_with_a_trade_after_the_reported_last": 0,
     "of_those_with_trade_rows": 0,
-    "tokens_with_no_reported_trade": 1
+    "tokens_pulled_to_the_snapshot_because_they_left_the_launch_pool": 49,
+    "tokens_with_no_reported_trade": 0
    },
    "last_trade_time_rows_vs_status": {
     "share_within_60s": 1.0,

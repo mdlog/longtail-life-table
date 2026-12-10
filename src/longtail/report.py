@@ -64,11 +64,18 @@ def audit_summary(diag: dict, quotes: dict) -> dict:
         }
     )
     if "control" in d:
-        ctl = d[d["control"]]
-        silent = d[d["last_trade_reported"].isna()]
+        # Control tokens that would otherwise have been cut at the reported last trade: did anything follow it?
+        ctl = d[d["control"] & ~d["left_launch_pool"]]
+        left = d[d["left_launch_pool"]]
+        silent = d[d["last_trade_reported"].isna() & ~d["left_launch_pool"]]
+        late = ctl[ctl["trades_after_reported_last"] > 0]
         out["last_trade_rule"] = {
+            "tokens_pulled_to_the_snapshot_because_they_left_the_launch_pool": int(len(left)),
+            "of_those_with_a_trade_after_the_reported_last": int((left["trades_after_reported_last"] > 0).sum()),
             "control_tokens_pulled_to_the_snapshot": int(len(ctl)),
-            "control_tokens_with_a_trade_after_the_reported_last": int((ctl["trades_after_reported_last"] > 0).sum()),
+            "control_tokens_with_a_trade_after_the_reported_last": int(len(late)),
+            "control_tokens_by_launchpad": {k: int(v) for k, v in ctl["launchpad"].value_counts().sort_index().items()},
+            "late_trade_controls_by_launchpad": {k: int(v) for k, v in late["launchpad"].value_counts().sort_index().items()},
             "tokens_with_no_reported_trade": int(len(silent)),
             "of_those_with_trade_rows": int((silent["trades"] > 0).sum()),
         }
@@ -129,11 +136,42 @@ def _meta(plan, quotes: dict, manifest_path) -> dict:
     }
 
 
-def _cohort_block(raw_root, plan, quotes, work, cohort: str, meta: dict, n_boot: int):
-    """One cohort analysed in full, or None while none of its tokens has an outcome yet."""
-    tokens, diag = pipeline.build(raw_root, plan, quotes, work, cohort=cohort)
-    if tokens.empty:
-        return None, tokens, diag
+COHORTS = ("listed", "created")
+
+
+def build_tables(raw_root, plan, quotes: dict, committed: dict, work, out_dir) -> list[str]:
+    """Step one, from the stored responses: one token table per cohort, written to `out_dir`.
+
+    These tables are the frozen snapshot a clean machine rebuilds the results
+    from. They hold one row per token and definition (launch time, whether and
+    when it ended, why) and one row of bookkeeping per token; no API response.
+    """
+    work, out_dir = Path(work), Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("*"):
+        old.unlink()
+    done = []
+    for cohort, wanted in zip(COHORTS, (bool(plan.windows), bool(plan.created_windows))):
+        if not wanted:
+            continue
+        tokens, diag = pipeline.build(raw_root, plan, quotes, work / cohort, cohort=cohort)
+        if tokens.empty:
+            continue
+        tokens.to_parquet(out_dir / f"{cohort}_tokens.parquet", index=False)
+        diag["tokens"].to_parquet(out_dir / f"{cohort}_diagnostics.parquet", index=False)
+        (out_dir / f"{cohort}_facts.json").write_text(json.dumps({k: v for k, v in diag.items() if k != "tokens"}, indent=1, sort_keys=True) + "\n")
+        if set(committed) != set(quotes):
+            # Amendment 1: the headline again, counting only the quote assets first listed.
+            narrow, _ = pipeline.build(raw_root, plan, committed, work / "variant_committed_quotes" / cohort, cohort=cohort)
+            _headline_rows(narrow).to_parquet(out_dir / f"{cohort}_narrow_headline.parquet", index=False)
+        done.append(cohort)
+    return done
+
+
+def _cohort_block(tables_dir: Path, cohort: str, meta: dict, quotes: dict, committed: dict, n_boot: int):
+    tokens = pd.read_parquet(tables_dir / f"{cohort}_tokens.parquet")
+    diag = json.loads((tables_dir / f"{cohort}_facts.json").read_text())
+    diag["tokens"] = pd.read_parquet(tables_dir / f"{cohort}_diagnostics.parquet")
     block = analysis.analyse(tokens, {**meta, "cohort": cohort}, n_boot=n_boot)
     audit = audit_summary(diag, quotes)
     share = audit.get("analysed_share_of_launches")
@@ -142,44 +180,49 @@ def _cohort_block(raw_root, plan, quotes, work, cohort: str, meta: dict, n_boot:
         alive = block["cells"][block["headline_cell"]]["all"]["survival"]
         audit["if_left_out_never_alive"] = {h: alive[h]["survival"] * share for h in ("7", "30") if alive[h].get("observable")}
     block["audit"] = analysis.round_floats(audit)
-    return block, tokens, diag
+    narrow = tables_dir / f"{cohort}_narrow_headline.parquet"
+    if narrow.exists():
+        block["variants"] = analysis.round_floats(quote_list_variant(tokens, pd.read_parquet(narrow), committed))
+    return block, tokens, diag["tokens"]
 
 
-def build_results(raw_root, plan_path, work, quotes_path="config/quote_assets.json", manifest_path="snapshot/raw_manifest.json", n_boot: int = 2000) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
-    """Every published number. The top level is the comparison across launchpads (launches the pool list
-    carried); `pump_fun_all_launches` is the cohort taken from the chain. With only one of the two in the
-    plan, that one is the top level."""
+def results_from_tables(tables_dir, plan_path, quotes_path="config/quote_assets.json", manifest_path="snapshot/raw_manifest.json", n_boot: int = 2000) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
+    """Step two, from the token tables alone: every published number.
+
+    The top level is the comparison across launchpads (launches the pool list
+    carried); `pump_fun_all_launches` is the cohort taken from the chain. With
+    only one of the two present, that one is the top level.
+    """
+    tables_dir = Path(tables_dir)
     plan = pipeline.Plan.load(plan_path)
-    quotes = load_quote_assets(quotes_path)
+    quotes, committed = load_quote_assets(quotes_path), load_committed_quote_assets(quotes_path)
     meta = _meta(plan, quotes, manifest_path)
-    work = Path(work)
-    blocks, frames, diags = {}, [], []
-    for cohort, wanted in (("listed", bool(plan.windows)), ("created", bool(plan.created_windows))):
-        if not wanted:
-            continue
-        block, tokens, diag = _cohort_block(raw_root, plan, quotes, work / cohort, cohort, meta, n_boot)
-        if block is None:
-            continue
-        blocks[cohort] = (block, tokens, diag)
-        frames.append(tokens.assign(cohort=cohort))
-        diags.append(diag["tokens"].assign(cohort=cohort))
+    blocks = {c: _cohort_block(tables_dir, c, meta, quotes, committed, n_boot) for c in COHORTS if (tables_dir / f"{c}_tokens.parquet").exists()}
     if not blocks:
         raise ValueError("no token has an outcome yet: pull first")
     main = "listed" if "listed" in blocks else "created"
     result, tokens, _ = blocks[main]
-    committed = load_committed_quote_assets(quotes_path)
-    if set(committed) != set(quotes):
-        # Amendment 1: the headline again, counting only the quote assets first listed.
-        narrow, _ = pipeline.build(raw_root, plan, committed, work / "variant_committed_quotes" / main, cohort=main)
-        result["variants"] = analysis.round_floats(quote_list_variant(tokens, narrow, committed))
     if main == "listed" and "created" in blocks:
         block, ctokens, cdiag = blocks["created"]
-        if set(committed) != set(quotes):
-            narrow, _ = pipeline.build(raw_root, plan, committed, work / "variant_committed_quotes" / "created", cohort="created")
-            block["variants"] = analysis.round_floats(quote_list_variant(ctokens, narrow, committed))
         result["pump_fun_all_launches"] = block
-        result["two_launch_lists"] = analysis.round_floats(two_lists_check(tokens, ctokens, cdiag["tokens"]))
-    return result, pd.concat(frames, ignore_index=True), pd.concat(diags, ignore_index=True)
+        result["two_launch_lists"] = analysis.round_floats(two_lists_check(tokens, ctokens, cdiag))
+    frames = pd.concat([b[1].assign(cohort=c) for c, b in blocks.items()], ignore_index=True)
+    diags = pd.concat([b[2].assign(cohort=c) for c, b in blocks.items()], ignore_index=True)
+    return result, frames, diags
+
+
+def build_results(raw_root, plan_path, work, quotes_path="config/quote_assets.json", manifest_path="snapshot/raw_manifest.json", n_boot: int = 2000, tables_dir=None) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
+    """Both steps: stored responses -> token tables -> results. The results are always computed from the
+    written tables, so a machine that has only the tables computes exactly the same thing."""
+    plan = pipeline.Plan.load(plan_path)
+    tables_dir = Path(tables_dir) if tables_dir else Path(work) / "tables"
+    build_tables(raw_root, plan, load_quote_assets(quotes_path), load_committed_quote_assets(quotes_path), work, tables_dir)
+    return results_from_tables(tables_dir, plan_path, quotes_path, manifest_path, n_boot)
+
+
+def tables_manifest(tables_dir) -> dict:
+    """SHA-256 of every table file: committed to git, so a downloaded copy can be checked against it."""
+    return {p.name: {"bytes": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(Path(tables_dir).glob("*")) if p.is_file()}
 
 
 def _headline_rows(tokens: pd.DataFrame) -> pd.DataFrame:

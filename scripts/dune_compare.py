@@ -36,7 +36,11 @@ def main() -> int:
 
     data = Path(os.environ.get("LONGTAIL_DATA", "data")) / "work"
     t = pd.read_parquet(data / "tokens.parquet")
-    d = pd.read_parquet(data / "token_diagnostics.parquet")[["token", "quote"]]
+    d = pd.read_parquet(data / "token_diagnostics.parquet")
+    if "cohort" in t:
+        # every pump.fun launch, as counted on Solana: the cohort Dune's tables can be asked about
+        t, d = t[t.cohort == "created"].drop(columns=["cohort"]), d[d.cohort == "created"]
+    d = d[["token", "quote"]]
     t = t[(t.floor_usd == 5000) & (t.silence_h == 24) & ~t.anomalous_included & (t.launchpad == "pump-fun")].merge(d, on="token")
     t = t[(t.quote == "So11111111111111111111111111111111111111112") & t.alive_at_7d.notna()]
     t["day"] = pd.to_datetime(t.t0, unit="s", utc=True).dt.strftime("%Y-%m-%d")

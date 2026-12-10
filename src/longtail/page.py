@@ -283,9 +283,12 @@ def _audit(results: dict) -> str:
         items.append(f"Last trade time in the trade rows matches the token's reported last trade within a minute for {pct(lt['share_within_60s'])} of {lt['tokens_compared']:,} tokens.")
     rule = a.get("last_trade_rule")
     if rule and rule.get("control_tokens_pulled_to_the_snapshot"):
+        left = rule.get("tokens_pulled_to_the_snapshot_because_they_left_the_launch_pool", 0)
         items.append(
-            f"Trades are pulled up to an hour past each token's reported last trade. Of {rule['control_tokens_pulled_to_the_snapshot']:,} control tokens pulled right up to the snapshot, "
-            f"{rule['control_tokens_with_a_trade_after_the_reported_last']:,} had a trade later than that. "
+            f"A token still on its launch pool is pulled up to an hour past its reported last trade; the {left:,} tokens that had left it are pulled right up to the snapshot, "
+            f"because that field stops at the launch pool ({rule.get('of_those_with_a_trade_after_the_reported_last', 0):,} of them traded after it). "
+            f"As a test of the shortcut, {rule['control_tokens_pulled_to_the_snapshot']:,} control tokens still on their launch pool were pulled to the snapshot as well: "
+            f"{rule['control_tokens_with_a_trade_after_the_reported_last']:,} had a trade later than the reported last one. "
             f"Of {rule['tokens_with_no_reported_trade']:,} tokens with no reported trade, {rule['of_those_with_trade_rows']:,} had trade rows."
         )
     if "cause_decided_by_larger_share" in head:

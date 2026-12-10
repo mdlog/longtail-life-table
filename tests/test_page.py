@@ -91,7 +91,7 @@ def test_page_shows_results_checks_and_credit(results):
     html_ = page.build_page(results, reg, [{"snapshot_utc": "2026-12-13T00:00:00Z", "tokens": 10, "alive_7d": {"pump-fun": 0.04}, "pump_fun_all_launches": {"tokens": 5, "alive_7d": 0.03, "alive_30d": None}}], repo_url="https://example.org/r")
     assert "Data by CoinGecko API" in html_ and "<svg" in html_
     assert "pump.fun from the two launch lists" in html_ and "Every pump.fun launch, counted on Solana" in html_
-    assert "control tokens pulled right up to the snapshot" in html_
+    assert "control tokens still on their launch pool were pulled to the snapshot" in html_
     assert "✕ Failed" in html_ and "Coverage was 61%." in html_          # a failed check is shown as failed
     assert "○ Not run yet" in html_                                        # checks with no entry are not hidden
     assert html_.count('class="id"') == 7
