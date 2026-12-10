@@ -271,6 +271,28 @@ def _audit(results: dict) -> str:
     q = a.get("launch_pool_quote_assets")
     if q:
         items.append(f"{q['not_counted_tokens']:,} tokens launched against an asset that is not counted as real liquidity (another launchpad coin, for example). They can only ever show as never reaching the floor.")
+    st = a.get("stream")
+    if st:
+        shares = {p: x for p, x in st["by_launchpad"].items() if x.get("share_traded") is not None}
+        text = (
+            f"CoinGecko's new-token stream announced {st['announced']:,} launches from {e(st['first_utc'][:16].replace('T', ' '))} to {e(st['last_utc'][:16].replace('T', ' '))} UTC "
+            f"({st['connected_hours']:.0f} hours connected). The pool list carries only launches that traded, so the share of announced launches it carried is the share that traded at all"
+        )
+        if shares:
+            text += ": " + "; ".join(f"{e(display_name(p))} {pct(x['share_traded'])} of {x['announced']:,}" for p, x in shares.items()) + "."
+        else:
+            text += ". Too few launches have had their pool list recorded yet to give a share."
+        low = st.get("alive_7d_counting_launches_that_never_traded") or {}
+        if low:
+            text += (
+                " Counting launches that never traded as never alive, the share alive at 7 days becomes "
+                + "; ".join(f"{e(display_name(p))} {pct(v)}" for p, v in low.items())
+                + ". That assumes the share that traded was the same for the launches in the figure, which are older than the ones the stream saw."
+            )
+        pv = st.get("pump_fun_announced_vs_chain")
+        if pv:
+            text += f" Over {pv['hours']:.0f} connected hours the stream announced {pv['announced']:,} pump.fun launches and Solana shows {pv['on_chain']:,} ({pct(pv['share'])})."
+        items.append(text)
     b = a.get("balances")
     if b:
         items.append(

@@ -469,6 +469,8 @@ def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: s
                 res = list_launches(cg, plan.launchpads, a, b, work, workers=workers, clock=clock, log=log, slice_s=plan.list_slice_s)
                 log(f"launch lists {_iso(a)}..{_iso(b)}: {res}")
         cg.store.flush()
+        log(f"stream launches: {fetch_stream_dexes(cg, raw_root)}")
+        cg.store.flush()
     if "created" in stages and plan.created_windows and rpc is not None:
         log(f"chain cohort: {pull_created(rpc, plan, raw_root, work, clock=clock, log=log)}")
     cohort = parse_cohort(raw_root, plan)
@@ -616,6 +618,91 @@ def parse_cohort(raw_root, plan: Plan) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=cols).sort_values("token", kind="mergesort").reset_index(drop=True)
 
 
+# -- the OnchainNewToken stream ---------------------------------------------------
+
+STREAM_GAP_S = 90.0         # the stream pings every 10 s: a longer silence means it was not connected
+STREAM_EDGE_S = 120.0       # launches this close to a reconnect are left out (delivery lag)
+
+
+def stream_launches(raw_root, until: float | None = None) -> tuple[list[dict], list[list[float]]]:
+    """Every `launchpad_new` event the stream delivered, and the stretches it was connected."""
+    from .store import read_rows
+
+    t = read_rows(raw_root, source="coingecko-ws", kind="onchain_new_token", columns=["fetched_at", "body"])
+    at = [x.timestamp() for x in t.column("fetched_at").to_pylist()]
+    bodies = t.column("body").to_pylist()
+    order = sorted(range(len(at)), key=lambda i: at[i])
+    stretches: list[list[float]] = []
+    events: dict[str, dict] = {}
+    for i in order:
+        if until is not None and at[i] > until:
+            break
+        if stretches and at[i] - stretches[-1][1] <= STREAM_GAP_S:
+            stretches[-1][1] = at[i]
+        else:
+            stretches.append([at[i], at[i]])
+        b = bodies[i]
+        d = json.loads(b.decode() if isinstance(b, (bytes, bytearray)) else b)
+        if d.get("ty") == "launchpad_new" and d.get("ta") and d.get("pa"):
+            events.setdefault(d["ta"], {"token": d["ta"], "pool": d["pa"], "t": float(d["t"]), "received": at[i]})
+    return sorted(events.values(), key=lambda e: (e["t"], e["token"])), stretches
+
+
+def fetch_stream_dexes(cg, raw_root, batch: int = POOLS_PER_CALL) -> dict:
+    """The launchpad of every pool the stream announced: the stream names the pool, not its DEX."""
+    known = {p for meta in _raw_meta(raw_root, "pools_multi") if meta.get("stage") == "stream_dex" for p in meta.get("pools", [])}
+    events, _ = stream_launches(raw_root)
+    todo = sorted({e["pool"] for e in events} - known)
+    for i in range(0, len(todo), batch):
+        part = todo[i:i + batch]
+        cg.get(f"/onchain/networks/{NET}/pools/multi/{','.join(part)}", {"include": "dex"}, kind="pools_multi", meta={"stage": "stream_dex", "pools": part})
+    return {"announced_pools": len({e["pool"] for e in events}), "asked_now": len(todo)}
+
+
+def stream_table(raw_root, plan: Plan) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Launches the stream announced, matched against the pool list and the chain count.
+
+    One row per announced launch: its launchpad, whether the stream was connected
+    around it, whether that launchpad's pool list was recorded in time for it, and
+    whether the pool list carried it (which it does only for a launch that traded).
+    And one row per connected stretch: pump.fun launches the stream announced and
+    those the chain shows, where the chain list is complete.
+    """
+    events, stretches = stream_launches(raw_root, plan.raw_until)
+    dex_of: dict[str, str] = {}
+    for meta, body, _, _ in _raw(raw_root, "pools_multi", plan.raw_until):
+        if meta.get("stage") != "stream_dex":
+            continue
+        for row in json.loads(body).get("data", []):
+            dex_of[row["attributes"]["address"]] = ((row.get("relationships", {}).get("dex") or {}).get("data") or {}).get("id")
+    covered = listing_coverage(raw_root, plan)
+    listed = set(parse_cohort(raw_root, plan)["token"])
+    inner = [[a + STREAM_EDGE_S, b - STREAM_EDGE_S] for a, b in stretches if b - a > 2 * STREAM_EDGE_S]
+    rows = []
+    for e in events:
+        dex = dex_of.get(e["pool"])
+        rows.append({
+            "token": e["token"], "t": e["t"], "launchpad": dex,
+            "connected": any(a <= e["t"] < b for a, b in inner),
+            "listing_recorded": dex is not None and any(a <= e["t"] < b for a, b in covered.get(dex, [])) and any(s <= e["t"] < x for s, x in plan.windows),
+            "in_pool_list": e["token"] in listed,
+        })
+    launches = pd.DataFrame(rows, columns=["token", "t", "launchpad", "connected", "listing_recorded", "in_pool_list"])
+    listing = created_listing(raw_root, plan, keep_times=True) if plan.created_windows else {"windows": [], "times": []}
+    chain_times = np.sort(np.asarray(listing["times"], dtype=float))
+    complete = [(w["start"], w["end"]) for w in listing["windows"] if w["complete"]]
+    srows = []
+    for a, b in inner:
+        in_chain = any(s <= a and b <= e for s, e in complete)
+        pump = launches[(launches["launchpad"] == "pump-fun") & (launches["t"] >= a) & (launches["t"] < b)]
+        srows.append({
+            "start": a, "end": b,
+            "pump_fun_announced": int(len(pump)),
+            "pump_fun_on_chain": int(np.searchsorted(chain_times, b) - np.searchsorted(chain_times, a)) if in_chain else None,
+        })
+    return launches.sort_values(["t", "token"], kind="mergesort").reset_index(drop=True), pd.DataFrame(srows, columns=["start", "end", "pump_fun_announced", "pump_fun_on_chain"])
+
+
 # -- the pump.fun launch list from the chain ---------------------------------------
 
 def _rank(seed: int, signature: str) -> int:
@@ -623,8 +710,10 @@ def _rank(seed: int, signature: str) -> int:
     return int.from_bytes(hashlib.blake2b(f"{seed}|{signature}".encode(), digest_size=8).digest(), "big")
 
 
-def created_listing(raw_root, plan: Plan) -> dict:
-    """Per UTC day of the chain windows: creations counted, and the sampled signatures, from stored pages only."""
+def created_listing(raw_root, plan: Plan, keep_times: bool = False) -> dict:
+    """Per UTC day of the chain windows: creations counted, and the sampled signatures, from stored pages only.
+
+    With `keep_times`, also the time of every successful creation in the windows listed in full."""
     runs: dict[tuple, dict] = {}
     for meta, body, _, at in _raw(raw_root, chain.CREATION_PAGE_KIND, plan.raw_until):
         if meta.get("stage") != "created":
@@ -633,7 +722,7 @@ def created_listing(raw_root, plan: Plan) -> dict:
         if res is None:
             continue
         start, end = meta["window"]
-        run = runs.setdefault((start, end, meta.get("run", "0")), {"pages": set(), "anchor_time": meta.get("anchor_time"), "min_time": float("inf"), "short": False, "first_at": at, "days": {}})
+        run = runs.setdefault((start, end, meta.get("run", "0")), {"pages": set(), "anchor_time": meta.get("anchor_time"), "min_time": float("inf"), "short": False, "first_at": at, "days": {}, "times": []})
         if meta["page"] in run["pages"]:
             continue                                    # a page fetched again after an interrupted run: same rows
         run["pages"].add(meta["page"])
@@ -651,12 +740,14 @@ def created_listing(raw_root, plan: Plan) -> dict:
                 day["failed"] += 1
                 continue
             day["created"] += 1
+            if keep_times:
+                run["times"].append(t)
             item = (-_rank(plan.seed, x["signature"]), x["signature"], t)       # max-heap on rank: keeps the lowest
             if len(day["heap"]) < plan.created_per_day:
                 heapq.heappush(day["heap"], item)
             elif item > day["heap"][0]:
                 heapq.heapreplace(day["heap"], item)
-    out = {"windows": [], "days": {}}
+    out = {"windows": [], "days": {}, "times": []}
     for start, end in plan.created_windows:
         best = None
         for (a, b, name), run in runs.items():
@@ -669,6 +760,7 @@ def created_listing(raw_root, plan: Plan) -> dict:
         out["windows"].append({"start": start, "end": end, "complete": best is not None, "pages": len(best["pages"]) if best else 0})
         if best is None:
             continue
+        out["times"].extend(best["times"])
         for d, day in best["days"].items():
             if start <= d * DAY and (d + 1) * DAY <= end:                         # whole days only
                 picks = sorted((sig, t) for _, sig, t in day["heap"])

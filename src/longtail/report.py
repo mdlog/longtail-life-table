@@ -100,6 +100,44 @@ def audit_summary(diag: dict, quotes: dict) -> dict:
     return out
 
 
+STREAM_MIN_LAUNCHES = 30      # below this many announced launches a launchpad's share is not published
+
+
+def stream_summary(launches: pd.DataFrame, stretches: pd.DataFrame) -> dict | None:
+    """What the OnchainNewToken stream announced, and how much of it the pool list carried."""
+    from .audit import wilson
+
+    if launches.empty:
+        return None
+    use = launches[launches["connected"]]
+    out = {
+        "announced": int(len(launches)),
+        "announced_while_connected": int(len(use)),
+        "first_utc": _iso(float(launches["t"].min())), "last_utc": _iso(float(launches["t"].max())),
+        "connected_hours": float(((stretches["end"] - stretches["start"]).clip(lower=0)).sum() / 3600.0) if len(stretches) else 0.0,
+        "launchpad_unknown": int(use["launchpad"].isna().sum()),
+        "announced_by_launchpad": {k: int(v) for k, v in use["launchpad"].value_counts().sort_index().items()},
+        "by_launchpad": {},
+    }
+    rec = use[use["listing_recorded"]]
+    for pad, g in rec.groupby("launchpad", sort=True):
+        k, n = int(g["in_pool_list"].sum()), int(len(g))
+        entry = {"announced": n, "in_pool_list": k}
+        if n >= STREAM_MIN_LAUNCHES:
+            entry["share_traded"] = k / n
+            entry["share_traded_ci95"] = list(wilson(k, n))
+        out["by_launchpad"][pad] = entry
+    both = stretches.dropna(subset=["pump_fun_on_chain"])
+    if len(both) and both["pump_fun_on_chain"].sum() > 0:
+        out["pump_fun_announced_vs_chain"] = {
+            "hours": float((both["end"] - both["start"]).sum() / 3600.0),
+            "announced": int(both["pump_fun_announced"].sum()),
+            "on_chain": int(both["pump_fun_on_chain"].sum()),
+            "share": float(both["pump_fun_announced"].sum() / both["pump_fun_on_chain"].sum()),
+        }
+    return out
+
+
 def _alive(block: dict, h: str) -> dict:
     s = block["survival"][h]
     return {"observable": bool(s.get("observable")), "alive": s.get("survival"), "ci95": [s.get("ci_low"), s.get("ci_high")], "at_risk": s.get("at_risk")}
@@ -180,6 +218,11 @@ def build_tables(raw_root, plan, quotes: dict, committed: dict, work, out_dir) -
         (out_dir / f"{cohort}_facts.json").write_text(json.dumps({k: v for k, v in diag.items() if k not in ("tokens", "rows_only")}, indent=1, sort_keys=True) + "\n")
         # Amendment 7: the headline again from rows alone, nothing squared with the reported balances.
         diag["rows_only"].to_parquet(out_dir / f"{cohort}_rows_only_headline.parquet", index=False)
+        if cohort == "listed":
+            launches, stretches = pipeline.stream_table(raw_root, plan)
+            if not launches.empty:
+                launches.to_parquet(out_dir / "stream_launches.parquet", index=False)
+                stretches.to_parquet(out_dir / "stream_stretches.parquet", index=False)
         if set(committed) != set(quotes):
             # Amendment 1: the headline again, counting only the quote assets first listed.
             narrow, _ = pipeline.build(raw_root, plan, committed, work / "variant_committed_quotes" / cohort, cohort=cohort)
@@ -200,6 +243,17 @@ def _cohort_block(tables_dir: Path, cohort: str, meta: dict, quotes: dict, commi
         alive = block["cells"][block["headline_cell"]]["all"]["survival"]
         audit["if_left_out_never_alive"] = {h: alive[h]["survival"] * share for h in ("7", "30") if alive[h].get("observable")}
     block["audit"] = analysis.round_floats(audit)
+    if cohort == "listed" and (tables_dir / "stream_launches.parquet").exists():
+        st = stream_summary(pd.read_parquet(tables_dir / "stream_launches.parquet"), pd.read_parquet(tables_dir / "stream_stretches.parquet"))
+        if st:
+            head = block["cells"][block["headline_cell"]]["launchpads"]
+            # every launch that never traded taken as never alive: the share alive among all launches
+            st["alive_7d_counting_launches_that_never_traded"] = {
+                pad: head[pad]["survival"]["7"]["survival"] * x["share_traded"]
+                for pad, x in st["by_launchpad"].items()
+                if pad in head and head[pad]["survival"]["7"].get("observable") and x.get("share_traded") is not None
+            }
+            block["audit"]["stream"] = analysis.round_floats(st)
     variants = {}
     narrow = tables_dir / f"{cohort}_narrow_headline.parquet"
     if narrow.exists():

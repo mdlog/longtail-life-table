@@ -103,3 +103,20 @@ def test_page_without_results_says_so_and_invents_nothing():
     html_ = page.build_page(None, {}, [])
     assert "No result yet" in html_ and "<svg" not in html_
     assert "%" not in re.sub(r"<style>.*?</style>", "", html_, flags=re.S).replace("95%", "")   # no numbers without data
+
+
+def test_the_stream_line_gives_the_share_that_traded_and_the_lower_figure(results):
+    r = copy.deepcopy(results)
+    pads = list(r["cells"][r["headline_cell"]]["launchpads"])[:2]
+    r["audit"]["stream"] = {
+        "announced": 5000, "announced_while_connected": 4800, "first_utc": "2026-12-10T06:10:00Z", "last_utc": "2026-12-12T23:00:00Z",
+        "connected_hours": 60.4, "launchpad_unknown": 0, "announced_by_launchpad": {pads[0]: 4000, pads[1]: 800},
+        "by_launchpad": {pads[0]: {"announced": 3000, "in_pool_list": 900, "share_traded": 0.3, "share_traded_ci95": [0.28, 0.32]}, pads[1]: {"announced": 12, "in_pool_list": 3}},
+        "alive_7d_counting_launches_that_never_traded": {pads[0]: 0.012},
+        "pump_fun_announced_vs_chain": {"hours": 60.0, "announced": 80000, "on_chain": 100000, "share": 0.8},
+    }
+    html_ = page.build_page(r, {}, [], repo_url="https://example.org/r")
+    assert "new-token stream announced 5,000 launches" in html_ and "30.0% of 3,000" in html_
+    assert "share alive at 7 days becomes" in html_ and "1.2%" in html_
+    assert "Solana shows 100,000 (80.0%)" in html_
+    assert figure.display_name(pads[1]) + " " not in html_.split("new-token stream")[1].split("Counting")[0]   # too few to give a share

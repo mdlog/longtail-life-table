@@ -87,6 +87,7 @@ class FakeCoinGecko:
     def __init__(self, tokens: dict, page_cap: int = 40):
         self.tokens, self.page_cap, self.calls = tokens, page_cap, []
         self.pools = {}
+        self.unlisted = {}      # pools that never traded: answered by address, never in the pool list
         for t in tokens.values():
             self.pools[t["curve"]] = (t, t["pad"])
             if not t["on_curve"]:
@@ -165,7 +166,7 @@ class FakeCoinGecko:
         return {"data": data, "included": included}
 
     def _pool(self, p: str) -> dict:
-        t, dex = self.pools[p]
+        t, dex = self.pools[p] if p in self.pools else self.unlisted[p]
         return {
             "id": f"solana_{p}", "type": "pool",
             "attributes": {"address": p, "base_token_balance": "1000.0", "quote_token_balance": repr(t["final_units"] if p == t["pool"] else 0.0)},
@@ -173,7 +174,7 @@ class FakeCoinGecko:
         }
 
     def pools_multi(self, addresses: list[str]) -> dict:
-        return {"data": [self._pool(p) for p in addresses if p in self.pools]}      # an unknown address is left out
+        return {"data": [self._pool(p) for p in addresses if p in self.pools or p in self.unlisted]}      # an unknown address is left out
 
     def trades(self, token: str, lo: float, hi: float) -> list:
         return [r for r in self.tokens[token]["trades"] if lo <= datetime.fromisoformat(r["attributes"]["block_timestamp"].replace("Z", "+00:00")).timestamp() <= hi]

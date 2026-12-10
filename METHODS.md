@@ -556,3 +556,26 @@ Amendment 2 are replaced by the rules below.
   reported last trade; the page says which kind of round its numbers come from,
   and the final round counts every token that traded after its reported last
   trade.
+
+### Amendment 8 — the new-token stream as a measure of what the pool list leaves out (10 December 2026)
+
+Written before any number below was computed. No definition changes, and no
+published share changes. This adds one measurement to the audit.
+
+The pool list (Amendment 5) carries only launches that traded at least once, so
+the comparison across launchpads is among launches that traded. The new-token
+stream announces every launch it sees, traded or not, but names only the pool.
+Each announced pool's launchpad is looked up by address (`pools/multi`, 30 to a
+call). For launches announced while the stream was connected (more than 90
+seconds without a frame counts as disconnected, and launches within 2 minutes
+of a reconnect are left out), and whose launchpad's pool list was recorded in
+time for their launch time, the page reports:
+
+- per launchpad with at least 30 such launches, the share the pool list
+  carried, which is the share that traded at all, with a 95% Wilson interval;
+- the share alive at 7 days with launches that never traded counted as never
+  alive: the headline share times the share that traded. The stream started on
+  10 December, so this assumes the launches in the figure traded as often as
+  the later launches the stream saw. The page says so;
+- for pump.fun, launches the stream announced against those Solana shows over
+  the same connected hours: how complete the stream itself is.

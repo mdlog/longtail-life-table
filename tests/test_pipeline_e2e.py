@@ -3,6 +3,7 @@
 import json
 
 import httpx
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -254,3 +255,60 @@ def test_a_full_round_asks_for_every_token_up_to_the_data_time_and_the_build_the
     # the same requirement on the histories that were cut short leaves those tokens out, by name of the reason
     _, short = pipeline.build(tmp_path / "cut" / "raw", plan, QUOTES, tmp_path / "cut" / "work")
     assert set(short["excluded"]) == {"trade history does not reach the snapshot"} and short["excluded"]["trade history does not reach the snapshot"] > 20
+
+
+def test_the_stream_shows_what_share_of_launches_the_pool_list_carries(tmp_path):
+    from datetime import datetime, timezone
+
+    from longtail import report
+
+    universe = make_universe(60, seed=4)
+    api = FakeCoinGecko(universe)
+    store = RawStore(tmp_path / "raw", flush_rows=400)
+    cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
+    plan = pipeline.Plan(launchpads=[p for p, _ in PADS], windows=[[NOW - 45 * DAY, NOW - 3600.0]], **ANY_AGE)
+
+    def frame(at: float, body: dict) -> None:
+        store.append(source="coingecko-ws", kind="onchain_new_token", method="WS", url="wss://x", params={}, status=200,
+                     body=json.dumps(body).encode(), fetched_at=datetime.fromtimestamp(at, timezone.utc))
+
+    # The stream is connected for the first 20 days of the window, then drops for a day, then is back.
+    start, stop, back = NOW - 45 * DAY, NOW - 25 * DAY, NOW - 24 * DAY
+    for at in list(np.arange(start, stop, 10.0)) + list(np.arange(back, NOW - 2 * DAY, 10.0)):
+        frame(float(at), {"type": "ping", "message": int(at)})
+    traded = sorted(universe.values(), key=lambda t: t["t0"])
+    announced = []
+    for t in traded:
+        frame(t["t0"] + 5, {"ty": "launchpad_new", "ta": t["mint"], "pa": t["curve"], "t": int(t["t0"]), "n": "solana"})
+        announced.append(t)
+    # launches that never traded: the pool list will never carry them
+    ghosts = {}
+    for i, t in enumerate(traded[:40]):
+        mint, curve = f"Ghost{i:03d}", f"Ghost{i:03d}Curve"
+        api.unlisted[curve] = ({**t, "mint": mint, "curve": curve, "pool": curve, "final_units": 0.0}, t["pad"])
+        ghosts[mint] = t["pad"]
+        frame(t["t0"] + 7, {"ty": "launchpad_new", "ta": mint, "pa": curve, "t": int(t["t0"]) + 1, "n": "solana"})
+    store.flush()
+    pipeline.pull(cg, plan, tmp_path / "raw", tmp_path / "work", round_tag="r1", workers=2, clock=lambda: NOW, log=lambda *_: None, stages=("lists",))
+    store.close()
+    asked = [c for c in api.calls if "/pools/multi/" in c]
+    assert asked and len(asked) == -(-(len(announced) + len(ghosts)) // pipeline.POOLS_PER_CALL)
+    launches, stretches = pipeline.stream_table(tmp_path / "raw", plan)
+    assert len(launches) == len(announced) + len(ghosts) and launches["launchpad"].notna().all()
+    connected = launches[launches["connected"]]
+    assert 0 < len(connected) < len(launches)                 # the day the stream was down is not counted
+    assert not connected["t"].between(stop, back).any()
+    summ = report.stream_summary(launches, stretches)
+    for pad, x in summ["by_launchpad"].items():
+        g = connected[(connected["launchpad"] == pad) & connected["listing_recorded"]]
+        ghosts_here = g["token"].str.startswith("Ghost").sum()
+        assert x["announced"] == len(g) and x["in_pool_list"] == len(g) - ghosts_here     # only the ghosts are missing
+        if "share_traded" in x:
+            assert x["share_traded"] == pytest.approx((len(g) - ghosts_here) / len(g))
+    # asking again changes nothing and costs nothing
+    n = len(api.calls)
+    store = RawStore(tmp_path / "raw", flush_rows=400)
+    cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
+    pipeline.fetch_stream_dexes(cg, tmp_path / "raw")
+    store.close()
+    assert len([c for c in api.calls[n:] if "/pools/multi/" in c]) == 0
