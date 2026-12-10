@@ -3,8 +3,8 @@ Description=Long Tail OnchainNewToken stream recorder (starts when the key is in
 After=network-online.target
 
 [Service]
-WorkingDirectory=/home/mdlog/Project-MDlabs/superteam/longTail
-ExecStart=/var/tmp/longtail/venv/bin/longtail stream --wait-for-key
+WorkingDirectory=/path/to/longtail
+ExecStart=/path/to/longtail/.venv/bin/longtail stream --wait-for-key
 Restart=always
 RestartSec=20
 
