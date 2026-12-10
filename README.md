@@ -46,12 +46,16 @@ silence window:
   token was created on-chain in July 2025 and first listed as a pool in
   December 2026. One Meteora DBC launch is 30 s off. Status and end agreed for
   all 24 tokens checkable from RPC; 26 need the explorer. Check e's prediction
-  for 15 December is committed. Check g needs data still being collected.
+  for 15 December is committed. Check f (passed): every run of the
+  clean-machine job on the current results rebuilt every number from the
+  frozen token tables and matched. Check g is running: the on-chain panel
+  follows 17,810 pump.fun curves, none of them yet among the tokens analysed.
   Check c needs a Dune key and has not been run.
 
 | Screenshot | What it shows |
 |---|---|
-| ![The page before any data](docs/screenshots/page-before-data.png) | The public page as it stands: method and checks, no numbers. |
+| ![The headline figure, snapshot 10 Dec 2026](docs/screenshots/page-headline.png) | The headline figure from the first real snapshot (10 Dec 2026 08:07 UTC). The launchpad rows fill in once their launches have been followed 7 days (from the 12 December run); the pump.fun row from Solana is already answered at 7 and 30 days. |
+| ![The register of checks](docs/screenshots/page-checks.png) | The checks as published, passed and failed alike. |
 | ![Layout rehearsal on simulated data](docs/screenshots/figure-simulated-rehearsal.png) | The headline figure drawn from **simulated** tokens (the red band on the image says so). It shows the form the result will take, not a result. |
 
 ## What it measures

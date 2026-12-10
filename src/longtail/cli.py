@@ -321,6 +321,8 @@ def _diagnostics(cohort: str | None = None):
 
 def cmd_check(args) -> int:
     """Run one of the checks and write its entry in the register."""
+    from datetime import datetime, timezone
+
     import pandas as pd
 
     from . import audit, checks, handcheck, predict
@@ -390,11 +392,50 @@ def cmd_check(args) -> int:
                     f"Predicted {sc['predicted_alive']:.0f} of {sc['tokens_scored']:,} tokens alive (90% interval {lo:.0f} to {hi:.0f}); {sc['actual_alive']} were. "
                     f"Brier score {sc['brier']:.4f}, against {sc['brier_of_always_predicting_the_actual_share']:.4f} for a forecaster who knew the final share in advance and gave it to every token.",
                     numbers=sc, evidence="checks/6e_score.json")
+        elif args.which == "f":
+            import subprocess
+
+            def git(*a):
+                return subprocess.run(["git", *a], capture_output=True, text=True)
+
+            results_commit = git("log", "-1", "--format=%H", "--", "results/results.json").stdout.strip()
+            if not results_commit:
+                print("no committed results file yet", file=sys.stderr)
+                return 2
+            since = datetime.fromtimestamp(int(git("log", "-1", "--format=%ct", results_commit).stdout), timezone.utc).strftime("%Y-%m-%dT%H:%M")
+            runs = json.loads(subprocess.run(
+                ["gh", "run", "list", "--workflow", "rebuild.yml", "--branch", "main", "--limit", "100",
+                 "--json", "databaseId,headSha,status,conclusion,createdAt,url"], capture_output=True, text=True, check=True).stdout)
+            v = checks.clean_machine_verdict(runs, lambda sha: git("merge-base", "--is-ancestor", results_commit, sha).returncode == 0)
+            tables = len(json.loads(Path("snapshot/tables_manifest.json").read_text()))
+            terms = ("The stored API responses are not published, because CoinGecko's API terms do not allow it; the step from those responses to the token tables "
+                     "is rerun by us at each daily run, and only their hashes are public.")
+            if v["latest"] is None:
+                checks.record("f", "pending", f"No run of the clean-machine job has finished on the results committed {since[:16].replace('T', ' ')} UTC yet. {terms}",
+                              numbers={k: v[k] for k in ("completed_runs", "matched", "failed_runs")})
+            else:
+                lt = v["latest"]
+                what = (f"every published number from them. {v['matched']} of {v['completed_runs']} finished runs matched the published file"
+                        + (f"; runs {', '.join(map(str, v['failed_runs']))} did not" if v["failed_runs"] else "")
+                        + f" (latest: run {lt['databaseId']}, {lt['createdAt'][:16].replace('T', ' ')} UTC). The page is published only by a run that matched.")
+                checks.record("f", v["status"],
+                    f"Each push since the current results were committed ({since[:16].replace('T', ' ')} UTC) started a fresh GitHub Actions machine that downloaded the {tables} frozen token tables, "
+                    f"checked each against its hash in git, ran the tests and the simulated rehearsal, and rebuilt {what} {terms}",
+                    numbers={"results_commit": results_commit, "tables": tables, **{k: v[k] for k in ("completed_runs", "matched", "failed_runs")}, "latest_run": lt["databaseId"]},
+                    evidence=lt["url"])
         elif args.which == "g":
             diag = _diagnostics()
-            res = audit.panel_agreement(audit.panel_readings(RAW), diag)
+            readings = audit.panel_readings(RAW)
+            res = audit.panel_agreement(readings, diag)
             (out_dir / "6g_panel.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
             if not res["readings_compared"]:
+                curves = int(readings["pool"].nunique()) if len(readings) else 0
+                last = datetime.fromtimestamp(float(_headline_tokens().t0.max()), timezone.utc).strftime("%-d %b %Y %H:%M")
+                checks.record("g", "running",
+                    f"Since 01:37 UTC on 10 Dec 2026 every pump.fun curve seen in the public new-pools list is re-read on-chain at 10 minutes, 1, 6, 24 and 72 hours of age: "
+                    f"{curves:,} curves and {len(readings):,} readings so far. None of these curves is among the tokens analysed yet (the latest analysed launch is from {last} UTC). "
+                    "Each daily rerun compares every curve in both with the balance rebuilt from CoinGecko trade rows at the same age.",
+                    numbers={"curves_followed": curves, "readings": int(len(readings)), "readings_compared": 0})
                 print("no curve is in both the panel and the analysed set yet")
                 return 0
             checks.record("g", "passed" if res["agreement"] >= 0.95 else "failed",
@@ -552,7 +593,7 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(fn=cmd_build)
 
     p = sub.add_parser("check", help="run one check (a, b, e or g) and record its result")
-    p.add_argument("which", choices=["a", "b", "e", "g"])
+    p.add_argument("which", choices=["a", "b", "e", "f", "g"])
     p.add_argument("--plan", default="snapshot/plan.json")
     p.add_argument("--hours", type=int, default=24, help="check a: hours drawn at random")
     p.add_argument("--sample", type=int, default=None, help="check b: tokens drawn (default 50)")

@@ -42,3 +42,24 @@ def record(check: str, status: str, result: str, *, numbers: dict | None = None,
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(dict(sorted(reg.items())), indent=1, sort_keys=True) + "\n")
     return reg[check]
+
+
+def clean_machine_verdict(runs: list[dict], covers_results) -> dict:
+    """Check f from the clean-machine job's runs.
+
+    `runs` are GitHub Actions runs of the rebuild job on main (databaseId, headSha, status, conclusion,
+    createdAt, url). `covers_results(sha)` says whether that commit contains the current results file.
+    A cancelled run was superseded by a newer push and counts for nothing. Any run on the current
+    results that failed fails the check: a rebuild that differed once is not cured by a later one.
+    """
+    done = [r for r in runs if r.get("status") == "completed" and r.get("conclusion") in ("success", "failure") and covers_results(r["headSha"])]
+    done.sort(key=lambda r: r["createdAt"])
+    failed = [r for r in done if r["conclusion"] == "failure"]
+    status = "failed" if failed else ("passed" if done else "pending")
+    return {
+        "status": status,
+        "completed_runs": len(done),
+        "matched": len(done) - len(failed),
+        "failed_runs": [r["databaseId"] for r in failed],
+        "latest": done[-1] if done else None,
+    }

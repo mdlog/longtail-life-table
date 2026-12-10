@@ -8,6 +8,7 @@
 #   check   - the on-chain panel comparison (g); the prediction (e) once its target time has passed
 #   upload  - the token tables, as the `snapshot` release (what the clean-machine job rebuilds from)
 #   push    - plan, hash manifests, credits used, results, checks
+#   check f - wait for the clean-machine job on that push, record whether it matched, push the register
 #
 # The stored API responses stay on this machine: CoinGecko's API terms do not allow republishing
 # them. Only their hashes (snapshot/raw_manifest.json) and the token tables built from them go out.
@@ -44,3 +45,17 @@ gh release upload snapshot "$TABLES"/* --clobber
 git add snapshot results checks
 git commit -q -m "Daily run $(date -u +%F)" || echo "nothing new to commit"
 git push -q
+
+# Check f: the clean-machine job on the push just made. Its verdict is pushed as a second commit,
+# whose own run is recorded by the next daily run.
+sha=$(git rev-parse HEAD)
+run=""
+for _ in $(seq 1 30); do
+  run=$(gh run list --workflow rebuild.yml --commit "$sha" --json databaseId --jq '.[0].databaseId // empty' || true)
+  [ -n "$run" ] && break
+  sleep 10
+done
+if [ -n "$run" ]; then gh run watch "$run" --exit-status >/dev/null 2>&1 || echo "the clean-machine job on $sha did not pass"; fi
+"$BIN" check f || echo "check f did not complete"
+git add checks/register.json
+if git commit -q -m "Check f after the daily run $(date -u +%F)"; then git push -q; fi

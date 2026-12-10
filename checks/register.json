@@ -181,24 +181,30 @@
   "updated_utc": "2026-12-10T14:05:59Z"
  },
  "f": {
-  "evidence": "https://github.com/mdlog/longtail-life-table/actions/runs/48454518594",
+  "evidence": "https://github.com/mdlog/longtail-life-table/actions/runs/48616702825",
   "numbers": {
-   "first_run": 48454518594,
-   "rehearsal_matched": true
+   "completed_runs": 2,
+   "failed_runs": [],
+   "latest_run": 48616702825,
+   "matched": 2,
+   "results_commit": "c57a327553fcea22b246cd5a61ee50b10a093afd",
+   "tables": 12
   },
-  "result": "On 10 Dec 2026 a fresh GitHub Actions machine ran the tests and rebuilt the simulated rehearsal: every number matched the committed copy. As soon as real results exist, the same job downloads the frozen token tables, checks them against the hashes in git and rebuilds every published number from them. The stored API responses are not published, because CoinGecko's API terms do not allow it; the step from those responses to the token tables is rerun by us at each daily run, and only their hashes are public.",
-  "status": "pending",
+  "result": "Each push since the current results were committed (2026-12-10 14:13 UTC) started a fresh GitHub Actions machine that downloaded the 12 frozen token tables, checked each against its hash in git, ran the tests and the simulated rehearsal, and rebuilt every published number from them. 2 of 2 finished runs matched the published file (latest: run 48616702825, 2026-12-10 18:29 UTC). The page is published only by a run that matched. The stored API responses are not published, because CoinGecko's API terms do not allow it; the step from those responses to the token tables is rerun by us at each daily run, and only their hashes are public.",
+  "status": "passed",
   "title": "Every number rebuilt from the frozen snapshot on a clean machine",
-  "updated_utc": "2026-12-10T07:25:33Z"
+  "updated_utc": "2026-12-10T18:36:21Z"
  },
  "g": {
   "evidence": null,
   "numbers": {
-   "curves_followed": 395
+   "curves_followed": 17810,
+   "readings": 41825,
+   "readings_compared": 0
   },
-  "result": "Since 01:37 UTC on 10 Dec 2026 every pump.fun curve seen in the public new-pools list is re-read on-chain at 10 minutes, 1, 6, 24 and 72 hours of age. 395 curves are being followed. The comparison with CoinGecko rows needs the first data pull.",
+  "result": "Since 01:37 UTC on 10 Dec 2026 every pump.fun curve seen in the public new-pools list is re-read on-chain at 10 minutes, 1, 6, 24 and 72 hours of age: 17,810 curves and 41,825 readings so far. None of these curves is among the tokens analysed yet (the latest analysed launch is from 9 Dec 2026 07:48 UTC). Each daily rerun compares every curve in both with the balance rebuilt from CoinGecko trade rows at the same age.",
   "status": "running",
   "title": "Bonding curves re-read on-chain at fixed ages",
-  "updated_utc": "2026-12-10T02:01:00Z"
+  "updated_utc": "2026-12-10T18:36:24Z"
  }
 }

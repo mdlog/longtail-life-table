@@ -77,3 +77,19 @@ def test_prediction_extends_the_curve_past_the_longest_follow_up_instead_of_hold
     truth = {tok: bool(l > (target - s) / DAY) for tok, l, s in zip(head.token, life, head.t0) if tok in pred["tokens"]}
     lo, hi = pad["interval90_alive"]
     assert lo - 5 <= sum(truth.values()) <= hi + 5
+
+
+def test_clean_machine_verdict():
+    from longtail.checks import clean_machine_verdict
+
+    def run(i, sha, conclusion, status="completed"):
+        return {"databaseId": i, "headSha": sha, "status": status, "conclusion": conclusion, "createdAt": f"2026-12-10T0{i}:00:00Z", "url": f"u{i}"}
+
+    covers = lambda sha: sha != "old"
+    runs = [run(1, "old", "failure"), run(2, "a", "cancelled"), run(3, "b", "success"), run(4, "c", "success")]
+    v = clean_machine_verdict(runs, covers)
+    assert v["status"] == "passed" and v["completed_runs"] == 2 and v["matched"] == 2 and v["latest"]["databaseId"] == 4
+    v = clean_machine_verdict(runs + [run(5, "d", "failure")], covers)
+    assert v["status"] == "failed" and v["failed_runs"] == [5]
+    v = clean_machine_verdict([run(1, "old", "success"), run(6, "e", None, status="in_progress")], covers)
+    assert v["status"] == "pending" and v["latest"] is None
