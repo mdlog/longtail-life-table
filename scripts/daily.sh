@@ -16,6 +16,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 BIN=${LONGTAIL_BIN:-.venv/bin/longtail}
+# one run at a time: a run still going when the next is due makes the next one wait
+mkdir -p data/work
+exec 9>data/work/daily.lock
+flock 9
 TABLES=${LONGTAIL_TABLES_DIR:-data/work/tables}
 
 "$BIN" budget --sync || echo "could not read the credit count from the API"

@@ -16,9 +16,12 @@ Entry for the Analytics, Data & Media track of the Long Tail hackathon
 **No result is published yet.** The definitions and tests were written down and
 committed on 10 December 2026, before any outcome data existed
 ([METHODS.md](METHODS.md)). The pipeline has been run end to end on simulated
-tokens with planted outcomes and returns them. Real outcomes need the
-hackathon's Analyst key; the first numbers go on the page the day it arrives.
-Nothing in this repository is a finding until `results/results.json` exists.
+tokens with planted outcomes and returns them. The Analyst key arrived on 10
+December. A probe and three small pilot pulls changed how launches are listed
+and how liquidity is rebuilt from rows; each change is a dated amendment that
+says what the pilot showed (Amendments 5–7). The main pull started the same
+day. Nothing in this repository is a finding until `results/results.json`
+exists.
 
 | Screenshot | What it shows |
 |---|---|
@@ -93,27 +96,41 @@ rankings or scores (top gainers, trending, GT Score, Coin Insights) are used.
 
 | Endpoint | Used for |
 |---|---|
-| `GET /onchain/pools/megafilter` | The complete list of pools each launchpad created in every launch window (the cohort), dead pools included. |
+| `GET /onchain/pools/megafilter` | The list of pools each launchpad created in the launch window (the cohort compared across launchpads). It keeps a pool for about a week after its last trade and never lists a pool that has not traded, so it is recorded while launches are 1 to 6.75 days old. |
 | WebSocket `OnchainNewToken` (`wss://stream.coingecko.com/v1`) | A live record of every new launchpad token and graduation from 10 December on: the newest cohort, which cannot be backfilled. |
-| `GET /onchain/networks/solana/tokens/multi/{addresses}` (`include=top_pools`, `include_composition`, `include_inactive_source`) | Each token's status at the snapshot: last trade, graduation details, per-pool balances used to reconcile the rebuilt liquidity. |
+| `GET /onchain/networks/solana/tokens/multi/{addresses}` (`include=top_pools`, `include_composition`, `include_inactive_source`) | Each token's status at the snapshot: graduation details, destination pool, and the balance of the pools it lists. |
+| `GET /onchain/networks/solana/pools/multi/{addresses}` | The balance of every pool a token traded on that its status did not list. |
 | `GET /onchain/networks/solana/tokens/{address}/trades/range` (`include_anomalous=true`) | Every trade of every sampled token across all its pools, with the anomalous flag: the liquidity path and the trading record. |
-| `GET /onchain/networks/solana/pools/{address}/liquidity_events` | Deposits and withdrawals (PumpSwap, Meteora DAMM v2): what separates "liquidity pulled" from "sold down". |
+| `GET /onchain/networks/solana/pools/{address}/liquidity_events` | Deposits and withdrawals (PumpSwap, Meteora DAMM v2): what separates "liquidity pulled" from "sold down". The deposit that opens a pool has no row; it is recovered from the rows that follow (METHODS, Amendment 7). |
 | `GET /onchain/networks/solana/new_pools` | Public list, polled without a key before the Analyst key arrived. |
 | `GET /onchain/networks/solana/dexes`, `GET /key` | Which launchpads exist; plan and credits. |
 
 Every response is stored unchanged, with a SHA-256 hash, in an append-only
 Parquet store (`data/raw/`, one row per HTTP call). `longtail build` reads only
 that store. The hash of every file is in `snapshot/raw_manifest.json`; the
-credits used are in `snapshot/budget.json`. Endpoint behaviour was taken from
+credits used are in `snapshot/budget.json`. The stored responses themselves are
+not published, because CoinGecko's API terms do not allow redistributing the
+data. What is published is the token tables built from them (one row per token
+and definition), which the clean-machine job rebuilds every number from. Endpoint behaviour was taken from
 the published OpenAPI document (`docs.coingecko.com/openapi-specs/pro-api.json`).
 The API key is sent in a header and is never written to the store or to logs.
 
 ## How Solana is used
 
-Solana launchpads are the subject: pump.fun, Meteora DBC, Raydium LaunchLab
-and whichever others the probe finds. Solana itself is used to check the
-result, never to produce it:
+Solana launchpads are the subject: pump.fun, Meteora DBC, Raydium LaunchLab,
+letsbonk.fun, Bags, Moonshot, Moonit, stonkfun and the others the probe found.
+Solana itself is read directly for two things:
 
+- **The pump.fun launch list** (the second cohort): every successful
+  transaction signed by pump.fun's mint-authority address
+  (`TSLvdd1pWpHVjahSpsvCXUbgwsL3JAcvokwaKt1eokM`, the PDA with seed
+  `mint-authority` of program `6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P`,
+  from pump.fun's published interface definition) from 1 November on is
+  listed with `getSignaturesForAddress`. 500 a day are drawn at random, and
+  each one's `create` / `create_v2` instruction is decoded with
+  `getTransaction` to get the mint and its curve. This list counts launches
+  that never traded, which CoinGecko's pool list leaves out, and it reaches
+  back far enough to answer the 30-day question.
 - **Launch counts** (check a): successful transactions of pump.fun's
   mint-authority address (`TSLvdd1pWpHVjahSpsvCXUbgwsL3JAcvokwaKt1eokM`, the
   PDA with seed `mint-authority` of program
@@ -127,6 +144,9 @@ result, never to produce it:
   `reserve_in_usd` for a curve pool includes the token's own unsold supply.
 - **Hand check** (check b): 50 random tokens, launch time and status against
   the chain by transaction signature, with explorer links.
+
+The trades and the liquidity of every token still come from CoinGecko; Solana
+supplies the list of launches for pump.fun and the checks.
 
 Public RPC is enough (`SOLANA_RPC_URL`); every RPC response is stored in the
 same raw store.
@@ -148,17 +168,20 @@ each: [`checks/register.json`](checks/register.json), shown on the page.
 
 ## Rebuilding the published numbers
 
-The stored responses are attached to the `snapshot` release. To verify without
-a key:
+The token tables are attached to the `snapshot` release; their hashes are in
+`snapshot/tables_manifest.json`. To verify without a key:
 
 ```bash
-gh release download snapshot --pattern 'raw.tar.part-*' && mkdir -p data && cat raw.tar.part-* | tar -xf - -C data
-uv run longtail verify --manifest snapshot/raw_manifest.json   # every file against its hash
-uv run longtail build --check                                  # fails if any number differs
+gh release download snapshot --dir tables
+uv run longtail verify --tables tables              # every table against its hash in git
+uv run longtail build --check --tables tables       # fails if any published number differs
 ```
 
 The GitHub Actions job does exactly this on every change and once a day, then
-publishes the page.
+publishes the page. The step before it, from the stored API responses to the
+token tables, is rerun at each daily run on the machine that holds the
+responses (`longtail build --check`) and compared with the same hashes. That
+comparison is ours, not an outsider's: the responses cannot be published.
 
 ## Layout
 
