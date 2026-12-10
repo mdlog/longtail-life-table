@@ -57,12 +57,15 @@
   "updated_utc": "2026-12-10T02:01:00Z"
  },
  "f": {
-  "evidence": null,
-  "numbers": {},
-  "result": "Runs on GitHub Actions once the repository is public. Until a real snapshot exists it rebuilds the simulated rehearsal and compares it with the committed copy.",
+  "evidence": "https://github.com/mdlog/longtail-life-table/actions/runs/48454518594",
+  "numbers": {
+   "first_run": 48454518594,
+   "rehearsal_matched": true
+  },
+  "result": "On 10 Dec 2026 a fresh GitHub Actions machine ran the 95 tests and rebuilt the simulated rehearsal: every number matched the committed copy. The same job checks the real snapshot against its hash manifest and rebuilds the real results from it as soon as they exist.",
   "status": "pending",
   "title": "Every number rebuilt from the frozen snapshot on a clean machine",
-  "updated_utc": "2026-12-10T02:01:00Z"
+  "updated_utc": "2026-12-10T02:13:33Z"
  },
  "g": {
   "evidence": null,

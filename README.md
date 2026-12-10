@@ -80,7 +80,8 @@ uv run longtail site          # the page
 uv run longtail trace <mint>  # one token's outcome and the stored responses it came from
 ```
 
-Recorders that run until the deadline (unit files in [`deploy/`](deploy)):
+The daily rerun is `scripts/daily.sh` on a timer (pull, rebuild, re-check, upload the
+stored responses, push). Recorders that run until the deadline (unit files in [`deploy/`](deploy)):
 `longtail stream` (the new-token WebSocket), `longtail poll` (public new-pools
 list, a stopgap until the key arrived) and `longtail panel` (on-chain readings
 for check g).
@@ -151,7 +152,7 @@ The stored responses are attached to the `snapshot` release. To verify without
 a key:
 
 ```bash
-gh release download snapshot --pattern 'raw*.tar' && mkdir -p data && tar -xf raw.tar -C data
+gh release download snapshot --pattern 'raw.tar.part-*' && mkdir -p data && cat raw.tar.part-* | tar -xf - -C data
 uv run longtail verify --manifest snapshot/raw_manifest.json   # every file against its hash
 uv run longtail build --check                                  # fails if any number differs
 ```

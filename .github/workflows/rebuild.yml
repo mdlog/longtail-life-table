@@ -46,9 +46,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download snapshot --repo "$GITHUB_REPOSITORY" --pattern 'raw*.tar' --dir "$RUNNER_TEMP/snapshot"
+          gh release download snapshot --repo "$GITHUB_REPOSITORY" --pattern 'raw.tar.part-*' --dir "$RUNNER_TEMP/snapshot"
           mkdir -p data
-          for f in "$RUNNER_TEMP"/snapshot/raw*.tar; do tar -xf "$f" -C data; done
+          cat "$RUNNER_TEMP"/snapshot/raw.tar.part-* | tar -xf - -C data
       - name: Every stored response matches the hash manifest in git
         if: hashFiles('results/results.json') != ''
         run: uv run longtail verify --manifest snapshot/raw_manifest.json

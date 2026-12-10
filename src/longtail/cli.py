@@ -99,8 +99,14 @@ def cmd_probe(args) -> int:
     from .chain import Rpc
     from .probe import run_all
 
+    import time
+
     store = _store()
     cg = _client_factory(store)()
+    while cg.tier != "pro" and args.wait_for_key:
+        time.sleep(30)
+        cg.close()
+        cg = _client_factory(store)()
     if cg.tier != "pro":
         print("the probe needs the Analyst key: megafilter, trades/range and liquidity_events are Analyst-only", file=sys.stderr)
         return 2
@@ -373,6 +379,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("probe", help="step 2: record what the API can and cannot do (Analyst key)")
     p.add_argument("--out", default="probe/probe.json")
+    p.add_argument("--wait-for-key", action="store_true", help="idle until the key appears in .env, then run once")
     p.set_defaults(fn=cmd_probe)
 
     p = sub.add_parser("plan", help="write the launch windows and sample sizes (after the probe, before outcomes)")

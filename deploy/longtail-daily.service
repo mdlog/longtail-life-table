@@ -1,0 +1,9 @@
+[Unit]
+Description=Long Tail daily rerun (pull, rebuild, checks, publish)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/path/to/longtail
+Environment=LONGTAIL_BIN=/path/to/longtail/.venv/bin/longtail
+ExecStart=/path/to/longtail/scripts/daily.sh
