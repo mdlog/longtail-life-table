@@ -155,13 +155,19 @@ def list_launches(cg, dexes: list[str], start: float, end: float, work: str | Pa
     back later. A slice that hits the paging limit is split in two and listed again.
     """
     progress = Progress(Path(work) / "list_progress.jsonl")
+    recorded: dict[str, list] = {}
+    for d in progress._done.values():
+        if "dex" in d:
+            recorded.setdefault(d["dex"], []).append([d["start"], d["end"]])
+    recorded = {dex: _merge(v) for dex, v in recorded.items()}
     tasks = []
     for dex in dexes:
         step = float({**SLICE_S, **(slice_s or {})}.get(dex, SLICE_DEFAULT_S))
         edge = (start // step) * step
         while edge < end:
             a, b = max(edge, start), min(edge + step, end)      # slices sit on fixed boundaries; the two ends are clipped
-            if b - a >= 1 and not progress.done(f"{dex}|{a:.0f}|{b:.0f}"):
+            # a stretch already recorded is not listed again, whatever slice length it was recorded with
+            if b - a >= 1 and not any(x <= a and b <= y for x, y in recorded.get(dex, [])):
                 tasks.append((a, dex, b))
             edge += step
     tasks.sort()
@@ -507,6 +513,17 @@ def listing_coverage(raw_root, plan: Plan) -> dict[str, list[list[float]]]:
     return {dex: _merge(v) for dex, v in spans.items()}
 
 
+def _coverage_share(raw_root, plan: Plan) -> dict:
+    """Per launchpad with any listing: the share of the launch window (up to the youngest listable launch) recorded in time."""
+    limit = (plan.snapshot or time.time()) - plan.list_min_age_s
+    target = sum(max(0.0, min(e, limit) - s) for s, e in plan.windows)
+    out = {}
+    for dex, spans in sorted(listing_coverage(raw_root, plan).items()):
+        got = sum(max(0.0, min(b, e, limit) - max(a, s)) for a, b in spans for s, e in plan.windows)
+        out[dex] = {"share": got / target if target else None, "stretches": len(spans)}
+    return out
+
+
 def parse_cohort(raw_root, plan: Plan) -> pd.DataFrame:
     """Tokens whose first launchpad pool was created inside a listed window that was recorded in full."""
     covered = listing_coverage(raw_root, plan)
@@ -838,7 +855,10 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
                 "final_liquidity_usd": info["final_liquidity_usd"], "lp_unobservable": bool(info["lp_unobservable_pools"]),
                 "reconciled_usd": reconciled_usd, "unreconciled_pools": len(info["unreconciled_pools"]),
                 "last_trade_reported": st["last_trade"], "last_trade_in_rows": max((f.t for f in flows if f.kind == SWAP), default=None),
-                "pool": m["pool"], "completed_at": st["completed_at"],
+                "pool": m["pool"], "completed_at": st["completed_at"], "weight": float(m["weight"]),
+                # the test of the last-trade rule: control tokens are pulled to the snapshot
+                "control": is_control(token),
+                "trades_after_reported_last": sum(1 for f in flows if f.kind == SWAP and (st["last_trade"] is None or f.t > st["last_trade"] + 60.0)),
                 "curve_units_at_ages": [_units_at(info["curve_units"], t0 + age) for age in PANEL_AGES],
                 "calls": sorted(calls | {st["call"], m["listed_by_call"]}),
             }
@@ -860,9 +880,11 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
         "cohort_tokens": int(sum(launched.values())),
         "sampled_tokens": int(len(sample)),
         "analysed_tokens": int(len(diag_tokens)),
+        "weight_sampled": float(sample["weight"].sum()) if len(sample) else 0.0,
+        "weight_analysed": float(sum(d["weight"] for d in diag_tokens)),
         "excluded": {reason: int(n) for reason, n in pd.Series(list(excluded.values())).value_counts().items()} if excluded else {},
         "cohort_by_launchpad": launched,
-        "listing_coverage": {dex: [[_iso(a), _iso(b)] for a, b in v] for dex, v in listing_coverage(raw_root, plan).items()} if cohort == "listed" else None,
+        "listing_coverage": _coverage_share(raw_root, plan) if cohort == "listed" else None,
         "chain_listing": created_info,
         "sample_by_launchpad": {k: int(v) for k, v in sample["launchpad"].value_counts().items()},
         "strata": [

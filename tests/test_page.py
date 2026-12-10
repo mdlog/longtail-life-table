@@ -22,9 +22,11 @@ def test_figure_is_well_formed_and_carries_what_a_lone_screenshot_needs(results)
     svg = figure.build_svg(results)
     xml.dom.minidom.parseString(svg)                       # well-formed
     assert "Data by CoinGecko API" in svg
-    assert f"n = {results['meta']['tokens']:,} tokens" in svg
+    assert f"(n = {results['meta']['tokens']:,})" in svg
     assert "Simulated data" in svg                          # simulated numbers always say so on the figure itself
-    assert "Kaplan-Meier" in svg and "95%" in svg and "launched on Solana launchpads between" in svg
+    assert "Kaplan-Meier" in svg and "95%" in svg and "Solana launchpad tokens" in svg
+    assert "Launches that had traded at least once, " in svg and "Every pump.fun launch, counted on Solana, " in svg
+    assert re.search(r"\d+ (to \d+ )?[A-Z][a-z]{2}( \d{4})? to \d+ [A-Z][a-z]{2} \d{4}", svg)      # the launch dates
 
 
 def test_every_number_drawn_on_the_figure_comes_from_the_results_file(results):
@@ -36,6 +38,36 @@ def test_every_number_drawn_on_the_figure_comes_from_the_results_file(results):
             if s.get("observable"):
                 assert f">{figure.pct(s['survival'])}<" in svg, (pad, h)
         assert f"n = {g['n']:,}" in svg
+
+
+def test_both_cohorts_are_drawn_and_every_number_of_the_chain_cohort_is_from_the_results_file(results):
+    svg = figure.build_svg(results)
+    chain = results["pump_fun_all_launches"]
+    g = chain["cells"][chain["headline_cell"]]["launchpads"]["pump-fun"]
+    assert "pump.fun, all launches" in svg and f"n = {g['n']:,}" in svg
+    for h in ("7", "30"):
+        if g["survival"][h].get("observable"):
+            assert f">{figure.pct(g['survival'][h]['survival'])}<" in svg
+    assert f"sampled from {chain['audit']['chain_listing']['launches']:,}" in svg
+
+
+def test_a_horizon_nobody_was_followed_to_is_said_to_be_unanswerable_not_drawn(results):
+    r = copy.deepcopy(results)
+    for c in r["cells"].values():
+        for g in list(c["launchpads"].values()) + [c["all"]]:
+            g["survival"]["30"] = {"observable": False}
+    svg = figure.build_svg(r)
+    xml.dom.minidom.parseString(svg)
+    assert "30 days cannot be answered for these" in svg and "Still alive after 7 days" in svg
+    assert "What became of them by day 7" in svg
+
+
+def test_the_chain_cohort_alone_makes_a_figure_and_a_headline(results):
+    alone = copy.deepcopy(results["pump_fun_all_launches"])
+    svg = figure.build_svg(alone)
+    xml.dom.minidom.parseString(svg)
+    assert "of pump.fun tokens still have real liquidity" in figure.headline(alone)
+    assert "Data by CoinGecko API" in svg
 
 
 def test_headline_names_the_extremes_only_when_that_pair_is_separated(results):
@@ -56,8 +88,10 @@ def test_percentages_keep_two_decimals_below_one_percent():
 def test_page_shows_results_checks_and_credit(results):
     reg = {"d": {"title": "t", "status": "passed", "result": "Recovered 3.70% as 3.69%.", "updated_utc": "2026-12-10T00:00:00Z"},
            "a": {"title": "t", "status": "failed", "result": "Coverage was 61%.", "updated_utc": "2026-12-12T00:00:00Z"}}
-    html_ = page.build_page(results, reg, [{"snapshot_utc": "2026-12-13T00:00:00Z", "tokens": 10, "alive_7d": {"pump-fun": 0.04}}], repo_url="https://example.org/r")
+    html_ = page.build_page(results, reg, [{"snapshot_utc": "2026-12-13T00:00:00Z", "tokens": 10, "alive_7d": {"pump-fun": 0.04}, "pump_fun_all_launches": {"tokens": 5, "alive_7d": 0.03, "alive_30d": None}}], repo_url="https://example.org/r")
     assert "Data by CoinGecko API" in html_ and "<svg" in html_
+    assert "pump.fun from the two launch lists" in html_ and "Every pump.fun launch, counted on Solana" in html_
+    assert "control tokens pulled right up to the snapshot" in html_
     assert "✕ Failed" in html_ and "Coverage was 61%." in html_          # a failed check is shown as failed
     assert "○ Not run yet" in html_                                        # checks with no entry are not hidden
     assert html_.count('class="id"') == 7

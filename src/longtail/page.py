@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 from .checks import TITLES
-from .figure import NAMES, build_svg, display_name, headline, ordered_launchpads, pct
+from .figure import NAMES, _span, build_svg, chain_block, display_name, headline, ordered_launchpads, pct
 from .lifecycle import NEVER, PULLED, SILENT, SOLD, UNOBSERVED
 
 CAUSE_NAMES = {
@@ -137,27 +137,70 @@ def _numbers_table(results: dict) -> str:
     head = results["cells"][results["headline_cell"]]
     order = (NEVER, SOLD, PULLED, UNOBSERVED, SILENT)
     alive, causes = [], []
-    for pad in ordered_launchpads(head) + ["__all__"]:
+    pads = ordered_launchpads(head)
+    for pad in pads + (["__all__"] if len(pads) > 1 else []):
         g = head["all"] if pad == "__all__" else head["launchpads"][pad]
         name = "All launchpads together" if pad == "__all__" else display_name(pad)
         alive.append(f"<tr><td>{e(name)}</td><td>{g['n']:,}</td>{_ci(g['survival']['7'])}{_ci(g['survival']['30'])}</tr>")
         cells = []
         for c in order:
             v7, v30 = g["incidence_exact"][c]["7"], g["incidence_exact"][c]["30"]
-            cells.append(f"<td>{pct(v7) if v7 is not None else 'n/a'}<small>{pct(v30) if v30 is not None else 'n/a'} by day 30</small></td>")
+            cells.append(f"<td>{pct(v7) if v7 is not None else 'n/a'}<small>{pct(v30) + ' by day 30' if v30 is not None else 'day 30 not reached'}</small></td>")
         causes.append(f"<tr><td>{e(name)}</td>{''.join(cells)}</tr>")
     cause_heads = "".join(f"<th>{e(CAUSE_NAMES[c])}<small>by day 7</small></th>" for c in order)
     return (
         '<div class="scroll"><table><thead><tr><th>Launchpad</th><th>Tokens</th><th>Alive after 7 days<small>95% interval</small></th>'
         f'<th>Alive after 30 days<small>95% interval</small></th></tr></thead><tbody>{"".join(alive)}</tbody></table></div>'
-        "<h3>How the rest ended</h3>"
+        "<h4>How the rest ended</h4>"
         f'<div class="scroll"><table><thead><tr><th>Launchpad</th>{cause_heads}</tr></thead><tbody>{"".join(causes)}</tbody></table></div>'
+    )
+
+
+def _cohort_note(results: dict) -> str:
+    meta, a = results["meta"], results.get("audit") or {}
+    span = _span(*meta["launch_window_utc"])
+    if meta.get("cohort") == "created":
+        c = a.get("chain_listing") or {}
+        return (
+            f"Launched {e(span)}. {c.get('launches', 0):,} launches were counted on Solana over {len(c.get('days', []))} whole days; "
+            f"{meta['plan']['chain_per_day']:,} a day were drawn at random and {meta['tokens']:,} analysed."
+        )
+    pooled = ": " + ", ".join(e(display_name(p)) for p in meta["pooled_as_other"]) if meta["pooled_as_other"] else " (none were)"
+    return f"Launched {e(span)}. Launchpads with fewer than {meta['min_tokens_for_own_curve']} tokens are pooled{pooled}."
+
+
+def _two_lists(results: dict) -> str:
+    x = results.get("two_launch_lists")
+    if not x or not x.get("pool_list") or not x.get("chain_list_traded_at_least_once"):
+        return ""
+
+    def cell(d: dict) -> str:
+        s = d["7"]
+        if not s.get("observable"):
+            return f"<td>{d['n']:,}</td><td>not followed this long yet</td>"
+        return f"<td>{d['n']:,}</td><td><b>{pct(s['alive'])}</b><small>{pct(s['ci95'][0])} to {pct(s['ci95'][1])}</small></td>"
+
+    share = x.get("share_of_chain_launches_with_a_trade_row")
+    rows = (
+        f"<tr><td>CoinGecko's pool list</td>{cell(x['pool_list'])}</tr>"
+        f"<tr><td>Solana, launches with at least one trade</td>{cell(x['chain_list_traded_at_least_once'])}</tr>"
+        f"<tr><td>Solana, every launch</td>{cell(x['chain_list_every_launch'])}</tr>"
+    )
+    return (
+        "<h3>pump.fun from the two launch lists</h3>"
+        f"<p>The pool list only carries launches that have traded. Over the launch days both lists cover ({e(x['launches_from_utc'][:10])} to {e(x['launches_to_utc'][:10])}), "
+        + (f"{pct(share)} of pump.fun launches counted on Solana have at least one trade row. " if share is not None else "")
+        + "If the two lists describe the same tokens, the first two rows should agree.</p>"
+        f'<div class="scroll"><table><thead><tr><th>Launch list</th><th>Tokens</th><th>Alive after 7 days<small>95% interval</small></th></tr></thead><tbody>{rows}</tbody></table></div>'
     )
 
 
 def _sensitivity(results: dict) -> str:
     cells, head_key = results["cells"], results["headline_cell"]
     pads = [p for p in ordered_launchpads(cells[head_key]) if p != "other"]
+    con = results["conclusion"]
+    compare = "pairs" in con
+    h = con.get("ordering_horizon_days", 30)
     rows = []
     order = sorted(cells, key=lambda k: (k != head_key, cells[k]["settings"]["anomalous_included"], cells[k]["settings"]["floor_usd"], cells[k]["settings"]["silence_h"]))
     for key in order:
@@ -170,36 +213,61 @@ def _sensitivity(results: dict) -> str:
             g = c["launchpads"].get(p)
             s7 = g["survival"]["7"] if g else {}
             s30 = g["survival"]["30"] if g else {}
-            tds.append(f"<td>{pct(s7['survival']) if s7.get('observable') else 'n/a'}<small>{pct(s30['survival']) if s30.get('observable') else 'n/a'} at 30 d</small></td>")
-        tds.append(f"<td>{' › '.join(display_name(p) for p in c['ordering_30d']) or 'n/a'}</td>")
-        lr = c["logrank"]
-        tds.append(f"<td>{'p < 0.001' if lr and lr['overall_p'] < 0.001 else ('p = %.3f' % lr['overall_p'] if lr else 'n/a')}</td>")
+            tds.append(f"<td>{pct(s7['survival']) if s7.get('observable') else 'n/a'}<small>{pct(s30['survival']) + ' at 30 d' if s30.get('observable') else '30 d not reached'}</small></td>")
+        if compare:
+            tds.append(f"<td>{' › '.join(display_name(p) for p in c[f'ordering_{h}d']) or 'n/a'}</td>")
+            lr = c["logrank"]
+            tds.append(f"<td>{'p < 0.001' if lr and lr['overall_p'] < 0.001 else ('p = %.3f' % lr['overall_p'] if lr else 'n/a')}</td>")
         rows.append(f'<tr{" class=head-cell" if key == head_key else ""}>' + "".join(tds) + "</tr>")
     heads = "".join(f"<th>{e(display_name(p))}<small>alive at 7 d</small></th>" for p in pads)
-    con = results["conclusion"]
+    extra = f"<th>Order at {h} days</th><th>Log-rank, all launchpads</th>" if compare else ""
+    table = f'<div class="scroll"><table><thead><tr><th>Floor, silence window, flagged trades</th>{heads}{extra}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    if not compare:
+        return table
     sep = con.get("separated_pairs") or []
     if sep:
         verdict = "Pairs that differ under every definition tried: " + "; ".join(f"{display_name(a)} and {display_name(b)}" for a, b in sep) + "."
     else:
         verdict = "No pair of launchpads differs under every definition tried: the data does not separate the launchpads."
-    flips = len(con.get("cells_where_30d_ordering_differs", []))
+    flips = len(con.get("cells_where_ordering_differs", con.get("cells_where_30d_ordering_differs", [])))
     return (
-        f"<p>{e(verdict)} The ranking at 30 days differs from the headline ranking in {flips} of {con['cells_checked']} definitions. "
-        "Two launchpads are called different only if their curves differ significantly (log-rank, Holm-corrected, 0.05) and their order at 30 days never flips.</p>"
-        f'<div class="scroll"><table><thead><tr><th>Floor, silence window, flagged trades</th>{heads}<th>Order at 30 days</th><th>Log-rank, all launchpads</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+        f"<p>{e(verdict)} The ranking at {h} days differs from the headline ranking in {flips} of {con['cells_checked']} definitions. "
+        f"Two launchpads are called different only if their curves differ significantly (log-rank, Holm-corrected, 0.05) and their order at {h} days never flips.</p>"
+        + table
     )
 
 
 def _audit(results: dict) -> str:
     a = results.get("audit") or {}
     head = results["cells"][results["headline_cell"]]["all"]
+    created = results["meta"].get("cohort") == "created"
     items = []
     if a.get("sampled_tokens") is not None:
         ex = a.get("excluded") or {}
+        where = "counted on Solana" if created else "listed in the launch window"
         items.append(
-            f"{a['cohort_tokens']:,} launches were listed in the launch windows, {a['sampled_tokens']:,} were drawn for analysis and {a['analysed_tokens']:,} were analysed. "
+            f"{a['cohort_tokens']:,} launches were {where}, {a['sampled_tokens']:,} were drawn for analysis and {a['analysed_tokens']:,} were analysed. "
             + ("None was left out." if not ex else "Left out: " + "; ".join(f"{n:,} ({e(r)})" for r, n in ex.items()) + ".")
         )
+    low = a.get("if_left_out_never_alive")
+    if low:
+        items.append("If every launch left out is taken as never having reached the floor, the shares alive become " + " and ".join(f"{pct(v)} at {h} days" for h, v in low.items()) + ".")
+    c = a.get("chain_listing")
+    if c:
+        short = [d for d in c.get("days", []) if d["resolved"] < d["sampled"]]
+        items.append(
+            f"{c.get('failed_transactions', 0):,} failed transactions signed by the mint authority were not counted as launches. "
+            + ("Every sampled creation transaction was read back." if not short and not c.get("problems") else "Not read back: " + "; ".join(f"{n:,} ({e(k)})" for k, n in (c.get("problems") or {}).items()) + ".")
+        )
+    cov = a.get("listing_coverage")
+    if cov:
+        shares = {k: v["share"] for k, v in cov.items() if v.get("share") is not None}
+        if shares:
+            worst = min(shares, key=shares.get)
+            items.append(
+                f"The pool list was recorded in time for {pct(sum(shares.values()) / len(shares), 0)} of the launch window on average over {len(shares)} launchpads "
+                f"(lowest: {e(display_name(worst))}, {pct(shares[worst], 0)}). Launches in a stretch that was not recorded in time are in no figure."
+            )
     q = a.get("launch_pool_quote_assets")
     if q:
         items.append(f"{q['not_counted_tokens']:,} tokens launched against an asset that is not counted as real liquidity (another launchpad coin, for example). They can only ever show as never reaching the floor.")
@@ -213,6 +281,13 @@ def _audit(results: dict) -> str:
     lt = a.get("last_trade_time_rows_vs_status") or {}
     if lt.get("tokens_compared"):
         items.append(f"Last trade time in the trade rows matches the token's reported last trade within a minute for {pct(lt['share_within_60s'])} of {lt['tokens_compared']:,} tokens.")
+    rule = a.get("last_trade_rule")
+    if rule and rule.get("control_tokens_pulled_to_the_snapshot"):
+        items.append(
+            f"Trades are pulled up to an hour past each token's reported last trade. Of {rule['control_tokens_pulled_to_the_snapshot']:,} control tokens pulled right up to the snapshot, "
+            f"{rule['control_tokens_with_a_trade_after_the_reported_last']:,} had a trade later than that. "
+            f"Of {rule['tokens_with_no_reported_trade']:,} tokens with no reported trade, {rule['of_those_with_trade_rows']:,} had trade rows."
+        )
     if "cause_decided_by_larger_share" in head:
         items.append(f"For {head['cause_decided_by_larger_share']:,} ended tokens neither withdrawals nor selling explained more than half of the fall; the larger share decided the cause.")
     r7 = head.get("counted_alive_at_7d_but_not_alive_that_day")
@@ -243,10 +318,20 @@ def _history(history: list[dict]) -> str:
     if not history:
         return "<p>No runs recorded yet.</p>"
     pads = sorted({p for h in history for p in h.get("alive_7d", {})})
+    chain = any(h.get("pump_fun_all_launches") for h in history)
     head = "".join(f"<th>{e(display_name(p))}<small>alive at 7 d</small></th>" for p in pads)
+    if chain:
+        head += "<th>Every pump.fun launch<small>alive at 7 d, at 30 d</small></th>"
+
+    def chain_cell(h: dict) -> str:
+        c = h.get("pump_fun_all_launches") or {}
+        seven, thirty = c.get("alive_7d"), c.get("alive_30d")
+        return f"<td>{pct(seven) if seven is not None else 'n/a'}<small>{pct(thirty) if thirty is not None else 'n/a'}</small></td>"
+
     rows = "".join(
         f"<tr><td>{e(h['snapshot_utc'][:16].replace('T', ' '))} UTC</td><td>{h['tokens']:,}</td>"
         + "".join(f"<td>{pct(h['alive_7d'][p]) if h['alive_7d'].get(p) is not None else 'n/a'}</td>" for p in pads)
+        + (chain_cell(h) if chain else "")
         + "</tr>"
         for h in history[-14:][::-1]
     )
@@ -270,7 +355,9 @@ DEFINITIONS = """
 
 LIMITS = """
 <ul>
-<li>The result covers tokens CoinGecko indexes. Check a measures how many launches that misses.</li>
+<li>For launchpads other than pump.fun, 30 days is not answered. CoinGecko's pool list drops a pool about a week after its last trade, so launches older than that cannot be listed, and the ones still listed are the ones that kept trading.</li>
+<li>The comparison across launchpads covers launches that had traded at least once when the list was recorded. A launch nobody ever traded is in the pump.fun count from Solana and in no other row.</li>
+<li>pump.fun's launch list is read from Solana: the transactions its mint authority signed. Every outcome comes from the CoinGecko API. A launch CoinGecko has no record of is left out, and counted above.</li>
 <li>Deposits and withdrawals are in the data only for PumpSwap and Meteora DAMM v2, and only from May 2026. Elsewhere a withdrawal can be detected from the balance reported today, but not dated; it is dated as late as the trade rows allow, which can only lengthen a token's recorded life.</li>
 <li>A token paired with another launchpad coin holds no real liquidity under these definitions, whatever its price says.</li>
 <li>A token that drops out and comes back is counted as alive in between. The section above says how many did.</li>
@@ -296,24 +383,31 @@ def build_page(results: dict | None, register: dict, history: list[dict], *, rep
             '<a href="results.json">Every number on this page (JSON)</a><a href="#numbers">Read it as a table</a></div></figure>'
         )
         defs = DEFINITIONS.format(floor=f"${int(st['floor_usd']):,}", window=st["silence_h"])
+        chain = chain_block(results)
+        second = chain if chain is not None and chain is not results else None
+        first_title = {"listed": "Launchpads side by side: launches that had traded at least once", "created": "Every pump.fun launch, counted on Solana"}.get(meta.get("cohort"), "By launchpad")
+        numbers = f"<h3>{e(first_title)}</h3>{_numbers_table(results)}<p class=\"note\">{_cohort_note(results)}</p>"
+        sens = _sensitivity(results)
+        if second is not None:
+            numbers += f"<h3>Every pump.fun launch, counted on Solana</h3>{_numbers_table(second)}<p class=\"note\">{_cohort_note(second)}</p>" + _two_lists(results)
+            sens += "<h3>Every pump.fun launch</h3>" + _sensitivity(second)
         body = f"""
 <section id="numbers"><h2>The numbers</h2>
 <p>Each share is a Kaplan-Meier estimate with its 95% interval and the number of tokens followed beyond that day. The cause columns are cumulative incidence: the share of all launches that had ended that way by day 7 and by day 30.</p>
-{_numbers_table(results)}
-<p class="note">Tokens launched from {e(_day(meta['launch_window_utc'][0]))} to {e(_day(meta['launch_window_utc'][1]))}. Launchpads with fewer than {meta['min_tokens_for_own_curve']} tokens are pooled{': ' + ', '.join(e(display_name(p)) for p in meta['pooled_as_other']) if meta['pooled_as_other'] else ' (none were)'}.</p>
+{numbers}
 </section>
 <section><h2>What counts as alive</h2>{defs}<p>These definitions, the tests and the rule for calling two launchpads different were <a href="{e(methods_url)}">written down and committed</a> before any outcome data was pulled. Later changes are listed there with their dates and reasons.</p></section>
-<section><h2>Under other definitions</h2>{_sensitivity(results)}</section>
+<section><h2>Under other definitions</h2>{sens}</section>
 """
-        audit = f'<section><h2>What did not reconcile</h2>{_audit(results)}</section>'
+        audit_body = _audit(results) if second is None else f"<h3>{e(first_title)}</h3>{_audit(results)}<h3>Every pump.fun launch, counted on Solana</h3>{_audit(second)}"
+        audit = f'<section><h2>What did not reconcile</h2>{audit_body}</section>'
         description = title
     else:
         stamp, sim = "No result yet", ""
         figure = (
             '<div class="sheet empty"><h2>No result yet</h2>'
-            "<p>The definitions and tests are fixed and the pipeline has been rehearsed end to end on simulated tokens. "
-            "No real token's outcome has been pulled: that starts when the CoinGecko Analyst key for the hackathon arrives, "
-            "and the first numbers appear here the same day.</p>"
+            "<p>The definitions, the tests and the sampling plan are fixed and committed, and the launch lists are being recorded. "
+            "No token's outcome has been analysed yet. The first numbers appear here when the first pull has finished.</p>"
             "<p>Until then this page shows only what has actually been done: the method, and the checks below.</p></div>"
         )
         defs = DEFINITIONS.format(floor="$5,000", window=24)
@@ -331,7 +425,7 @@ def build_page(results: dict | None, register: dict, history: list[dict], *, rep
 <body>{sim}<div class="wrap">
 <div class="mast"><b>Long Tail life table</b><span>{e(stamp)}</span></div>
 <h1>How long do Solana launchpad tokens keep real liquidity?</h1>
-<p class="lede">A life table for tokens: of everything launched on Solana launchpads, the share that still holds real liquidity 7 and 30 days later, by launchpad, and what ended the rest.</p>
+<p class="lede">A life table for tokens: the share of Solana launchpad tokens that still holds real liquidity a week after launch, launchpad by launchpad, the same for every pump.fun launch after 30 days, and what ended the rest.</p>
 {figure}
 {body}
 <section><h2>Checks</h2>
@@ -343,7 +437,7 @@ def build_page(results: dict | None, register: dict, history: list[dict], *, rep
 <p>Every API response is stored unchanged with its SHA-256 hash. The numbers on this page are rebuilt from those stored responses each day by a scheduled job, and on every change by a second job that fails if any number differs from the published file.</p>
 {_history(history)}
 <p>{repo_link}</p></section>
-<footer><b>Data by CoinGecko API</b><span>Checks use Solana RPC, a block explorer and Dune; they never produce a published number.</span></footer>
+<footer><b>Data by CoinGecko API</b><span>pump.fun's launch list is read from Solana. The checks also use a block explorer and Dune. No outcome comes from any of them.</span></footer>
 </div><div id="tip" role="tooltip"></div><script>{JS}</script></body></html>
 """
 

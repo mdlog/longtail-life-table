@@ -138,3 +138,40 @@ def test_one_token_in_fifty_is_pulled_to_the_snapshot_whatever_its_last_trade():
     assert pipeline.trades_end(t0, now, None, control=True) == now
     picked = sum(pipeline.is_control(f"mint{i}") for i in range(20_000))
     assert 300 < picked < 500
+
+
+def test_both_cohorts_are_published_side_by_side_with_the_cross_check_between_the_two_lists(tmp_path):
+    import json
+
+    from fake_api import ANY_AGE, PADS
+    from longtail import report
+
+    universe = make_universe(500, seed=21)                                    # pump-fun and meteora-dbc
+    creations = [{"t": t["t0"], "signature": f"sig{m}", "mint": m, "curve": t["curve"], "err": None} for m, t in universe.items() if t["pad"] == "pump-fun"]
+    node, api = FakeNode(creations, NOW, page_size=200), FakeCoinGecko(universe)
+    store = RawStore(tmp_path / "raw", flush_rows=400)
+    cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
+    rpc = chain.Rpc(store, url="http://node.test", per_second=1e9, sleep=lambda s: None, client=httpx.Client(transport=node.transport()))
+    plan = pipeline.Plan(launchpads=[p for p, _ in PADS], windows=[[NOW - 45 * DAY, NOW - 3600.0]], created_windows=[[START, END]], created_per_day=8, **ANY_AGE)
+    out = pipeline.pull(cg, plan, tmp_path / "raw", tmp_path / "work", round_tag="r1", workers=4, clock=lambda: NOW, log=lambda *_: None, rpc=rpc)
+    store.close()
+    plan.snapshot = out["pulled_to"]
+    plan.save(tmp_path / "plan.json")
+    (tmp_path / "quotes.json").write_text(json.dumps({"solana": {SOL: "SOL"}, "solana_committed": [SOL]}))
+    result, tokens, diag = report.build_results(tmp_path / "raw", tmp_path / "plan.json", tmp_path / "work", quotes_path=tmp_path / "quotes.json", manifest_path=tmp_path / "none.json", n_boot=50)
+    assert result["meta"]["cohort"] == "listed" and set(result["cells"][result["headline_cell"]]["launchpads"]) == {"pump-fun", "meteora-dbc"}
+    chain_block = result["pump_fun_all_launches"]
+    assert chain_block["meta"]["cohort"] == "created" and list(chain_block["cells"][chain_block["headline_cell"]]["launchpads"]) == ["pump-fun"]
+    assert chain_block["audit"]["chain_listing"]["launches"] == sum(1 for c in node.txs if START <= node.time_of(c["slot"]) < END)
+    assert chain_block["audit"]["analysed_share_of_launches"] == pytest.approx(1.0)
+    x = result["two_launch_lists"]
+    assert x["pool_list"]["n"] > x["chain_list_every_launch"]["n"] > 100
+    # the stand-in pool list carries every launch, so the chain sample must agree with it within sampling error
+    a, b = x["pool_list"]["7"], x["chain_list_every_launch"]["7"]
+    assert a["observable"] and b["observable"]
+    assert b["ci95"][0] - 0.02 <= a["alive"] <= b["ci95"][1] + 0.02
+    assert set(tokens["cohort"]) == {"listed", "created"} and set(diag["cohort"]) == {"listed", "created"}
+    json.dumps(result)                                                         # everything published is plain JSON
+    # the control sample for the last-trade rule: no trade after the reported last trade in a consistent source
+    rule = result["audit"]["last_trade_rule"]
+    assert rule["control_tokens_pulled_to_the_snapshot"] > 5 and rule["control_tokens_with_a_trade_after_the_reported_last"] == 0

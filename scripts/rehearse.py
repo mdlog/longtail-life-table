@@ -22,8 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tests"))
 
 from fake_api import ANY_AGE, NOW, SOL, FakeCoinGecko, make_universe  # noqa: E402
+from fake_rpc import FakeNode  # noqa: E402
 
-from longtail import analysis, pipeline, report  # noqa: E402
+from longtail import chain, pipeline, report  # noqa: E402
 from longtail.cg import CoinGecko  # noqa: E402
 from longtail.simulate import DAY, TRUTHS  # noqa: E402
 from longtail.store import RawStore, build_manifest  # noqa: E402
@@ -41,21 +42,34 @@ def main() -> int:
     args = ap.parse_args()
     out = Path(args.out)
     raw, work = out / "raw", out / "work"
-    api = FakeCoinGecko(make_universe(args.tokens, seed=20261210, window_days=60.0, pads=PADS))
+    universe = make_universe(args.tokens, seed=20261210, window_days=60.0, pads=PADS)
+    api = FakeCoinGecko(universe)
+    # the stand-in chain: every pump.fun launch of the universe, signed by the mint authority
+    node = FakeNode([{"t": t["t0"], "signature": f"sig{m}", "mint": m, "curve": t["curve"], "err": None} for m, t in universe.items() if t["pad"] == "pump-fun"], NOW)
     store = RawStore(raw, flush_rows=500)
     cg = CoinGecko(store, api_key="simulated", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
-    plan = pipeline.Plan(launchpads=[p for p, _ in PADS], windows=[[NOW - 62 * DAY, NOW - 3600.0]], **ANY_AGE)
-    res = pipeline.pull(cg, plan, raw, work, round_tag="rehearsal", workers=1, clock=lambda: NOW, log=lambda *_: None)
+    rpc = chain.Rpc(store, url="http://node.simulated", per_second=1e9, sleep=lambda s: None, client=httpx.Client(transport=node.transport()))
+    plan = pipeline.Plan(
+        launchpads=[p for p, _ in PADS], windows=[[NOW - 62 * DAY, NOW - 3600.0]],
+        created_windows=[[(NOW // DAY - 60) * DAY, (NOW // DAY - 1) * DAY]], created_per_day=max(4, args.tokens // 90), **ANY_AGE,
+    )
+    res = pipeline.pull(cg, plan, raw, work, round_tag="rehearsal", workers=1, clock=lambda: NOW, log=lambda *_: None, rpc=rpc)
     store.close()
     plan.snapshot = res["pulled_to"]
-    tokens, diag = pipeline.build(raw, plan, {SOL: "SOL"}, work)
-    result = analysis.analyse(tokens, {"simulated": True, "snapshot_utc": report._iso(NOW), "planted_survival": {p: {"7": t.survival(7), "30": t.survival(30)} for p, t in PADS}}, n_boot=args.boot)
-    result["audit"] = analysis.round_floats(report.audit_summary(diag, {SOL: "SOL"}))
+    plan.save(out / "plan.json")
+    (out / "quote_assets.json").write_text(json.dumps({"solana": {SOL: "SOL"}, "solana_committed": [SOL]}))
+    result, _, _ = report.build_results(raw, out / "plan.json", work, quotes_path=out / "quote_assets.json", manifest_path=out / "no_manifest.json", n_boot=args.boot)
+    planted = {p: {"7": t.survival(7), "30": t.survival(30)} for p, t in PADS}
+    for block in (result, result["pump_fun_all_launches"]):
+        block["meta"].update({"simulated": True, "planted_survival": planted})
     report.write_results(result, out / "results.json")
     head = result["cells"][result["headline_cell"]]["launchpads"]
     for pad, truth in PADS:
         s7 = head[pad]["survival"]["7"]
         print(f"{pad:18s} n={head[pad]['n']:5d}  S(7d) planted {truth.survival(7):.4f}  rebuilt {s7['survival']:.4f} [{s7['ci_low']:.4f}, {s7['ci_high']:.4f}]")
+    c = result["pump_fun_all_launches"]
+    c7 = c["cells"][c["headline_cell"]]["all"]["survival"]["7"]
+    print(f"{'pump-fun, chain list':18s} n={c['meta']['tokens']:5d}  S(7d) planted {PADS[0][1].survival(7):.4f}  rebuilt {c7['survival']:.4f} [{c7['ci_low']:.4f}, {c7['ci_high']:.4f}]")
     print("calls stored:", sum(m["rows"] for m in build_manifest(raw)), "->", out / "results.json")
     if args.write:
         report.write_results(result, args.write)

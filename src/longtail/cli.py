@@ -238,6 +238,10 @@ def cmd_build(args) -> int:
         "alive_7d": {k: v["survival"]["7"].get("survival") for k, v in head.items()},
         "alive_30d": {k: v["survival"]["30"].get("survival") for k, v in head.items()},
     }
+    chain = result.get("pump_fun_all_launches")
+    if chain:
+        alive = chain["cells"][chain["headline_cell"]]["all"]["survival"]
+        entry["pump_fun_all_launches"] = {"tokens": chain["meta"]["tokens"], "alive_7d": alive["7"].get("survival"), "alive_30d": alive["30"].get("survival")}
     lines = [l for l in lines if json.loads(l)["snapshot_utc"] != entry["snapshot_utc"]] + [json.dumps(entry, sort_keys=True)]
     hist.write_text("\n".join(lines) + "\n")
     print(f"{result['meta']['tokens']} tokens -> {args.out}")

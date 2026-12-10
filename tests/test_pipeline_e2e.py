@@ -159,6 +159,9 @@ def test_launch_lists_are_recorded_slice_by_slice_and_not_fetched_twice(tmp_path
     calls = len(api.calls) if hasattr(api, "calls") else None
     again = pipeline.list_launches(cg, pads, start, end, tmp_path / "work", workers=4, clock=lambda: NOW, log=lambda *_: None)
     assert first["slices"] > 3 * 5                                                # default slices: minutes for pump.fun, hours for the rest
+    # the same stretch asked for with another slice length is still not fetched again
+    wider = pipeline.list_launches(cg, pads, start, end, tmp_path / "work", workers=4, clock=lambda: NOW, log=lambda *_: None, slice_s={"pump-fun": 600.0})
+    assert wider["slices"] == 0
     store.close()
     assert first["slices"] > 0 and first["failed"] == 0 and first["too_old"] == 0
     assert again["slices"] == 0 and again["pages"] == 0                       # nothing is listed twice

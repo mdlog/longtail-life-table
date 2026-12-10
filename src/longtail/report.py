@@ -24,6 +24,12 @@ def audit_summary(diag: dict, quotes: dict) -> dict:
     """What the build could not reconcile, in numbers. Published as is."""
     d: pd.DataFrame = diag["tokens"]
     out = {k: diag[k] for k in ("cohort_tokens", "sampled_tokens", "analysed_tokens", "excluded", "cohort_by_launchpad", "sample_by_launchpad", "strata")}
+    for k in ("cohort", "listing_coverage", "chain_listing"):
+        if diag.get(k) is not None:
+            out[k] = diag[k]
+    if diag.get("weight_sampled"):
+        # the share of launches (by weight) that the analysed tokens stand for
+        out["analysed_share_of_launches"] = diag["weight_analysed"] / diag["weight_sampled"]
     if d.empty:
         return out
     gap = d["gap_to_reported_usd"].dropna().abs()
@@ -57,28 +63,123 @@ def audit_summary(diag: dict, quotes: dict) -> dict:
             },
         }
     )
+    if "control" in d:
+        ctl = d[d["control"]]
+        silent = d[d["last_trade_reported"].isna()]
+        out["last_trade_rule"] = {
+            "control_tokens_pulled_to_the_snapshot": int(len(ctl)),
+            "control_tokens_with_a_trade_after_the_reported_last": int((ctl["trades_after_reported_last"] > 0).sum()),
+            "tokens_with_no_reported_trade": int(len(silent)),
+            "of_those_with_trade_rows": int((silent["trades"] > 0).sum()),
+        }
     return out
 
 
-def build_results(raw_root, plan_path, work, quotes_path="config/quote_assets.json", manifest_path="snapshot/raw_manifest.json", n_boot: int = 2000) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
-    plan = pipeline.Plan.load(plan_path)
-    quotes = load_quote_assets(quotes_path)
-    tokens, diag = pipeline.build(raw_root, plan, quotes, work)
-    meta = {
+def _alive(block: dict, h: str) -> dict:
+    s = block["survival"][h]
+    return {"observable": bool(s.get("observable")), "alive": s.get("survival"), "ci95": [s.get("ci_low"), s.get("ci_high")], "at_risk": s.get("at_risk")}
+
+
+def _one_group(rows: pd.DataFrame) -> dict | None:
+    """Headline-cell survival of one set of tokens taken together."""
+    if rows.empty:
+        return None
+    rows = rows.sort_values("token", kind="mergesort").reset_index(drop=True)
+    cell = analysis.analyse_cell(rows, pd.Series(["all"] * len(rows), index=rows.index), full=False, n_boot=0)
+    return {"n": int(len(rows)), "7": _alive(cell["all"], "7"), "30": _alive(cell["all"], "30")}
+
+
+def two_lists_check(listed: pd.DataFrame, created: pd.DataFrame, created_diag: pd.DataFrame, pad: str = "pump-fun") -> dict | None:
+    """pump.fun at 7 days from the two launch lists, over the launch days they share (METHODS amendment 5).
+
+    The pool list only carries launches that have traded, so the chain cohort
+    is cut down to launches with at least one trade row before comparing.
+    """
+    a = _headline_rows(listed)
+    a = a[a["launchpad"] == pad]
+    b = _headline_rows(created)
+    if a.empty or b.empty:
+        return None
+    lo, hi = max(a["t0"].min(), b["t0"].min()), min(a["t0"].max(), b["t0"].max())
+    if hi <= lo:
+        return None
+    a, b = a[(a["t0"] >= lo) & (a["t0"] <= hi)], b[(b["t0"] >= lo) & (b["t0"] <= hi)]
+    traded = set(created_diag.loc[created_diag["trades"] > 0, "token"])
+    bt = b[b["token"].isin(traded)]
+    return {
+        "launchpad": pad,
+        "launches_from_utc": _iso(lo), "launches_to_utc": _iso(hi),
+        "pool_list": _one_group(a),
+        "chain_list_traded_at_least_once": _one_group(bt),
+        "chain_list_every_launch": _one_group(b),
+        "share_of_chain_launches_with_a_trade_row": float(bt["weight"].sum() / b["weight"].sum()) if len(b) else None,
+    }
+
+
+def _meta(plan, quotes: dict, manifest_path) -> dict:
+    return {
         "snapshot_utc": _iso(plan.snapshot),
         "cutoff_headline_utc": _iso(plan.snapshot - 86_400),
-        "plan": {"launchpads": plan.launchpads, "windows_utc": [[_iso(a), _iso(b)] for a, b in plan.windows], "per_stratum": plan.per_stratum, "seed": plan.seed},
+        "plan": {
+            "launchpads": plan.launchpads, "windows_utc": [[_iso(a), _iso(b)] for a, b in plan.windows], "per_stratum": plan.per_stratum, "seed": plan.seed,
+            "chain_windows_utc": [[_iso(a), _iso(b)] for a, b in plan.created_windows], "chain_per_day": plan.created_per_day,
+        },
         "quote_assets": sorted(quotes.values()),
         "raw_manifest_sha256": hashlib.sha256(Path(manifest_path).read_bytes()).hexdigest() if Path(manifest_path).exists() else None,
     }
-    result = analysis.analyse(tokens, meta, n_boot=n_boot)
-    result["audit"] = analysis.round_floats(audit_summary(diag, quotes))
+
+
+def _cohort_block(raw_root, plan, quotes, work, cohort: str, meta: dict, n_boot: int):
+    """One cohort analysed in full, or None while none of its tokens has an outcome yet."""
+    tokens, diag = pipeline.build(raw_root, plan, quotes, work, cohort=cohort)
+    if tokens.empty:
+        return None, tokens, diag
+    block = analysis.analyse(tokens, {**meta, "cohort": cohort}, n_boot=n_boot)
+    audit = audit_summary(diag, quotes)
+    share = audit.get("analysed_share_of_launches")
+    if share is not None and share < 1.0:
+        # every launch left out taken as never having reached the floor: the lowest the shares can be
+        alive = block["cells"][block["headline_cell"]]["all"]["survival"]
+        audit["if_left_out_never_alive"] = {h: alive[h]["survival"] * share for h in ("7", "30") if alive[h].get("observable")}
+    block["audit"] = analysis.round_floats(audit)
+    return block, tokens, diag
+
+
+def build_results(raw_root, plan_path, work, quotes_path="config/quote_assets.json", manifest_path="snapshot/raw_manifest.json", n_boot: int = 2000) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
+    """Every published number. The top level is the comparison across launchpads (launches the pool list
+    carried); `pump_fun_all_launches` is the cohort taken from the chain. With only one of the two in the
+    plan, that one is the top level."""
+    plan = pipeline.Plan.load(plan_path)
+    quotes = load_quote_assets(quotes_path)
+    meta = _meta(plan, quotes, manifest_path)
+    work = Path(work)
+    blocks, frames, diags = {}, [], []
+    for cohort, wanted in (("listed", bool(plan.windows)), ("created", bool(plan.created_windows))):
+        if not wanted:
+            continue
+        block, tokens, diag = _cohort_block(raw_root, plan, quotes, work / cohort, cohort, meta, n_boot)
+        if block is None:
+            continue
+        blocks[cohort] = (block, tokens, diag)
+        frames.append(tokens.assign(cohort=cohort))
+        diags.append(diag["tokens"].assign(cohort=cohort))
+    if not blocks:
+        raise ValueError("no token has an outcome yet: pull first")
+    main = "listed" if "listed" in blocks else "created"
+    result, tokens, _ = blocks[main]
     committed = load_committed_quote_assets(quotes_path)
     if set(committed) != set(quotes):
         # Amendment 1: the headline again, counting only the quote assets first listed.
-        narrow, _ = pipeline.build(raw_root, plan, committed, Path(work) / "variant_committed_quotes")
+        narrow, _ = pipeline.build(raw_root, plan, committed, work / "variant_committed_quotes" / main, cohort=main)
         result["variants"] = analysis.round_floats(quote_list_variant(tokens, narrow, committed))
-    return result, tokens, diag["tokens"]
+    if main == "listed" and "created" in blocks:
+        block, ctokens, cdiag = blocks["created"]
+        if set(committed) != set(quotes):
+            narrow, _ = pipeline.build(raw_root, plan, committed, work / "variant_committed_quotes" / "created", cohort="created")
+            block["variants"] = analysis.round_floats(quote_list_variant(ctokens, narrow, committed))
+        result["pump_fun_all_launches"] = block
+        result["two_launch_lists"] = analysis.round_floats(two_lists_check(tokens, ctokens, cdiag["tokens"]))
+    return result, pd.concat(frames, ignore_index=True), pd.concat(diags, ignore_index=True)
 
 
 def _headline_rows(tokens: pd.DataFrame) -> pd.DataFrame:

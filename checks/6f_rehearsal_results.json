@@ -1,6 +1,8 @@
 {
  "audit": {
+  "analysed_share_of_launches": 1.0,
   "analysed_tokens": 1800,
+  "cohort": "listed",
   "cohort_by_launchpad": {
    "meteora-dbc": 600,
    "pump-fun": 600,
@@ -15,6 +17,12 @@
    "share_over_500": 0.008889,
    "tokens_compared": 1800
   },
+  "last_trade_rule": {
+   "control_tokens_pulled_to_the_snapshot": 37,
+   "control_tokens_with_a_trade_after_the_reported_last": 0,
+   "of_those_with_trade_rows": 0,
+   "tokens_with_no_reported_trade": 3
+  },
   "last_trade_time_rows_vs_status": {
    "share_within_60s": 1.0,
    "tokens_compared": 1797
@@ -27,6 +35,20 @@
    "not_counted_top": {}
   },
   "liquidity_event_rows": 79,
+  "listing_coverage": {
+   "meteora-dbc": {
+    "share": 1.0,
+    "stretches": 1
+   },
+   "pump-fun": {
+    "share": 1.0,
+    "stretches": 1
+   },
+   "raydium-launchlab": {
+    "share": 1.0,
+    "stretches": 1
+   }
+  },
   "migrated_tokens": 356,
   "migration_deposit_row_present": 42,
   "sample_by_launchpad": {
@@ -11651,6 +11673,8 @@
  "headline_cell": "F5000_W24h_excl",
  "meta": {
   "attribution": "Data by CoinGecko API",
+  "cohort": "listed",
+  "cutoff_headline_utc": "2027-01-14T08:00:00Z",
   "launch_window_utc": [
    1794730760.0,
    1799912796.0
@@ -11661,23 +11685,5645 @@
    "raydium-launchlab": 600
   },
   "min_tokens_for_own_curve": 200,
+  "plan": {
+   "chain_per_day": 6,
+   "chain_windows_utc": [
+    [
+     "2026-11-16T00:00:00Z",
+     "2027-01-14T00:00:00Z"
+    ]
+   ],
+   "launchpads": [
+    "pump-fun",
+    "meteora-dbc",
+    "raydium-launchlab"
+   ],
+   "per_stratum": {},
+   "seed": 20261210,
+   "windows_utc": [
+    [
+     "2026-11-14T08:00:00Z",
+     "2027-01-15T07:00:00Z"
+    ]
+   ]
+  },
   "planted_survival": {
    "meteora-dbc": {
-    "30": 0.053076,
-    "7": 0.129946
+    "30": 0.05307636189532928,
+    "7": 0.1299464507286205
    },
    "pump-fun": {
-    "30": 0.005263,
-    "7": 0.037026
+    "30": 0.0052629798659751025,
+    "7": 0.037025942583835764
    },
    "raydium-launchlab": {
-    "30": 0.005263,
-    "7": 0.037026
+    "30": 0.0052629798659751025,
+    "7": 0.037025942583835764
    }
   },
   "pooled_as_other": [],
+  "quote_assets": [
+   "SOL"
+  ],
+  "raw_manifest_sha256": null,
   "simulated": true,
   "snapshot_utc": "2027-01-15T08:00:00Z",
   "tokens": 1800
+ },
+ "pump_fun_all_launches": {
+  "audit": {
+   "analysed_share_of_launches": 1.0,
+   "analysed_tokens": 351,
+   "chain_listing": {
+    "days": [
+     {
+      "created": 10,
+      "day": "2026-11-16",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 10,
+      "day": "2026-11-17",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 9,
+      "day": "2026-11-18",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 13,
+      "day": "2026-11-19",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 6,
+      "day": "2026-11-20",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 8,
+      "day": "2026-11-21",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 13,
+      "day": "2026-11-22",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 13,
+      "day": "2026-11-23",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 11,
+      "day": "2026-11-24",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 10,
+      "day": "2026-11-25",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 11,
+      "day": "2026-11-26",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 8,
+      "day": "2026-11-27",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 13,
+      "day": "2026-11-28",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 10,
+      "day": "2026-11-29",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 14,
+      "day": "2026-11-30",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 8,
+      "day": "2026-12-01",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 8,
+      "day": "2026-12-02",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 7,
+      "day": "2026-12-03",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 7,
+      "day": "2026-12-04",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 13,
+      "day": "2026-12-05",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 10,
+      "day": "2026-12-06",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 5,
+      "day": "2026-12-07",
+      "resolved": 5,
+      "sampled": 5
+     },
+     {
+      "created": 13,
+      "day": "2026-12-08",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 14,
+      "day": "2026-12-09",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 9,
+      "day": "2026-12-10",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 7,
+      "day": "2026-12-11",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 13,
+      "day": "2026-12-12",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 8,
+      "day": "2026-12-13",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 9,
+      "day": "2026-12-14",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 6,
+      "day": "2026-12-15",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 12,
+      "day": "2026-12-16",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 6,
+      "day": "2026-12-17",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 10,
+      "day": "2026-12-18",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 18,
+      "day": "2026-12-19",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 10,
+      "day": "2026-12-20",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 11,
+      "day": "2026-12-21",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 4,
+      "day": "2026-12-22",
+      "resolved": 4,
+      "sampled": 4
+     },
+     {
+      "created": 9,
+      "day": "2026-12-23",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 7,
+      "day": "2026-12-24",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 10,
+      "day": "2026-12-25",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 7,
+      "day": "2026-12-26",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 13,
+      "day": "2026-12-27",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 10,
+      "day": "2026-12-28",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 6,
+      "day": "2026-12-29",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 10,
+      "day": "2026-12-30",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 10,
+      "day": "2026-12-31",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 9,
+      "day": "2027-01-01",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 14,
+      "day": "2027-01-02",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 8,
+      "day": "2027-01-03",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 6,
+      "day": "2027-01-04",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 9,
+      "day": "2027-01-05",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 17,
+      "day": "2027-01-06",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 13,
+      "day": "2027-01-07",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 8,
+      "day": "2027-01-08",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 7,
+      "day": "2027-01-09",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 8,
+      "day": "2027-01-10",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 15,
+      "day": "2027-01-11",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 15,
+      "day": "2027-01-12",
+      "resolved": 6,
+      "sampled": 6
+     },
+     {
+      "created": 9,
+      "day": "2027-01-13",
+      "resolved": 6,
+      "sampled": 6
+     }
+    ],
+    "failed_transactions": 0,
+    "launches": 587,
+    "problems": {},
+    "resolved": 351,
+    "sampled": 351,
+    "windows": [
+     {
+      "complete": true,
+      "end": 1799884800.0,
+      "pages": 1,
+      "start": 1794787200.0
+     }
+    ]
+   },
+   "cohort": "created",
+   "cohort_by_launchpad": {
+    "pump-fun": 587
+   },
+   "cohort_tokens": 587,
+   "excluded": {},
+   "gap_to_reported_balance_usd": {
+    "median": 0.0,
+    "p90": 0.0,
+    "p99": 0.0,
+    "share_over_500": 0.005698,
+    "tokens_compared": 351
+   },
+   "last_trade_rule": {
+    "control_tokens_pulled_to_the_snapshot": 7,
+    "control_tokens_with_a_trade_after_the_reported_last": 0,
+    "of_those_with_trade_rows": 0,
+    "tokens_with_no_reported_trade": 1
+   },
+   "last_trade_time_rows_vs_status": {
+    "share_within_60s": 1.0,
+    "tokens_compared": 350
+   },
+   "launch_pool_quote_assets": {
+    "counted": {
+     "SOL": 351
+    },
+    "not_counted_tokens": 0,
+    "not_counted_top": {}
+   },
+   "liquidity_event_rows": 18,
+   "migrated_tokens": 49,
+   "migration_deposit_row_present": 9,
+   "sample_by_launchpad": {
+    "pump-fun": 351
+   },
+   "sampled_tokens": 351,
+   "strata": [
+    {
+     "day": "2026-11-16",
+     "launched": 10,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-17",
+     "launched": 10,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-18",
+     "launched": 9,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-19",
+     "launched": 13,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-20",
+     "launched": 6,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-21",
+     "launched": 8,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-22",
+     "launched": 13,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-23",
+     "launched": 13,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-24",
+     "launched": 11,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-25",
+     "launched": 10,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-26",
+     "launched": 11,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-27",
+     "launched": 8,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-28",
+     "launched": 13,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-29",
+     "launched": 10,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-11-30",
+     "launched": 14,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-01",
+     "launched": 8,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-02",
+     "launched": 8,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-03",
+     "launched": 7,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-04",
+     "launched": 7,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-05",
+     "launched": 13,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-06",
+     "launched": 10,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-07",
+     "launched": 5,
+     "launchpad": "pump-fun",
+     "sampled": 5
+    },
+    {
+     "day": "2026-12-08",
+     "launched": 13,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-09",
+     "launched": 14,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-10",
+     "launched": 9,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-11",
+     "launched": 7,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-12",
+     "launched": 13,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-13",
+     "launched": 8,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-14",
+     "launched": 9,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-15",
+     "launched": 6,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-16",
+     "launched": 12,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-17",
+     "launched": 6,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-18",
+     "launched": 10,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-19",
+     "launched": 18,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-20",
+     "launched": 10,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-21",
+     "launched": 11,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-22",
+     "launched": 4,
+     "launchpad": "pump-fun",
+     "sampled": 4
+    },
+    {
+     "day": "2026-12-23",
+     "launched": 9,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-24",
+     "launched": 7,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-25",
+     "launched": 10,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-26",
+     "launched": 7,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-27",
+     "launched": 13,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-28",
+     "launched": 10,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-29",
+     "launched": 6,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-30",
+     "launched": 10,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2026-12-31",
+     "launched": 10,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-01",
+     "launched": 9,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-02",
+     "launched": 14,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-03",
+     "launched": 8,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-04",
+     "launched": 6,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-05",
+     "launched": 9,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-06",
+     "launched": 17,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-07",
+     "launched": 13,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-08",
+     "launched": 8,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-09",
+     "launched": 7,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-10",
+     "launched": 8,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-11",
+     "launched": 15,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-12",
+     "launched": 15,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    },
+    {
+     "day": "2027-01-13",
+     "launched": 9,
+     "launchpad": "pump-fun",
+     "sampled": 6
+    }
+   ],
+   "tokens_reconciled_with_reported_balance": 2,
+   "tokens_with_no_trade_rows": 1,
+   "tokens_with_pools_lacking_liquidity_rows": 11,
+   "tokens_with_pools_not_in_status": 0,
+   "tokens_with_unseen_inflow_over_100_usd": 0,
+   "trade_rows": 1625
+  },
+  "cells": {
+   "F10000_W168h_excl": {
+    "all": {
+     "censored": 2,
+     "ended": 314,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 1,
+      "liquidity_pulled": 8,
+      "never_reached_floor": 278,
+      "sold_down": 18,
+      "trading_stopped": 9
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.004318
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.018817
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.875871
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.060336
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.021251
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 316,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.035438,
+       "ci_low": 0.009534,
+       "observable": true,
+       "survival": 0.019407
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 2,
+      "ended": 314,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 1,
+       "liquidity_pulled": 8,
+       "never_reached_floor": 278,
+       "sold_down": 18,
+       "trading_stopped": 9
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.004318
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.018817
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.875871
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.060336
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.021251
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 316,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.035438,
+        "ci_low": 0.009534,
+        "observable": true,
+        "survival": 0.019407
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": false,
+     "floor_usd": 10000.0,
+     "silence_h": 168
+    }
+   },
+   "F10000_W168h_incl": {
+    "all": {
+     "censored": 2,
+     "ended": 314,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 1,
+      "liquidity_pulled": 8,
+      "never_reached_floor": 278,
+      "sold_down": 18,
+      "trading_stopped": 9
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.004318
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.018817
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.875871
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.060336
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.021251
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 316,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.035438,
+       "ci_low": 0.009534,
+       "observable": true,
+       "survival": 0.019407
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 2,
+      "ended": 314,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 1,
+       "liquidity_pulled": 8,
+       "never_reached_floor": 278,
+       "sold_down": 18,
+       "trading_stopped": 9
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.004318
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.018817
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.875871
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.060336
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.021251
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 316,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.035438,
+        "ci_low": 0.009534,
+        "observable": true,
+        "survival": 0.019407
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": true,
+     "floor_usd": 10000.0,
+     "silence_h": 168
+    }
+   },
+   "F10000_W24h_excl": {
+    "all": {
+     "censored": 3,
+     "ended": 348,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 1,
+      "liquidity_pulled": 8,
+      "never_reached_floor": 307,
+      "sold_down": 22,
+      "trading_stopped": 10
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.003959
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.016735
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.867405
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.068335
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.024053
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 351,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.035273,
+       "ci_low": 0.009721,
+       "observable": true,
+       "survival": 0.019513
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 3,
+      "ended": 348,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 1,
+       "liquidity_pulled": 8,
+       "never_reached_floor": 307,
+       "sold_down": 22,
+       "trading_stopped": 10
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.003959
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.016735
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.867405
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.068335
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.024053
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 351,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.035273,
+        "ci_low": 0.009721,
+        "observable": true,
+        "survival": 0.019513
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": false,
+     "floor_usd": 10000.0,
+     "silence_h": 24
+    }
+   },
+   "F10000_W24h_incl": {
+    "all": {
+     "censored": 3,
+     "ended": 348,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 1,
+      "liquidity_pulled": 8,
+      "never_reached_floor": 307,
+      "sold_down": 22,
+      "trading_stopped": 10
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.003959
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.016735
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.867405
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.068335
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.024053
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 351,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.035273,
+       "ci_low": 0.009721,
+       "observable": true,
+       "survival": 0.019513
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 3,
+      "ended": 348,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 1,
+       "liquidity_pulled": 8,
+       "never_reached_floor": 307,
+       "sold_down": 22,
+       "trading_stopped": 10
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.003959
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.016735
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.867405
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.068335
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.024053
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 351,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.035273,
+        "ci_low": 0.009721,
+        "observable": true,
+        "survival": 0.019513
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": true,
+     "floor_usd": 10000.0,
+     "silence_h": 24
+    }
+   },
+   "F10000_W72h_excl": {
+    "all": {
+     "censored": 5,
+     "ended": 337,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 1,
+      "liquidity_pulled": 8,
+      "never_reached_floor": 298,
+      "sold_down": 21,
+      "trading_stopped": 9
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.004621
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.018411
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.86357
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.070863
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.020813
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 342,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.038876,
+       "ci_low": 0.010935,
+       "observable": true,
+       "survival": 0.021722
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 5,
+      "ended": 337,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 1,
+       "liquidity_pulled": 8,
+       "never_reached_floor": 298,
+       "sold_down": 21,
+       "trading_stopped": 9
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.004621
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.018411
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.86357
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.070863
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.020813
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 342,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.038876,
+        "ci_low": 0.010935,
+        "observable": true,
+        "survival": 0.021722
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": false,
+     "floor_usd": 10000.0,
+     "silence_h": 72
+    }
+   },
+   "F10000_W72h_incl": {
+    "all": {
+     "censored": 5,
+     "ended": 337,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 1,
+      "liquidity_pulled": 8,
+      "never_reached_floor": 298,
+      "sold_down": 21,
+      "trading_stopped": 9
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.004621
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.018411
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.86357
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.070863
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.020813
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 342,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.038876,
+       "ci_low": 0.010935,
+       "observable": true,
+       "survival": 0.021722
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 5,
+      "ended": 337,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 1,
+       "liquidity_pulled": 8,
+       "never_reached_floor": 298,
+       "sold_down": 21,
+       "trading_stopped": 9
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.004621
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.018411
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.86357
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.070863
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.020813
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 342,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.038876,
+        "ci_low": 0.010935,
+        "observable": true,
+        "survival": 0.021722
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": true,
+     "floor_usd": 10000.0,
+     "silence_h": 72
+    }
+   },
+   "F1000_W168h_excl": {
+    "all": {
+     "censored": 4,
+     "ended": 312,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 1,
+      "liquidity_pulled": 2,
+      "never_reached_floor": 112,
+      "sold_down": 114,
+      "trading_stopped": 83
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.004627
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.004117
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.336922
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.367121
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.264624
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 316,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.040849,
+       "ci_low": 0.011193,
+       "observable": true,
+       "survival": 0.022589
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 4,
+      "ended": 312,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 1,
+       "liquidity_pulled": 2,
+       "never_reached_floor": 112,
+       "sold_down": 114,
+       "trading_stopped": 83
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.004627
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.004117
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.336922
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.367121
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.264624
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 316,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.040849,
+        "ci_low": 0.011193,
+        "observable": true,
+        "survival": 0.022589
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": false,
+     "floor_usd": 1000.0,
+     "silence_h": 168
+    }
+   },
+   "F1000_W168h_incl": {
+    "all": {
+     "censored": 4,
+     "ended": 312,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 1,
+      "liquidity_pulled": 2,
+      "never_reached_floor": 112,
+      "sold_down": 114,
+      "trading_stopped": 83
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.004627
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.004117
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.336922
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.367121
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.264624
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 316,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.040849,
+       "ci_low": 0.011193,
+       "observable": true,
+       "survival": 0.022589
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 4,
+      "ended": 312,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 1,
+       "liquidity_pulled": 2,
+       "never_reached_floor": 112,
+       "sold_down": 114,
+       "trading_stopped": 83
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.004627
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.004117
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.336922
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.367121
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.264624
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 316,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.040849,
+        "ci_low": 0.011193,
+        "observable": true,
+        "survival": 0.022589
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": true,
+     "floor_usd": 1000.0,
+     "silence_h": 168
+    }
+   },
+   "F1000_W24h_excl": {
+    "all": {
+     "censored": 4,
+     "ended": 347,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 1,
+      "liquidity_pulled": 3,
+      "never_reached_floor": 123,
+      "sold_down": 128,
+      "trading_stopped": 92
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.003909
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.008803
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.333049
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.368108
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.261488
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 351,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 6,
+       "ci_high": 0.041258,
+       "ci_low": 0.013542,
+       "observable": true,
+       "survival": 0.024642
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 4,
+      "ended": 347,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 1,
+       "liquidity_pulled": 3,
+       "never_reached_floor": 123,
+       "sold_down": 128,
+       "trading_stopped": 92
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.003909
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.008803
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.333049
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.368108
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.261488
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 351,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 6,
+        "ci_high": 0.041258,
+        "ci_low": 0.013542,
+        "observable": true,
+        "survival": 0.024642
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": false,
+     "floor_usd": 1000.0,
+     "silence_h": 24
+    }
+   },
+   "F1000_W24h_incl": {
+    "all": {
+     "censored": 4,
+     "ended": 347,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 1,
+      "liquidity_pulled": 3,
+      "never_reached_floor": 123,
+      "sold_down": 128,
+      "trading_stopped": 92
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.003909
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.008803
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.333049
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.368108
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.261488
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 351,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 6,
+       "ci_high": 0.041258,
+       "ci_low": 0.013542,
+       "observable": true,
+       "survival": 0.024642
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 4,
+      "ended": 347,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 1,
+       "liquidity_pulled": 3,
+       "never_reached_floor": 123,
+       "sold_down": 128,
+       "trading_stopped": 92
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.003909
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.008803
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.333049
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.368108
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.261488
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 351,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 6,
+        "ci_high": 0.041258,
+        "ci_low": 0.013542,
+        "observable": true,
+        "survival": 0.024642
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": true,
+     "floor_usd": 1000.0,
+     "silence_h": 24
+    }
+   },
+   "F1000_W72h_excl": {
+    "all": {
+     "censored": 6,
+     "ended": 336,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 1,
+      "liquidity_pulled": 3,
+      "never_reached_floor": 119,
+      "sold_down": 124,
+      "trading_stopped": 89
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.004367
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.009582
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.330412
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.369355
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.261471
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 342,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.043087,
+       "ci_low": 0.012971,
+       "observable": true,
+       "survival": 0.024814
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 6,
+      "ended": 336,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 1,
+       "liquidity_pulled": 3,
+       "never_reached_floor": 119,
+       "sold_down": 124,
+       "trading_stopped": 89
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.004367
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.009582
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.330412
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.369355
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.261471
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 342,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.043087,
+        "ci_low": 0.012971,
+        "observable": true,
+        "survival": 0.024814
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": false,
+     "floor_usd": 1000.0,
+     "silence_h": 72
+    }
+   },
+   "F1000_W72h_incl": {
+    "all": {
+     "censored": 6,
+     "ended": 336,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 1,
+      "liquidity_pulled": 3,
+      "never_reached_floor": 119,
+      "sold_down": 124,
+      "trading_stopped": 89
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.004367
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.009582
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.330412
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.369355
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.261471
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 342,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.043087,
+       "ci_low": 0.012971,
+       "observable": true,
+       "survival": 0.024814
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 6,
+      "ended": 336,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 1,
+       "liquidity_pulled": 3,
+       "never_reached_floor": 119,
+       "sold_down": 124,
+       "trading_stopped": 89
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.004367
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.009582
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.330412
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.369355
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.261471
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 342,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.043087,
+        "ci_low": 0.012971,
+        "observable": true,
+        "survival": 0.024814
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": true,
+     "floor_usd": 1000.0,
+     "silence_h": 72
+    }
+   },
+   "F50000_W168h_excl": {
+    "all": {
+     "censored": 0,
+     "ended": 316,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 0,
+      "liquidity_pulled": 0,
+      "never_reached_floor": 313,
+      "sold_down": 1,
+      "trading_stopped": 2
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": null
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": null
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": null
+      },
+      "sold_down": {
+       "30": null,
+       "7": null
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": null
+      }
+     },
+     "max_followup_days": 0.32022,
+     "n": 316,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "observable": false
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 0,
+      "ended": 316,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 0,
+       "liquidity_pulled": 0,
+       "never_reached_floor": 313,
+       "sold_down": 1,
+       "trading_stopped": 2
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": null
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": null
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": null
+       },
+       "sold_down": {
+        "30": null,
+        "7": null
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": null
+       }
+      },
+      "max_followup_days": 0.32022,
+      "n": 316,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "observable": false
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [],
+    "settings": {
+     "anomalous_included": false,
+     "floor_usd": 50000.0,
+     "silence_h": 168
+    }
+   },
+   "F50000_W168h_incl": {
+    "all": {
+     "censored": 0,
+     "ended": 316,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 0,
+      "liquidity_pulled": 0,
+      "never_reached_floor": 313,
+      "sold_down": 1,
+      "trading_stopped": 2
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": null
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": null
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": null
+      },
+      "sold_down": {
+       "30": null,
+       "7": null
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": null
+      }
+     },
+     "max_followup_days": 0.32022,
+     "n": 316,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "observable": false
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 0,
+      "ended": 316,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 0,
+       "liquidity_pulled": 0,
+       "never_reached_floor": 313,
+       "sold_down": 1,
+       "trading_stopped": 2
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": null
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": null
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": null
+       },
+       "sold_down": {
+        "30": null,
+        "7": null
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": null
+       }
+      },
+      "max_followup_days": 0.32022,
+      "n": 316,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "observable": false
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [],
+    "settings": {
+     "anomalous_included": true,
+     "floor_usd": 50000.0,
+     "silence_h": 168
+    }
+   },
+   "F50000_W24h_excl": {
+    "all": {
+     "censored": 2,
+     "ended": 349,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 0,
+      "liquidity_pulled": 0,
+      "never_reached_floor": 346,
+      "sold_down": 1,
+      "trading_stopped": 2
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": null
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": null
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": null
+      },
+      "sold_down": {
+       "30": null,
+       "7": null
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": null
+      }
+     },
+     "max_followup_days": 4.020741,
+     "n": 351,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "observable": false
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 2,
+      "ended": 349,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 0,
+       "liquidity_pulled": 0,
+       "never_reached_floor": 346,
+       "sold_down": 1,
+       "trading_stopped": 2
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": null
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": null
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": null
+       },
+       "sold_down": {
+        "30": null,
+        "7": null
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": null
+       }
+      },
+      "max_followup_days": 4.020741,
+      "n": 351,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "observable": false
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [],
+    "settings": {
+     "anomalous_included": false,
+     "floor_usd": 50000.0,
+     "silence_h": 24
+    }
+   },
+   "F50000_W24h_incl": {
+    "all": {
+     "censored": 2,
+     "ended": 349,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 0,
+      "liquidity_pulled": 0,
+      "never_reached_floor": 346,
+      "sold_down": 1,
+      "trading_stopped": 2
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": null
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": null
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": null
+      },
+      "sold_down": {
+       "30": null,
+       "7": null
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": null
+      }
+     },
+     "max_followup_days": 4.020741,
+     "n": 351,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "observable": false
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 2,
+      "ended": 349,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 0,
+       "liquidity_pulled": 0,
+       "never_reached_floor": 346,
+       "sold_down": 1,
+       "trading_stopped": 2
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": null
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": null
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": null
+       },
+       "sold_down": {
+        "30": null,
+        "7": null
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": null
+       }
+      },
+      "max_followup_days": 4.020741,
+      "n": 351,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "observable": false
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [],
+    "settings": {
+     "anomalous_included": true,
+     "floor_usd": 50000.0,
+     "silence_h": 24
+    }
+   },
+   "F50000_W72h_excl": {
+    "all": {
+     "censored": 2,
+     "ended": 340,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 0,
+      "liquidity_pulled": 0,
+      "never_reached_floor": 337,
+      "sold_down": 1,
+      "trading_stopped": 2
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": null
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": null
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": null
+      },
+      "sold_down": {
+       "30": null,
+       "7": null
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": null
+      }
+     },
+     "max_followup_days": 2.020741,
+     "n": 342,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "observable": false
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 2,
+      "ended": 340,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 0,
+       "liquidity_pulled": 0,
+       "never_reached_floor": 337,
+       "sold_down": 1,
+       "trading_stopped": 2
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": null
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": null
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": null
+       },
+       "sold_down": {
+        "30": null,
+        "7": null
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": null
+       }
+      },
+      "max_followup_days": 2.020741,
+      "n": 342,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "observable": false
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [],
+    "settings": {
+     "anomalous_included": false,
+     "floor_usd": 50000.0,
+     "silence_h": 72
+    }
+   },
+   "F50000_W72h_incl": {
+    "all": {
+     "censored": 2,
+     "ended": 340,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 0,
+      "liquidity_pulled": 0,
+      "never_reached_floor": 337,
+      "sold_down": 1,
+      "trading_stopped": 2
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": null
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": null
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": null
+      },
+      "sold_down": {
+       "30": null,
+       "7": null
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": null
+      }
+     },
+     "max_followup_days": 2.020741,
+     "n": 342,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "observable": false
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 2,
+      "ended": 340,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 0,
+       "liquidity_pulled": 0,
+       "never_reached_floor": 337,
+       "sold_down": 1,
+       "trading_stopped": 2
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": null
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": null
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": null
+       },
+       "sold_down": {
+        "30": null,
+        "7": null
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": null
+       }
+      },
+      "max_followup_days": 2.020741,
+      "n": 342,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "observable": false
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [],
+    "settings": {
+     "anomalous_included": true,
+     "floor_usd": 50000.0,
+     "silence_h": 72
+    }
+   },
+   "F5000_W168h_excl": {
+    "all": {
+     "censored": 4,
+     "ended": 312,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 2,
+      "liquidity_pulled": 8,
+      "never_reached_floor": 273,
+      "sold_down": 19,
+      "trading_stopped": 10
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.008913
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.019582
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.853388
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.07098
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.024054
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 316,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.041446,
+       "ci_low": 0.011544,
+       "observable": true,
+       "survival": 0.023082
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 4,
+      "ended": 312,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 2,
+       "liquidity_pulled": 8,
+       "never_reached_floor": 273,
+       "sold_down": 19,
+       "trading_stopped": 10
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.008913
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.019582
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.853388
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.07098
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.024054
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 316,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.041446,
+        "ci_low": 0.011544,
+        "observable": true,
+        "survival": 0.023082
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": false,
+     "floor_usd": 5000.0,
+     "silence_h": 168
+    }
+   },
+   "F5000_W168h_incl": {
+    "all": {
+     "censored": 4,
+     "ended": 312,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 2,
+      "liquidity_pulled": 8,
+      "never_reached_floor": 273,
+      "sold_down": 19,
+      "trading_stopped": 10
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.008913
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.019582
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.853388
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.07098
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.024054
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 316,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.041446,
+       "ci_low": 0.011544,
+       "observable": true,
+       "survival": 0.023082
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 4,
+      "ended": 312,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 2,
+       "liquidity_pulled": 8,
+       "never_reached_floor": 273,
+       "sold_down": 19,
+       "trading_stopped": 10
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.008913
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.019582
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.853388
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.07098
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.024054
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 316,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.041446,
+        "ci_low": 0.011544,
+        "observable": true,
+        "survival": 0.023082
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": true,
+     "floor_usd": 5000.0,
+     "silence_h": 168
+    }
+   },
+   "F5000_W24h_excl": {
+    "all": {
+     "at_risk": {
+      "0": 351,
+      "1": 28,
+      "14": 1,
+      "3": 14,
+      "30": 0,
+      "7": 6
+     },
+     "cause_decided_by_larger_share": 0,
+     "censored": 4,
+     "counted_alive_at_30d_but_not_alive_that_day": {
+      "counted": 0,
+      "not_alive_that_day": 0
+     },
+     "counted_alive_at_7d_but_not_alive_that_day": {
+      "counted": 6,
+      "not_alive_that_day": 0
+     },
+     "curve": [
+      [
+       0.0,
+       0.152754,
+       0.125,
+       0.183095
+      ],
+      [
+       0.000694,
+       0.152754,
+       0.125,
+       0.183095
+      ],
+      [
+       0.00074,
+       0.152754,
+       0.125,
+       0.183095
+      ],
+      [
+       0.00079,
+       0.152754,
+       0.125,
+       0.183095
+      ],
+      [
+       0.000842,
+       0.152754,
+       0.125,
+       0.183095
+      ],
+      [
+       0.000898,
+       0.152754,
+       0.125,
+       0.183095
+      ],
+      [
+       0.000957,
+       0.152754,
+       0.125,
+       0.183095
+      ],
+      [
+       0.001021,
+       0.152754,
+       0.125,
+       0.183095
+      ],
+      [
+       0.001089,
+       0.152754,
+       0.125,
+       0.183095
+      ],
+      [
+       0.001161,
+       0.152754,
+       0.125,
+       0.183095
+      ],
+      [
+       0.001238,
+       0.152754,
+       0.125,
+       0.183095
+      ],
+      [
+       0.00132,
+       0.152754,
+       0.125,
+       0.183095
+      ],
+      [
+       0.001407,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.001501,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.0016,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.001706,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.001819,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.00194,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.002069,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.002206,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.002352,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.002508,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.002674,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.002852,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.003041,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.003243,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.003458,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.003687,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.003931,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.004192,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.00447,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.004767,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.005083,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.00542,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.005779,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.006162,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.006571,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.007007,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.007471,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.007967,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.008495,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.009059,
+       0.143668,
+       0.116686,
+       0.173363
+      ],
+      [
+       0.009659,
+       0.141397,
+       0.114615,
+       0.170921
+      ],
+      [
+       0.0103,
+       0.141397,
+       0.114615,
+       0.170921
+      ],
+      [
+       0.010983,
+       0.141397,
+       0.114615,
+       0.170921
+      ],
+      [
+       0.011711,
+       0.141397,
+       0.114615,
+       0.170921
+      ],
+      [
+       0.012488,
+       0.141397,
+       0.114615,
+       0.170921
+      ],
+      [
+       0.013316,
+       0.141397,
+       0.114615,
+       0.170921
+      ],
+      [
+       0.014199,
+       0.141397,
+       0.114615,
+       0.170921
+      ],
+      [
+       0.015141,
+       0.141397,
+       0.114615,
+       0.170921
+      ],
+      [
+       0.016145,
+       0.141397,
+       0.114615,
+       0.170921
+      ],
+      [
+       0.017215,
+       0.141397,
+       0.114615,
+       0.170921
+      ],
+      [
+       0.018357,
+       0.141397,
+       0.114615,
+       0.170921
+      ],
+      [
+       0.019574,
+       0.138842,
+       0.112291,
+       0.16817
+      ],
+      [
+       0.020872,
+       0.138842,
+       0.112291,
+       0.16817
+      ],
+      [
+       0.022256,
+       0.138842,
+       0.112291,
+       0.16817
+      ],
+      [
+       0.023732,
+       0.138842,
+       0.112291,
+       0.16817
+      ],
+      [
+       0.025306,
+       0.138842,
+       0.112291,
+       0.16817
+      ],
+      [
+       0.026984,
+       0.13515,
+       0.108935,
+       0.164195
+      ],
+      [
+       0.028774,
+       0.132879,
+       0.106874,
+       0.161745
+      ],
+      [
+       0.030682,
+       0.132879,
+       0.106874,
+       0.161745
+      ],
+      [
+       0.032717,
+       0.132879,
+       0.106874,
+       0.161745
+      ],
+      [
+       0.034886,
+       0.132879,
+       0.106874,
+       0.161745
+      ],
+      [
+       0.0372,
+       0.132879,
+       0.106874,
+       0.161745
+      ],
+      [
+       0.039666,
+       0.132879,
+       0.106874,
+       0.161745
+      ],
+      [
+       0.042297,
+       0.132879,
+       0.106874,
+       0.161745
+      ],
+      [
+       0.045102,
+       0.132879,
+       0.106874,
+       0.161745
+      ],
+      [
+       0.048093,
+       0.130892,
+       0.105074,
+       0.159596
+      ],
+      [
+       0.051282,
+       0.130892,
+       0.105074,
+       0.159596
+      ],
+      [
+       0.054683,
+       0.130892,
+       0.105074,
+       0.159596
+      ],
+      [
+       0.058309,
+       0.130892,
+       0.105074,
+       0.159596
+      ],
+      [
+       0.062176,
+       0.1272,
+       0.101729,
+       0.155612
+      ],
+      [
+       0.066299,
+       0.1272,
+       0.101729,
+       0.155612
+      ],
+      [
+       0.070696,
+       0.1272,
+       0.101729,
+       0.155612
+      ],
+      [
+       0.075384,
+       0.1272,
+       0.101729,
+       0.155612
+      ],
+      [
+       0.080383,
+       0.1272,
+       0.101729,
+       0.155612
+      ],
+      [
+       0.085714,
+       0.1272,
+       0.101729,
+       0.155612
+      ],
+      [
+       0.091398,
+       0.1272,
+       0.101729,
+       0.155612
+      ],
+      [
+       0.097459,
+       0.1272,
+       0.101729,
+       0.155612
+      ],
+      [
+       0.103922,
+       0.1272,
+       0.101729,
+       0.155612
+      ],
+      [
+       0.110813,
+       0.1272,
+       0.101729,
+       0.155612
+      ],
+      [
+       0.118162,
+       0.122374,
+       0.097369,
+       0.150388
+      ],
+      [
+       0.125998,
+       0.122374,
+       0.097369,
+       0.150388
+      ],
+      [
+       0.134353,
+       0.122374,
+       0.097369,
+       0.150388
+      ],
+      [
+       0.143263,
+       0.122374,
+       0.097369,
+       0.150388
+      ],
+      [
+       0.152763,
+       0.12067,
+       0.095833,
+       0.148542
+      ],
+      [
+       0.162894,
+       0.12067,
+       0.095833,
+       0.148542
+      ],
+      [
+       0.173696,
+       0.118966,
+       0.094298,
+       0.146695
+      ],
+      [
+       0.185215,
+       0.116127,
+       0.091744,
+       0.143612
+      ],
+      [
+       0.197497,
+       0.116127,
+       0.091744,
+       0.143612
+      ],
+      [
+       0.210594,
+       0.116127,
+       0.091744,
+       0.143612
+      ],
+      [
+       0.22456,
+       0.116127,
+       0.091744,
+       0.143612
+      ],
+      [
+       0.239451,
+       0.116127,
+       0.091744,
+       0.143612
+      ],
+      [
+       0.255331,
+       0.116127,
+       0.091744,
+       0.143612
+      ],
+      [
+       0.272263,
+       0.116127,
+       0.091744,
+       0.143612
+      ],
+      [
+       0.290318,
+       0.116127,
+       0.091744,
+       0.143612
+      ],
+      [
+       0.30957,
+       0.116127,
+       0.091744,
+       0.143612
+      ],
+      [
+       0.3301,
+       0.11414,
+       0.089964,
+       0.141446
+      ],
+      [
+       0.35199,
+       0.11414,
+       0.089964,
+       0.141446
+      ],
+      [
+       0.375332,
+       0.11414,
+       0.089964,
+       0.141446
+      ],
+      [
+       0.400222,
+       0.11414,
+       0.089964,
+       0.141446
+      ],
+      [
+       0.426763,
+       0.11414,
+       0.089964,
+       0.141446
+      ],
+      [
+       0.455064,
+       0.110449,
+       0.086666,
+       0.137414
+      ],
+      [
+       0.485241,
+       0.107893,
+       0.084381,
+       0.134627
+      ],
+      [
+       0.51742,
+       0.107893,
+       0.084381,
+       0.134627
+      ],
+      [
+       0.551733,
+       0.107893,
+       0.084381,
+       0.134627
+      ],
+      [
+       0.588321,
+       0.10619,
+       0.082863,
+       0.132763
+      ],
+      [
+       0.627336,
+       0.10619,
+       0.082863,
+       0.132763
+      ],
+      [
+       0.668937,
+       0.104486,
+       0.081347,
+       0.130897
+      ],
+      [
+       0.713298,
+       0.104486,
+       0.081347,
+       0.130897
+      ],
+      [
+       0.7606,
+       0.104486,
+       0.081347,
+       0.130897
+      ],
+      [
+       0.811039,
+       0.100795,
+       0.078069,
+       0.126847
+      ],
+      [
+       0.864823,
+       0.100795,
+       0.078069,
+       0.126847
+      ],
+      [
+       0.922174,
+       0.100795,
+       0.078069,
+       0.126847
+      ],
+      [
+       0.983328,
+       0.09682,
+       0.074554,
+       0.122472
+      ],
+      [
+       1.048537,
+       0.08745,
+       0.066303,
+       0.11213
+      ],
+      [
+       1.118071,
+       0.08745,
+       0.066303,
+       0.11213
+      ],
+      [
+       1.192216,
+       0.084611,
+       0.063821,
+       0.108979
+      ],
+      [
+       1.271277,
+       0.080068,
+       0.059864,
+       0.103923
+      ],
+      [
+       1.355582,
+       0.076377,
+       0.056672,
+       0.09979
+      ],
+      [
+       1.445477,
+       0.076377,
+       0.056672,
+       0.09979
+      ],
+      [
+       1.541334,
+       0.076377,
+       0.056672,
+       0.09979
+      ],
+      [
+       1.643548,
+       0.076377,
+       0.056672,
+       0.09979
+      ],
+      [
+       1.752539,
+       0.076377,
+       0.056672,
+       0.09979
+      ],
+      [
+       1.868759,
+       0.076377,
+       0.056672,
+       0.09979
+      ],
+      [
+       1.992686,
+       0.072686,
+       0.053477,
+       0.095668
+      ],
+      [
+       2.12483,
+       0.068765,
+       0.050086,
+       0.091295
+      ],
+      [
+       2.265738,
+       0.068765,
+       0.050086,
+       0.091295
+      ],
+      [
+       2.415991,
+       0.065749,
+       0.047496,
+       0.087912
+      ],
+      [
+       2.576207,
+       0.05459,
+       0.038013,
+       0.075318
+      ],
+      [
+       2.747048,
+       0.050367,
+       0.034488,
+       0.070491
+      ],
+      [
+       2.929218,
+       0.050367,
+       0.034488,
+       0.070491
+      ],
+      [
+       3.123469,
+       0.050367,
+       0.034488,
+       0.070491
+      ],
+      [
+       3.330602,
+       0.04524,
+       0.03022,
+       0.064647
+      ],
+      [
+       3.551471,
+       0.04524,
+       0.03022,
+       0.064647
+      ],
+      [
+       3.786986,
+       0.04524,
+       0.03022,
+       0.064647
+      ],
+      [
+       4.03812,
+       0.04524,
+       0.03022,
+       0.064647
+      ],
+      [
+       4.305908,
+       0.040966,
+       0.026636,
+       0.059866
+      ],
+      [
+       4.591454,
+       0.040966,
+       0.026636,
+       0.059866
+      ],
+      [
+       4.895936,
+       0.040966,
+       0.026636,
+       0.059866
+      ],
+      [
+       5.220609,
+       0.03776,
+       0.023992,
+       0.05624
+      ],
+      [
+       5.566814,
+       0.033129,
+       0.020199,
+       0.051031
+      ],
+      [
+       5.935977,
+       0.033129,
+       0.020199,
+       0.051031
+      ],
+      [
+       6.32962,
+       0.024936,
+       0.013815,
+       0.041489
+      ],
+      [
+       6.749369,
+       0.024936,
+       0.013815,
+       0.041489
+      ],
+      [
+       7.0,
+       0.024936,
+       0.013815,
+       0.041489
+      ],
+      [
+       7.196953,
+       0.024936,
+       0.013815,
+       0.041489
+      ],
+      [
+       7.674218,
+       0.024936,
+       0.013815,
+       0.041489
+      ],
+      [
+       8.183134,
+       0.024936,
+       0.013815,
+       0.041489
+      ],
+      [
+       8.725798,
+       0.024936,
+       0.013815,
+       0.041489
+      ],
+      [
+       9.304448,
+       0.024936,
+       0.013815,
+       0.041489
+      ],
+      [
+       9.921472,
+       0.012703,
+       0.00458,
+       0.029041
+      ],
+      [
+       10.579414,
+       0.007057,
+       0.001511,
+       0.022864
+      ],
+      [
+       11.280987,
+       0.007057,
+       0.001511,
+       0.022864
+      ],
+      [
+       12.029085,
+       0.007057,
+       0.001511,
+       0.022864
+      ],
+      [
+       12.826794,
+       0.004234,
+       0.000419,
+       0.021512
+      ],
+      [
+       13.677402,
+       0.004234,
+       0.000419,
+       0.021512
+      ],
+      [
+       14.584418,
+       0.004234,
+       0.000419,
+       0.021512
+      ],
+      [
+       15.551582,
+       0.004234,
+       0.000419,
+       0.021512
+      ],
+      [
+       16.582885,
+       0.004234,
+       0.000419,
+       0.021512
+      ],
+      [
+       17.682578,
+       0.004234,
+       0.000419,
+       0.021512
+      ],
+      [
+       18.855197,
+       0.0,
+       1.0,
+       1.0
+      ]
+     ],
+     "ended": 347,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 2,
+      "liquidity_pulled": 9,
+      "never_reached_floor": 302,
+      "sold_down": 23,
+      "trading_stopped": 11
+     },
+     "incidence": {
+      "liquidity_gone_unobserved": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "ci_high": 0.017864,
+        "ci_low": 0.002707,
+        "incidence": 0.007612,
+        "observable": true
+       }
+      },
+      "liquidity_pulled": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "ci_high": 0.036358,
+        "ci_low": 0.012111,
+        "incidence": 0.021825,
+        "observable": true
+       }
+      },
+      "never_reached_floor": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "ci_high": 0.873943,
+        "ci_low": 0.815518,
+        "incidence": 0.847246,
+        "observable": true
+       }
+      },
+      "sold_down": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "ci_high": 0.096318,
+        "ci_low": 0.053435,
+        "incidence": 0.072936,
+        "observable": true
+       }
+      },
+      "trading_stopped": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "ci_high": 0.04131,
+        "ci_low": 0.014561,
+        "incidence": 0.025446,
+        "observable": true
+       }
+      }
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.007612
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.021825
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.847246
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.072936
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.025446
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 351,
+     "revived_share": 0.0,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 6,
+       "bootstrap": {
+        "ci_high": 0.045305,
+        "ci_low": 0.008894
+       },
+       "ci_high": 0.041489,
+       "ci_low": 0.013815,
+       "observable": true,
+       "survival": 0.024936
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "at_risk": {
+       "0": 351,
+       "1": 28,
+       "14": 1,
+       "3": 14,
+       "30": 0,
+       "7": 6
+      },
+      "cause_decided_by_larger_share": 0,
+      "censored": 4,
+      "counted_alive_at_30d_but_not_alive_that_day": {
+       "counted": 0,
+       "not_alive_that_day": 0
+      },
+      "counted_alive_at_7d_but_not_alive_that_day": {
+       "counted": 6,
+       "not_alive_that_day": 0
+      },
+      "curve": [
+       [
+        0.0,
+        0.152754,
+        0.125,
+        0.183095
+       ],
+       [
+        0.000694,
+        0.152754,
+        0.125,
+        0.183095
+       ],
+       [
+        0.00074,
+        0.152754,
+        0.125,
+        0.183095
+       ],
+       [
+        0.00079,
+        0.152754,
+        0.125,
+        0.183095
+       ],
+       [
+        0.000842,
+        0.152754,
+        0.125,
+        0.183095
+       ],
+       [
+        0.000898,
+        0.152754,
+        0.125,
+        0.183095
+       ],
+       [
+        0.000957,
+        0.152754,
+        0.125,
+        0.183095
+       ],
+       [
+        0.001021,
+        0.152754,
+        0.125,
+        0.183095
+       ],
+       [
+        0.001089,
+        0.152754,
+        0.125,
+        0.183095
+       ],
+       [
+        0.001161,
+        0.152754,
+        0.125,
+        0.183095
+       ],
+       [
+        0.001238,
+        0.152754,
+        0.125,
+        0.183095
+       ],
+       [
+        0.00132,
+        0.152754,
+        0.125,
+        0.183095
+       ],
+       [
+        0.001407,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.001501,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.0016,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.001706,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.001819,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.00194,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.002069,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.002206,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.002352,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.002508,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.002674,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.002852,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.003041,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.003243,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.003458,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.003687,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.003931,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.004192,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.00447,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.004767,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.005083,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.00542,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.005779,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.006162,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.006571,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.007007,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.007471,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.007967,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.008495,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.009059,
+        0.143668,
+        0.116686,
+        0.173363
+       ],
+       [
+        0.009659,
+        0.141397,
+        0.114615,
+        0.170921
+       ],
+       [
+        0.0103,
+        0.141397,
+        0.114615,
+        0.170921
+       ],
+       [
+        0.010983,
+        0.141397,
+        0.114615,
+        0.170921
+       ],
+       [
+        0.011711,
+        0.141397,
+        0.114615,
+        0.170921
+       ],
+       [
+        0.012488,
+        0.141397,
+        0.114615,
+        0.170921
+       ],
+       [
+        0.013316,
+        0.141397,
+        0.114615,
+        0.170921
+       ],
+       [
+        0.014199,
+        0.141397,
+        0.114615,
+        0.170921
+       ],
+       [
+        0.015141,
+        0.141397,
+        0.114615,
+        0.170921
+       ],
+       [
+        0.016145,
+        0.141397,
+        0.114615,
+        0.170921
+       ],
+       [
+        0.017215,
+        0.141397,
+        0.114615,
+        0.170921
+       ],
+       [
+        0.018357,
+        0.141397,
+        0.114615,
+        0.170921
+       ],
+       [
+        0.019574,
+        0.138842,
+        0.112291,
+        0.16817
+       ],
+       [
+        0.020872,
+        0.138842,
+        0.112291,
+        0.16817
+       ],
+       [
+        0.022256,
+        0.138842,
+        0.112291,
+        0.16817
+       ],
+       [
+        0.023732,
+        0.138842,
+        0.112291,
+        0.16817
+       ],
+       [
+        0.025306,
+        0.138842,
+        0.112291,
+        0.16817
+       ],
+       [
+        0.026984,
+        0.13515,
+        0.108935,
+        0.164195
+       ],
+       [
+        0.028774,
+        0.132879,
+        0.106874,
+        0.161745
+       ],
+       [
+        0.030682,
+        0.132879,
+        0.106874,
+        0.161745
+       ],
+       [
+        0.032717,
+        0.132879,
+        0.106874,
+        0.161745
+       ],
+       [
+        0.034886,
+        0.132879,
+        0.106874,
+        0.161745
+       ],
+       [
+        0.0372,
+        0.132879,
+        0.106874,
+        0.161745
+       ],
+       [
+        0.039666,
+        0.132879,
+        0.106874,
+        0.161745
+       ],
+       [
+        0.042297,
+        0.132879,
+        0.106874,
+        0.161745
+       ],
+       [
+        0.045102,
+        0.132879,
+        0.106874,
+        0.161745
+       ],
+       [
+        0.048093,
+        0.130892,
+        0.105074,
+        0.159596
+       ],
+       [
+        0.051282,
+        0.130892,
+        0.105074,
+        0.159596
+       ],
+       [
+        0.054683,
+        0.130892,
+        0.105074,
+        0.159596
+       ],
+       [
+        0.058309,
+        0.130892,
+        0.105074,
+        0.159596
+       ],
+       [
+        0.062176,
+        0.1272,
+        0.101729,
+        0.155612
+       ],
+       [
+        0.066299,
+        0.1272,
+        0.101729,
+        0.155612
+       ],
+       [
+        0.070696,
+        0.1272,
+        0.101729,
+        0.155612
+       ],
+       [
+        0.075384,
+        0.1272,
+        0.101729,
+        0.155612
+       ],
+       [
+        0.080383,
+        0.1272,
+        0.101729,
+        0.155612
+       ],
+       [
+        0.085714,
+        0.1272,
+        0.101729,
+        0.155612
+       ],
+       [
+        0.091398,
+        0.1272,
+        0.101729,
+        0.155612
+       ],
+       [
+        0.097459,
+        0.1272,
+        0.101729,
+        0.155612
+       ],
+       [
+        0.103922,
+        0.1272,
+        0.101729,
+        0.155612
+       ],
+       [
+        0.110813,
+        0.1272,
+        0.101729,
+        0.155612
+       ],
+       [
+        0.118162,
+        0.122374,
+        0.097369,
+        0.150388
+       ],
+       [
+        0.125998,
+        0.122374,
+        0.097369,
+        0.150388
+       ],
+       [
+        0.134353,
+        0.122374,
+        0.097369,
+        0.150388
+       ],
+       [
+        0.143263,
+        0.122374,
+        0.097369,
+        0.150388
+       ],
+       [
+        0.152763,
+        0.12067,
+        0.095833,
+        0.148542
+       ],
+       [
+        0.162894,
+        0.12067,
+        0.095833,
+        0.148542
+       ],
+       [
+        0.173696,
+        0.118966,
+        0.094298,
+        0.146695
+       ],
+       [
+        0.185215,
+        0.116127,
+        0.091744,
+        0.143612
+       ],
+       [
+        0.197497,
+        0.116127,
+        0.091744,
+        0.143612
+       ],
+       [
+        0.210594,
+        0.116127,
+        0.091744,
+        0.143612
+       ],
+       [
+        0.22456,
+        0.116127,
+        0.091744,
+        0.143612
+       ],
+       [
+        0.239451,
+        0.116127,
+        0.091744,
+        0.143612
+       ],
+       [
+        0.255331,
+        0.116127,
+        0.091744,
+        0.143612
+       ],
+       [
+        0.272263,
+        0.116127,
+        0.091744,
+        0.143612
+       ],
+       [
+        0.290318,
+        0.116127,
+        0.091744,
+        0.143612
+       ],
+       [
+        0.30957,
+        0.116127,
+        0.091744,
+        0.143612
+       ],
+       [
+        0.3301,
+        0.11414,
+        0.089964,
+        0.141446
+       ],
+       [
+        0.35199,
+        0.11414,
+        0.089964,
+        0.141446
+       ],
+       [
+        0.375332,
+        0.11414,
+        0.089964,
+        0.141446
+       ],
+       [
+        0.400222,
+        0.11414,
+        0.089964,
+        0.141446
+       ],
+       [
+        0.426763,
+        0.11414,
+        0.089964,
+        0.141446
+       ],
+       [
+        0.455064,
+        0.110449,
+        0.086666,
+        0.137414
+       ],
+       [
+        0.485241,
+        0.107893,
+        0.084381,
+        0.134627
+       ],
+       [
+        0.51742,
+        0.107893,
+        0.084381,
+        0.134627
+       ],
+       [
+        0.551733,
+        0.107893,
+        0.084381,
+        0.134627
+       ],
+       [
+        0.588321,
+        0.10619,
+        0.082863,
+        0.132763
+       ],
+       [
+        0.627336,
+        0.10619,
+        0.082863,
+        0.132763
+       ],
+       [
+        0.668937,
+        0.104486,
+        0.081347,
+        0.130897
+       ],
+       [
+        0.713298,
+        0.104486,
+        0.081347,
+        0.130897
+       ],
+       [
+        0.7606,
+        0.104486,
+        0.081347,
+        0.130897
+       ],
+       [
+        0.811039,
+        0.100795,
+        0.078069,
+        0.126847
+       ],
+       [
+        0.864823,
+        0.100795,
+        0.078069,
+        0.126847
+       ],
+       [
+        0.922174,
+        0.100795,
+        0.078069,
+        0.126847
+       ],
+       [
+        0.983328,
+        0.09682,
+        0.074554,
+        0.122472
+       ],
+       [
+        1.048537,
+        0.08745,
+        0.066303,
+        0.11213
+       ],
+       [
+        1.118071,
+        0.08745,
+        0.066303,
+        0.11213
+       ],
+       [
+        1.192216,
+        0.084611,
+        0.063821,
+        0.108979
+       ],
+       [
+        1.271277,
+        0.080068,
+        0.059864,
+        0.103923
+       ],
+       [
+        1.355582,
+        0.076377,
+        0.056672,
+        0.09979
+       ],
+       [
+        1.445477,
+        0.076377,
+        0.056672,
+        0.09979
+       ],
+       [
+        1.541334,
+        0.076377,
+        0.056672,
+        0.09979
+       ],
+       [
+        1.643548,
+        0.076377,
+        0.056672,
+        0.09979
+       ],
+       [
+        1.752539,
+        0.076377,
+        0.056672,
+        0.09979
+       ],
+       [
+        1.868759,
+        0.076377,
+        0.056672,
+        0.09979
+       ],
+       [
+        1.992686,
+        0.072686,
+        0.053477,
+        0.095668
+       ],
+       [
+        2.12483,
+        0.068765,
+        0.050086,
+        0.091295
+       ],
+       [
+        2.265738,
+        0.068765,
+        0.050086,
+        0.091295
+       ],
+       [
+        2.415991,
+        0.065749,
+        0.047496,
+        0.087912
+       ],
+       [
+        2.576207,
+        0.05459,
+        0.038013,
+        0.075318
+       ],
+       [
+        2.747048,
+        0.050367,
+        0.034488,
+        0.070491
+       ],
+       [
+        2.929218,
+        0.050367,
+        0.034488,
+        0.070491
+       ],
+       [
+        3.123469,
+        0.050367,
+        0.034488,
+        0.070491
+       ],
+       [
+        3.330602,
+        0.04524,
+        0.03022,
+        0.064647
+       ],
+       [
+        3.551471,
+        0.04524,
+        0.03022,
+        0.064647
+       ],
+       [
+        3.786986,
+        0.04524,
+        0.03022,
+        0.064647
+       ],
+       [
+        4.03812,
+        0.04524,
+        0.03022,
+        0.064647
+       ],
+       [
+        4.305908,
+        0.040966,
+        0.026636,
+        0.059866
+       ],
+       [
+        4.591454,
+        0.040966,
+        0.026636,
+        0.059866
+       ],
+       [
+        4.895936,
+        0.040966,
+        0.026636,
+        0.059866
+       ],
+       [
+        5.220609,
+        0.03776,
+        0.023992,
+        0.05624
+       ],
+       [
+        5.566814,
+        0.033129,
+        0.020199,
+        0.051031
+       ],
+       [
+        5.935977,
+        0.033129,
+        0.020199,
+        0.051031
+       ],
+       [
+        6.32962,
+        0.024936,
+        0.013815,
+        0.041489
+       ],
+       [
+        6.749369,
+        0.024936,
+        0.013815,
+        0.041489
+       ],
+       [
+        7.0,
+        0.024936,
+        0.013815,
+        0.041489
+       ],
+       [
+        7.196953,
+        0.024936,
+        0.013815,
+        0.041489
+       ],
+       [
+        7.674218,
+        0.024936,
+        0.013815,
+        0.041489
+       ],
+       [
+        8.183134,
+        0.024936,
+        0.013815,
+        0.041489
+       ],
+       [
+        8.725798,
+        0.024936,
+        0.013815,
+        0.041489
+       ],
+       [
+        9.304448,
+        0.024936,
+        0.013815,
+        0.041489
+       ],
+       [
+        9.921472,
+        0.012703,
+        0.00458,
+        0.029041
+       ],
+       [
+        10.579414,
+        0.007057,
+        0.001511,
+        0.022864
+       ],
+       [
+        11.280987,
+        0.007057,
+        0.001511,
+        0.022864
+       ],
+       [
+        12.029085,
+        0.007057,
+        0.001511,
+        0.022864
+       ],
+       [
+        12.826794,
+        0.004234,
+        0.000419,
+        0.021512
+       ],
+       [
+        13.677402,
+        0.004234,
+        0.000419,
+        0.021512
+       ],
+       [
+        14.584418,
+        0.004234,
+        0.000419,
+        0.021512
+       ],
+       [
+        15.551582,
+        0.004234,
+        0.000419,
+        0.021512
+       ],
+       [
+        16.582885,
+        0.004234,
+        0.000419,
+        0.021512
+       ],
+       [
+        17.682578,
+        0.004234,
+        0.000419,
+        0.021512
+       ],
+       [
+        18.855197,
+        0.0,
+        1.0,
+        1.0
+       ]
+      ],
+      "ended": 347,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 2,
+       "liquidity_pulled": 9,
+       "never_reached_floor": 302,
+       "sold_down": 23,
+       "trading_stopped": 11
+      },
+      "incidence": {
+       "liquidity_gone_unobserved": {
+        "30": {
+         "observable": false
+        },
+        "7": {
+         "ci_high": 0.017864,
+         "ci_low": 0.002707,
+         "incidence": 0.007612,
+         "observable": true
+        }
+       },
+       "liquidity_pulled": {
+        "30": {
+         "observable": false
+        },
+        "7": {
+         "ci_high": 0.036358,
+         "ci_low": 0.012111,
+         "incidence": 0.021825,
+         "observable": true
+        }
+       },
+       "never_reached_floor": {
+        "30": {
+         "observable": false
+        },
+        "7": {
+         "ci_high": 0.873943,
+         "ci_low": 0.815518,
+         "incidence": 0.847246,
+         "observable": true
+        }
+       },
+       "sold_down": {
+        "30": {
+         "observable": false
+        },
+        "7": {
+         "ci_high": 0.096318,
+         "ci_low": 0.053435,
+         "incidence": 0.072936,
+         "observable": true
+        }
+       },
+       "trading_stopped": {
+        "30": {
+         "observable": false
+        },
+        "7": {
+         "ci_high": 0.04131,
+         "ci_low": 0.014561,
+         "incidence": 0.025446,
+         "observable": true
+        }
+       }
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.007612
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.021825
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.847246
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.072936
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.025446
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 351,
+      "revived_share": 0.0,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 6,
+        "bootstrap": {
+         "ci_high": 0.045305,
+         "ci_low": 0.008894
+        },
+        "ci_high": 0.041489,
+        "ci_low": 0.013815,
+        "observable": true,
+        "survival": 0.024936
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": false,
+     "floor_usd": 5000.0,
+     "silence_h": 24
+    }
+   },
+   "F5000_W24h_incl": {
+    "all": {
+     "censored": 4,
+     "ended": 347,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 2,
+      "liquidity_pulled": 9,
+      "never_reached_floor": 302,
+      "sold_down": 23,
+      "trading_stopped": 11
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.007612
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.021825
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.847246
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.072936
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.025446
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 351,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 6,
+       "ci_high": 0.041489,
+       "ci_low": 0.013815,
+       "observable": true,
+       "survival": 0.024936
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 4,
+      "ended": 347,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 2,
+       "liquidity_pulled": 9,
+       "never_reached_floor": 302,
+       "sold_down": 23,
+       "trading_stopped": 11
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.007612
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.021825
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.847246
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.072936
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.025446
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 351,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 6,
+        "ci_high": 0.041489,
+        "ci_low": 0.013815,
+        "observable": true,
+        "survival": 0.024936
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": true,
+     "floor_usd": 5000.0,
+     "silence_h": 24
+    }
+   },
+   "F5000_W72h_excl": {
+    "all": {
+     "censored": 6,
+     "ended": 336,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 2,
+      "liquidity_pulled": 9,
+      "never_reached_floor": 293,
+      "sold_down": 22,
+      "trading_stopped": 10
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.008559
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.024013
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.842828
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.076043
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.022422
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 342,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.044327,
+       "ci_low": 0.014089,
+       "observable": true,
+       "survival": 0.026135
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 6,
+      "ended": 336,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 2,
+       "liquidity_pulled": 9,
+       "never_reached_floor": 293,
+       "sold_down": 22,
+       "trading_stopped": 10
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.008559
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.024013
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.842828
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.076043
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.022422
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 342,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.044327,
+        "ci_low": 0.014089,
+        "observable": true,
+        "survival": 0.026135
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": false,
+     "floor_usd": 5000.0,
+     "silence_h": 72
+    }
+   },
+   "F5000_W72h_incl": {
+    "all": {
+     "censored": 6,
+     "ended": 336,
+     "ended_by_cause_count": {
+      "liquidity_gone_unobserved": 2,
+      "liquidity_pulled": 9,
+      "never_reached_floor": 293,
+      "sold_down": 22,
+      "trading_stopped": 10
+     },
+     "incidence_exact": {
+      "liquidity_gone_unobserved": {
+       "30": null,
+       "7": 0.008559
+      },
+      "liquidity_pulled": {
+       "30": null,
+       "7": 0.024013
+      },
+      "never_reached_floor": {
+       "30": null,
+       "7": 0.842828
+      },
+      "sold_down": {
+       "30": null,
+       "7": 0.076043
+      },
+      "trading_stopped": {
+       "30": null,
+       "7": 0.022422
+      }
+     },
+     "max_followup_days": 18.855197,
+     "n": 342,
+     "survival": {
+      "30": {
+       "observable": false
+      },
+      "7": {
+       "at_risk": 5,
+       "ci_high": 0.044327,
+       "ci_low": 0.014089,
+       "observable": true,
+       "survival": 0.026135
+      }
+     },
+     "weighted": true
+    },
+    "launchpads": {
+     "pump-fun": {
+      "censored": 6,
+      "ended": 336,
+      "ended_by_cause_count": {
+       "liquidity_gone_unobserved": 2,
+       "liquidity_pulled": 9,
+       "never_reached_floor": 293,
+       "sold_down": 22,
+       "trading_stopped": 10
+      },
+      "incidence_exact": {
+       "liquidity_gone_unobserved": {
+        "30": null,
+        "7": 0.008559
+       },
+       "liquidity_pulled": {
+        "30": null,
+        "7": 0.024013
+       },
+       "never_reached_floor": {
+        "30": null,
+        "7": 0.842828
+       },
+       "sold_down": {
+        "30": null,
+        "7": 0.076043
+       },
+       "trading_stopped": {
+        "30": null,
+        "7": 0.022422
+       }
+      },
+      "max_followup_days": 18.855197,
+      "n": 342,
+      "survival": {
+       "30": {
+        "observable": false
+       },
+       "7": {
+        "at_risk": 5,
+        "ci_high": 0.044327,
+        "ci_low": 0.014089,
+        "observable": true,
+        "survival": 0.026135
+       }
+      },
+      "weighted": true
+     }
+    },
+    "logrank": null,
+    "ordering_30d": [],
+    "ordering_7d": [
+     "pump-fun"
+    ],
+    "settings": {
+     "anomalous_included": true,
+     "floor_usd": 5000.0,
+     "silence_h": 72
+    }
+   }
+  },
+  "conclusion": {
+   "cells_checked": 24,
+   "reason": "fewer than two launchpads have at least 200 tokens",
+   "separates": null
+  },
+  "headline_cell": "F5000_W24h_excl",
+  "meta": {
+   "attribution": "Data by CoinGecko API",
+   "cohort": "created",
+   "cutoff_headline_utc": "2027-01-14T08:00:00Z",
+   "launch_window_utc": [
+    1794811127.0,
+    1799879016.0
+   ],
+   "launchpads_by_tokens": {
+    "pump-fun": 351
+   },
+   "min_tokens_for_own_curve": 200,
+   "plan": {
+    "chain_per_day": 6,
+    "chain_windows_utc": [
+     [
+      "2026-11-16T00:00:00Z",
+      "2027-01-14T00:00:00Z"
+     ]
+    ],
+    "launchpads": [
+     "pump-fun",
+     "meteora-dbc",
+     "raydium-launchlab"
+    ],
+    "per_stratum": {},
+    "seed": 20261210,
+    "windows_utc": [
+     [
+      "2026-11-14T08:00:00Z",
+      "2027-01-15T07:00:00Z"
+     ]
+    ]
+   },
+   "planted_survival": {
+    "meteora-dbc": {
+     "30": 0.05307636189532928,
+     "7": 0.1299464507286205
+    },
+    "pump-fun": {
+     "30": 0.0052629798659751025,
+     "7": 0.037025942583835764
+    },
+    "raydium-launchlab": {
+     "30": 0.0052629798659751025,
+     "7": 0.037025942583835764
+    }
+   },
+   "pooled_as_other": [],
+   "quote_assets": [
+    "SOL"
+   ],
+   "raw_manifest_sha256": null,
+   "simulated": true,
+   "snapshot_utc": "2027-01-15T08:00:00Z",
+   "tokens": 351
+  }
+ },
+ "two_launch_lists": {
+  "chain_list_every_launch": {
+   "30": {
+    "alive": null,
+    "at_risk": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "observable": false
+   },
+   "7": {
+    "alive": 0.024936,
+    "at_risk": 6,
+    "ci95": [
+     0.013815,
+     0.041489
+    ],
+    "observable": true
+   },
+   "n": 351
+  },
+  "chain_list_traded_at_least_once": {
+   "30": {
+    "alive": null,
+    "at_risk": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "observable": false
+   },
+   "7": {
+    "alive": 0.025028,
+    "at_risk": 6,
+    "ci95": [
+     0.01386,
+     0.041653
+    ],
+    "observable": true
+   },
+   "n": 350
+  },
+  "launches_from_utc": "2026-11-16T06:38:47Z",
+  "launches_to_utc": "2027-01-13T22:23:36Z",
+  "launchpad": "pump-fun",
+  "pool_list": {
+   "30": {
+    "alive": 0.002477,
+    "at_risk": 1,
+    "ci95": [
+     0.000253,
+     0.012946
+    ],
+    "observable": true
+   },
+   "7": {
+    "alive": 0.027244,
+    "at_risk": 14,
+    "ci95": [
+     0.015917,
+     0.043489
+    ],
+    "observable": true
+   },
+   "n": 585
+  },
+  "share_of_chain_launches_with_a_trade_row": 0.996309
  }
 }
