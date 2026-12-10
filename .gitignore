@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# raw data lives outside git; only manifests and hashes are committed
+data/raw/
+data/work/
+*.log
+
+# node
+node_modules/
