@@ -1,0 +1,77 @@
+{
+ "a": {
+  "evidence": null,
+  "numbers": {
+   "failed_transactions": 19,
+   "onchain_creations": 341,
+   "transactions_opened": 25,
+   "window_utc": [
+    "2026-12-10T01:00:00Z",
+    "2026-12-10T01:10:00Z"
+   ],
+   "with_exactly_one_create": 25
+  },
+  "result": "The on-chain counter is working: between 01:00 and 01:10 UTC on 10 Dec 2026 the pump.fun program created 341 tokens (34 a minute), and 25 of those transactions opened at random each held exactly one create instruction. CoinGecko's count for the same windows needs the Analyst key.",
+  "status": "not_run",
+  "title": "Launches counted on-chain against CoinGecko's count",
+  "updated_utc": "2026-12-10T02:01:00Z"
+ },
+ "b": {
+  "evidence": null,
+  "numbers": {},
+  "result": "Runs after the first data pull: 50 tokens drawn with a recorded seed, each checked against its creation, last-trade and withdrawal transactions.",
+  "status": "not_run",
+  "title": "50 random tokens verified by transaction signature",
+  "updated_utc": "2026-12-10T02:01:00Z"
+ },
+ "c": {
+  "evidence": null,
+  "numbers": {},
+  "result": "Needs a Dune API key. The query is in the repository.",
+  "status": "not_run",
+  "title": "Headline recomputed from Dune's decoded Solana tables",
+  "updated_utc": "2026-12-10T02:01:00Z"
+ },
+ "d": {
+  "evidence": "checks/6d_simulation.json",
+  "numbers": {
+   "ci95_coverage_range": [
+    0.93,
+    0.965
+   ],
+   "false_alarm_rate": 0.035,
+   "mismatches": 0,
+   "tokens": 6000000
+  },
+  "result": "On 6,000,000 simulated tokens the classifier returned every planted outcome (0 mismatches). A 7-day survival planted at 3.70% came back as 3.69%, a 30-day one planted at 0.526% as 0.526%. The 95% intervals held the truth 93.0% to 96.5% of the time, and identical launchpads were told apart 3.5% of the time (5% is allowed). Two shortcuts failed on the same data: 'alive today, over all tokens' said 1.46% and 'alive today, among tokens older than 30 days' said 0.24%, against a true 0.53%. The whole pipeline, run against a stand-in API, also returned the planted end and cause of every simulated token whose withdrawals are visible in the data.",
+  "status": "passed",
+  "title": "A planted survival rate recovered from simulated data",
+  "updated_utc": "2026-12-10T02:01:00Z"
+ },
+ "e": {
+  "evidence": null,
+  "numbers": {},
+  "result": "The prediction for the newest cohort is committed with the first data pull and scored on 15 December.",
+  "status": "pending",
+  "title": "A prediction committed in advance, scored on 15 December",
+  "updated_utc": "2026-12-10T02:01:00Z"
+ },
+ "f": {
+  "evidence": null,
+  "numbers": {},
+  "result": "Runs on GitHub Actions once the repository is public. Until a real snapshot exists it rebuilds the simulated rehearsal and compares it with the committed copy.",
+  "status": "pending",
+  "title": "Every number rebuilt from the frozen snapshot on a clean machine",
+  "updated_utc": "2026-12-10T02:01:00Z"
+ },
+ "g": {
+  "evidence": null,
+  "numbers": {
+   "curves_followed": 395
+  },
+  "result": "Since 01:37 UTC on 10 Dec 2026 every pump.fun curve seen in the public new-pools list is re-read on-chain at 10 minutes, 1, 6, 24 and 72 hours of age. 395 curves are being followed. The comparison with CoinGecko rows needs the first data pull.",
+  "status": "running",
+  "title": "Bonding curves re-read on-chain at fixed ages",
+  "updated_utc": "2026-12-10T02:01:00Z"
+ }
+}

@@ -171,7 +171,27 @@ def cmd_build(args) -> int:
     tokens.to_parquet(WORK / "tokens.parquet", index=False)
     diag.to_parquet(WORK / "token_diagnostics.parquet", index=False)
     write_results(result, args.out)
+    # one line per snapshot: the run history shown on the page
+    hist = Path(args.out).parent / "history.jsonl"
+    lines = hist.read_text().splitlines() if hist.exists() else []
+    head = result["cells"][result["headline_cell"]]["launchpads"]
+    entry = {
+        "snapshot_utc": result["meta"]["snapshot_utc"],
+        "tokens": result["meta"]["tokens"],
+        "alive_7d": {k: v["survival"]["7"].get("survival") for k, v in head.items()},
+        "alive_30d": {k: v["survival"]["30"].get("survival") for k, v in head.items()},
+    }
+    lines = [l for l in lines if json.loads(l)["snapshot_utc"] != entry["snapshot_utc"]] + [json.dumps(entry, sort_keys=True)]
+    hist.write_text("\n".join(lines) + "\n")
     print(f"{result['meta']['tokens']} tokens -> {args.out}")
+    return 0
+
+
+def cmd_site(args) -> int:
+    from .page import write_site
+
+    index = write_site(args.out, repo_url=args.repo_url or os.environ.get("LONGTAIL_REPO_URL"))
+    print(f"page written to {index}")
     return 0
 
 
@@ -287,6 +307,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--boot", type=int, default=2000)
     p.add_argument("--check", action="store_true", help="compare with the committed results instead of writing; exit 1 on any difference")
     p.set_defaults(fn=cmd_build)
+
+    p = sub.add_parser("site", help="build the public page from results/ and checks/")
+    p.add_argument("--out", default="site")
+    p.add_argument("--repo-url", default=None)
+    p.set_defaults(fn=cmd_site)
 
     p = sub.add_parser("trace", help="show a token's outcome and the stored responses it came from")
     p.add_argument("token")

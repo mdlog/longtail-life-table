@@ -103,6 +103,9 @@ def _group_block(g: pd.DataFrame, *, full: bool, n_boot: int) -> dict:
     block["curve"] = _curve_points(d, e, weights)
     # "Still alive at t" and "will be alive again later" differ for tokens that dropped out and came back.
     block["revived_share"] = float(g["revived"].mean())
+    if "tie_break" in g:
+        # ended tokens whose cause was decided by the larger share because neither exceeded half
+        block["cause_decided_by_larger_share"] = int((g["tie_break"] & g["ended"]).sum())
     for h, col in ((7, "alive_at_7d"), (30, "alive_at_30d")):
         counted = g[(g["duration_days"] > h)]
         known = counted[counted[col].notna()]
