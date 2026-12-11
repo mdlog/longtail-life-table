@@ -121,3 +121,18 @@ def test_the_stream_line_gives_the_share_that_traded_and_the_lower_figure(result
     assert "share alive at 7 days becomes" in html_ and "1.2%" in html_
     assert "Solana shows 100,000 (80.0%)" in html_
     assert figure.display_name(pads[1]) + " " not in html_.split("new-token stream")[1].split("Counting")[0]   # too few to give a share
+
+
+def test_the_evidence_files_the_checks_link_to_are_copied_next_to_the_page(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "checks").mkdir()
+    (tmp_path / "checks" / "6a_coverage.json").write_text('{"passed": true}')
+    register = {
+        "a": {"evidence": "checks/6a_coverage.json"},
+        "f": {"evidence": "https://github.com/example/repo/actions/runs/1"},
+        "g": {},
+        "x": {"evidence": "../outside.json"},
+    }
+    page.copy_evidence(register, tmp_path / "site")
+    assert (tmp_path / "site" / "checks" / "6a_coverage.json").read_text() == '{"passed": true}'
+    assert [p.relative_to(tmp_path / "site").as_posix() for p in (tmp_path / "site").rglob("*") if p.is_file()] == ["checks/6a_coverage.json"]

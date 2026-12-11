@@ -492,6 +492,23 @@ def build_page(results: dict | None, register: dict, history: list[dict], *, rep
 """
 
 
+def copy_evidence(register: dict, out_dir: str | Path) -> None:
+    """Put each check's evidence file next to the page, so its relative "Evidence" link opens.
+
+    Only files under checks/ (relative to the working directory, the checkout) are copied; links are left as they are.
+    """
+    out = Path(out_dir)
+    for check in register.values():
+        ev = check.get("evidence") if isinstance(check, dict) else None
+        if not ev or "://" in ev:
+            continue
+        rel = Path(ev)
+        if rel.is_absolute() or rel.parts[:1] != ("checks",) or ".." in rel.parts or not rel.is_file():
+            continue
+        (out / rel).parent.mkdir(parents=True, exist_ok=True)
+        (out / rel).write_bytes(rel.read_bytes())
+
+
 def write_site(out_dir: str | Path, results_path: str | Path = "results/results.json", register_path: str | Path = "checks/register.json", history_path: str | Path = "results/history.jsonl", repo_url: str | None = None) -> Path:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -499,6 +516,7 @@ def write_site(out_dir: str | Path, results_path: str | Path = "results/results.
     register = json.loads(Path(register_path).read_text()) if Path(register_path).exists() else {}
     history = [json.loads(line) for line in Path(history_path).read_text().splitlines()] if Path(history_path).exists() else []
     (out / "index.html").write_text(build_page(results, register, history, repo_url=repo_url))
+    copy_evidence(register, out)
     if results:
         (out / "figure.svg").write_text(build_svg(results))
         (out / "results.json").write_text(json.dumps(results, sort_keys=True))
