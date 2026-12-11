@@ -29,11 +29,15 @@ TABLES=${LONGTAIL_TABLES_DIR:-data/work/tables}
 FULL=""
 if [[ "$(date -u +%F)" > "${LONGTAIL_FINAL_DAY:-2026-12-14}" ]]; then FULL="--full"; fi
 "$BIN" pull $FULL
+# The manifest is hashed once, just before the build, and not rewritten after it: results.json
+# records the hash of this file, and the clean-machine job compares that with the committed copy.
+# (The 11 Dec run rewrote it after checks g and e had stored more responses, so check f failed.)
+# Responses the checks store below are hashed by the next run's manifest.
+"$BIN" manifest
 "$BIN" build
 "$BIN" build --check
 "$BIN" check g || echo "check g did not complete"
 if [ -f checks/6e_prediction.json ]; then "$BIN" check e || echo "check e: not due yet"; fi
-"$BIN" manifest
 
 gh release view snapshot >/dev/null 2>&1 || gh release create snapshot --title "Frozen token tables" --notes "One row per token and definition (launch time, whether and when it ended, why) and one row of bookkeeping per token: what the published numbers are rebuilt from on a clean machine. File hashes: snapshot/tables_manifest.json. No API response is in here."
 # files left over from an earlier upload would fail the hash check: remove any not in this upload
