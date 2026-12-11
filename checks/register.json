@@ -181,19 +181,21 @@
   "updated_utc": "2026-12-10T14:05:59Z"
  },
  "f": {
-  "evidence": "https://github.com/mdlog/longtail-life-table/actions/runs/48616702825",
+  "evidence": "https://github.com/mdlog/longtail-life-table/actions/runs/48721321355",
   "numbers": {
-   "completed_runs": 2,
-   "failed_runs": [],
-   "latest_run": 48616702825,
-   "matched": 2,
-   "results_commit": "c57a327553fcea22b246cd5a61ee50b10a093afd",
+   "completed_runs": 1,
+   "failed_runs": [
+    48721321355
+   ],
+   "latest_run": 48721321355,
+   "matched": 0,
+   "results_commit": "d189f294aa25fcc09d2588dd7e33c6479fc3f11f",
    "tables": 12
   },
-  "result": "Each push since the current results were committed (2026-12-10 14:13 UTC) started a fresh GitHub Actions machine that downloaded the 12 frozen token tables, checked each against its hash in git, ran the tests and the simulated rehearsal, and rebuilt every published number from them. 2 of 2 finished runs matched the published file (latest: run 48616702825, 2026-12-10 18:29 UTC). The page is published only by a run that matched. The stored API responses are not published, because CoinGecko's API terms do not allow it; the step from those responses to the token tables is rerun by us at each daily run, and only their hashes are public.",
-  "status": "passed",
+  "result": "Each push since the current results were committed (2026-12-11 05:31 UTC) started a fresh GitHub Actions machine that downloaded the 12 frozen token tables, checked each against its hash in git, ran the tests and the simulated rehearsal, and rebuilt every published number from them. 0 of 1 finished runs matched the published file; runs 48721321355 did not (latest: run 48721321355, 2026-12-11 05:31 UTC). The page is published only by a run that matched. The stored API responses are not published, because CoinGecko's API terms do not allow it; the step from those responses to the token tables is rerun by us at each daily run, and only their hashes are public.",
+  "status": "failed",
   "title": "Every number rebuilt from the frozen snapshot on a clean machine",
-  "updated_utc": "2026-12-10T18:36:21Z"
+  "updated_utc": "2026-12-11T05:33:40Z"
  },
  "g": {
   "evidence": null,
