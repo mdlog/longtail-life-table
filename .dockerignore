@@ -1,0 +1,10 @@
+# Allowlist: the page is built from these alone. Never add data/ or .env.
+*
+!pyproject.toml
+!uv.lock
+!src/
+!results/
+!checks/
+!deploy/railway/
+**/__pycache__
+**/*.pyc
