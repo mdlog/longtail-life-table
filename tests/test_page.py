@@ -103,7 +103,8 @@ def test_page_shows_results_checks_and_credit(results):
 def test_page_without_results_says_so_and_invents_nothing():
     html_ = page.build_page(None, {}, [])
     assert "No result yet" in html_ and "<svg" not in html_
-    assert "%" not in re.sub(r"<style>.*?</style>", "", html_, flags=re.S).replace("95%", "")   # no numbers without data
+    assert "%" not in re.sub(r"<(style|script)\b.*?</\1>", "", html_, flags=re.S).replace("95%", "")   # no numbers without data (code aside)
+    assert 'id="field"' not in html_ and "per 10,000" not in html_
 
 
 def test_the_stream_line_gives_the_share_that_traded_and_the_lower_figure(results):
@@ -136,3 +137,33 @@ def test_the_evidence_files_the_checks_link_to_are_copied_next_to_the_page(tmp_p
     page.copy_evidence(register, tmp_path / "site")
     assert (tmp_path / "site" / "checks" / "6a_coverage.json").read_text() == '{"passed": true}'
     assert [p.relative_to(tmp_path / "site").as_posix() for p in (tmp_path / "site").rglob("*") if p.is_file()] == ["checks/6a_coverage.json"]
+
+
+def test_the_field_and_the_life_table_read_every_number_from_the_curves(results):
+    html_ = page.build_page(results, {}, [], repo_url="https://example.org/r")
+    chain = figure.chain_block(results)
+    g = chain["cells"][chain["headline_cell"]]["all"]
+    data = json.loads(re.search(r'<script type="application/json" id="field-data">(.*?)</script>', html_, re.S).group(1))
+    assert data["held"] == round(g["curve"][0][1] * 10_000)                       # alive at age 0: ever reached the floor
+    seven = next(s for s in data["stops"] if s["label"] == "7 days")
+    assert seven["n"] == min(round(g["survival"]["7"]["survival"] * 10_000), data["held"])
+    assert [s["n"] for s in data["stops"]] == sorted((s["n"] for s in data["stops"]), reverse=True)   # a curve never rises
+    assert "Launchpad by launchpad" in html_ and 'class="life"' in html_
+    head = results["cells"][results["headline_cell"]]
+    pad = figure.ordered_launchpads(head)[0]
+    at_day = page.alive_at(head["launchpads"][pad], 1.0)
+    assert at_day is not None and f">{page.per10k(at_day['s'])}<span class=\"sr\">" in html_
+
+
+def test_an_age_nobody_was_followed_to_reads_not_yet_and_30_days_is_not_offered_for_the_pool_list(results):
+    r = copy.deepcopy(results)
+    head = r["cells"][r["headline_cell"]]
+    for g in list(head["launchpads"].values()) + [head["all"]]:
+        g["max_followup_days"] = 0.5
+        for h in ("7", "30"):
+            g["survival"][h] = {"observable": False}
+    html_ = page.build_page(r, {}, [], repo_url="https://example.org/r")
+    life = html_.split('class="life"')[1].split("</table>")[0]
+    assert "not yet" in life and "<th>30 days</th>" not in life and "<th>7 days</th>" in life
+    assert page.alive_at(head["all"], 1.0) is None and page.alive_at(head["all"], 0.25) is not None
+    assert page.per10k(0.0) == "0" and page.per10k(0.000197) == "2.0" and page.per10k(0.0233) == "233"

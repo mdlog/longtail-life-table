@@ -35,7 +35,7 @@ CSS = """
   --paper:#edf3ea; --sheet:#ffffff; --ink:#14201a; --ink2:#55635b; --rule:#c9d3cc; --link:#1b5cad; --mark:#fff4c2;
   --lt-surface:#ffffff; --lt-ink:#14201a; --lt-ink2:#55635b; --lt-grid:#e4e8e5; --lt-axis:#bcc4bf;
   --lt-alive:#257de0; --lt-alive30:#0f4a96; --lt-band:#b6d5f8; --lt-pulled:#f47230; --lt-sold:#00b894;
-  --lt-silent:#f2a600; --lt-unseen:#8a8f8c; --lt-never:#cdd2cf;
+  --lt-silent:#f2a600; --lt-unseen:#8a8f8c; --lt-never:#cdd2cf; --lt-lost:#6e7b74; --lt-field:#dde3df; --good:#1a7a3f; --bad:#b3261e;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
@@ -43,7 +43,7 @@ CSS = """
     --paper:#0e1411; --sheet:#161d19; --ink:#e8eeea; --ink2:#9aa69f; --rule:#2c3731; --link:#84b9f3; --mark:#4a3f10;
     --lt-surface:#161d19; --lt-ink:#e8eeea; --lt-ink2:#9aa69f; --lt-grid:#27302b; --lt-axis:#3b4640;
     --lt-alive:#338ced; --lt-alive30:#9dc8f7; --lt-band:#1b4f8f; --lt-pulled:#e76624; --lt-sold:#00a888;
-    --lt-silent:#d28e05; --lt-unseen:#7b827e; --lt-never:#3a443f;
+    --lt-silent:#d28e05; --lt-unseen:#7b827e; --lt-never:#3a443f; --lt-lost:#8d9a93; --lt-field:#29332e; --good:#5cc98a; --bad:#f2786d;
     color-scheme:dark;
   }
 }
@@ -92,6 +92,39 @@ tr.head-cell td{background:var(--mark)}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--paper);font:500 13.5px/1.35 Archivo,Arial,sans-serif;padding:7px 10px;border-radius:3px;max-width:320px;display:none}
 footer{margin:72px 56px 0;padding-top:18px;border-top:1px solid var(--ink2);font-family:Archivo,Arial,sans-serif;font-size:14px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between}
 footer b{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,480px);gap:36px 64px;align-items:center;padding:48px 56px 44px;margin:0 0 8px}
+.hero p{max-width:none}
+.hero-pop{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:19px;line-height:1.3;font-weight:600;margin:0}
+.hero-num{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-weight:700;font-stretch:125%;font-size:clamp(88px,11vw,156px);line-height:.92;letter-spacing:-.025em;margin:10px 0 8px}
+.hero-says{font-size:25px;line-height:1.3;margin:0 0 28px;max-width:20ch !important}
+.stops{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.stops button{display:grid;gap:1px;min-width:78px;padding:7px 12px 8px;border:1px solid var(--rule);border-radius:6px;background:transparent;color:var(--ink);font-family:Archivo,'Helvetica Neue',Arial,sans-serif;text-align:left;cursor:pointer}
+.stops button span{font-size:13px;line-height:1.3;color:var(--ink2)}
+.stops button b{font-size:19px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
+.stops button:hover{border-color:var(--ink2)}
+.stops button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.stops button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.hero-note{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:13.5px;color:var(--ink2);margin:0 0 20px;min-height:1.4em}
+.hero-src{font-size:15.5px;line-height:1.5;color:var(--ink2);margin:0}
+.field{margin:0}
+.field canvas{display:block;width:100%;height:auto;aspect-ratio:1/1}
+#field:not(.js) canvas{display:none}
+.key{list-style:none;display:flex;flex-wrap:wrap;gap:4px 20px;padding:0;margin:14px 0 0;max-width:none;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:13.5px;color:var(--ink2)}
+.key li{margin:0}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.k-alive{background:var(--lt-alive)} .k-lost{background:var(--lt-lost)} .k-never{background:var(--lt-field)}
+.causes{font-size:15.5px;line-height:1.5;color:var(--ink2);margin:10px 0 0}
+table.life td{font-size:16px}
+table.life th.span{text-align:center;border-bottom:1px solid var(--rule)}
+table.life td.nyet{color:var(--ink2);font-size:13.5px;font-style:italic}
+table.life tr.total td{font-weight:600;border-top:1px solid var(--ink2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.fig-head{margin-bottom:18px}
+details.more{margin:0 0 18px}
+details.more summary{cursor:pointer;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:600;color:var(--link);margin:0 0 10px}
+.tally{font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:15px}
+.register .st-passed{color:var(--good)} .register .st-failed{color:var(--bad)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding:28px 16px 24px}}
 @media (max-width:720px){
   .mast,h1,.lede,section,.fig-links,footer,.sim{padding-left:16px;padding-right:16px;margin-left:0;margin-right:0}
   h1{margin-top:28px} .empty{padding:28px 16px} body{font-size:17px}
@@ -114,6 +147,50 @@ JS = """
     var t=el.querySelector('title'); if(t) t.remove();
   });
 })();
+(function(){
+  var root=document.getElementById('field'),dat=document.getElementById('field-data');
+  if(!root||!dat) return;
+  var cv=root.querySelector('canvas'),ctx=cv&&cv.getContext&&cv.getContext('2d'); if(!ctx) return;
+  var D=JSON.parse(dat.textContent),stops=D.stops,held=D.held,N=100,M=N*N,i,j,k;
+  root.classList.add('js');
+  var pos=new Uint16Array(M),seed=20261203;
+  function rnd(){seed=(seed+0x6D2B79F5)|0;var t=Math.imul(seed^(seed>>>15),1|seed);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296;}
+  for(i=0;i<M;i++)pos[i]=i;
+  for(i=M-1;i>0;i--){j=Math.floor(rnd()*(i+1));k=pos[i];pos[i]=pos[j];pos[j]=k;}
+  var num=root.querySelector('[data-num]'),says=root.querySelector('[data-says]'),note=root.querySelector('[data-note]'),btns=[].slice.call(root.querySelectorAll('.stops button'));
+  var cur=stops[0].n,raf=0,fin=0,timer=0,auto=true,reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function css(n){return getComputedStyle(root).getPropertyValue(n).trim();}
+  function draw(alive){
+    var w=cv.width,c=w/N,gap=Math.max(1,Math.round(c*.18)),cA=css('--lt-alive'),cL=css('--lt-lost'),cN=css('--lt-field'),r,p,x,y;
+    ctx.clearRect(0,0,w,w);
+    function sq(p){x=Math.round((p%N)*c);y=Math.round(((p/N)|0)*c);ctx.fillRect(x,y,Math.round(((p%N)+1)*c)-x-gap,Math.round((((p/N)|0)+1)*c)-y-gap);}
+    ctx.fillStyle=cN;for(r=held;r<M;r++)sq(pos[r]);
+    for(r=0;r<held;r++){ctx.fillStyle=r<alive?cA:cL;sq(pos[r]);}
+    if(alive>0&&alive<=25){ctx.strokeStyle=cA;ctx.lineWidth=Math.max(1,c*.3);
+      for(r=0;r<alive;r++){p=pos[r];ctx.beginPath();ctx.arc((p%N+.5)*c,(((p/N)|0)+.5)*c,c*2.6,0,6.2832);ctx.stroke();}}
+  }
+  function size(){var w=Math.round((cv.clientWidth||480)*(window.devicePixelRatio||1));if(cv.width!==w){cv.width=w;cv.height=w;}draw(cur);}
+  function show(i,animate){
+    var s=stops[i],from=cur,to=s.n,t0;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-i')===i));});
+    says.textContent=s.says;note.textContent=s.note;cv.setAttribute('aria-label',s.aria);
+    cancelAnimationFrame(raf);clearTimeout(fin);
+    function done(){cancelAnimationFrame(raf);cur=to;num.textContent=s.shown;draw(cur);}
+    if(!animate||reduce||from===to){done();return;}
+    fin=setTimeout(done,950);                                   /* the end state does not wait on animation frames */
+    t0=performance.now();
+    (function step(t){var x=Math.min(1,Math.max(0,(t-t0)/900)),y=1-Math.pow(1-x,3);cur=Math.round(from+(to-from)*y);
+      num.textContent=x<1?cur.toLocaleString('en-US'):s.shown;draw(cur);if(x<1)raf=requestAnimationFrame(step);})(t0);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){auto=false;clearTimeout(timer);show(+b.getAttribute('data-i'),true);});});
+  function play(i){if(!auto)return;show(i,true);if(i<stops.length-1)timer=setTimeout(function(){play(i+1);},1700);}
+  size();window.addEventListener('resize',size);
+  if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',function(){draw(cur);});}
+  if(!reduce){
+    var go=function(){timer=setTimeout(function(){play(1);},800);};
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();go();}},{threshold:.5});io.observe(cv);}else go();
+  }
+})();
 """
 
 
@@ -127,6 +204,146 @@ def _day(ts: float) -> str:
     return datetime.fromtimestamp(ts, timezone.utc).strftime("%-d %b %Y")
 
 
+LIFE_AGES = ((0.0, "At launch"), (1 / 24, "1 hour"), (0.25, "6 hours"), (1.0, "1 day"), (3.0, "3 days"), (7.0, "7 days"), (30.0, "30 days"))
+HERO_AGES = {0.0: "ever reach {floor} of real liquidity.", 1 / 24: "are still alive an hour after launch.", 1.0: "are still alive a day after launch.",
+             7.0: "are still alive a week after launch.", 30.0: "are still alive 30 days after launch."}
+CAUSE_VERBS = {SILENT: "ended when trading stopped", SOLD: "were sold down", PULLED: "had their liquidity pulled", UNOBSERVED: "lost their liquidity for a reason not seen"}
+
+
+def per10k(x: float) -> str:
+    """A share as launches per 10,000: whole numbers from 10 up, one decimal below."""
+    v = x * 10_000
+    if v <= 0:
+        return "0"
+    return f"{v:,.0f}" if v >= 9.95 else f"{v:.1f}"
+
+
+def alive_at(g: dict, days: float) -> dict | None:
+    """The Kaplan-Meier share alive at an age, with its 95% interval; None when nobody was followed that long.
+
+    7 and 30 days use the published estimate; other ages read the step of the stored curve at that age.
+    """
+    key = {7.0: "7", 30.0: "30"}.get(days)
+    if key:
+        s = g["survival"][key]
+        if not s.get("observable"):
+            return None
+        return {"s": s["survival"], "lo": max(s["ci_low"], 0.0), "hi": s["ci_high"], "none": bool(s.get("every_token_ended_before"))}
+    curve = g.get("curve") or []
+    if not curve or days > (g.get("max_followup_days") or 0.0) + 1e-9:
+        return None
+    pt = None
+    for p in curve:
+        if p[0] > days + 1e-12:
+            break
+        pt = p
+    if pt is None:
+        return None
+    return {"s": pt[1], "lo": max(pt[2], 0.0), "hi": pt[3], "none": False}
+
+
+def _hero(results: dict) -> str:
+    """The field of 10,000 launches: how many are alive at each age, read from the curve of every launch."""
+    chain = chain_block(results)
+    src = chain if chain is not None else results
+    cell = src["cells"][src["headline_cell"]]
+    g, floor = cell["all"], f"${int(cell['settings']['floor_usd']):,}"
+    stops = []
+    for days, label in LIFE_AGES:
+        if days not in HERO_AGES:
+            continue
+        a = alive_at(g, days)
+        if a is None:
+            continue
+        v = a["s"] * 10_000
+        n = int(round(v))
+        shown = f"{n:,}" if n >= 1 or v == 0 else "<1"
+        if a["none"]:
+            note = f"None of the {g['n']:,} launches sampled was still alive. 95% bound: at most {per10k(a['hi'])} in 10,000."
+        else:
+            note = f"95% interval: {per10k(a['lo'])} to {per10k(a['hi'])} in 10,000."
+        stops.append({"label": label, "n": n, "shown": shown, "says": HERO_AGES[days].format(floor=floor), "note": note})
+    if len(stops) < 2 or alive_at(g, 0.0) is None:
+        return ""
+    held = stops[0]["n"]
+    for s in stops:
+        s["n"] = min(s["n"], held)
+        s["aria"] = f"10,000 squares, one per launch: {held:,} were ever alive; {s['shown']} {s['says'].rstrip('.')}"
+    if chain is not None:
+        pop = "pump.fun launches"
+        launches = ((src.get("audit") or {}).get("chain_listing") or {}).get("launches")
+        whence = f" drawn at random from the {launches:,} pump.fun launches counted on Solana" if launches else ""
+    else:
+        pop, whence = "launches that traded at least once", " listed by CoinGecko"
+    source = f"Estimated from {g['n']:,} launches{whence}, {_span(*src['meta']['launch_window_utc'])}. Alive means at least {floor} of real liquidity in the token's pools and a trade in the last {cell['settings']['silence_h']} hours."
+    causes = ""
+    for h in ("30", "7"):
+        inc = {c: (g["incidence_exact"].get(c) or {}).get(h) for c in CAUSE_VERBS}
+        never = (g["incidence_exact"].get(NEVER) or {}).get(h)
+        if never is None or any(v is None for v in inc.values()) or never >= 1:
+            continue
+        ever = 1 - never
+        parts = [f"{pct(v / ever, 0 if v / ever >= 0.01 else None)} {CAUSE_VERBS[c]}" for c, v in sorted(inc.items(), key=lambda kv: -kv[1]) if v > 0]
+        if inc[PULLED] == 0:
+            parts.append("none had their liquidity pulled")
+        if parts:
+            causes = f'<p class="causes">Of those ever alive, by day {h}: ' + ", ".join(parts[:-1]) + (" and " if len(parts) > 1 else "") + parts[-1] + ".</p>"
+        break
+    buttons = "".join(
+        f'<button type="button" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}"><span>{e(s["label"])}</span><b>{e(s["shown"])}</b></button>'
+        for i, s in enumerate(stops)
+    )
+    data = json.dumps({"held": held, "stops": stops}).replace("</", "<\\/")
+    return f"""<div class="hero sheet" id="field">
+<div class="hero-text">
+<p class="hero-pop">Out of every 10,000 {e(pop)}</p>
+<p class="hero-num" data-num>{e(stops[0]['shown'])}</p>
+<p class="hero-says" data-says>{e(stops[0]['says'])}</p>
+<div class="stops" role="group" aria-label="Time since launch">{buttons}</div>
+<p class="hero-note" data-note>{e(stops[0]['note'])}</p>
+<p class="hero-src">{e(source)}</p>
+</div>
+<figure class="field"><canvas width="480" height="480" role="img" aria-label="{e(stops[0]['aria'])}"></canvas>
+<ul class="key"><li><i class="k-alive"></i>Alive</li><li><i class="k-lost"></i>Was alive, then ended</li><li><i class="k-never"></i>Never reached {e(floor)}</li></ul>
+{causes}</figure>
+<script type="application/json" id="field-data">{data}</script>
+</div>"""
+
+
+def _life_table(results: dict, ages: tuple = LIFE_AGES) -> str:
+    """Alive per 10,000 launches at each age, launchpad by launchpad: the life table itself."""
+    head = results["cells"][results["headline_cell"]]
+    listed = results["meta"].get("cohort") == "listed"
+    if listed:
+        pads = ordered_launchpads(head)
+        groups = [(display_name(p), head["launchpads"][p]) for p in pads] + ([("All launchpads together", head["all"])] if len(pads) > 1 else [])
+        ages = tuple(a for a in ages if a[0] <= 7.0)              # 30 days is never answered for the pool list (Limits)
+    else:
+        groups = [("Every pump.fun launch", head["all"])]
+    rows = []
+    for name, g in groups:
+        tds = [f"<td>{e(name)}</td><td>{g['n']:,}</td>"]
+        for days, label in ages:
+            a = alive_at(g, days)
+            if a is None:
+                tds.append('<td class="nyet">not yet</td>')
+                continue
+            if a["none"]:
+                tip = f"{name}, {label.lower()}: none of the launches followed was alive; 95% bound at most {per10k(a['hi'])} in 10,000"
+            else:
+                tip = f"{name}, {label.lower()}: {per10k(a['s'])} in 10,000 ({pct(a['s'])}); 95% interval {per10k(a['lo'])} to {per10k(a['hi'])}"
+            tds.append(f'<td tabindex="0" data-tip="{e(tip)}">{per10k(a["s"])}<span class="sr">; 95% interval {per10k(a["lo"])} to {per10k(a["hi"])}</span></td>')
+        if listed:
+            tds.append(f"<td>{g.get('max_followup_days') or 0:.1f} days</td>")
+        rows.append(f'<tr{" class=total" if name == "All launchpads together" else ""}>' + "".join(tds) + "</tr>")
+    heads = "".join(f"<th>{e(label)}</th>" for _, label in ages)
+    last = '<th rowspan="2">Longest followed</th>' if listed else ""
+    return (
+        f'<div class="scroll"><table class="life"><thead><tr><th rowspan="2">Launchpad</th><th rowspan="2">Launches</th><th colspan="{len(ages)}" class="span">Alive per 10,000 launches, by time since launch</th>{last}</tr>'
+        f'<tr>{heads}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    )
+
+
 def _ci(s: dict) -> str:
     if not s.get("observable"):
         return "<td>not followed this long yet</td>"
@@ -138,21 +355,24 @@ def _ci(s: dict) -> str:
 def _numbers_table(results: dict) -> str:
     head = results["cells"][results["headline_cell"]]
     order = (NEVER, SOLD, PULLED, UNOBSERVED, SILENT)
+    thirty = results["meta"].get("cohort") != "listed"          # 30 days is never answered for the pool list (Limits)
     alive, causes = [], []
     pads = ordered_launchpads(head)
     for pad in pads + (["__all__"] if len(pads) > 1 else []):
         g = head["all"] if pad == "__all__" else head["launchpads"][pad]
         name = "All launchpads together" if pad == "__all__" else display_name(pad)
-        alive.append(f"<tr><td>{e(name)}</td><td>{g['n']:,}</td>{_ci(g['survival']['7'])}{_ci(g['survival']['30'])}</tr>")
+        alive.append(f"<tr><td>{e(name)}</td><td>{g['n']:,}</td>{_ci(g['survival']['7'])}{_ci(g['survival']['30']) if thirty else ''}</tr>")
         cells = []
         for c in order:
             v7, v30 = g["incidence_exact"][c]["7"], g["incidence_exact"][c]["30"]
-            cells.append(f"<td>{pct(v7) if v7 is not None else 'n/a'}<small>{pct(v30) + ' by day 30' if v30 is not None else 'day 30 not reached'}</small></td>")
+            later = (f"<small>{pct(v30)} by day 30</small>" if v30 is not None else "<small>day 30 not reached</small>") if thirty else ""
+            cells.append(f"<td>{pct(v7) if v7 is not None else 'not yet'}{later}</td>")
         causes.append(f"<tr><td>{e(name)}</td>{''.join(cells)}</tr>")
     cause_heads = "".join(f"<th>{e(CAUSE_NAMES[c])}<small>by day 7</small></th>" for c in order)
     return (
         '<div class="scroll"><table><thead><tr><th>Launchpad</th><th>Tokens</th><th>Alive after 7 days<small>95% interval</small></th>'
-        f'<th>Alive after 30 days<small>95% interval</small></th></tr></thead><tbody>{"".join(alive)}</tbody></table></div>'
+        + ('<th>Alive after 30 days<small>95% interval</small></th>' if thirty else '')
+        + f'</tr></thead><tbody>{"".join(alive)}</tbody></table></div>'
         "<h4>How the rest ended</h4>"
         f'<div class="scroll"><table><thead><tr><th>Launchpad</th>{cause_heads}</tr></thead><tbody>{"".join(causes)}</tbody></table></div>'
     )
@@ -215,7 +435,8 @@ def _sensitivity(results: dict) -> str:
             g = c["launchpads"].get(p)
             s7 = g["survival"]["7"] if g else {}
             s30 = g["survival"]["30"] if g else {}
-            tds.append(f"<td>{pct(s7['survival']) if s7.get('observable') else 'n/a'}<small>{pct(s30['survival']) + ' at 30 d' if s30.get('observable') else '30 d not reached'}</small></td>")
+            later = (f"<small>{pct(s30['survival'])} at 30 d</small>" if s30.get("observable") else "<small>30 d not reached</small>") if results["meta"].get("cohort") != "listed" else ""
+            tds.append(f"<td>{pct(s7['survival']) if s7.get('observable') else 'not yet'}{later}</td>")
         if compare:
             tds.append(f"<td>{' › '.join(display_name(p) for p in c[f'ordering_{h}d']) or 'n/a'}</td>")
             lr = c["logrank"]
@@ -223,7 +444,10 @@ def _sensitivity(results: dict) -> str:
         rows.append(f'<tr{" class=head-cell" if key == head_key else ""}>' + "".join(tds) + "</tr>")
     heads = "".join(f"<th>{e(display_name(p))}<small>alive at 7 d</small></th>" for p in pads)
     extra = f"<th>Order at {h} days</th><th>Log-rank, all launchpads</th>" if compare else ""
-    table = f'<div class="scroll"><table><thead><tr><th>Floor, silence window, flagged trades</th>{heads}{extra}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+    table = (
+        f'<details class="more"><summary>Every definition tried ({len(rows)})</summary>'
+        f'<div class="scroll"><table><thead><tr><th>Floor, silence window, flagged trades</th>{heads}{extra}</tr></thead><tbody>{"".join(rows)}</tbody></table></div></details>'
+    )
     if not compare:
         return table
     sep = con.get("separated_pairs") or []
@@ -351,16 +575,19 @@ def _audit(results: dict) -> str:
 
 
 def _register(reg: dict) -> str:
-    rows = []
+    rows, tally = [], {}
     for key in sorted(TITLES):
         c = reg.get(key) or {"title": TITLES[key], "status": "not_run", "result": "Not run yet.", "updated_utc": ""}
         icon, word = STATUS_WORDS[c["status"]]
+        tally[c["status"]] = tally.get(c["status"], 0) + 1
         ev = f' <a href="{e(c["evidence"])}">Evidence</a>' if c.get("evidence") else ""
         rows.append(
             f'<li><span class="id">{key}</span><div><div class="what">{e(c["title"])}</div><div class="res">{e(c["result"])}{ev}</div></div>'
-            f'<div class="st">{icon} {word}<span>{e(c.get("updated_utc", "")[:10])}</span></div></li>'
+            f'<div class="st st-{e(c["status"])}">{icon} {word}<span>{e(c.get("updated_utc", "")[:10])}</span></div></li>'
         )
-    return f'<ol class="register">{"".join(rows)}</ol>'
+    words = {"passed": "passed", "failed": "failed", "running": "running", "pending": "waiting for their date", "not_run": "not run yet"}
+    summary = ", ".join(f"{n} {words[k]}" for k in STATUS_WORDS if (n := tally.get(k)))
+    return f'<p class="tally">{len(rows)} checks: {e(summary)}.</p><ol class="register">{"".join(rows)}</ol>'
 
 
 def _history(history: list[dict]) -> str:
@@ -449,11 +676,27 @@ def build_page(results: dict | None, register: dict, history: list[dict], *, rep
 <section><h2>What counts as alive</h2>{defs}<p>These definitions, the tests and the rule for calling two launchpads different were <a href="{e(methods_url)}">written down and committed</a> before any outcome data was pulled. Later changes are listed there with their dates and reasons.</p></section>
 <section><h2>Under other definitions</h2>{sens}</section>
 """
+        hero = _hero(results)
+        listed = meta.get("cohort") == "listed"
+        life_intro = (
+            f"Of every 10,000 launches that traded at least once, launched {e(_span(*meta['launch_window_utc']))}, how many were still alive at each age. "
+            if listed else f"Of every 10,000 pump.fun launches, launched {e(_span(*meta['launch_window_utc']))}, how many were still alive at each age. "
+        )
+        life_note = (
+            "“Not yet” means no launch in that row has been followed that long. The 7-day column fills in once launches have been followed a week, and each daily run follows them further. "
+            "Hover over or focus a number for its 95% interval. " + ("30 days cannot be answered for these launches (see Limits)." if listed else "")
+        )
+        life = (
+            f'<section id="life"><h2>Launchpad by launchpad</h2><p>{life_intro}Each number is read off the Kaplan-Meier curve of its row.</p>{_life_table(results)}<p class="note">{life_note}</p>'
+            + (f"<h3>Every pump.fun launch, counted on Solana</h3>{_life_table(second)}" if second is not None else "")
+            + "</section>"
+            + '<section class="fig-head"><h2>Alive after 7 and 30 days</h2><p>The question this page was built to answer. The definitions, the tests and the rule for calling two launchpads different were fixed before any outcome data was pulled.</p></section>'
+        )
         audit_body = _audit(results) if second is None else f"<h3>{e(first_title)}</h3>{_audit(results)}<h3>Every pump.fun launch, counted on Solana</h3>{_audit(second)}"
         audit = f'<section><h2>What did not reconcile</h2>{audit_body}</section>'
         description = title
     else:
-        stamp, sim = "No result yet", ""
+        stamp, sim, hero, life = "No result yet", "", "", ""
         figure = (
             '<div class="sheet empty"><h2>No result yet</h2>'
             "<p>The definitions, the tests and the sampling plan are fixed and committed, and the launch lists are being recorded. "
@@ -476,6 +719,8 @@ def build_page(results: dict | None, register: dict, history: list[dict], *, rep
 <div class="mast"><b>Long Tail life table</b><span>{e(stamp)}</span></div>
 <h1>How long do Solana launchpad tokens keep real liquidity?</h1>
 <p class="lede">A life table for tokens: the share of Solana launchpad tokens that still holds real liquidity a week after launch, launchpad by launchpad, the same for every pump.fun launch after 30 days, and what ended the rest.</p>
+{hero}
+{life}
 {figure}
 {body}
 <section><h2>Checks</h2>
