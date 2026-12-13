@@ -41,6 +41,32 @@ def km_fit(durations, ended, weights=None, label: str = "") -> KaplanMeierFitter
     return kmf
 
 
+def km_interval(kmf: KaplanMeierFitter) -> pd.DataFrame:
+    """95% interval of a fitted Kaplan-Meier curve on the log-log scale, Greenwood's variance.
+
+    The variance is summed over the weighted counts as they are: d / (n (n - d))
+    at each time, with n the weighted number at risk and d the weighted number
+    ended. lifelines computes the same sum after cutting n down to a whole
+    number, which leaves unweighted data untouched and widens the interval when
+    the weights are sampling weights (METHODS amendment 12; found by
+    recomputing in R, whose survfit this now matches to nine decimals).
+    """
+    table = kmf.event_table
+    n, d = table["at_risk"].to_numpy(float), table["observed"].to_numpy(float)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        terms = d / (n * (n - d))
+    terms[~np.isfinite(terms)] = 0.0                      # the curve has reached zero: nothing left to add
+    var = pd.Series(np.cumsum(terms), index=table.index).reindex(kmf.timeline, method="pad").fillna(0.0).to_numpy()
+    s = kmf.survival_function_.iloc[:, 0].to_numpy(float)
+    z = 1.959963984540054
+    with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+        v = np.log(s)
+        lo = np.exp(-np.exp(np.log(-v) - z * np.sqrt(var) / v))
+        hi = np.exp(-np.exp(np.log(-v) + z * np.sqrt(var) / v))
+    out = pd.DataFrame({"ci_low": lo, "ci_high": hi}, index=kmf.survival_function_.index)
+    return out.fillna(1.0)                                # before the first end the curve is 1 and so is its interval, as in lifelines
+
+
 def effective_weights(weights):
     """Sampling weights scaled to sum to the Kish effective sample size, (sum w)^2 / sum w^2.
 
@@ -83,7 +109,7 @@ def km_summary(durations, ended, weights=None, horizons=HORIZONS, followed=None)
     ended = np.asarray(ended, bool)
     kmf = km_fit(durations, ended, weights)
     sf = kmf.survival_function_.iloc[:, 0]
-    ci = kmf.confidence_interval_survival_function_
+    ci = km_interval(kmf)
     out = {"n": int(len(durations)), "events": int(ended.sum()), "max_followup_days": float(durations.max()), "horizons": {}}
     zero = all_ended(durations, ended)
     for h in horizons:
@@ -110,7 +136,7 @@ def km_summary(durations, ended, weights=None, horizons=HORIZONS, followed=None)
 def km_curve(durations, ended, weights=None) -> pd.DataFrame:
     """Full curve for plotting: time, survival, interval."""
     kmf = km_fit(durations, ended, weights)
-    ci = kmf.confidence_interval_survival_function_
+    ci = km_interval(kmf)
     return pd.DataFrame(
         {
             "t": kmf.survival_function_.index.values,

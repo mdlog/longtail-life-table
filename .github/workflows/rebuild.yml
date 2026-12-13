@@ -6,7 +6,9 @@ name: Rebuild every number on a clean machine
 #   3. if a real snapshot is published: downloads the frozen token tables, checks every file
 #      against the hashes in git, rebuilds every published number from them and fails if any
 #      differs from results/results.json;
-#   4. builds the page from the results and publishes it.
+#   4. recomputes the survival figures from the same tables in R (survival, cmprsk), a second
+#      implementation that shares no code with the first, and fails if the two disagree;
+#   5. builds the page from the results and publishes it.
 # No API key is used anywhere in this workflow, and the stored API responses are not here:
 # CoinGecko's API terms do not allow republishing them. Their hashes are in snapshot/raw_manifest.json.
 
@@ -53,6 +55,16 @@ jobs:
       - name: Results rebuilt from the token tables match the published file
         if: hashFiles('results/results.json') != ''
         run: uv run longtail build --check --tables "$RUNNER_TEMP/tables"
+      - uses: r-lib/actions/setup-r@v2
+        if: hashFiles('results/results.json') != ''
+        with:
+          use-public-rspm: true
+      - name: R packages
+        if: hashFiles('results/results.json') != ''
+        run: Rscript -e 'install.packages(c("survival", "cmprsk", "arrow", "jsonlite"))'
+      - name: Survival figures recomputed in R agree with the published ones
+        if: hashFiles('results/results.json') != ''
+        run: uv run python scripts/r_crosscheck.py --tables "$RUNNER_TEMP/tables" --out "$RUNNER_TEMP/r_crosscheck.json"
       - name: Build the page
         run: |
           uv run longtail site --out site --repo-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
@@ -61,6 +73,9 @@ jobs:
               --window-size=1200,$(grep -o 'height="[0-9.]*"' site/figure.svg | head -1 | tr -dc '0-9.' | cut -d. -f1) \
               --screenshot="$PWD/site/figure.png" "file://$PWD/site/figure.svg"
           fi
+      - name: Put the R comparison beside the page
+        if: hashFiles('results/results.json') != ''
+        run: cp "$RUNNER_TEMP/r_crosscheck.json" site/r_crosscheck.json
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

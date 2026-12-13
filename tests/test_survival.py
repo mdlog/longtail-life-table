@@ -2,6 +2,8 @@ import numpy as np
 import pytest
 from lifelines import AalenJohansenFitter, KaplanMeierFitter
 
+from longtail import survival as sv
+
 from longtail.survival import (
     bootstrap_km, cumulative_incidence, cumulative_incidence_exact, effective_weights, holm, km_at, km_summary, logrank,
     zero_upper_bound,
@@ -163,3 +165,33 @@ def test_a_curve_that_reached_zero_is_read_as_zero_only_where_tokens_could_have_
     # one token still alive at the cut-off: the curve never reaches zero, nothing past it is read
     s = km_summary([0, 0.5, 2.0], [1, 1, 0], horizons=(7,), followed={7: 3})
     assert s["horizons"][7] == {"observable": False}
+
+
+def test_the_interval_with_weights_is_greenwoods_on_the_weighted_counts_as_r_computes_it():
+    """Found on 13 Dec 2026 by recomputing in R (scripts/r_crosscheck.R). lifelines cuts the weighted
+    number at risk down to a whole number inside its variance, so with sampling weights its interval
+    came out wider than Greenwood's formula gives. The reference values are R's
+    survfit(Surv(d, e) ~ 1, weights = w, conf.type = "log-log", robust = FALSE), survival 3.7.0."""
+    d = [0, 0, 0.5, 1, 2, 2, 3, 4, 5, 6, 6, 8]
+    e = [1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0]
+    w = [0.5, 1.5, 1.2, 0.7, 2.1, 0.4, 1.0, 0.9, 1.3, 0.6, 1.7, 0.8]
+    from_r = {
+        0: (0.84251968503937, 0.503420952414613, 0.958118644087715),
+        1: (0.748031496062992, 0.418236487336968, 0.907843079661031),
+        2: (0.535522548317824, 0.23541190295606, 0.763652617284555),
+        4: (0.444584757094042, 0.163833450171466, 0.695408230353669),
+        6: (0.141458786348104, 0.0143662520741793, 0.405960701475871),
+    }
+    out = sv.km_summary(d, e, weights=np.array(w), horizons=tuple(float(h) for h in from_r))["horizons"]
+    curve = sv.km_curve(d, e, weights=np.array(w)).set_index("t")
+    for h, (s, lo, hi) in from_r.items():
+        assert out[float(h)]["survival"] == pytest.approx(s, abs=1e-12)
+        assert out[float(h)]["ci_low"] == pytest.approx(lo, abs=1e-9)
+        assert out[float(h)]["ci_high"] == pytest.approx(hi, abs=1e-9)
+        assert curve.loc[float(h), "ci_low"] == pytest.approx(lo, abs=1e-9) and curve.loc[float(h), "ci_high"] == pytest.approx(hi, abs=1e-9)
+    # without weights nothing changes: the same numbers as lifelines, and as R (survfit, conf.type = "log-log")
+    plain = sv.km_summary(d, e, horizons=(0.0, 6.0))["horizons"]
+    assert (plain[0.0]["ci_low"], plain[0.0]["ci_high"]) == pytest.approx((0.4817149421953789, 0.955509365728065), abs=1e-9)
+    assert (plain[6.0]["ci_low"], plain[6.0]["ci_high"]) == pytest.approx((0.0363250744099323, 0.511119490168810), abs=1e-9)
+    kmf = sv.km_fit(d, e)
+    assert plain[6.0]["ci_low"] == pytest.approx(sv._step_at(kmf.confidence_interval_survival_function_.iloc[:, 0], 6.0), abs=1e-12)
