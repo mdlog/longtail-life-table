@@ -4,7 +4,8 @@ R (survival, cmprsk) reads the frozen token tables itself (scripts/r_crosscheck.
 This script runs it, recomputes the same quantities with the project's own
 estimators from the same tables, and compares, group by group and age by age:
 
-  survival      Kaplan-Meier and its 95% log-log interval   lifelines        against  survival::survfit
+  survival      Kaplan-Meier and its 95% log-log interval   lifelines, with  against  survival::survfit (robust = FALSE)
+                                                            Greenwood on the weighted counts
   incidence     cumulative incidence by cause, weighted      closed form      against  survival::survfit (multi-state)
   unweighted    cumulative incidence by cause, no weights    closed form      against  cmprsk::cuminc
 
