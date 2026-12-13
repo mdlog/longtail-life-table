@@ -316,6 +316,7 @@ CAUSE_WHY_NOT = {
     SOLD: "had been sold down below the floor",
     PULLED: "had had their liquidity pulled",
     UNOBSERVED: "had lost their liquidity for a reason not seen",
+    "below_the_floor_at_the_snapshot_not_yet_ended": "had fallen below {floor} in the last day before the snapshot (too recently to be counted as ended)",
 }
 
 
@@ -348,8 +349,8 @@ def _gap(results: dict) -> str:
         lo, hi = a["ratio"]["ci95"]
         if lo is not None:
             verdict += f" (95% interval {lo:.1f} to {hi:.1f} times.)"
-    why = [f"{n:,} {CAUSE_WHY_NOT[c].format(floor=floor)}" for c, n in sorted(a["obvious_alive_ours_ended"].items(), key=lambda kv: -kv[1]) if n and c in CAUSE_WHY_NOT]
-    only = sum(a["obvious_alive_ours_ended"].values())
+    why = [f"{n:,} {CAUSE_WHY_NOT[c].format(floor=floor)}" for c, n in sorted(a["obvious_alive_ours_not_alive"].items(), key=lambda kv: -kv[1]) if n and c in CAUSE_WHY_NOT]
+    only = sum(a["obvious_alive_ours_not_alive"].values())
     detail = ""
     if only:
         detail += f" Of the {only:,} tokens only the recipe counts alive, " + ", ".join(why[:-1]) + (" and " if len(why) > 1 else "") + why[-1] + "."

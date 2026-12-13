@@ -159,3 +159,20 @@ def test_quote_price_move_with_no_dominant_flow_uses_tie_break_and_flags_it():
     ]
     o = classify(0, ev, snapshot=10 * D, params=P)
     assert o.cause == PULLED and o.detail["tie_break"]
+
+
+def test_alive_at_the_snapshot_is_not_the_same_as_not_yet_ended():
+    """A token that falls below the floor less than one window before the snapshot has not ended
+    (no end is counted after C - W), but it is not alive at the snapshot either. The comparison with
+    the obvious recipe is made at the snapshot, so the token row carries both."""
+    from longtail.outcomes import outcome_rows
+
+    snap = 20 * D
+    held = history([(0.0, SWAP, 9_000.0)] + [(k * H, SWAP, 1.0) for k in range(1, 480)])                       # trades hourly to the snapshot
+    fell = history([(0.0, SWAP, 9_000.0)] + [(k * H, SWAP, 1.0) for k in range(1, 470)] + [(snap - 6 * H, LP_REMOVE, -6_000.0), (snap - 5 * H, SWAP, 1.0)])
+    quiet = history([(0.0, SWAP, 9_000.0)] + [(k * H, SWAP, 1.0) for k in range(1, 450)])                       # last trade 30 hours before
+    rows = {name: [r for r in outcome_rows(name, "x", 0.0, ev, snap) if r["floor_usd"] == 5000 and r["silence_h"] == 24 and not r["anomalous_included"]][0]
+            for name, ev in (("held", held), ("fell", fell), ("quiet", quiet))}
+    assert not rows["held"]["ended"] and rows["held"]["alive_at_snapshot"]
+    assert not rows["fell"]["ended"] and not rows["fell"]["alive_at_snapshot"]          # censored, yet not alive at C
+    assert rows["quiet"]["ended"] and not rows["quiet"]["alive_at_snapshot"]            # silent for 31 h: its end, the last trade, is before C - W

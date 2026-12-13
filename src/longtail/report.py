@@ -259,7 +259,7 @@ def obvious_recipe(head: pd.DataFrame, diag: pd.DataFrame, n_boot: int = 2000, s
     the ratio comes from resampling tokens, the same tokens for both recipes.
     """
     need = {"reported_total_reserve_usd", "last_trade_reported", "status_at"}
-    if not need <= set(diag.columns):
+    if not need <= set(diag.columns) or "alive_at_snapshot" not in head.columns:
         return None
     f, w, _ = analysis.HEADLINE
     df = head.merge(diag[["token", *sorted(need)]], on="token", how="left").sort_values("token", kind="mergesort").reset_index(drop=True)
@@ -270,7 +270,9 @@ def obvious_recipe(head: pd.DataFrame, diag: pd.DataFrame, n_boot: int = 2000, s
     today = at if snapshot is None else np.maximum(np.nan_to_num(at, nan=-np.inf), snapshot)
     traded = np.nan_to_num(last, nan=-np.inf) > today - w * 3600.0
     df["obvious"] = (df["reported_total_reserve_usd"].fillna(0.0).to_numpy(float) >= f) & traded
-    df["ours"] = ~df["ended"].to_numpy(bool)
+    # ours: alive at the snapshot (METHODS "Alive"), not "not yet ended", which also holds for a token that fell
+    # below the floor in the last window before the snapshot (no end is counted after the cut-off)
+    df["ours"] = df["alive_at_snapshot"].to_numpy(bool)
     groups, _small = analysis.assign_groups(df["launchpad"])
     df["group"] = groups.values
     rng = np.random.default_rng(seed)
@@ -299,7 +301,7 @@ def obvious_recipe(head: pd.DataFrame, diag: pd.DataFrame, n_boot: int = 2000, s
                 "resamples_with_a_ratio": int(len(ratios)),
             },
             "both_alive": int((g["obvious"] & g["ours"]).sum()),
-            "obvious_alive_ours_ended": {c: int(n) for c, n in only_a["cause"].value_counts().sort_index().items()},
+            "obvious_alive_ours_not_alive": {c: int(n) for c, n in only_a["cause"].where(only_a["ended"], "below_the_floor_at_the_snapshot_not_yet_ended").value_counts().sort_index().items()},
             "ours_alive_obvious_dead": int(((~g["obvious"]) & g["ours"]).sum()),
         }
     res = {"recipe": OBVIOUS_RECIPE, "floor_usd": f, "silence_h": w, "resamples": int(n_boot), "groups": out,
@@ -329,7 +331,7 @@ def _cohort_block(tables_dir: Path, cohort: str, meta: dict, quotes: dict, commi
     f, w, a = analysis.HEADLINE
     head = tokens[(tokens["floor_usd"] == f) & (tokens["silence_h"] == w) & (tokens["anomalous_included"] == a)]
     at = meta.get("snapshot_utc")
-    gap = obvious_recipe(head[["token", "launchpad", "weight", "ended", "cause"]], diag["tokens"], n_boot=n_boot,
+    gap = obvious_recipe(head[[c for c in ("token", "launchpad", "weight", "ended", "cause", "alive_at_snapshot") if c in head.columns]], diag["tokens"], n_boot=n_boot,
                          snapshot=datetime.strptime(at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp() if at else None)
     if gap is not None:
         block["obvious_recipe"] = analysis.round_floats(gap)

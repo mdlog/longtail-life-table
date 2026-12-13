@@ -176,7 +176,7 @@ def test_the_obvious_recipe_is_shown_beside_ours_whichever_way_it_comes_out():
         pa, pb = obvious / tokens, ours / tokens
         return {"tokens": tokens, "obvious": {"alive": obvious, "share": pa, "ci95": [pa * 0.8, pa * 1.2]}, "ours": {"alive": ours, "share": pb, "ci95": [pb * 0.8, pb * 1.2]},
                 "difference": {"share": pa - pb, "ci95": [pa - pb - 0.001, pa - pb + 0.001]}, "ratio": {"value": pa / pb if pb else None, "ci95": [2.0, 4.0] if pb else [None, None], "resamples_with_a_ratio": 2000},
-                "both_alive": min(obvious, ours) - missed, "obvious_alive_ours_ended": only_cause or {}, "ours_alive_obvious_dead": missed}
+                "both_alive": min(obvious, ours) - missed, "obvious_alive_ours_not_alive": only_cause or {}, "ours_alive_obvious_dead": missed}
 
     def results(all_group, pads):
         return {"obvious_recipe": {"recipe": "x", "floor_usd": 5000.0, "silence_h": 24, "resamples": 2000, "groups": {**pads, "all": all_group}}}

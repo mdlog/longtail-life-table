@@ -844,6 +844,17 @@ before the comparison was run on any real token; it had been run only on the
 simulated rehearsal. It is published whichever way it comes out, including if
 the two agree.
 
+*Corrected the same day, before anything was published.* The first version of
+the code compared the recipe with "not ended" instead of "alive at the
+snapshot", which this paragraph names. The two differ: no end is counted after
+the cut-off one window before the snapshot, so a token that fell below the
+floor in that last window is not ended, yet it is not alive at the snapshot.
+It showed on the first run on real tables (those of 11 December): 19 tokens
+counted alive by us held less than $5,000 when their status was read. Each
+token row now carries whether it was alive at the snapshot, and that is what
+the recipe is set against. The recipe itself, and everything else in this
+paragraph, is unchanged.
+
 **7. The stream after the launch window.** The launch window closed at 00:00
 UTC on 13 December. The stream recorder kept running and announces about
 1,650 launches an hour. None of them is in a launch list, so none can enter a

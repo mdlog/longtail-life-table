@@ -43,6 +43,9 @@ def outcome_rows(
                 "duration_days": o.duration_s / DAY,
                 "cause": o.cause,
                 "revived": bool(o.revived),
+                # Not the same as "not ended": no end is counted after the cut-off, so a token that fell below the
+                # floor in the last window before the snapshot is censored, yet not alive at the snapshot.
+                "alive_at_snapshot": bool(o.alive_at(snapshot - 1e-6)),
                 "alive_at_7d": o.alive_at(t0 + 7 * DAY) if t0 + 7 * DAY <= cutoff else None,
                 "alive_at_30d": o.alive_at(t0 + 30 * DAY) if t0 + 30 * DAY <= cutoff else None,
                 "tie_break": bool(o.detail.get("tie_break", False)),

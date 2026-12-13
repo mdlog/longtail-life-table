@@ -110,8 +110,8 @@ def test_the_obvious_recipe_is_set_beside_ours_on_the_same_tokens():
 
     at = 1_800_000_000.0
     rows = []
-    def token(i, pad, ended, cause, reserve, hours_since_trade, weight=1.0):
-        rows.append({"token": f"{pad}{i}", "launchpad": pad, "weight": weight, "ended": ended, "cause": cause,
+    def token(i, pad, ended, cause, reserve, hours_since_trade, weight=1.0, alive=None):
+        rows.append({"token": f"{pad}{i}", "launchpad": pad, "weight": weight, "ended": ended, "cause": cause, "alive_at_snapshot": (not ended) if alive is None else alive,
                      "reported_total_reserve_usd": reserve, "last_trade_reported": None if hours_since_trade is None else at - hours_since_trade * 3600.0, "status_at": at})
     for i in range(300):        # launchpad A: 10% alive by ours; the recipe also counts tokens whose reserve is mostly the token's own side
         ours_alive, padded = i < 30, 30 <= i < 90
@@ -120,29 +120,35 @@ def test_the_obvious_recipe_is_set_beside_ours_on_the_same_tokens():
     for i in range(300):        # launchpad B: one token alive by ours that the recipe misses (its trade is older than a day in the status)
         token(i, "B", i != 0, None if i == 0 else "never_reached_floor", 20_000.0 if i == 0 else 1_800.0, 30 if i == 0 else None)
     df = pd.DataFrame(rows)
-    out = report.obvious_recipe(df[["token", "launchpad", "weight", "ended", "cause"]], df[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]], n_boot=300)
+    # what is compared is alive at the snapshot, not "not yet ended": a token that fell below the floor in the last
+    # window before the snapshot is censored, not alive. One such token on a third launchpad, counted alive by the recipe:
+    fell = pd.DataFrame([{"token": "C0", "launchpad": "C", "weight": 1.0, "ended": False, "cause": None, "alive_at_snapshot": False,
+                          "reported_total_reserve_usd": 8_000.0, "last_trade_reported": at - 3600.0, "status_at": at}])
+    c = report.obvious_recipe(fell[["token", "launchpad", "weight", "ended", "cause", "alive_at_snapshot"]], fell[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]], n_boot=20)["groups"]["all"]
+    assert c["ours"]["alive"] == 0 and c["obvious"]["alive"] == 1 and c["obvious_alive_ours_not_alive"] == {"below_the_floor_at_the_snapshot_not_yet_ended": 1}
+    out = report.obvious_recipe(df[["token", "launchpad", "weight", "ended", "cause", "alive_at_snapshot"]], df[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]], n_boot=300)
     a, b = out["groups"]["A"], out["groups"]["B"]
     assert a["tokens"] == 300 and a["obvious"]["alive"] == 90 and a["ours"]["alive"] == 30
     assert a["obvious"]["share"] == pytest.approx(0.30) and a["ours"]["share"] == pytest.approx(0.10)
     assert a["difference"]["share"] == pytest.approx(0.20) and a["difference"]["ci95"][0] > 0.15 and a["difference"]["ci95"][1] < 0.25
     assert a["ratio"]["value"] == pytest.approx(3.0)
-    assert a["obvious_alive_ours_ended"] == {"never_reached_floor": 60} and a["ours_alive_obvious_dead"] == 0
+    assert a["obvious_alive_ours_not_alive"] == {"never_reached_floor": 60} and a["ours_alive_obvious_dead"] == 0
     assert a["obvious"]["ci95"][0] < 0.30 < a["obvious"]["ci95"][1]
     assert b["obvious"]["alive"] == 0 and b["ours"]["alive"] == 1 and b["ours_alive_obvious_dead"] == 1 and b["ratio"]["value"] == 0.0
     assert out["groups"]["all"]["tokens"] == 600 and out["groups"]["all"]["obvious"]["alive"] == 90
     assert out["no_reported_reserve"] == 0
     gone = df.assign(reported_total_reserve_usd=df["reported_total_reserve_usd"].where(df["token"] != "A0"))
-    assert report.obvious_recipe(df[["token", "launchpad", "weight", "ended", "cause"]], gone[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]], n_boot=50)["no_reported_reserve"] == 1
+    assert report.obvious_recipe(df[["token", "launchpad", "weight", "ended", "cause", "alive_at_snapshot"]], gone[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]], n_boot=50)["no_reported_reserve"] == 1
     # tables written before the reserve was recorded have nothing to compare
-    assert report.obvious_recipe(df[["token", "launchpad", "weight", "ended", "cause"]], df[["token"]]) is None
+    assert report.obvious_recipe(df[["token", "launchpad", "weight", "ended", "cause", "alive_at_snapshot"]], df[["token"]]) is None
     # how long after the snapshot each token's status was read is published beside the comparison
     assert "status_read_after_snapshot_min" not in out
-    lag = report.obvious_recipe(df[["token", "launchpad", "weight", "ended", "cause"]], df[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]],
+    lag = report.obvious_recipe(df[["token", "launchpad", "weight", "ended", "cause", "alive_at_snapshot"]], df[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]],
                                 n_boot=50, snapshot=float(df["status_at"].min()) - 120.0)["status_read_after_snapshot_min"]
     assert lag["min"] == pytest.approx(2.0) and lag["min"] <= lag["median"] <= lag["max"]
     # a status older than the snapshot (not asked again in the last round) is judged at the snapshot, and counted:
     # the recipe then depends on no clock but the snapshot's
-    head, diag = df[["token", "launchpad", "weight", "ended", "cause"]], df[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]]
+    head, diag = df[["token", "launchpad", "weight", "ended", "cause", "alive_at_snapshot"]], df[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]]
     late = report.obvious_recipe(head, diag, n_boot=50, snapshot=at + 30 * 3600.0)
     assert late["status_read_before_snapshot"] == 600 and "status_read_after_snapshot_min" not in late
     assert late["groups"]["A"]["obvious"]["alive"] == 0           # their last trade, 2 hours before the status, is 32 hours before the snapshot
