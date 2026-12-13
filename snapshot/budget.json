@@ -5,38 +5,38 @@
    "credits": 1048.0
   },
   "key": {
-   "calls": 2,
-   "credits": 2.0
+   "calls": 6,
+   "credits": 6.0
   },
   "liquidity_events": {
-   "calls": 23187,
-   "credits": 23185.0
+   "calls": 36455,
+   "credits": 36453.0
   },
   "megafilter": {
-   "calls": 30346,
-   "credits": 30284.0
+   "calls": 38364,
+   "credits": 38302.0
   },
   "new_pools": {
-   "calls": 5054,
-   "credits": 5051.0
+   "calls": 17381,
+   "credits": 17367.0
   },
   "pools_multi": {
-   "calls": 18489,
-   "credits": 18489.0
+   "calls": 30096,
+   "credits": 30096.0
   },
   "token_trades_range": {
-   "calls": 133276,
-   "credits": 133196.0
+   "calls": 177524,
+   "credits": 177373.0
   },
   "tokens_multi": {
-   "calls": 1379,
-   "credits": 1379.0
+   "calls": 2395,
+   "credits": 2395.0
   },
   "ws_onchain_new_token": {
-   "calls": 570,
-   "credits": 5700.0
+   "calls": 1975,
+   "credits": 19750.0
   }
  },
- "calls": 212303,
- "credits": 218334.0
+ "calls": 304196,
+ "credits": 322790.0
 }
