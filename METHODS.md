@@ -703,7 +703,8 @@ of 11 December cost about 66,000 credits and that of 12 December about 74,000.
 A token pulled for the first time costs 2 to 2.5 credits. A token pulled before
 costs about one credit in every later round, because each round asks again for
 the balance and the liquidity events of every pool it has (Amendment 7). The
-recorders add about 12,000 a day on our ledger. At 11:20 UTC on 13 December the
+recorders add about 12,000 a day on our ledger. At about 10:15 UTC on 13 December
+(first written here as 11:20, which was wrong) the
 API reported 312,971 credits used and 187,029 left; our ledger, which counts
 stream messages more heavily than the API bills them, stood at 322,290 against
 its cap of 480,000.
@@ -737,6 +738,176 @@ That pays for one more round, not three. **As applied:**
   round was not a full one.
 - **The 20,000 credits held back** under the cap are released for the final
   round if it needs them. Nothing is fetched after it.
+
+### Amendment 12 — what proving the repair turned up, and what is fixed before the final round (13 December 2026)
+
+Written on 13 December, after the results of 11 December had been seen and
+before any later data was pulled, built or read. No definition of alive, ended
+or cause changes. This amendment closes the count Amendment 11 left open,
+records one bias and two faults found while the repair was being proved,
+corrects how one interval is computed, adds one comparison, and fixes the list
+of tokens the final round pulls in full. Each change to the code has a test
+that failed before it and passes after it.
+
+**1. The marks of the 12 December round, compared with the store.** Amendment
+11 said every mark the store does not bear out would be taken back, and that
+the count would be recorded. It is: of 50,791 tokens marked as pulled in that
+round, 17 were marked as pulled incompletely (as they should be), and the store
+holds every response the other marks claim. Trades not borne out: 0. Liquidity
+events: 0. Balances: 0. No mark was taken back. The first version of the
+comparison was wrong and is recorded here because it was run: it counted a
+request the API had refused as too large (HTTP 408), and which was then asked
+again in smaller spans, as a request with missing pages, and so reported one
+token as not borne out whose history was in fact complete. Its marks were
+restored from the copy made before it ran, and the comparison now counts only
+requests stored whole (`scripts/reconcile_progress.py`).
+
+**2. The busiest tokens were being left out, which biases against survival.**
+A request for trades is answered newest first, 300 rows to a page, and a pull
+stopped a request at 400 pages. A token with more than 120,000 trades in one
+span therefore had its request cut, and the build left it out as "trade pages
+cut off". The stored responses show 13 such tokens. Nine are truly cut. Four
+had been asked again in smaller spans and their history is complete, but the
+build still read the abandoned request as a hole. In the results of 11 December
+nine tokens are excluded this way: eight beside the launchpad comparison (all
+pump.fun, each standing for 6 to 21 launches) and one in the count of every
+pump.fun launch (standing for about 85). These are the most traded tokens in
+the sample (one had 29,265 trades and $2.97 million of volume in its last 24
+hours), so they are among the likeliest to be alive, and leaving them out
+pushed the shares alive down. The exclusion was counted and published, but its
+direction was not said. It is said here.
+
+What changes: a request that reaches the page limit with rows still to come is
+continued from the oldest row it reached, as a request of its own, until the
+span is covered. A token is given up on only after 3,000 pages in one round
+(900,000 trades); past that it is left out and counted as before. The build
+now reads a cut request as covering what its stored pages reach, and a request
+that was abandoned and asked again in smaller spans is no longer a hole. The
+four tokens whose history was complete return to the tables at the next
+rebuild, which fetches nothing. The nine that are truly cut need new requests
+and return with the final round.
+
+**3. The build would have stopped on 15 December.** On 10 December a pilot
+stored 27 trade responses outside any round, for tokens that have since
+entered the sample. Those rows carry no round label, and the build read every
+stored trade row. With the sample of the final round it would have failed on
+them. The build now reads only rows a round stored (trades and liquidity
+events alike), and one rule is added so that stray rows can never decide an
+outcome: **a sampled token whose trade history no round has asked for is left
+out and counted as "trade history was not pulled".**
+
+**4. A round that runs out of credits.** It would have stopped with an error
+partway. It now ends with what it has stored and says so; every token it did
+not reach is left out by the build and counted, by reason, like any other
+exclusion.
+
+**5. The interval of a weighted survival estimate.** The survival figures were
+recomputed in R (`survival`, `cmprsk`) from the published token tables
+(`scripts/r_crosscheck.R`, `scripts/r_crosscheck.py`). Every point estimate
+agrees: 46 survival figures to within 4 × 10⁻¹⁴, 157 cumulative incidences
+with weights to within 3 × 10⁻¹³, and 157 without weights against `cmprsk` to
+within 5 × 10⁻¹⁶. Intervals agreed to eight digits wherever every token has
+weight one. Where tokens carry sampling weights they did not. The cause is in
+`lifelines`: its Greenwood variance rounds the weighted number at risk down to
+a whole number, which widens the interval. Our intervals for weighted groups
+were therefore wider than Greenwood's formula gives. The interval is now
+Greenwood's formula on the weighted counts with the log-log transform, which
+is what R's `survfit` returns with `robust = FALSE`; R's robust interval is
+published beside it and differs by at most 0.001 on any published figure. For
+the 7-day share of every pump.fun launch in the results of 11 December (0.0197%)
+the interval was published as 0.0038% to 0.0785% and becomes 0.0047% to
+0.0669%. No point estimate changes, and no test between launchpads changes
+(the log-rank tests do not use these intervals). The intervals of the
+cumulative incidences in `results.json` still come from `lifelines`; the page
+does not show them. The recomputation in R now runs on the clean machine at
+every push, as part of check (f), and the job fails if the two disagree.
+
+**6. One comparison is added: the obvious recipe.** The entry's claim is that
+counting real liquidity gives a different answer from the count anyone would
+make first. That difference had not been measured. It now is, on the same
+tokens. The obvious recipe: a token is alive today when the total pool reserve
+the API reports for it (`total_reserve_in_usd`) is at least $5,000 and its
+reported last trade is less than 24 hours old. Both fields are in the status
+responses already stored; nothing new is pulled. For each launchpad and for
+all together the results give the share alive by that recipe, the share alive
+at the snapshot by ours, their difference and ratio with 95% intervals (the
+share: Wilson's interval on the effective number of tokens; the difference and
+the ratio: 2,000 resamples of the tokens, the same tokens for both), how the
+tokens only the recipe counts alive ended by our definitions, and how many
+tokens we count alive that the recipe does not. How long after the snapshot
+each status was read is published beside it. This paragraph was written
+before the comparison was run on any real token; it had been run only on the
+simulated rehearsal. It is published whichever way it comes out, including if
+the two agree.
+
+**7. The stream after the launch window.** The launch window closed at 00:00
+UTC on 13 December. The stream recorder kept running and announces about
+1,650 launches an hour. None of them is in a launch list, so none can enter a
+share, but the final round would have spent about 2,700 credits looking up
+their launchpads. Launches announced after the window are no longer looked up,
+and neither they nor the hours after the window are counted in the stream
+figures of Amendment 8.
+
+**8. The final round.** Point 4 of the list in Amendment 11 (every token that
+held $1,000 of real liquidity at any moment in the rows stored before the
+final round) is fixed as a file, `snapshot/final_round_tokens.json`, built
+from the rows stored up to the round of 12 December and committed before the
+final round runs (`scripts/final_round_tokens.py`): 10,833 tokens. The final
+round also pulls in full every sampled token that has no finished pull yet
+(point 3). As the store stood after the round of 12 December, with a token
+able to fall under more than one point:
+
+| | sampled | left its launch pool or has several (1) | control (2) | no finished pull (3) | added by point 4 alone | pulled in full | cut at the reported last trade |
+|---|---|---|---|---|---|---|---|
+| beside the launchpad comparison | 40,707 | 9,096 | 1,991 | 11,100 | 2,213 | 23,397 | 17,310 |
+| the count of every pump.fun launch | 19,913 | 369 | 984 | 490 | 1,763 | 3,563 | 16,350 |
+
+Launches listed after that round are added to the sample by the final round and
+fall under point 3. The round is expected to cost about 126,000 credits against
+about 153,000 left under the cap when it starts.
+Its cap on our ledger is 495,000, which releases 15,000 of the 20,000 held
+back. If it runs out of credits it ends as point 4 above describes.
+
+**9. Check (b) is read a second time, by a fixed protocol.** The first reading
+(10 December) drew 50 tokens, could not read 26 of them, and found 46 of the
+other 50 readings to be tokens that never reached the floor, which says little
+about the tokens the headline turns on. The second reading is set out here
+before any of it has been seen. From the tables of 11 December, 283 tokens are
+drawn at random by stratum with a fixed seed (`scripts/audit_sample.py`):
+every token alive at the snapshot (42), the 26 the first reading left unread,
+15 of each way of ending (all of them where there are fewer), 30 Meteora DBC tokens that were funded but stayed
+below the floor, about 6 migrated tokens and 6 that never reached the floor per
+launchpad (30 for pump.fun), and 32 from the count of every pump.fun launch.
+Readers are given the token, its pools and the moments to read at, and not what
+the tables say. For each pool they write down, from Solana alone, the pool's
+first transaction, what the pool held after its last transaction before each
+moment, the last swap before and the first after, and the most it ever held,
+each with the signature of the transaction it was read from. A script
+(`scripts/audit_compare.py`, written before any reading came back) applies the
+definitions above to those readings, with SOL priced from exchange candles
+(Binance hourly closes, Kraken beside them) and not from CoinGecko, and
+compares: launch time within 10 seconds; alive or not at the snapshot and at
+seven days; the end (for "never reached the floor": the most the pool ever
+held is below the floor; for "trading stopped": the floor still held and no
+swap for 24 hours after; for the others: the floor was held once and is not
+held right after the end). Agreement is reported per stratum with an exact 95%
+interval, every disagreement is listed with the transaction that shows it, and
+each gets a written ruling: the tables are wrong, the reading is wrong, or the
+two measure different things, and why. A pool whose quote side is neither SOL
+nor a dollar stablecoin cannot be priced without the API under audit and is
+counted as not checked.
+
+The plan was two readers on two endpoints. No public endpoint other than
+Solana's own (`api.mainnet-beta.solana.com`) serves transactions more than
+about 38 hours old without a key: twelve others were tried, and the list is in
+`checks/6b_audit_endpoints.md`. So the two readings come from the same
+endpoint, by two programs written apart that find a pool's holdings in
+different ways (one from the pool's vault accounts, one from the pool's own
+transactions). They are independent in method, not in source.
+
+**10. No new check is added.** The recomputation in R is evidence under check
+(f), the second reading is check (b), the comparison with the obvious recipe is
+a result and not a check.
 
 ## Limits found by the checks
 
