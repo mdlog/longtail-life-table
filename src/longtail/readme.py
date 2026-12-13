@@ -45,7 +45,7 @@ def _gap_rows(gap: dict) -> list[str]:
         out.append(
             f"| {'**All**' if name == 'all' else display_name(name)} | {g['tokens']:,} | {per10k(g['obvious']['share'])} ({per10k(g['obvious']['ci95'][0])} to {per10k(g['obvious']['ci95'][1])}) "
             f"| {per10k(g['ours']['share'])} ({per10k(g['ours']['ci95'][0])} to {per10k(g['ours']['ci95'][1])}) "
-            f"| {'this study counts none' if ratio is None else f'{ratio:.1f}×'} |"
+            f"| {f'{ratio:.1f}×' if ratio is not None else 'neither counts any' if g['obvious']['alive'] == 0 else 'this study counts none'} |"
         )
     return out
 

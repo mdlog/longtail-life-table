@@ -368,7 +368,7 @@ def _gap(results: dict) -> str:
             f'<td><b>{per10k(g["ours"]["share"])}</b><small>{per10k(g["ours"]["ci95"][0])} to {per10k(g["ours"]["ci95"][1])}</small></td>'
             f'<td><b>{per10k(abs(g["difference"]["share"]))}{" more" if g["difference"]["share"] > 0 else " fewer" if g["difference"]["share"] < 0 else ""}</b>'
             f'<small>{g["difference"]["ci95"][0] * 10_000:+,.1f} to {g["difference"]["ci95"][1] * 10_000:+,.1f}</small></td>'
-            f'<td>{"this study counts none" if ratio is None else e(_times(ratio))}</td></tr>'
+            f'<td>{e(_times(ratio)) if ratio is not None else "neither counts any" if g["obvious"]["alive"] == 0 else "this study counts none"}</td></tr>'
         )
     lag, stale = gap.get("status_read_after_snapshot_min"), gap.get("status_read_before_snapshot") or 0
     when = ""

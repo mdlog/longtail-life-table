@@ -189,6 +189,8 @@ def test_the_obvious_recipe_is_shown_beside_ours_whichever_way_it_comes_out():
     assert "60" in fewer and "misses" in fewer
     none = _gap(results(group(10_000, 40, 0, {"never_reached_floor": 40}), {"pump-fun": group(10_000, 40, 0)}))
     assert "this study counts none" in none
+    empty = _gap(results(group(10_000, 40, 10, {"never_reached_floor": 30}), {"pump-fun": group(9_000, 40, 10), "letsbonk-fun": group(1_000, 0, 0)}))
+    assert "neither counts any" in empty and empty.count("this study counts none") == 0
     assert _gap({}) == ""
 
 
