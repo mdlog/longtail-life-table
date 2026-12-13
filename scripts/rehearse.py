@@ -24,12 +24,29 @@ sys.path.insert(0, str(ROOT / "tests"))
 from fake_api import ANY_AGE, NOW, SOL, FakeCoinGecko, make_universe  # noqa: E402
 from fake_rpc import FakeNode  # noqa: E402
 
+from longtail import cg as cg_module  # noqa: E402
 from longtail import chain, pipeline, report  # noqa: E402
 from longtail.cg import CoinGecko  # noqa: E402
 from longtail.simulate import DAY, TRUTHS  # noqa: E402
 from longtail.store import RawStore, build_manifest  # noqa: E402
 
 PADS = (("pump-fun", TRUTHS[0]), ("meteora-dbc", TRUTHS[1]), ("raydium-launchlab", TRUTHS[2]))
+
+
+class SimulatedClock:
+    """The stand-in API is asked at the simulated time: each response is stamped a millisecond after the one before.
+
+    Without it responses carry the time of the machine running the rehearsal, and any number that
+    looks at when a response was fetched would differ from one run to the next."""
+
+    def __init__(self, start: float):
+        self.t = start
+
+    def __call__(self):
+        from datetime import datetime, timezone
+
+        self.t += 0.001
+        return datetime.fromtimestamp(self.t, timezone.utc)
 
 
 def main() -> int:
@@ -42,6 +59,7 @@ def main() -> int:
     args = ap.parse_args()
     out = Path(args.out)
     raw, work = out / "raw", out / "work"
+    cg_module.utcnow = chain.utcnow = SimulatedClock(NOW)
     universe = make_universe(args.tokens, seed=20261210, window_days=60.0, pads=PADS)
     api = FakeCoinGecko(universe)
     # the stand-in chain: every pump.fun launch of the universe, signed by the mint authority

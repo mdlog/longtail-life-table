@@ -167,3 +167,26 @@ def test_an_age_nobody_was_followed_to_reads_not_yet_and_30_days_is_not_offered_
     assert "not yet" in life and "<th>30 days</th>" not in life and "<th>7 days</th>" in life
     assert page.alive_at(head["all"], 1.0) is None and page.alive_at(head["all"], 0.25) is not None
     assert page.per10k(0.0) == "0" and page.per10k(0.000197) == "2.0" and page.per10k(0.0233) == "233"
+
+
+def test_the_obvious_recipe_is_shown_beside_ours_whichever_way_it_comes_out():
+    from longtail.page import _gap
+
+    def group(tokens, obvious, ours, only_cause=None, missed=0):
+        pa, pb = obvious / tokens, ours / tokens
+        return {"tokens": tokens, "obvious": {"alive": obvious, "share": pa, "ci95": [pa * 0.8, pa * 1.2]}, "ours": {"alive": ours, "share": pb, "ci95": [pb * 0.8, pb * 1.2]},
+                "difference": {"share": pa - pb, "ci95": [pa - pb - 0.001, pa - pb + 0.001]}, "ratio": {"value": pa / pb if pb else None, "ci95": [2.0, 4.0] if pb else [None, None], "resamples_with_a_ratio": 2000},
+                "both_alive": min(obvious, ours) - missed, "obvious_alive_ours_ended": only_cause or {}, "ours_alive_obvious_dead": missed}
+
+    def results(all_group, pads):
+        return {"obvious_recipe": {"recipe": "x", "floor_usd": 5000.0, "silence_h": 24, "resamples": 2000, "groups": {**pads, "all": all_group}}}
+
+    more = _gap(results(group(10_000, 300, 100, {"never_reached_floor": 180, "trading_stopped": 20}), {"pump-fun": group(6_000, 200, 50), "meteora-dbc": group(4_000, 100, 50)}))
+    assert "300 in 10,000" in more and "100 in 10,000" in more and "3.0 times as many" in more
+    assert "180 never held" in more and "pump.fun" in more and "Meteora" in more
+    fewer = _gap(results(group(10_000, 50, 100, missed=60), {"pump-fun": group(10_000, 50, 100, missed=60)}))
+    assert "half as many" in fewer or "0.5 times as many" in fewer
+    assert "60" in fewer and "misses" in fewer
+    none = _gap(results(group(10_000, 40, 0, {"never_reached_floor": 40}), {"pump-fun": group(10_000, 40, 0)}))
+    assert "this study counts none" in none
+    assert _gap({}) == ""

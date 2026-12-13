@@ -231,6 +231,87 @@ def build_tables(raw_root, plan, quotes: dict, committed: dict, work, out_dir) -
     return done
 
 
+OBVIOUS_RECIPE = (
+    "alive today = the total pool reserve the API reports for the token (total_reserve_in_usd) is at least the floor, "
+    "and its reported last trade is less than one silence window old"
+)
+
+
+def _share_interval(share: float, n_eff: float, z: float = 1.959964) -> list[float]:
+    """Wilson interval for a weighted share, on the effective number of tokens."""
+    if n_eff <= 0:
+        return [None, None]
+    centre = (share + z * z / (2 * n_eff)) / (1 + z * z / n_eff)
+    half = z * np.sqrt(share * (1 - share) / n_eff + z * z / (4 * n_eff * n_eff)) / (1 + z * z / n_eff)
+    return [max(0.0, float(centre - half)), min(1.0, float(centre + half))]
+
+
+def obvious_recipe(head: pd.DataFrame, diag: pd.DataFrame, n_boot: int = 2000, seed: int = 20261210, snapshot: float | None = None) -> dict | None:
+    """The first recipe anyone would reach for, set beside this study's on the same tokens at the same moment.
+
+    The recipe: a token is alive today when the API's total pool reserve for it
+    is at least the floor and it traded within the last silence window. Ours:
+    alive at the snapshot as METHODS defines it (quote-side reserves actually
+    held, no virtual reserves, a trade the API has not flagged). `head` holds
+    the headline row of every analysed token, `diag` its bookkeeping row.
+    Shares are weighted like every other figure; the interval of a share is
+    Wilson's on the effective number of tokens, that of the difference and of
+    the ratio comes from resampling tokens, the same tokens for both recipes.
+    """
+    need = {"reported_total_reserve_usd", "last_trade_reported", "status_at"}
+    if not need <= set(diag.columns):
+        return None
+    f, w, _ = analysis.HEADLINE
+    df = head.merge(diag[["token", *sorted(need)]], on="token", how="left").sort_values("token", kind="mergesort").reset_index(drop=True)
+    last = df["last_trade_reported"].to_numpy(float)
+    # "today" is the moment the API was asked for the token's status. A status older than the snapshot
+    # (the token was not asked about again in the last round) is judged at the snapshot.
+    at = df["status_at"].to_numpy(float)
+    today = at if snapshot is None else np.maximum(np.nan_to_num(at, nan=-np.inf), snapshot)
+    traded = np.nan_to_num(last, nan=-np.inf) > today - w * 3600.0
+    df["obvious"] = (df["reported_total_reserve_usd"].fillna(0.0).to_numpy(float) >= f) & traded
+    df["ours"] = ~df["ended"].to_numpy(bool)
+    groups, _small = analysis.assign_groups(df["launchpad"])
+    df["group"] = groups.values
+    rng = np.random.default_rng(seed)
+    out = {}
+    for name in [*sorted(df["group"].unique(), key=lambda x: (x == analysis.OTHER, x)), "all"]:
+        g = df if name == "all" else df[df["group"] == name]
+        wt, a, b = g["weight"].to_numpy(float), g["obvious"].to_numpy(float), g["ours"].to_numpy(float)
+        n_eff = float(wt.sum() ** 2 / (wt ** 2).sum())
+        pa, pb = float((wt * a).sum() / wt.sum()), float((wt * b).sum() / wt.sum())
+        draws = rng.multinomial(len(g), np.full(len(g), 1.0 / len(g)), size=n_boot) * wt
+        tot = draws.sum(axis=1)
+        da, db = draws @ a / tot, draws @ b / tot
+        with np.errstate(divide="ignore", invalid="ignore"):
+            ratios = da / db
+        ratios = ratios[np.isfinite(ratios)]
+        only_a = g[(g["obvious"]) & (~g["ours"])]
+        out[name] = {
+            "tokens": int(len(g)),
+            "obvious": {"alive": int(a.sum()), "share": pa, "ci95": _share_interval(pa, n_eff)},
+            "ours": {"alive": int(b.sum()), "share": pb, "ci95": _share_interval(pb, n_eff)},
+            "difference": {"share": pa - pb, "ci95": [float(x) for x in np.percentile(da - db, [2.5, 97.5])]},
+            "ratio": {
+                "value": (pa / pb) if pb > 0 else None,
+                # resamples in which ours counted no token alive have no ratio; how many did is recorded
+                "ci95": [float(x) for x in np.percentile(ratios, [2.5, 97.5])] if pb > 0 and len(ratios) else [None, None],
+                "resamples_with_a_ratio": int(len(ratios)),
+            },
+            "both_alive": int((g["obvious"] & g["ours"]).sum()),
+            "obvious_alive_ours_ended": {c: int(n) for c, n in only_a["cause"].value_counts().sort_index().items()},
+            "ours_alive_obvious_dead": int(((~g["obvious"]) & g["ours"]).sum()),
+        }
+    res = {"recipe": OBVIOUS_RECIPE, "floor_usd": f, "silence_h": w, "resamples": int(n_boot), "groups": out}
+    if snapshot is not None:
+        # the recipe is read when the API was asked for the token's status, ours at the snapshot: how far apart
+        lag = (at[np.isfinite(at) & (at >= snapshot)] - snapshot) / 60.0
+        res["status_read_before_snapshot"] = int(len(df) - len(lag))
+        if len(lag):
+            res["status_read_after_snapshot_min"] = {"min": float(lag.min()), "median": float(np.median(lag)), "max": float(lag.max())}
+    return res
+
+
 def _cohort_block(tables_dir: Path, cohort: str, meta: dict, quotes: dict, committed: dict, n_boot: int):
     tokens = pd.read_parquet(tables_dir / f"{cohort}_tokens.parquet")
     diag = json.loads((tables_dir / f"{cohort}_facts.json").read_text())
@@ -243,6 +324,13 @@ def _cohort_block(tables_dir: Path, cohort: str, meta: dict, quotes: dict, commi
         alive = block["cells"][block["headline_cell"]]["all"]["survival"]
         audit["if_left_out_never_alive"] = {h: alive[h]["survival"] * share for h in ("7", "30") if alive[h].get("observable")}
     block["audit"] = analysis.round_floats(audit)
+    f, w, a = analysis.HEADLINE
+    head = tokens[(tokens["floor_usd"] == f) & (tokens["silence_h"] == w) & (tokens["anomalous_included"] == a)]
+    at = meta.get("snapshot_utc")
+    gap = obvious_recipe(head[["token", "launchpad", "weight", "ended", "cause"]], diag["tokens"], n_boot=n_boot,
+                         snapshot=datetime.strptime(at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).timestamp() if at else None)
+    if gap is not None:
+        block["obvious_recipe"] = analysis.round_floats(gap)
     if cohort == "listed" and (tables_dir / "stream_launches.parquet").exists():
         st = stream_summary(pd.read_parquet(tables_dir / "stream_launches.parquet"), pd.read_parquet(tables_dir / "stream_stretches.parquet"))
         if st:

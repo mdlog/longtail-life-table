@@ -310,6 +310,90 @@ def _hero(results: dict) -> str:
 </div>"""
 
 
+CAUSE_WHY_NOT = {
+    NEVER: "never held {floor} of money that could be taken out",
+    SILENT: "had stopped trading by this study's count",
+    SOLD: "had been sold down below the floor",
+    PULLED: "had had their liquidity pulled",
+    UNOBSERVED: "had lost their liquidity for a reason not seen",
+}
+
+
+def _times(ratio: float | None) -> str:
+    if ratio is None:
+        return ""
+    if abs(ratio - 1.0) < 0.05:
+        return "about as many"
+    if abs(ratio - 0.5) < 0.025:
+        return "half as many"
+    return f"{ratio:.1f} times as many" if ratio < 10 else f"{ratio:,.0f} times as many"
+
+
+def _gap(results: dict) -> str:
+    """The first recipe anyone would reach for, beside this study's, on the same tokens at the same moment."""
+    gap = results.get("obvious_recipe")
+    if not gap:
+        return ""
+    floor, window = f"${int(gap['floor_usd']):,}", gap["silence_h"]
+    groups = gap["groups"]
+    a = groups["all"]
+
+    def share(x: dict) -> str:
+        return f"{per10k(x['share'])} in 10,000"
+
+    if a["ours"]["alive"] == 0:
+        verdict = f"The recipe counts {a['obvious']['alive']:,} of these tokens alive; this study counts none."
+    else:
+        verdict = f"The recipe counts {_times(a['ratio']['value'])}."
+        lo, hi = a["ratio"]["ci95"]
+        if lo is not None:
+            verdict += f" (95% interval {lo:.1f} to {hi:.1f} times.)"
+    why = [f"{n:,} {CAUSE_WHY_NOT[c].format(floor=floor)}" for c, n in sorted(a["obvious_alive_ours_ended"].items(), key=lambda kv: -kv[1]) if n and c in CAUSE_WHY_NOT]
+    only = sum(a["obvious_alive_ours_ended"].values())
+    detail = ""
+    if only:
+        detail += f" Of the {only:,} tokens only the recipe counts alive, " + ", ".join(why[:-1]) + (" and " if len(why) > 1 else "") + why[-1] + "."
+    if a["ours_alive_obvious_dead"]:
+        detail += (f" The recipe misses {a['ours_alive_obvious_dead']:,} that this study counts alive: their last trade, as the API reports it, "
+                   f"is more than {window} hours old, or the reserve it reports is below the floor, while their trade rows and balances say otherwise.")
+    rows = []
+    names = [n for n in groups if n != "all"]
+    for name in [*names, "all"]:
+        g = groups[name]
+        ratio = g["ratio"]["value"]
+        rows.append(
+            f'<tr{" class=total" if name == "all" else ""}><td>{e("All launchpads together" if name == "all" else display_name(name))}</td><td>{g["tokens"]:,}</td>'
+            f'<td><b>{per10k(g["obvious"]["share"])}</b><small>{per10k(g["obvious"]["ci95"][0])} to {per10k(g["obvious"]["ci95"][1])}</small></td>'
+            f'<td><b>{per10k(g["ours"]["share"])}</b><small>{per10k(g["ours"]["ci95"][0])} to {per10k(g["ours"]["ci95"][1])}</small></td>'
+            f'<td><b>{per10k(abs(g["difference"]["share"]))}{" more" if g["difference"]["share"] > 0 else " fewer" if g["difference"]["share"] < 0 else ""}</b>'
+            f'<small>{g["difference"]["ci95"][0] * 10_000:+,.1f} to {g["difference"]["ci95"][1] * 10_000:+,.1f}</small></td>'
+            f'<td>{"this study counts none" if ratio is None else e(_times(ratio))}</td></tr>'
+        )
+    lag, stale = gap.get("status_read_after_snapshot_min"), gap.get("status_read_before_snapshot") or 0
+    when = ""
+    if lag:
+        when = (f" This study's count is taken at the snapshot; the recipe is read from the API's status for each token, fetched {lag['min']:,.0f} to {lag['max']:,.0f} minutes after it "
+                f"(median {lag['median']:,.0f}).")
+        if stale:
+            when += f" For {stale:,} tokens the last status stored is older than the snapshot, and the recipe is judged at the snapshot."
+    table = (
+        '<div class="scroll"><table class="life"><thead><tr><th>Launchpad</th><th>Tokens</th>'
+        f'<th>The obvious recipe<small>alive today per 10,000</small></th><th>This study<small>alive at the same moment per 10,000</small></th>'
+        '<th>Difference<small>per 10,000, 95% interval</small></th><th>The recipe counts</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
+    )
+    return (
+        '<section id="gap"><h2>Against the obvious recipe</h2>'
+        f"<p>The first recipe anyone would reach for: call a token alive today when the total pool reserve CoinGecko reports for it is at least {floor} and it traded in the last {window} hours. "
+        f"On the tokens analysed here that gives <b>{share(a['obvious'])}</b> alive. This study counts only the money that could actually be taken out of the pools "
+        f"(the quote side, no virtual reserves) and only trades the API has not flagged, and on the same tokens at the same moment finds <b>{share(a['ours'])}</b>. {e(verdict)}{e(detail)}</p>"
+        f"{table}"
+        f'<p class="note">Same tokens, weighted like every other figure on this page.{when} The interval of each share is Wilson\'s on the effective number of tokens; '
+        f"that of the difference and of the ratio comes from resampling the tokens {gap['resamples']:,} times, the same tokens for both recipes. "
+        "The recipe is a count of what is alive today among launches of every age; the life table above answers a different question, how many are alive at a given age.</p></section>"
+    )
+
+
 def _life_table(results: dict, ages: tuple = LIFE_AGES) -> str:
     """Alive per 10,000 launches at each age, launchpad by launchpad: the life table itself."""
     head = results["cells"][results["headline_cell"]]
@@ -677,6 +761,7 @@ def build_page(results: dict | None, register: dict, history: list[dict], *, rep
 <section><h2>Under other definitions</h2>{sens}</section>
 """
         hero = _hero(results)
+        gap = _gap(results)
         listed = meta.get("cohort") == "listed"
         life_intro = (
             f"Of every 10,000 launches that traded at least once, launched {e(_span(*meta['launch_window_utc']))}, how many were still alive at each age. "
@@ -696,7 +781,7 @@ def build_page(results: dict | None, register: dict, history: list[dict], *, rep
         audit = f'<section><h2>What did not reconcile</h2>{audit_body}</section>'
         description = title
     else:
-        stamp, sim, hero, life = "No result yet", "", "", ""
+        stamp, sim, hero, life, gap = "No result yet", "", "", "", ""
         figure = (
             '<div class="sheet empty"><h2>No result yet</h2>'
             "<p>The definitions, the tests and the sampling plan are fixed and committed, and the launch lists are being recorded. "
@@ -722,6 +807,7 @@ def build_page(results: dict | None, register: dict, history: list[dict], *, rep
 {hero}
 {life}
 {figure}
+{gap}
 {body}
 <section><h2>Checks</h2>
 <p>None of these is marked by the people who built this. Each compares the result with something outside it, and a check that fails is listed as failed.</p>
