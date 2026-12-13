@@ -190,3 +190,19 @@ def test_the_obvious_recipe_is_shown_beside_ours_whichever_way_it_comes_out():
     none = _gap(results(group(10_000, 40, 0, {"never_reached_floor": 40}), {"pump-fun": group(10_000, 40, 0)}))
     assert "this study counts none" in none
     assert _gap({}) == ""
+
+
+def test_the_page_says_when_the_last_round_is_and_promises_no_round_after_it(results):
+    before = copy.deepcopy(results)
+    before["meta"]["snapshot_utc"] = "2026-12-11T01:49:07Z"
+    before["meta"]["simulated"] = False                      # a simulated rehearsal says nothing about rounds
+    assert "last round of data" not in page.build_page(results, {}, [])
+    html_before = page.build_page(before, {}, [])
+    assert "last round of data is pulled on 15 December 2026" in html_before
+    after = copy.deepcopy(results)
+    after["meta"]["snapshot_utc"] = "2026-12-15T01:31:00Z"
+    after["meta"]["simulated"] = False
+    html_after = page.build_page(after, {}, [])
+    assert "last round of data was pulled on 15 December 2026" in html_after and "not a full one" in html_after
+    for text in (html_before, html_after):
+        assert "each daily run follows them further" not in text and "Each daily rerun corrects" not in text

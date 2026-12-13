@@ -713,6 +713,21 @@ DEFINITIONS = """
 </dl>
 """
 
+LAST_ROUND = "2026-12-15"       # the final round of data (METHODS.md, Amendments 11 and 12); nothing is fetched after it
+
+
+def _rounds(meta: dict) -> str:
+    """What the reader should know about when the data stops."""
+    if meta.get("simulated"):
+        return ""
+    if meta["snapshot_utc"][:10] >= LAST_ROUND:
+        return ("The last round of data was pulled on 15 December 2026, and it was not a full one: tokens still on their launch pool "
+                "that never held $1,000 were asked for their trades only up to an hour after their reported last trade (Methods, Amendments 11 and 12). "
+                "Nothing is fetched after it; the daily job only rebuilds and re-checks these numbers.")
+    return ("The last round of data is pulled on 15 December 2026. Until then the numbers are those of the snapshot above, "
+            "rebuilt and re-checked each day; nothing is fetched after that round.")
+
+
 LIMITS = """
 <ul>
 <li>For launchpads other than pump.fun, 30 days is not answered. CoinGecko's pool list drops a pool about a week after its last trade, so launches older than that cannot be listed, and the ones still listed are the ones that kept trading.</li>
@@ -723,7 +738,7 @@ LIMITS = """
 <li>A token that drops out and comes back is counted as alive in between. The section above says how many did.</li>
 <li>One curve per launchpad pools tokens launched on different days. If the odds of dying shifted during the launch window, the curve averages over that.</li>
 <li>A launch's time is the creation time CoinGecko gives its first launchpad pool. For an old pool that starts trading again, that can be when CoinGecko first saw it trade, not when it was made, so an old token can enter the comparison as a new launch. Check (b) below compares the two on Solana and lists every case it found.</li>
-<li>Tokens that reach the floor only after the snapshot are recorded as never having reached it for now. Each daily rerun corrects those it can see.</li>
+<li>Tokens that reach the floor only after the snapshot are recorded as never having reached it. No round of data follows the last one, so this is not corrected later.</li>
 <li>Minute candles and top-holder lists are not used. No definition here depends on price or on who holds a token.</li>
 </ul>
 """
@@ -768,7 +783,7 @@ def build_page(results: dict | None, register: dict, history: list[dict], *, rep
             if listed else f"Of every 10,000 pump.fun launches, launched {e(_span(*meta['launch_window_utc']))}, how many were still alive at each age. "
         )
         life_note = (
-            "“Not yet” means no launch in that row has been followed that long. The 7-day column fills in once launches have been followed a week, and each daily run follows them further. "
+            "“Not yet” means no launch in that row has been followed that long. "
             "Hover over or focus a number for its 95% interval. " + ("30 days cannot be answered for these launches (see Limits)." if listed else "")
         )
         life = (
@@ -813,7 +828,7 @@ def build_page(results: dict | None, register: dict, history: list[dict], *, rep
 <p>None of these is marked by the people who built this. Each compares the result with something outside it, and a check that fails is listed as failed.</p>
 {_register(register)}</section>
 {audit}
-<section><h2>Limits</h2>{LIMITS}</section>
+<section><h2>Limits</h2>{LIMITS}{f'<p class="note">{e(_rounds(results["meta"]))}</p>' if results and _rounds(results["meta"]) else ""}</section>
 <section><h2>Rebuild it</h2>
 <p>Every API response is stored unchanged with its SHA-256 hash, and the list of hashes is in the repository. The responses themselves are not published: CoinGecko's API terms do not allow that. Each day a scheduled job builds the token tables from them, one row per token with its launch time, whether and when it ended, and why. On a clean machine with no key and no stored responses, a second job rebuilds every number on this page from those tables and fails if any differs from the published file.</p>
 {_history(history)}
