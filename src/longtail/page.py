@@ -372,8 +372,8 @@ def _gap(results: dict) -> str:
     lag, stale = gap.get("status_read_after_snapshot_min"), gap.get("status_read_before_snapshot") or 0
     when = ""
     if lag:
-        when = (f" This study's count is taken at the snapshot; the recipe is read from the API's status for each token, fetched {lag['min']:,.0f} to {lag['max']:,.0f} minutes after it "
-                f"(median {lag['median']:,.0f}).")
+        apart = "less than a minute after it." if lag["max"] < 1 else f"{lag['min']:,.0f} to {lag['max']:,.0f} minutes after it (median {lag['median']:,.0f})."
+        when = f" This study's count is taken at the snapshot; the recipe is read from the API's status for each token, fetched {apart}"
         if stale:
             when += f" For {stale:,} tokens the last status stored is older than the snapshot, and the recipe is judged at the snapshot."
     table = (
