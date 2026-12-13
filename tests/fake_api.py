@@ -153,6 +153,8 @@ class FakeCoinGecko:
             t = self.tokens[a]
             last = max((r["attributes"]["block_timestamp"] for r in t["trades"]), default=None)
             attrs = {"address": a, "name": a, "symbol": a[:6], "last_trade_timestamp": str(int(datetime.fromisoformat(last.replace("Z", "+00:00")).timestamp())) if last else None}
+            # both sides of the pool, plus what a curve shows before anyone has bought: what the real field looks like
+            attrs["total_reserve_in_usd"] = repr(2.0 * t["final_units"] * PRICE + 1800.0)
             if t["pad"] == "pump-fun" or not t["on_curve"]:
                 attrs["launchpad_details"] = {
                     "graduation_percentage": 100.0 if not t["on_curve"] else 3.0, "completed": not t["on_curve"],

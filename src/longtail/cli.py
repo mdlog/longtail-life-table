@@ -26,7 +26,8 @@ def _budget():
     from .cg import Budget
 
     # Kept beside the plan, in git: the count of API credits used is part of the record.
-    return Budget(Path("snapshot") / "budget.json", cap=BUDGET_CAP)
+    # LONGTAIL_BUDGET_CAP moves the cap for one process: the final round may use the reserve (Amendment 11).
+    return Budget(Path("snapshot") / "budget.json", cap=int(os.environ.get("LONGTAIL_BUDGET_CAP") or BUDGET_CAP))
 
 
 def _client_factory(store):
@@ -187,8 +188,9 @@ def cmd_pull(args) -> int:
     plan = Plan.load(args.plan)
     rpc = Rpc(store, per_second=args.rps) if plan.created_windows and "created" in stages else None
     tag = args.round or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    named = frozenset(json.loads(Path(args.full_tokens).read_text())["tokens"]) if args.full_tokens else frozenset()
     try:
-        out = pull(cg, plan, RAW, WORK, round_tag=tag, workers=args.workers, rpc=rpc, stages=stages, full=args.full)
+        out = pull(cg, plan, RAW, WORK, round_tag=tag, workers=args.workers, rpc=rpc, stages=stages, full=args.full, full_tokens=named, full_unpulled=args.full_unpulled)
     finally:
         store.close()
     if out["pulled_to"] is None:
@@ -201,6 +203,8 @@ def cmd_pull(args) -> int:
     Path("snapshot").mkdir(exist_ok=True)
     Path("snapshot/raw_manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
     print(f"round {tag}: listed cohort {out['cohort']}, sample {out['sample']}, chain sample {out['created_sample']}; credits used so far {cg.budget.credits:.0f}; manifest {len(manifest)} files")
+    if out["stopped"]:
+        print(f"ROUND {tag} STOPPED EARLY ({out['stopped']}): the tokens it did not reach are left out of the build and counted there", file=sys.stderr)
     return 0
 
 
@@ -428,7 +432,8 @@ def cmd_check(args) -> int:
                         + f" (latest: run {lt['databaseId']}, {lt['createdAt'][:16].replace('T', ' ')} UTC). The page is published only by a run that matched.")
                 checks.record("f", v["status"],
                     f"Each push since the current results were committed ({since[:16].replace('T', ' ')} UTC) started a fresh GitHub Actions machine that downloaded the {tables} frozen token tables, "
-                    f"checked each against its hash in git, ran the tests and the simulated rehearsal, and rebuilt {what} {terms}",
+                    f"checked each against its hash in git, ran the tests and the simulated rehearsal, recomputed the survival figures from the tables in R "
+                    f"(survival, cmprsk; the two implementations must agree), and rebuilt {what} {terms}",
                     numbers={"results_commit": results_commit, "tables": tables, **{k: v[k] for k in ("completed_runs", "matched", "failed_runs")}, "latest_run": lt["databaseId"]},
                     evidence=lt["url"])
         elif args.which == "g":
@@ -590,6 +595,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--stages", default=None, help="comma-separated: lists, created, outcomes; default all three")
     p.add_argument("--rps", type=float, default=2.0, help="Solana RPC calls per second")
     p.add_argument("--full", action="store_true", help="ask for every token's trades right up to the round's data time (no cut at the reported last trade)")
+    p.add_argument("--full-tokens", default=None, help="a JSON file whose \"tokens\" are pulled in full all the same (scripts/final_round_tokens.py)")
+    p.add_argument("--full-unpulled", action="store_true", help="pull in full every token that has no finished pull yet")
     p.set_defaults(fn=cmd_pull)
 
     p = sub.add_parser("build", help="rebuild the token table and results from the raw store (no key needed)")

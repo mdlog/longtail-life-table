@@ -26,6 +26,7 @@ import pyarrow.parquet as pq
 
 from . import chain
 from .analysis import HEADLINE
+from .cg import BudgetExceeded
 from .adapters import LP_EVENT_DEXES, Flow, build_events, liquidity_flow, parse_ts, trade_flow
 from .lifecycle import LP_ADD, SWAP
 from .outcomes import outcome_rows
@@ -57,7 +58,8 @@ class Plan:
     windows: list[list[float]]                  # launch windows [start, end) in epoch seconds, listed in full
     per_stratum: dict[str, int | None] = field(default_factory=dict)   # tokens per launch day, by launchpad; None = all
     seed: int = 20261210
-    max_trade_pages: int = 400                  # per token and 30-day window (120,000 trades)
+    max_trade_pages: int = 400                  # pages to one request (120,000 trades); a request that needs more is continued, not dropped
+    max_token_pages: int = 3000                 # pages to one token in one round (900,000 trades); past it the token is left out and counted
     snapshot: float | None = None               # data time: events up to this moment count
     raw_until: float | None = None              # fetch time: responses stored up to this moment are the frozen set
     # pump.fun launches taken from the chain itself (every creation, traded or not), sampled per UTC day
@@ -226,52 +228,73 @@ def fetch_status(cg, tokens: list[str], tag: str, batch: int = 50) -> dict:
     return {"batches": (len(tokens) + batch - 1) // batch, "ok": ok}
 
 
-def fetch_trades(cg, token: str, t_from: float, t_to: float, max_pages: int = 400) -> dict:
+def fetch_trades(cg, token: str, t_from: float, t_to: float, max_pages: int = 400, max_token_pages: int | None = None) -> dict:
     """All trades of a token in [t_from, t_to], anomalous ones included (they are flagged per row).
 
     Asked for in spans of at most a week. A span the server gives up on is
     halved and asked again; one that still fails at six hours is recorded as
     a hole, and the token's history is then incomplete.
+
+    A span with more trades than `max_pages` pages hold is not dropped. Rows
+    come newest first, so the pages in hand reach from the end of the span down
+    to the oldest row received; what lies below that row is asked for as a span
+    of its own. Only a token that needs more than `max_token_pages` pages in
+    all is given up on.
     """
     pools: dict[str, str] = {}
     rows = pages = 0
     complete = True
-    lo, span = t_from, TRADE_WINDOW_S
-    while lo < t_to:
-        hi = min(lo + span, t_to)
-        cursor, n, failed, shrink = None, 0, False, False
-        while True:
-            params = {"from": int(lo), "to": int(hi), "per_page": 300, "include_anomalous": "true"}
-            if cursor:
-                params["cursor"] = cursor
-            n += 1
-            r = cg.get(
-                f"/onchain/networks/{NET}/tokens/{token}/trades/range",
-                params,
-                kind="token_trades_range",
-                meta={"stage": "trades", "token": token, "from": int(lo), "to": int(hi), "page": n},
-            )
-            if not r.ok:
-                shrink = r.status in RETRY_SMALLER and (hi - lo) > TRADE_WINDOW_MIN_S
-                failed = not shrink
-                break
-            d = r.json()
-            pages += 1
-            for row in d.get("data", []):
-                rows += 1
-                pools[row["attributes"]["pool_address"]] = row["attributes"].get("pool_dex")
-            cursor = (d.get("meta") or {}).get("next_cursor")
-            if not cursor:
-                break
-            if n >= max_pages:
-                failed = True
-                break
-        if shrink:
-            span = max(TRADE_WINDOW_MIN_S, (hi - lo) / 2)
-            continue                                  # same start, shorter span
-        complete &= not failed
-        lo = hi
-        span = min(TRADE_WINDOW_S, span * 2)
+    span = TRADE_WINDOW_S
+    stretches = [(t_from, t_to)]                      # still to ask for; the last one is worked on first
+    while stretches:
+        lo, end = stretches.pop()
+        while lo < end:
+            hi = min(lo + span, end)
+            cursor, n, failed, shrink, oldest = None, 0, False, False, None
+            while True:
+                params = {"from": int(lo), "to": int(hi), "per_page": 300, "include_anomalous": "true"}
+                if cursor:
+                    params["cursor"] = cursor
+                n += 1
+                r = cg.get(
+                    f"/onchain/networks/{NET}/tokens/{token}/trades/range",
+                    params,
+                    kind="token_trades_range",
+                    meta={"stage": "trades", "token": token, "from": int(lo), "to": int(hi), "page": n},
+                )
+                if not r.ok:
+                    shrink = r.status in RETRY_SMALLER and (hi - lo) > TRADE_WINDOW_MIN_S
+                    failed = not shrink
+                    break
+                d = r.json()
+                pages += 1
+                for row in d.get("data", []):
+                    rows += 1
+                    pools[row["attributes"]["pool_address"]] = row["attributes"].get("pool_dex")
+                cursor = (d.get("meta") or {}).get("next_cursor")
+                if not cursor:
+                    break
+                if max_token_pages is not None and pages >= max_token_pages:
+                    failed = True                         # too busy to pull at all: left out, and counted
+                    break
+                if n >= max_pages:
+                    oldest = min((parse_ts(row["attributes"]["block_timestamp"]) for row in d.get("data", [])), default=None)
+                    break
+            if shrink:
+                span = max(TRADE_WINDOW_MIN_S, (hi - lo) / 2)
+                continue                                  # same start, shorter span
+            if failed and max_token_pages is not None and pages >= max_token_pages:
+                return {"rows": rows, "pages": pages, "complete": False, "pools": pools}
+            if not failed and oldest is not None:
+                if int(lo) < int(oldest) < int(hi):
+                    stretches.append((hi, end))           # what follows this span, for afterwards
+                    end = float(int(oldest))              # the rows of that second are asked for again in full
+                    span = max(60.0, hi - oldest)         # about as long as the pages in hand turned out to reach
+                    continue
+                failed = int(oldest) >= int(hi)           # every page was the same second of trades: nothing to split
+            complete &= not failed
+            lo = hi
+            span = min(TRADE_WINDOW_S, span * 2)
     return {"rows": rows, "pages": pages, "complete": complete, "pools": pools}
 
 
@@ -372,7 +395,7 @@ def fetch_pools(cg, pools: list[str], token: str, tag: str) -> dict:
     return {"asked": len(pools), "answered": answered, "complete": complete}
 
 
-def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round_tag: str, max_pages: int, known_pools: dict | None = None, last_trade: float | None = None, full: bool = False) -> None:
+def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round_tag: str, max_pages: int, known_pools: dict | None = None, last_trade: float | None = None, full: bool = False, max_token_pages: int | None = None) -> None:
     """Trades, then liquidity events for each pool that has them, then the balance of every pool
     the status did not report. Resumes from the last finished pull.
 
@@ -385,7 +408,7 @@ def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round
     prev = progress.get(f"history_latest|{token}") or {}
     t_from = prev.get("to", t0 - 60.0)
     t_end = max(t_from, trades_end(t0, t_to, last_trade, full or is_control(token)))
-    tr = fetch_trades(cg, token, t_from, t_end, max_pages) if t_end > t_from else {"rows": 0, "complete": True, "pools": {}}
+    tr = fetch_trades(cg, token, t_from, t_end, max_pages, max_token_pages) if t_end > t_from else {"rows": 0, "complete": True, "pools": {}}
     pools = {**prev.get("pools", {}), **(known_pools or {}), **tr["pools"]}
     complete = tr["complete"]
     for pool, dex in sorted(pools.items()):
@@ -459,7 +482,7 @@ def pull_created(rpc, plan: Plan, raw_root: str | Path, work: str | Path, *, wor
 STAGES = ("lists", "created", "outcomes")
 
 
-def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: str, workers: int = 8, clock=time.time, log=print, rpc=None, stages: tuple = STAGES, full: bool = False) -> dict:
+def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: str, workers: int = 8, clock=time.time, log=print, rpc=None, stages: tuple = STAGES, full: bool = False, full_tokens: frozenset | set = frozenset(), full_unpulled: bool = False) -> dict:
     """One fetch round: record the launch lists within reach, draw the samples, refresh status, pull histories.
 
     `stages` limits the round: "lists" (CoinGecko's pool list), "created" (the
@@ -467,6 +490,8 @@ def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: s
     liquidity events and pool balances of the sampled tokens). With `full`,
     every token's trades are asked for right up to the round's data time; without
     it a token still on its launch pool is cut an hour after its reported last trade.
+    `full_tokens` names tokens to pull in full all the same, and `full_unpulled`
+    does so for every token that has no finished pull yet (Amendment 11).
     """
     progress = Progress(Path(work) / "progress.jsonl")
     now = clock()
@@ -481,7 +506,7 @@ def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: s
                 res = list_launches(cg, plan.launchpads, a, b, work, workers=workers, clock=clock, log=log, slice_s=plan.list_slice_s)
                 log(f"launch lists {_iso(a)}..{_iso(b)}: {res}")
         cg.store.flush()
-        log(f"stream launches: {fetch_stream_dexes(cg, raw_root)}")
+        log(f"stream launches: {fetch_stream_dexes(cg, raw_root, until=launch_window_end(plan))}")
         cg.store.flush()
     if "created" in stages and plan.created_windows and rpc is not None:
         log(f"chain cohort: {pull_created(rpc, plan, raw_root, work, clock=clock, log=log)}")
@@ -497,7 +522,7 @@ def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: s
     tokens = sorted(t0)
     log(f"listed cohort {len(cohort)} tokens, sample {len(sample)}; chain cohort sample {created_n}; tokens to pull {len(tokens)}")
     if "outcomes" not in stages:
-        return {"cohort": len(cohort), "sample": len(sample), "created_sample": created_n, "pulled_to": None}
+        return {"cohort": len(cohort), "sample": len(sample), "created_sample": created_n, "pulled_to": None, "stopped": None}
     # One data time per round: a round continued later (the sample grew) keeps the time it started with.
     started = progress.get(f"round|{round_tag}")
     if started is None:
@@ -517,16 +542,25 @@ def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: s
 
     def one(tok: str) -> None:
         st = status.get(tok) or {}
+        whole = full or tok in full_tokens or needs_full_history(status.get(tok))
+        whole = whole or (full_unpulled and progress.get(f"history_latest|{tok}") is None)
         # Trades run on to the moment the balances were reported, so that rows and balances describe the same instant.
         pull_token(
             cg, tok, t0[tok], max(t_to, st.get("at") or t_to), progress, round_tag, plan.max_trade_pages,
-            st.get("pools"), st.get("last_trade"), full or needs_full_history(status.get(tok)),
+            st.get("pools"), st.get("last_trade"), whole, plan.max_token_pages,
         )
 
-    with ThreadPoolExecutor(max_workers=workers) as ex:
-        list(ex.map(one, tokens))
+    # Out of credits part way: the round ends with what it has. The tokens it did not reach have no
+    # finished pull, and the build leaves them out and counts them.
+    stopped = None
+    try:
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            list(ex.map(one, tokens))
+    except BudgetExceeded as e:
+        stopped = "credits"
+        log(f"ROUND STOPPED, out of credits: {e}")
     cg.store.flush()
-    return {"cohort": len(cohort), "sample": len(sample), "created_sample": created_n, "pulled_to": t_to}
+    return {"cohort": len(cohort), "sample": len(sample), "created_sample": created_n, "pulled_to": t_to, "stopped": stopped}
 
 
 # -- building (raw store only) ----------------------------------------------------
@@ -663,11 +697,19 @@ def stream_launches(raw_root, until: float | None = None) -> tuple[list[dict], l
 STREAM_DEX_TRIES = 3
 
 
-def fetch_stream_dexes(cg, raw_root, batch: int = POOLS_PER_CALL) -> dict:
+def launch_window_end(plan: Plan) -> float | None:
+    """The moment the last launch window closes: a launch after it is in no launch list and in no share."""
+    ends = [b for _, b in plan.windows] + [b for _, b in (plan.created_windows or [])]
+    return max(ends) if ends else None
+
+
+def fetch_stream_dexes(cg, raw_root, batch: int = POOLS_PER_CALL, until: float | None = None) -> dict:
     """The launchpad of every pool the stream announced: the stream names the pool, not its DEX.
 
     A pool asked for in its first seconds may not be known yet; one left unanswered is asked
-    again at the next round, up to `STREAM_DEX_TRIES` times."""
+    again at the next round, up to `STREAM_DEX_TRIES` times. A launch announced at or after
+    `until` (the end of the launch window) is not asked about: no credit goes on a launch
+    that cannot enter a share."""
     asked: dict[str, int] = {}
     answered: set[str] = set()
     for meta, body, _, _ in _raw(raw_root, "pools_multi"):
@@ -677,6 +719,8 @@ def fetch_stream_dexes(cg, raw_root, batch: int = POOLS_PER_CALL) -> dict:
             asked[pool] = asked.get(pool, 0) + 1
         answered.update(row["attributes"]["address"] for row in json.loads(body).get("data", []))
     events, _ = stream_launches(raw_root)
+    if until is not None:
+        events = [e for e in events if e["t"] < until]
     todo = sorted(p for p in {e["pool"] for e in events} if p not in answered and asked.get(p, 0) < STREAM_DEX_TRIES)
     for i in range(0, len(todo), batch):
         part = todo[i:i + batch]
@@ -694,6 +738,11 @@ def stream_table(raw_root, plan: Plan) -> tuple[pd.DataFrame, pd.DataFrame]:
     those the chain shows, where the chain list is complete.
     """
     events, stretches = stream_launches(raw_root, plan.raw_until)
+    end = launch_window_end(plan)
+    if end is not None:
+        # the recorder may run on after the launch window has closed; what it hears then is in no launch list
+        events = [e for e in events if e["t"] < end]
+        stretches = [[a, min(b, end)] for a, b in stretches if a < end]
     dex_of: dict[str, str] = {}
     for meta, body, _, _ in _raw(raw_root, "pools_multi", plan.raw_until):
         if meta.get("stage") != "stream_dex":
@@ -702,7 +751,7 @@ def stream_table(raw_root, plan: Plan) -> tuple[pd.DataFrame, pd.DataFrame]:
             dex_of[row["attributes"]["address"]] = ((row.get("relationships", {}).get("dex") or {}).get("data") or {}).get("id")
     covered = listing_coverage(raw_root, plan)
     listed = set(parse_cohort(raw_root, plan)["token"])
-    inner = [[a + STREAM_EDGE_S, b - STREAM_EDGE_S] for a, b in stretches if b - a > 2 * STREAM_EDGE_S]
+    inner = [[a + STREAM_EDGE_S, b - STREAM_EDGE_S if end is None or b < end else b] for a, b in stretches if b - a > 2 * STREAM_EDGE_S]
     rows = []
     for e in events:
         dex = dex_of.get(e["pool"])
@@ -889,6 +938,9 @@ def parse_status(raw_root, until: float | None = None) -> dict[str, dict]:
                 "last_trade": float(a["last_trade_timestamp"]) if a.get("last_trade_timestamp") else None,
                 "completed": bool(lp.get("completed")),
                 "volume_h24": float((a.get("volume_usd") or {}).get("h24") or 0.0),
+                # the API's own total for the token's pools, both sides and whatever a curve reports: not used for any
+                # outcome, kept to set the obvious recipe beside ours (report.obvious_recipe)
+                "reserve_usd": float(a["total_reserve_in_usd"]) if a.get("total_reserve_in_usd") not in (None, "") else None,
                 "completed_at": parse_ts(lp["completed_at"]) if lp.get("completed_at") else None,
                 "destination_pool": lp.get("migrated_destination_pool_address"),
                 "end_balances": balances,
@@ -935,8 +987,7 @@ def _bucket_flows(raw_root, work: Path, quotes: dict, wanted: set[str], until: f
     paths = [work / f"flows-{b:02d}.parquet" for b in range(BUCKETS)]
     writers = [pq.ParquetWriter(p, _FLOW_SCHEMA, compression="zstd") for p in paths]
     pending: list[list[dict]] = [[] for _ in range(BUCKETS)]
-    incomplete: dict[str, str] = {}
-    last_page: dict[tuple, tuple] = {}
+    requests: dict[tuple, dict] = {}          # (token, from, to) -> page -> (fetched at, ended the request, oldest row)
 
     def emit(token: str, f: Flow | None, call: str) -> None:
         if f is None:
@@ -947,20 +998,24 @@ def _bucket_flows(raw_root, work: Path, quotes: dict, wanted: set[str], until: f
             writers[b].write_table(pa.Table.from_pylist(pending[b], schema=_FLOW_SCHEMA))
             pending[b].clear()
 
+    # Only what a pull stored. Probe calls stored rows of the same kinds with other notes (no time
+    # span); they are evidence of nothing a pull covered.
     for meta, body, call, at in _raw(raw_root, "token_trades_range", until):
         token = meta.get("token")
-        if token not in wanted:
+        if meta.get("stage") != "trades" or token not in wanted:
             continue
         d = json.loads(body)
+        oldest = None
         for row in d.get("data", []):
             emit(token, trade_flow(row, token, quotes), call)
-        # A window is complete when its last page (by page number, latest fetch) has no next cursor.
-        key = (token, meta["from"], meta["to"])
-        if key not in last_page or (meta["page"], at) >= last_page[key][:2]:
-            last_page[key] = (meta["page"], at, not (d.get("meta") or {}).get("next_cursor"))
+            t = parse_ts(row["attributes"]["block_timestamp"])
+            oldest = t if oldest is None or t < oldest else oldest
+        pages = requests.setdefault((token, meta["from"], meta["to"]), {})
+        if meta["page"] not in pages or at >= pages[meta["page"]][0]:
+            pages[meta["page"]] = (at, not (d.get("meta") or {}).get("next_cursor"), oldest)
     for meta, body, call, at in _raw(raw_root, "liquidity_events", until):
         token = meta.get("token")
-        if token not in wanted:
+        if meta.get("stage") != "lp" or token not in wanted:
             continue
         for row in json.loads(body).get("data", []):
             emit(token, liquidity_flow(row, meta["pool"], token, quotes), call)
@@ -968,12 +1023,22 @@ def _bucket_flows(raw_root, work: Path, quotes: dict, wanted: set[str], until: f
         if pending[b]:
             writers[b].write_table(pa.Table.from_pylist(pending[b], schema=_FLOW_SCHEMA))
         writers[b].close()
+    # A request is complete when its last page (by page number, latest fetch) has no next cursor:
+    # it covers its whole span. One that did not get that far (the page limit was reached, or the
+    # server gave up part way) still covers something. Rows come newest first, so its pages reach
+    # from the end of the span down to the oldest row among them, provided none is missing.
     covered: dict[str, list] = {}
-    for (token, lo, hi), (_, _, closed) in last_page.items():
-        covered.setdefault(token, []).append((lo, hi))
-        if not closed:
-            incomplete[token] = "trade pages cut off"
-    return paths, {"covered": covered, "incomplete": incomplete}
+    unfinished: set[str] = set()
+    for (token, lo, hi), pages in requests.items():
+        last = max(pages)
+        if pages[last][1]:
+            covered.setdefault(token, []).append((lo, hi))
+            continue
+        unfinished.add(token)
+        reach = [p[2] for p in pages.values()]
+        if sorted(pages) == list(range(1, last + 1)) and None not in reach:
+            covered.setdefault(token, []).append((min(reach), hi))
+    return paths, {"covered": covered, "unfinished": unfinished, "asked": {token for token, _, _ in requests}}
 
 
 PANEL_AGES = (600, 3600, 21_600, 86_400, 259_200)   # the ages at which check (g) reads curves on-chain
@@ -1025,7 +1090,7 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
     paths, cover = _bucket_flows(raw_root, work / "flows", quotes, wanted, plan.raw_until)
     meta_of = sample.set_index("token").to_dict("index")
     rows, rows_only, diag_tokens = [], [], []
-    excluded: dict[str, str] = dict(cover["incomplete"])
+    excluded: dict[str, str] = {}
     done: set[str] = set()
 
     def finish(token: str, flows: list[Flow], calls: set[str]) -> None:
@@ -1041,8 +1106,15 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
         # sign of another pool has none to cover (it may still have deposits and withdrawals).
         full = plan.full_history or needs_full_history(st) or is_control(token)
         need = plan.snapshot if full else (min(plan.snapshot, st["last_trade"]) if st["last_trade"] is not None else None)
+        if need is None and token not in cover["asked"]:
+            # No reported trade is no reason to judge a token whose trades were never asked for.
+            excluded[token] = "trade history was not pulled"
+            return
         if need is not None and not _covers(cover["covered"].get(token, []), m["t0"], need):
-            excluded[token] = "trade history does not reach the snapshot" if full else "trade history does not reach the last reported trade"
+            if token in cover["unfinished"]:
+                excluded[token] = "trade pages cut off"
+            else:
+                excluded[token] = "trade history does not reach the snapshot" if full else "trade history does not reach the last reported trade"
             return
         # Rows up to the moment the balances were reported are used to square the two; only what
         # happened up to the snapshot is then judged.
@@ -1079,6 +1151,7 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
                 "unseen_withdrawal_usd": -sum(r["usd"] for r in info["reconciled"] if r["kind"] == "unseen_withdrawal"),
                 "curve_volume_usd": info["curve_volume_usd"],
                 "last_trade_reported": st["last_trade"], "last_trade_in_rows": max((f.t for f in flows if f.kind == SWAP), default=None),
+                "reported_total_reserve_usd": st.get("reserve_usd"), "status_at": st["at"],
                 "pool": m["pool"], "completed_at": st["completed_at"], "weight": float(m["weight"]),
                 # the test of the last-trade rule: control tokens are pulled to the snapshot
                 "control": is_control(token), "left_launch_pool": needs_full_history(st),

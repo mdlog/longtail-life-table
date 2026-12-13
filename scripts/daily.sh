@@ -29,10 +29,18 @@ TABLES=${LONGTAIL_TABLES_DIR:-data/work/tables}
 # one, on the submission day. On every other day nothing is fetched: the numbers are rebuilt from
 # what is stored, re-checked and published as they are.
 FINAL_DAY=${LONGTAIL_FINAL_DAY:-2026-12-15}
-if [[ "$(date -u +%F)" == "$FINAL_DAY" ]]; then
-  "$BIN" pull ${LONGTAIL_PULL_ARGS:-}
-else
+TODAY=$(date -u +%F)
+if [[ "$TODAY" == "$FINAL_DAY" ]]; then
+  # The final round. It may use the credits held back under the cap. It pulls right up to its data
+  # time the tokens named in snapshot/final_round_tokens.json (made by scripts/final_round_tokens.py
+  # from the rows stored before it) and every token that has no finished pull; the others are cut an
+  # hour after their reported last trade, as in every round. A round already completed today is not
+  # paid for twice: a second run finds every token marked and asks for nothing.
+  LONGTAIL_BUDGET_CAP=${LONGTAIL_FINAL_CAP:-495000} "$BIN" pull --full-unpulled --full-tokens snapshot/final_round_tokens.json ${LONGTAIL_PULL_ARGS:-}
+elif [[ "$TODAY" < "$FINAL_DAY" ]]; then
   echo "no round today: the remaining credits are kept for the final round on $FINAL_DAY"
+else
+  echo "no round today: the final round was on $FINAL_DAY and nothing is fetched after it"
 fi
 # The manifest is hashed once, just before the build, and not rewritten after it: results.json
 # records the hash of this file, and the clean-machine job compares that with the committed copy.

@@ -12,7 +12,9 @@ from longtail import analysis, pipeline
 from longtail.cg import CoinGecko
 from longtail.lifecycle import UNOBSERVED, Params, classify
 from longtail.simulate import DAY, W
-from longtail.store import RawStore
+import pyarrow.parquet as pq
+
+from longtail.store import RawStore, iter_parts
 
 QUOTES = {SOL: "SOL"}
 
@@ -173,20 +175,85 @@ def test_launches_listed_in_a_round_are_pulled_in_that_round(tmp_path):
     assert set(tokens["token"]) == {m for m, t in universe.items() if t["t0"] < NOW - 3600.0}
 
 
-def test_a_token_whose_history_was_cut_off_is_excluded_and_counted(tmp_path, monkeypatch):
-    monkeypatch.setattr(pipeline, "TRADE_WINDOW_S", 400 * DAY)        # one span per token, so a busy token overflows its single page
-    universe = make_universe(40, seed=9)
-    api = FakeCoinGecko(universe)
-    store = RawStore(tmp_path / "raw")
-    cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
-    plan = pipeline.Plan(launchpads=["pump-fun"], windows=[[NOW - 45 * DAY, NOW - 3600.0]], max_trade_pages=1, **ANY_AGE)
-    out = pipeline.pull(cg, plan, tmp_path / "raw", tmp_path / "work", round_tag="r1", workers=1, clock=lambda: NOW, log=lambda *_: None)
+def _table(tmp, universe, handle=None, page_cap=40, **plan_extra):
+    """Pull and build one pump.fun universe; returns the token table and the build's bookkeeping."""
+    api = FakeCoinGecko(universe, page_cap=page_cap)
+    transport = httpx.MockTransport((lambda request: handle(api, request)) if handle else api.handle)
+    store = RawStore(tmp / "raw")
+    cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=transport), sleep=lambda s: None)
+    plan = pipeline.Plan(launchpads=["pump-fun"], windows=[[NOW - 45 * DAY, NOW - 3600.0]], **ANY_AGE, **plan_extra)
+    out = pipeline.pull(cg, plan, tmp / "raw", tmp / "work", round_tag="r1", workers=1, clock=lambda: NOW, log=lambda *_: None)
     store.close()
     plan.snapshot = out["pulled_to"]
-    tokens, diag = pipeline.build(tmp_path / "raw", plan, QUOTES, tmp_path / "work")
+    tokens, diag = pipeline.build(tmp / "raw", plan, QUOTES, tmp / "work")
+    return tokens.sort_values(list(tokens.columns[:2])).reset_index(drop=True), diag
+
+
+def test_a_token_with_more_trades_than_one_request_can_page_is_pulled_in_full(tmp_path, monkeypatch):
+    """Found on 13 Dec 2026: a token with more trades in one request than its page limit was left
+    out as "trade pages cut off". Those are the busiest tokens, the ones most likely to be alive.
+    Rows come newest first, so the pages in hand reach down to the oldest row received, and the
+    rest of the request can be asked for as a request of its own."""
+    monkeypatch.setattr(pipeline, "TRADE_WINDOW_S", 400 * DAY)        # one span per token, so a busy token overflows its page limit
+    universe = make_universe(40, seed=9)
     busy = [m for m, t in universe.items() if t["pad"] == "pump-fun" and len(t["trades"]) > 40 and t["t0"] < NOW - 3600]
-    assert busy and diag["excluded"] == {"trade pages cut off": len(busy)}
-    assert not set(busy) & set(tokens["token"])
+    assert busy
+    whole, _ = _table(tmp_path / "roomy", universe)                                   # 400 pages to a request: nothing overflows
+    tight, diag = _table(tmp_path / "tight", universe, max_trade_pages=1)             # one page to a request: every busy token does
+    assert diag["excluded"] == {}
+    assert set(busy) <= set(tight["token"])
+    pd.testing.assert_frame_equal(tight, whole)
+
+
+def test_a_token_too_busy_to_pull_at_all_is_excluded_and_counted(tmp_path, monkeypatch):
+    monkeypatch.setattr(pipeline, "TRADE_WINDOW_S", 400 * DAY)
+    universe = make_universe(40, seed=9)
+    tokens, diag = _table(tmp_path, universe, max_trade_pages=1, max_token_pages=1)   # at most one page (40 trades) a token
+    huge = [m for m, t in universe.items() if t["pad"] == "pump-fun" and len(t["trades"]) > 40 and t["t0"] < NOW - 3600]
+    assert huge and diag["excluded"] == {"trade pages cut off": len(huge)}
+    assert not set(huge) & set(tokens["token"])
+
+
+def test_a_request_given_up_on_and_asked_again_in_smaller_spans_does_not_exclude_the_token(tmp_path):
+    """Found on 13 Dec 2026: when the API timed out part way through a request, the pages already
+    stored stayed in the store without an end, the span was halved and asked again in full, and
+    the build then read the unfinished request as a history that had been cut off."""
+    universe = make_universe(40, seed=9)
+
+    def gives_up_on_page_two_of_a_wide_span(api, request):
+        q = dict(request.url.params)
+        if request.url.path.endswith("/trades/range") and "cursor" in q and int(q["to"]) - int(q["from"]) > 3 * DAY:
+            return httpx.Response(408, json={"status": {"error_code": 408, "error_message": "Request timed out"}})
+        return api.handle(request)
+
+    whole, _ = _table(tmp_path / "steady", universe, page_cap=5)
+    patchy, diag = _table(tmp_path / "patchy", universe, page_cap=5, handle=gives_up_on_page_two_of_a_wide_span)
+    opened = [json.loads(m)["page"] for m in pq.read_table(next(iter_parts(tmp_path / "patchy" / "raw", kind="token_trades_range")), columns=["meta"]).column("meta").to_pylist()]
+    assert opened                                              # the scenario did happen: there are stored trade pages
+    assert diag["excluded"] == {}
+    pd.testing.assert_frame_equal(patchy, whole)
+
+
+def test_trade_rows_stored_by_something_other_than_a_pull_do_not_enter_the_build(tmp_path):
+    """Found on 13 Dec 2026: probe calls of 10 Dec stored trade rows for tokens that were not in the
+    sample then. Once such a token was sampled, the build read the probe's rows, which carry no time
+    span, and stopped. Only what a pull stored is evidence of what a pull covered."""
+    universe = make_universe(40, seed=9)
+    whole, _ = _table(tmp_path / "plain", universe)
+
+    api = FakeCoinGecko(universe)
+    store = RawStore(tmp_path / "probed" / "raw")
+    cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
+    token = sorted(m for m, t in universe.items() if t["pad"] == "pump-fun" and t["trades"] and t["t0"] < NOW - 3600)[0]
+    cg.get(f"/onchain/networks/solana/tokens/{token}/trades/range", {"from": int(NOW - 40 * DAY), "to": int(NOW), "per_page": 5},
+           kind="token_trades_range", meta={"probe": "not_listed_fresh_1h", "token": token, "attempt": 0})
+    plan = pipeline.Plan(launchpads=["pump-fun"], windows=[[NOW - 45 * DAY, NOW - 3600.0]], **ANY_AGE)
+    out = pipeline.pull(cg, plan, tmp_path / "probed" / "raw", tmp_path / "probed" / "work", round_tag="r1", workers=1, clock=lambda: NOW, log=lambda *_: None)
+    store.close()
+    plan.snapshot = out["pulled_to"]
+    tokens, diag = pipeline.build(tmp_path / "probed" / "raw", plan, QUOTES, tmp_path / "probed" / "work")
+    assert diag["excluded"] == {}
+    pd.testing.assert_frame_equal(tokens.sort_values(list(tokens.columns[:2])).reset_index(drop=True), whole)
 
 
 def test_sample_is_reproducible_and_weighted_by_stratum():
@@ -319,6 +386,66 @@ def test_a_full_round_asks_for_every_token_up_to_the_data_time_and_the_build_the
     assert set(short["excluded"]) == {"trade history does not reach the snapshot"} and short["excluded"]["trade history does not reach the snapshot"] > 20
 
 
+def test_the_final_round_pulls_in_full_the_tokens_it_names_and_those_with_no_finished_pull(tmp_path):
+    """Amendment 11: the final round cannot pull every token to its data time. It pulls in full the
+    tokens named to it and those with no finished pull; the rest stop an hour after their last trade."""
+    universe = make_universe(60, seed=3)
+    plan = pipeline.Plan(launchpads=[p for p, _ in PADS], windows=[[NOW - 45 * DAY, NOW - 3600.0]], **ANY_AGE)
+
+    def round_(where, tag, **how) -> tuple[dict, float]:
+        api = FakeCoinGecko(universe)
+        store = RawStore(where / "raw", flush_rows=400)
+        cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
+        out = pipeline.pull(cg, plan, where / "raw", where / "work", round_tag=tag, workers=2, clock=lambda: NOW, log=lambda *_: None, **how)
+        store.close()
+        reach = {}
+        for line in (where / "work" / "progress.jsonl").read_text().splitlines():
+            d = json.loads(line)
+            if d["task"].startswith("history_latest|"):
+                reach[d["task"].split("|")[1]] = d["to"]
+        return reach, out["pulled_to"]
+
+    first, t_to = round_(tmp_path / "a", "r1")
+    quiet = sorted(t for t, to in first.items() if to < t_to)
+    assert len(quiet) > 20
+    named = set(quiet[:5])
+    second, t_to = round_(tmp_path / "a", "r2", full_tokens=named, full_unpulled=True)
+    assert all(second[t] >= t_to for t in named)                         # the named tokens reach the data time
+    assert all(second[t] < t_to for t in quiet[5:])                      # the others, pulled before, are still cut short
+    fresh, t_to = round_(tmp_path / "b", "r1", full_unpulled=True)
+    assert min(fresh.values()) >= t_to                                   # a token with no finished pull is pulled in full
+
+
+def test_a_round_that_runs_out_of_credits_ends_with_what_it_has_and_the_build_counts_the_rest(tmp_path):
+    """The final round is the last one there are credits for. If they run out part way, what was
+    pulled is kept and judged, and every token not reached is left out and counted by its reason."""
+    from longtail.cg import Budget
+
+    universe = make_universe(60, seed=3)
+    plan = pipeline.Plan(launchpads=[p for p, _ in PADS], windows=[[NOW - 45 * DAY, NOW - 3600.0]], **ANY_AGE)
+
+    def round_(where, cap: int) -> dict:
+        api = FakeCoinGecko(universe)
+        store = RawStore(where / "raw", flush_rows=400)
+        cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, budget=Budget(where / "budget.json", cap=cap), client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
+        out = pipeline.pull(cg, plan, where / "raw", where / "work", round_tag="r1", workers=2, clock=lambda: NOW, log=lambda *_: None)
+        store.close()
+        return out
+
+    whole = round_(tmp_path / "whole", 10**9)
+    assert whole["stopped"] is None
+    spent = json.loads((tmp_path / "whole" / "budget.json").read_text())["credits"]
+    short = round_(tmp_path / "short", int(spent * 0.7))
+    assert short["stopped"] == "credits" and short["pulled_to"] == whole["pulled_to"]
+    plan.snapshot = short["pulled_to"]
+    tokens, diag = pipeline.build(tmp_path / "short" / "raw", plan, QUOTES, tmp_path / "short" / "work")
+    left_out = sum(diag["excluded"].values())
+    assert 0 < left_out < diag["sampled_tokens"] and diag["analysed_tokens"] == diag["sampled_tokens"] - left_out
+    assert set(diag["excluded"]) <= {"trade history was not pulled", "trade history does not reach the last reported trade", "trade history does not reach the snapshot"}
+    pulled = {json.loads(line)["task"].split("|")[1] for line in (tmp_path / "short" / "work" / "progress.jsonl").read_text().splitlines() if line.startswith('{"') and '"history|' in line}
+    assert set(diag["tokens"]["token"]) <= pulled                       # no token is judged that was not pulled
+
+
 def test_the_stream_shows_what_share_of_launches_the_pool_list_carries(tmp_path):
     from datetime import datetime, timezone
 
@@ -388,3 +515,39 @@ def test_the_stream_shows_what_share_of_launches_the_pool_list_carries(tmp_path)
     pipeline.fetch_stream_dexes(cg, tmp_path / "raw")
     store.close()
     assert len([c for c in api.calls[n:] if "/pools/multi/" in c]) == 0
+
+
+def test_a_launch_announced_after_the_launch_window_is_neither_looked_up_nor_counted(tmp_path):
+    from datetime import datetime, timezone
+
+    universe = make_universe(20, seed=6)
+    api = FakeCoinGecko(universe)
+    store = RawStore(tmp_path / "raw", flush_rows=400)
+    cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
+    window_end = NOW - 2 * DAY
+    plan = pipeline.Plan(launchpads=[p for p, _ in PADS], windows=[[NOW - 45 * DAY, window_end]], **ANY_AGE)
+
+    def frame(at: float, body: dict) -> None:
+        store.append(source="coingecko-ws", kind="onchain_new_token", method="WS", url="wss://x", params={}, status=200,
+                     body=json.dumps(body).encode(), fetched_at=datetime.fromtimestamp(at, timezone.utc))
+
+    for at in np.arange(NOW - 45 * DAY, NOW - 3600.0, 10.0):
+        frame(float(at), {"type": "ping", "message": int(at)})
+    inside = [t for t in universe.values() if t["t0"] < window_end - 600]
+    for t in inside:
+        frame(t["t0"] + 5, {"ty": "launchpad_new", "ta": t["mint"], "pa": t["curve"], "t": int(t["t0"]), "n": "solana"})
+    # the stream goes on announcing after the window has closed: these launches are in no launch list and in no share
+    after = {}
+    for i in range(40):
+        mint, curve = f"After{i:03d}", f"After{i:03d}Curve"
+        api.unlisted[curve] = ({**inside[0], "mint": mint, "curve": curve, "pool": curve, "final_units": 0.0}, inside[0]["pad"])
+        after[mint] = curve
+        frame(window_end + 600 + 60 * i, {"ty": "launchpad_new", "ta": mint, "pa": curve, "t": int(window_end + 600 + 60 * i), "n": "solana"})
+    store.flush()
+    pipeline.pull(cg, plan, tmp_path / "raw", tmp_path / "work", round_tag="r1", workers=2, clock=lambda: NOW, log=lambda *_: None, stages=("lists",))
+    store.close()
+    asked = {p for c in api.calls if "/pools/multi/" in c for p in c.rsplit("/", 1)[1].split(",")}
+    assert asked == {t["curve"] for t in inside}                      # no credit goes on a launch outside the window
+    launches, stretches = pipeline.stream_table(tmp_path / "raw", plan)
+    assert set(launches["token"]) == {t["mint"] for t in inside} and launches["launchpad"].notna().all()
+    assert stretches["end"].max() <= window_end                       # nor are the hours after it counted as hours the stream covered
