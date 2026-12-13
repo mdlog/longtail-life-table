@@ -10,7 +10,7 @@ REGISTER = Path("checks/register.json")
 
 TITLES = {
     "a": "Launches counted on-chain against CoinGecko's count",
-    "b": "50 random tokens verified by transaction signature",
+    "b": "Tokens read from the Solana ledger and set against the tables",
     "c": "Headline recomputed from Dune's decoded Solana tables",
     "d": "A planted survival rate recovered from simulated data",
     "e": "A prediction committed in advance, scored on 15 December",

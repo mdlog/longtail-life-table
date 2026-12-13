@@ -171,8 +171,15 @@ Solana itself is read directly for two things:
   `complete` fields are read at fixed ages and compared with the balance
   rebuilt from CoinGecko trade rows. This is also how we found that
   `reserve_in_usd` for a curve pool includes the token's own unsold supply.
-- **Hand check** (check b): 50 random tokens, launch time and status against
-  the chain by transaction signature, with explorer links.
+- **The ledger, read twice** (check b): 283 tokens drawn by stratum (every
+  token counted alive, every way of ending, migrated tokens, each launchpad),
+  read from Solana alone by two programs written apart: pool creation, what
+  each pool held after its last transaction before the snapshot, at 7 days
+  and at the end, the last and next swap, and the most it ever held, each with
+  the signature it was read from. SOL is priced from exchange candles, not
+  from CoinGecko. The protocol and the rule for passing are in METHODS.md,
+  Amendment 12; the first reading (50 random tokens, 10 December) is kept in
+  `checks/6b_handcheck.json`.
 
 The trades and the liquidity of every token still come from CoinGecko; Solana
 supplies the list of launches for pump.fun and the checks.
@@ -188,11 +195,11 @@ each: [`checks/register.json`](checks/register.json), shown on the page.
 | | Check | How |
 |---|---|---|
 | a | Launches on-chain against CoinGecko's count | `longtail check a` |
-| b | 50 random tokens by transaction signature | `longtail check b` |
+| b | Tokens read from the Solana ledger and set against the tables | `scripts/audit_sample.py`, `checks/6b_audit_spec.md`, `scripts/audit_compare.py` |
 | c | Headline recomputed from Dune's decoded tables | `checks/dune/6c_pump_survival.sql`, `scripts/dune_compare.py` |
 | d | Planted survival recovered from simulated data | `longtail check-sim`, `scripts/rehearse.py`, `tests/test_pipeline_e2e.py` |
 | e | Prediction committed in advance, scored on 15 December | `longtail check e` |
-| f | Every number rebuilt on a clean machine | [`.github/workflows/rebuild.yml`](.github/workflows/rebuild.yml) |
+| f | Every number rebuilt on a clean machine, and the survival figures recomputed in R | [`.github/workflows/rebuild.yml`](.github/workflows/rebuild.yml), `scripts/r_crosscheck.R` |
 | g | Curves re-read on-chain at fixed ages | `longtail panel`, `longtail check g` |
 
 ## Rebuilding the published numbers
