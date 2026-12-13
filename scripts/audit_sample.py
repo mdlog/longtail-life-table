@@ -133,7 +133,11 @@ def main() -> int:
             "sampling_weight": float(r["weight"]),
         })
     made = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    head = {"made_utc": made, "seed": SEED, "snapshot": float(plan.snapshot), "snapshot_utc": pipeline._iso(plan.snapshot), "definition": "F = $5,000, W = 24 hours, flagged trades left out"}
+    import hashlib
+
+    used = sorted(Path(a.tables).glob("*_tokens.parquet")) + sorted(Path(a.tables).glob("*_diagnostics.parquet"))
+    head = {"made_utc": made, "seed": SEED, "snapshot": float(plan.snapshot), "snapshot_utc": pipeline._iso(plan.snapshot), "definition": "F = $5,000, W = 24 hours, flagged trades left out",
+            "drawn_from_tables_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in used}}
     Path(a.out_sample).write_text(json.dumps({**head, "tokens": sample}, indent=1) + "\n")
     Path(a.out_claims).write_text(json.dumps({**head, "strata": strata, "tokens": claims}, indent=1) + "\n")
     for name, s in strata.items():
