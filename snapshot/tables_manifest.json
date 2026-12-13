@@ -1,43 +1,43 @@
 {
  "created_diagnostics.parquet": {
-  "bytes": 3149211,
-  "sha256": "364a60be2d5279473ad6d5e55c37d2699c70805d39a7c5aaea95fd5ad1862c54"
+  "bytes": 3273533,
+  "sha256": "0df81aeae9fc0576c441de4aeeb64ace5c7ef685c08d6414627d9a5870e612cc"
  },
  "created_facts.json": {
   "bytes": 9903,
   "sha256": "ce60d1ecf69beac4d1e4d3136d0087d01de1b61707c737a77ac4d972a5173520"
  },
  "created_narrow_headline.parquet": {
-  "bytes": 644879,
-  "sha256": "723a12438c6634631856247f9ac76048dd32a5764f1f7e71b41101aefb07ae8d"
+  "bytes": 645490,
+  "sha256": "b65aa4d6b10a142145180a8edb49b7fd5557af374ffb7cd3807e229849564bba"
  },
  "created_rows_only_headline.parquet": {
-  "bytes": 645246,
-  "sha256": "c5839c0a40da63e96703d443f86ff7f6fb623ea66560bd9100cd912a8bf967c2"
+  "bytes": 645857,
+  "sha256": "e973105e508fcd4d08f8d4e5f1509b48e65b2761e89efd3aa7deb85f20354c18"
  },
  "created_tokens.parquet": {
-  "bytes": 764822,
-  "sha256": "cc0eced5926933bd83d9563d401f6f18c0cc7d9027e7e536bcb32abe2f7bb2e0"
+  "bytes": 767615,
+  "sha256": "c231d5d44567f494961158f2692e0ba79fabd5a711c2dd03f25f148112a6f96c"
  },
  "listed_diagnostics.parquet": {
-  "bytes": 9887526,
-  "sha256": "4ad28b6a5f0e89241b9846b88ddf175bbc491c1c9d7f9bcdd6b4283efa2a137a"
+  "bytes": 10203522,
+  "sha256": "365c8c009dc0e84f42f38490b52455c98010fe40170078e4ccc371c0dee7aaea"
  },
  "listed_facts.json": {
-  "bytes": 8470,
-  "sha256": "f1f9aea4b5013597adc91c89b8c69cc465ebe0305be0ace1c5cc8530bac64e2b"
+  "bytes": 8471,
+  "sha256": "677532923bd6c6089cdb72df816cb3fc5d14141a8f239d0fd75ba7c76b0bdf0f"
  },
  "listed_narrow_headline.parquet": {
-  "bytes": 1437719,
-  "sha256": "218bc3e7265d0d3f609e14c9837d0d3e1ee1d87efe6e78db34b0ab5cc59096b3"
+  "bytes": 1438555,
+  "sha256": "8ab6249ddc3b8d43948684537a76d330f83a75544b65b8e4348debd0c31811b8"
  },
  "listed_rows_only_headline.parquet": {
-  "bytes": 1439084,
-  "sha256": "d6fee72e71525fed19ddded967d9919b6bf3a7d01876a2de4ef930dec33ee7ee"
+  "bytes": 1440075,
+  "sha256": "aaf68156cfddad89b1927bc4343a42e6853caa7fbfb0106b364421c71443dd06"
  },
  "listed_tokens.parquet": {
-  "bytes": 1844421,
-  "sha256": "7a1c8a1aaf9cd2b2d52ab26a16e3d24649d49ac752f0201ca6888fd0c7bebfbb"
+  "bytes": 1849134,
+  "sha256": "49cebf4a42f42fcd99fded31b5b853376d9fd057d0d9019ffa280aa23132714e"
  },
  "stream_launches.parquet": {
   "bytes": 2150542,

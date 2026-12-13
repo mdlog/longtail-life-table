@@ -33,14 +33,27 @@ Alive a week after launch, per 10,000 launches: at least $5,000 of real liquidit
 | Bags | 680 | not yet followed that long |
 | Letsbonk | 321 | not yet followed that long |
 | Meteora DBC | 8,378 | not yet followed that long |
-| pump.fun | 12,123 | not yet followed that long |
+| pump.fun | 12,125 | not yet followed that long |
 | Raydium LaunchLab | 2,102 | not yet followed that long |
 | Stonk.fun | 2,037 | not yet followed that long |
 | Other launchpads | 121 | not yet followed that long |
-| **All launchpads together** | 25,762 | not yet followed that long |
-| **Every pump.fun launch, counted on Solana** | 11,841 | 2.0 in 10,000 (0.4 to 7.8) |
+| **All launchpads together** | 25,764 | not yet followed that long |
+| **Every pump.fun launch, counted on Solana** | 11,841 | 2.0 in 10,000 (0.5 to 6.7) |
 
 Every pump.fun launch, after 30 days: none (95% bound: at most 14 in 10,000).
+
+**Against the obvious recipe.** Call a token alive today when the total pool reserve CoinGecko reports for it is at least $5,000 and it traded in the last 24 hours. On the same tokens that gives 6.4 alive in 10,000; counting only money that can be taken out of the pools gives 3.4.
+
+| | Tokens | Obvious recipe, per 10,000 | This study, per 10,000 | Ratio |
+|---|---|---|---|---|
+| Bags | 680 | 59 (23 to 150) | 0 (0 to 56) | this study counts none |
+| Letsbonk | 321 | 0 (0 to 118) | 0 (0 to 118) | this study counts none |
+| Meteora DBC | 8,378 | 37 (26 to 53) | 12 (6.2 to 22) | 3.2× |
+| Other launchpads | 121 | 661 (339 to 1,251) | 0 (0 to 308) | this study counts none |
+| pump.fun | 12,125 | 3.6 (1.4 to 9.3) | 2.7 (0.9 to 7.9) | 1.4× |
+| Raydium LaunchLab | 2,102 | 62 (36 to 106) | 29 (13 to 62) | 2.2× |
+| Stonk.fun | 2,037 | 25 (10 to 57) | 20 (7.6 to 50) | 1.2× |
+| **All** | 25,764 | 6.4 (3.2 to 13) | 3.4 (1.4 to 8.5) | 1.9× |
 
 **Checks.** None is marked by the people who built this; a failed check is listed as failed.
 
