@@ -11946,6 +11946,7 @@
     "tokens": 600
    }
   },
+  "no_reported_reserve": 0,
   "recipe": "alive today = the total pool reserve the API reports for the token (total_reserve_in_usd) is at least the floor, and its reported last trade is less than one silence window old",
   "resamples": 200,
   "silence_h": 24,
@@ -17920,6 +17921,7 @@
      "tokens": 351
     }
    },
+   "no_reported_reserve": 0,
    "recipe": "alive today = the total pool reserve the API reports for the token (total_reserve_in_usd) is at least the floor, and its reported last trade is less than one silence window old",
    "resamples": 200,
    "silence_h": 24,

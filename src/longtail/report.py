@@ -302,7 +302,9 @@ def obvious_recipe(head: pd.DataFrame, diag: pd.DataFrame, n_boot: int = 2000, s
             "obvious_alive_ours_ended": {c: int(n) for c, n in only_a["cause"].value_counts().sort_index().items()},
             "ours_alive_obvious_dead": int(((~g["obvious"]) & g["ours"]).sum()),
         }
-    res = {"recipe": OBVIOUS_RECIPE, "floor_usd": f, "silence_h": w, "resamples": int(n_boot), "groups": out}
+    res = {"recipe": OBVIOUS_RECIPE, "floor_usd": f, "silence_h": w, "resamples": int(n_boot), "groups": out,
+           # a status with no reserve in it gives the recipe nothing to count: the token is not alive by it
+           "no_reported_reserve": int(df["reported_total_reserve_usd"].isna().sum())}
     if snapshot is not None:
         # the recipe is read when the API was asked for the token's status, ours at the snapshot: how far apart
         lag = (at[np.isfinite(at) & (at >= snapshot)] - snapshot) / 60.0

@@ -376,6 +376,8 @@ def _gap(results: dict) -> str:
         when = f" This study's count is taken at the snapshot; the recipe is read from the API's status for each token, fetched {apart}"
         if stale:
             when += f" For {stale:,} tokens the last status stored is older than the snapshot, and the recipe is judged at the snapshot."
+    if gap.get("no_reported_reserve"):
+        when += f" For {gap['no_reported_reserve']:,} tokens the status reports no reserve at all; the recipe counts them as not alive."
     table = (
         '<div class="scroll"><table class="life"><thead><tr><th>Launchpad</th><th>Tokens</th>'
         f'<th>The obvious recipe<small>alive today per 10,000</small></th><th>This study<small>alive at the same moment per 10,000</small></th>'

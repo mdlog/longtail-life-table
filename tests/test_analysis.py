@@ -130,6 +130,9 @@ def test_the_obvious_recipe_is_set_beside_ours_on_the_same_tokens():
     assert a["obvious"]["ci95"][0] < 0.30 < a["obvious"]["ci95"][1]
     assert b["obvious"]["alive"] == 0 and b["ours"]["alive"] == 1 and b["ours_alive_obvious_dead"] == 1 and b["ratio"]["value"] == 0.0
     assert out["groups"]["all"]["tokens"] == 600 and out["groups"]["all"]["obvious"]["alive"] == 90
+    assert out["no_reported_reserve"] == 0
+    gone = df.assign(reported_total_reserve_usd=df["reported_total_reserve_usd"].where(df["token"] != "A0"))
+    assert report.obvious_recipe(df[["token", "launchpad", "weight", "ended", "cause"]], gone[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]], n_boot=50)["no_reported_reserve"] == 1
     # tables written before the reserve was recorded have nothing to compare
     assert report.obvious_recipe(df[["token", "launchpad", "weight", "ended", "cause"]], df[["token"]]) is None
     # how long after the snapshot each token's status was read is published beside the comparison
