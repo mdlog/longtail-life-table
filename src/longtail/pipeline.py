@@ -15,7 +15,7 @@ import threading
 import time
 import zlib
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -200,12 +200,15 @@ def list_launches(cg, dexes: list[str], start: float, end: float, work: str | Pa
             stats["failed"] += int(not ok)
             stats["too_old"] += int(oldest_age > LIST_MAX_AGE_S)
         if ok:
-            progress.mark(f"{dex}|{a:.0f}|{b:.0f}", dex=dex, start=a, end=b, pages=pages, pools=pools, age_at_listing_s=round(oldest_age), listed_at=clock())
+            info = dict(dex=dex, start=a, end=b, pages=pages, pools=pools, age_at_listing_s=round(oldest_age), listed_at=clock())
+            # recorded as listed only once its pages are on disk: a stopped run lists a slice again, it never skips one
+            cg.store.when_stored(lambda: progress.mark(f"{dex}|{a:.0f}|{b:.0f}", **info))
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for i, _ in enumerate(ex.map(run, tasks), 1):
             if i % 200 == 0:
                 log(f"listed {i} of {len(tasks)} slices; pools so far {stats['pools']}")
+    cg.store.flush()
     return stats
 
 
@@ -391,9 +394,14 @@ def pull_token(cg, token: str, t0: float, t_to: float, progress: Progress, round
     unreported = sorted(p for p in pools if p not in (known_pools or {}))
     if unreported:
         complete &= fetch_pools(cg, unreported, token, round_tag)["complete"]
-    progress.mark(task, complete=complete, rows=tr["rows"])
-    if complete:
-        progress.mark(f"history_latest|{token}", to=t_end, pools=pools)
+    def finished() -> None:
+        progress.mark(task, complete=complete, rows=tr["rows"])
+        if complete:
+            progress.mark(f"history_latest|{token}", to=t_end, pools=pools)
+
+    # Marked as pulled only once the responses are on disk. Marked before, a run stopped in between
+    # would leave the next one starting after trades that were never stored.
+    cg.store.when_stored(finished)
 
 
 def pull_created(rpc, plan: Plan, raw_root: str | Path, work: str | Path, *, workers: int = 2, clock=time.time, log=print) -> dict:
@@ -462,6 +470,10 @@ def pull(cg, plan: Plan, raw_root: str | Path, work: str | Path, *, round_tag: s
     """
     progress = Progress(Path(work) / "progress.jsonl")
     now = clock()
+    # A round reads everything stored so far, this round's own lists included. `raw_until` is the
+    # frozen time of the round before: reading the lists only up to it drew the sample one round
+    # late, and the build in between left the newest launches out as "no status row".
+    plan = replace(plan, raw_until=None)
     if "lists" in stages:
         for start, end in plan.windows:
             a, b = max(start, now - plan.list_max_age_s), min(end, now - plan.list_min_age_s)

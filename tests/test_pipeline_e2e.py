@@ -115,6 +115,64 @@ def test_a_second_pull_in_the_same_round_makes_no_calls(run):
     assert len(run["api"].calls) == before
 
 
+def test_a_pull_stopped_before_its_responses_reach_disk_asks_for_them_again(tmp_path):
+    """The power cut of 12 Dec 2026. Tokens had been marked as pulled while their responses were
+    still in memory, so the next run would have skipped them and left a hole in their histories."""
+    universe = make_universe(30, seed=4)
+    plan = pipeline.Plan(launchpads=[p for p, _ in PADS], windows=[[NOW - 45 * DAY, NOW - 3600.0]], **ANY_AGE)
+    api = FakeCoinGecko(universe)
+    raw, work = tmp_path / "raw", tmp_path / "work"
+    quiet = dict(clock=lambda: NOW, log=lambda *_: None)
+
+    def client(store):
+        return CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
+
+    store = RawStore(raw, flush_rows=10**9, flush_seconds=1e9)
+    pipeline.pull(client(store), plan, raw, work, round_tag="r1", workers=2, stages=("lists",), **quiet)
+    store.flush = lambda: []                  # from here on nothing reaches the disk: the machine is about to lose power
+    pipeline.pull(client(store), plan, raw, work, round_tag="r1", workers=2, **quiet)
+    marked = [json.loads(line)["task"] for line in (work / "progress.jsonl").read_text().splitlines()]
+    assert [t for t in marked if t.startswith("history")] == []
+
+    # the next run, on a fresh process, asks again and every token gets its outcome
+    store = RawStore(raw, flush_rows=400)
+    out = pipeline.pull(client(store), plan, raw, work, round_tag="r1", workers=2, **quiet)
+    store.close()
+    plan.snapshot = out["pulled_to"]
+    tokens, diag = pipeline.build(raw, plan, QUOTES, work)
+    assert diag["excluded"] == {}
+    assert set(tokens["token"]) == {m for m, t in universe.items() if t["t0"] < NOW - 3600.0}
+
+
+def test_launches_listed_in_a_round_are_pulled_in_that_round(tmp_path):
+    """Found on 13 Dec 2026: a round drew its sample from the lists as they stood when the round
+    before it ended, so launches listed during a round were pulled one round late, and the build
+    in between left them out as "no status row" (5,777 of 31,547 sampled tokens on 11 Dec)."""
+    import time
+
+    universe = make_universe(60, seed=6)
+    api = FakeCoinGecko(universe)
+    raw, work = tmp_path / "raw", tmp_path / "work"
+    quiet = dict(clock=lambda: NOW, log=lambda *_: None)
+    store = RawStore(raw, flush_rows=400)
+    cg = CoinGecko(store, api_key="CG-fake", per_minute=1e9, client=httpx.Client(transport=api.transport()), sleep=lambda s: None)
+    pads = [p for p, _ in PADS]
+
+    first = pipeline.Plan(launchpads=pads, windows=[[NOW - 45 * DAY, NOW - 20 * DAY]], **ANY_AGE)
+    out = pipeline.pull(cg, first, raw, work, round_tag="r1", workers=2, **quiet)
+    store.flush()
+    frozen = dict(snapshot=out["pulled_to"], raw_until=time.time())      # what `longtail pull` writes into the plan after a round
+
+    # the next round: the launch window has moved on, and the plan still carries the first round's frozen time
+    second = pipeline.Plan(launchpads=pads, windows=[[NOW - 45 * DAY, NOW - 3600.0]], **ANY_AGE, **frozen)
+    out = pipeline.pull(cg, second, raw, work, round_tag="r2", workers=2, **quiet)
+    store.close()
+    second.snapshot, second.raw_until = out["pulled_to"], time.time()
+    tokens, diag = pipeline.build(raw, second, QUOTES, work)
+    assert diag["excluded"] == {}
+    assert set(tokens["token"]) == {m for m, t in universe.items() if t["t0"] < NOW - 3600.0}
+
+
 def test_a_token_whose_history_was_cut_off_is_excluded_and_counted(tmp_path, monkeypatch):
     monkeypatch.setattr(pipeline, "TRADE_WINDOW_S", 400 * DAY)        # one span per token, so a busy token overflows its single page
     universe = make_universe(40, seed=9)

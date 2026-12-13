@@ -164,8 +164,16 @@ def cmd_pull(args) -> int:
     from .cg import load_env_file
     from .chain import Rpc
     from .pipeline import STAGES, Plan, pull
-    from .store import build_manifest
+    from .store import build_manifest, unreadable_parts
 
+    # Before any credit is spent: a part file that cannot be read stops the round later on, after the
+    # lists have been paid for (13 Dec 2026, after the power cut of the day before).
+    bad = unreadable_parts(RAW)
+    if bad:
+        print("stored part files that cannot be read; move them out of the store, the round then asks again for what they held:", file=sys.stderr)
+        for path in bad:
+            print(f"  {path}", file=sys.stderr)
+        return 2
     stages = tuple(args.stages.split(",")) if args.stages else STAGES
     if set(stages) - set(STAGES):
         print(f"unknown stage; choose from {', '.join(STAGES)}", file=sys.stderr)

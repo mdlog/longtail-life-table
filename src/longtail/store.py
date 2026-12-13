@@ -61,6 +61,26 @@ class RawRef:
     body_sha256: str
 
 
+def _write_whole_or_absent(table: pa.Table, tmp: Path, final: Path) -> None:
+    """Write a part so that after a crash it is either whole or absent.
+
+    A rename alone is not enough: the file system can record the new name before
+    the contents have left memory, and a power cut in between leaves the final
+    name on an empty file (this happened on 12 Dec 2026). So the contents are
+    forced to disk before the rename, and the directory entry after it.
+    """
+    with open(tmp, "wb") as f:
+        pq.write_table(table, f, compression="zstd", compression_level=9)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, final)
+    d = os.open(final.parent, os.O_RDONLY)
+    try:
+        os.fsync(d)
+    finally:
+        os.close(d)
+
+
 class RawStore:
     """Buffers rows in memory and flushes them as new, immutable part files."""
 
@@ -69,7 +89,9 @@ class RawStore:
         self.flush_rows = flush_rows
         self.flush_seconds = flush_seconds
         self._rows: list[dict] = []
+        self._waiting: list = []
         self._lock = threading.Lock()
+        self._writing = threading.Lock()
         self._last_flush = time.monotonic()
 
     def append(
@@ -114,28 +136,41 @@ class RawStore:
             self.flush()
         return RawRef(row["call_id"], row["body_sha256"])
 
-    def flush(self) -> list[Path]:
+    def when_stored(self, done) -> None:
+        """Call `done()` once every row appended so far is in a part file on disk.
+
+        For whoever keeps a list of finished work. Written to before the store,
+        such a list would name work whose responses a stopped run never kept, and
+        the next run would skip it. (On 12 Dec 2026 a power cut did exactly that.)
+        """
         with self._lock:
-            rows, self._rows = self._rows, []
-            self._last_flush = time.monotonic()
-        if not rows:
-            return []
-        groups: dict[tuple[str, str, str], list[dict]] = {}
-        for r in rows:
-            key = (r["source"], r["kind"], r["fetched_at"].astimezone(timezone.utc).strftime("%Y-%m-%d"))
-            groups.setdefault(key, []).append(r)
-        written = []
-        for (source, kind, dt), grp in groups.items():
-            d = self.root / f"source={source}" / f"kind={kind}" / f"dt={dt}"
-            d.mkdir(parents=True, exist_ok=True)
-            stamp = utcnow().strftime("%Y%m%dT%H%M%S%f")
-            final = d / f"part-{stamp}-{uuid.uuid4().hex[:8]}.parquet"
-            tmp = final.with_suffix(".parquet.tmp")
-            table = pa.Table.from_pylist(grp, schema=SCHEMA)
-            pq.write_table(table, tmp, compression="zstd", compression_level=9)
-            os.replace(tmp, final)  # atomic: a part file is either whole or absent
-            written.append(final)
-        return written
+            self._waiting.append(done)
+
+    def flush(self) -> list[Path]:
+        # One flush at a time, so the rows a waiting caller appended are on disk, in this
+        # flush or an earlier one, before it is told so.
+        with self._writing:
+            with self._lock:
+                rows, self._rows = self._rows, []
+                waiting, self._waiting = self._waiting, []
+                self._last_flush = time.monotonic()
+            groups: dict[tuple[str, str, str], list[dict]] = {}
+            for r in rows:
+                key = (r["source"], r["kind"], r["fetched_at"].astimezone(timezone.utc).strftime("%Y-%m-%d"))
+                groups.setdefault(key, []).append(r)
+            written = []
+            for (source, kind, dt), grp in groups.items():
+                d = self.root / f"source={source}" / f"kind={kind}" / f"dt={dt}"
+                d.mkdir(parents=True, exist_ok=True)
+                stamp = utcnow().strftime("%Y%m%dT%H%M%S%f")
+                final = d / f"part-{stamp}-{uuid.uuid4().hex[:8]}.parquet"
+                tmp = final.with_suffix(".parquet.tmp")
+                table = pa.Table.from_pylist(grp, schema=SCHEMA)
+                _write_whole_or_absent(table, tmp, final)
+                written.append(final)
+            for done in waiting:
+                done()
+            return written
 
     def close(self) -> None:
         self.flush()
@@ -158,6 +193,17 @@ def iter_parts(root: str | Path, source: str | None = None, kind: str | None = N
         if kind is not None and parts.get("kind") != kind:
             continue
         yield p
+
+
+def unreadable_parts(root: str | Path) -> list[Path]:
+    """Part files that cannot be opened as Parquet (empty or cut short). Reads footers only."""
+    bad = []
+    for p in iter_parts(root):
+        try:
+            pq.ParquetFile(p).metadata
+        except Exception:
+            bad.append(p)
+    return bad
 
 
 def read_rows(

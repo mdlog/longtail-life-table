@@ -643,6 +643,101 @@ the data said.
    - The cumulative incidence by cause is read at the same horizon from its
      last value.
 
+### Amendment 11 — a power cut, the two faults it exposed, a third found beside them, and the credits that are left (13 December 2026)
+
+Written on 13 December, after the results of 11 December had been seen and
+before any later data was built or read. No definition changes. One rule about
+how trades are pulled (the last point of Amendment 7) cannot be kept in full,
+and what replaces it is set out here before the final round.
+
+**What happened.** The machine lost power at 05:17:17 UTC on 12 December, at
+the very end of that day's round (50,791 of 50,792 tokens pulled). Three part
+files of the raw store, written 17 seconds earlier, were left with their names
+and no contents. The run of 13 December stopped when it tried to read one of
+them. So there are no results for 12 or 13 December, and the published numbers
+stayed those of 11 December. The clean-machine job (check f) failed on every
+run in between for a reason already fixed on 12 December: the results named the
+hash of a manifest that had been rewritten after them, and no later run
+completed to replace them.
+
+**Fault 1: a part file got its name before its contents were on disk.** The
+store wrote a part under a temporary name and renamed it. The file system had
+recorded the rename but not yet the data when the power went. Now the contents
+are forced to disk, then the file is renamed, then the directory is forced to
+disk. The three empty files were moved out of the store, not deleted
+(`data/quarantine/` on the machine that holds the responses). A round now
+checks that every stored part can be read before it spends a credit.
+
+**Fault 2: work was marked as done before its responses were stored.** The
+list of pulled tokens and of recorded launch-list slices was written as soon as
+the API had answered, while the answers were still in memory. A run stopped in
+between leaves tokens marked as pulled whose trades were never stored, and the
+next round starts after them. The build would have caught most of it: a token
+whose stored trade windows do not reach from launch to the time required is
+left out and counted. But the token would then have stayed out for good. Now
+a token or a slice is marked only after its responses are in a part file on
+disk. The marks of the 12 December round are compared with what the store
+holds, and every mark the store does not bear out is taken back; the count is
+recorded below when that comparison has been run.
+
+**Fault 3, found while tracing the first two: launches listed during a round
+were pulled one round late.** A round drew its sample from the launch lists as
+they stood when the round before it ended. The build that followed read the
+lists up to its own time, found the newest launches in the sample, and left
+them out as "no status row". In the results of 11 December that is 5,777 of
+31,547 sampled tokens beside the launchpad comparison, and 7,570 of 19,413 in
+the count of every pump.fun launch. They are not tokens the API failed to
+answer for. They are tokens that had not been asked about yet: the newest
+launch day in the first case, and in the second the launches whose creation
+transactions were fetched during that round. Beside the launchpad comparison
+they were at most about a day old, so they could not have added to any figure
+at 7 days; they are missing from the first day of each curve. From the next
+round on, a round reads everything stored so far, its own lists included.
+
+Each of the three has a test that failed before the change and passes after
+it (`tests/test_store.py`, `tests/test_pipeline_e2e.py`).
+
+**Credits.** Amendment 5 expected about 160,000 calls for the first round and
+"a few thousand a day" after it. Measured from the stored responses: the round
+of 11 December cost about 66,000 credits and that of 12 December about 74,000.
+A token pulled for the first time costs 2 to 2.5 credits. A token pulled before
+costs about one credit in every later round, because each round asks again for
+the balance and the liquidity events of every pool it has (Amendment 7). The
+recorders add about 12,000 a day on our ledger. At 11:20 UTC on 13 December the
+API reported 312,971 credits used and 187,029 left; our ledger, which counts
+stream messages more heavily than the API bills them, stood at 322,290 against
+its cap of 480,000.
+
+That pays for one more round, not three. **As applied:**
+
+- **No round on 13 or 14 December.** On those days the daily run fetches
+  nothing. It rebuilds the numbers of the last completed round from what is
+  stored, re-checks them and publishes them as they are.
+- **One more round, the final one, on 15 December**, after 00:00 UTC, when the
+  time check (e) predicts for has passed. It pulls for the first time every
+  sampled launch not yet pulled, and asks again for every token pulled before.
+- **The final round cannot ask every token for its trades right up to the
+  snapshot**, as the last point of Amendment 7 said it would. For the tokens
+  already pulled that alone is 50,000 calls or more, most of them for
+  pump.fun launches of November that have not traded since. Instead, the final
+  round pulls right up to the snapshot:
+  1. every token Amendment 6 names (its curve is complete, it has a destination
+     pool, it has any number of pools other than one, or it reports volume its
+     last-trade time cannot account for), as in every round;
+  2. every control token, one in twenty, as in every round;
+  3. every token pulled for the first time (for a launch less than a week old
+     this costs no more than the cut);
+  4. every token that held $1,000 of real liquidity, the lowest floor in the
+     grid, at any moment in the rows stored before the final round.
+
+  Every other token, that is one still on its single launch pool that never
+  held $1,000, is cut one hour after its reported last trade, as in the rounds
+  in between. What that cut can miss is measured by the control tokens, and
+  published by launchpad as Amendment 6 set out. The page says that the final
+  round was not a full one.
+- **The 20,000 credits held back** under the cap are released for the final
+  round if it needs them. Nothing is fetched after it.
+
 ## Limits found by the checks
 
 Written 10 December 2026, after check (b). Nothing above changes; this records

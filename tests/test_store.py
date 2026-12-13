@@ -2,7 +2,7 @@ import json
 
 import pyarrow.parquet as pq
 
-from longtail.store import RawStore, build_manifest, iter_parts, read_rows, sha256_hex, verify
+from longtail.store import RawStore, build_manifest, iter_parts, read_rows, sha256_hex, unreadable_parts, verify
 
 
 def _put(store, body: bytes, kind="k"):
@@ -31,6 +31,61 @@ def test_flush_never_rewrites_existing_parts(tmp_path):
     assert len(list(iter_parts(tmp_path))) == 2
     for p, content in before:
         assert p.read_bytes() == content
+
+
+def test_a_part_is_forced_to_disk_before_it_gets_its_name(tmp_path, monkeypatch):
+    """A power cut on 12 Dec 2026 left three part files with their final names and no bytes.
+
+    The file was renamed into place while its contents were still in memory, and
+    the file system had recorded the rename but not yet the data. So the order
+    must be: write, force the file to disk, rename, force the directory to disk.
+    """
+    import os
+    import stat
+
+    from longtail import store as store_module
+
+    events = []
+    real_fsync, real_replace = os.fsync, os.replace
+
+    def fsync(fd):
+        events.append("fsync directory" if stat.S_ISDIR(os.fstat(fd).st_mode) else "fsync file")
+        return real_fsync(fd)
+
+    def replace(src, dst):
+        events.append("rename")
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(store_module.os, "fsync", fsync)
+    monkeypatch.setattr(store_module.os, "replace", replace)
+    store = RawStore(tmp_path)
+    _put(store, b"one")
+    store.flush()
+    assert events == ["fsync file", "rename", "fsync directory"]
+    assert read_rows(tmp_path).num_rows == 1
+
+
+def test_a_task_is_called_finished_only_after_its_rows_are_on_disk(tmp_path):
+    """Whoever keeps a list of finished work must not write to it before the store has: a run
+    stopped in between would skip the work for ever. `when_stored` is how they wait."""
+    store = RawStore(tmp_path, flush_rows=1000)
+    seen = []
+    _put(store, b"one")
+    store.when_stored(lambda: seen.append(len(list(iter_parts(tmp_path)))))
+    assert seen == []                       # the row is still in memory
+    store.flush()
+    assert seen == [1]                      # called once, after the part file exists
+    store.flush()
+    assert seen == [1]
+
+
+def test_unreadable_parts_are_named(tmp_path):
+    with RawStore(tmp_path) as store:
+        _put(store, b"kept")
+    good = next(iter_parts(tmp_path))
+    empty = good.with_name("part-20261212T051700500637-70e6800e.parquet")
+    empty.write_bytes(b"")
+    assert unreadable_parts(tmp_path) == [empty]
 
 
 def test_rows_flush_automatically_at_threshold(tmp_path):

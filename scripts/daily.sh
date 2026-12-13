@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The daily rerun: one more round of data, rebuild, re-check, publish.
 #
-#   pull    - record the launch lists that have come of age, list the chain days that are over,
+#   pull    - on the final day only (see below): record the launch lists that have come of age, list the chain days that are over,
 #             refresh every token's status, pull trades and liquidity events since the last round
 #   build   - token tables and results/results.json from the stored responses
 #   recheck - the same build a second time, compared with what the first one wrote
@@ -24,11 +24,16 @@ flock 9
 TABLES=${LONGTAIL_TABLES_DIR:-data/work/tables}
 
 "$BIN" budget --sync || echo "could not read the credit count from the API"
-# The round on the submission day is the final one: every token's trades right up to its data time
-# (METHODS amendment 7). Earlier rounds cut a quiet token an hour after its reported last trade.
-FULL=""
-if [[ "$(date -u +%F)" > "${LONGTAIL_FINAL_DAY:-2026-12-14}" ]]; then FULL="--full"; fi
-"$BIN" pull $FULL
+# Credits (METHODS amendment 11). A round costs about 75,000 credits, not the few thousand a day
+# first planned, and what is left pays for one more. So the only round still to come is the final
+# one, on the submission day. On every other day nothing is fetched: the numbers are rebuilt from
+# what is stored, re-checked and published as they are.
+FINAL_DAY=${LONGTAIL_FINAL_DAY:-2026-12-15}
+if [[ "$(date -u +%F)" == "$FINAL_DAY" ]]; then
+  "$BIN" pull ${LONGTAIL_PULL_ARGS:-}
+else
+  echo "no round today: the remaining credits are kept for the final round on $FINAL_DAY"
+fi
 # The manifest is hashed once, just before the build, and not rewritten after it: results.json
 # records the hash of this file, and the clean-machine job compares that with the committed copy.
 # (The 11 Dec run rewrote it after checks g and e had stored more responses, so check f failed.)
