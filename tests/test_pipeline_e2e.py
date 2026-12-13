@@ -441,7 +441,8 @@ def test_a_round_that_runs_out_of_credits_ends_with_what_it_has_and_the_build_co
     tokens, diag = pipeline.build(tmp_path / "short" / "raw", plan, QUOTES, tmp_path / "short" / "work")
     left_out = sum(diag["excluded"].values())
     assert 0 < left_out < diag["sampled_tokens"] and diag["analysed_tokens"] == diag["sampled_tokens"] - left_out
-    assert set(diag["excluded"]) <= {"trade history was not pulled", "trade history does not reach the last reported trade", "trade history does not reach the snapshot"}
+    assert set(diag["excluded"]) <= {"trade history was not pulled", "trade history does not reach the last reported trade", "trade history does not reach the snapshot",
+                                     "pull stopped part way"}
     pulled = {json.loads(line)["task"].split("|")[1] for line in (tmp_path / "short" / "work" / "progress.jsonl").read_text().splitlines() if line.startswith('{"') and '"history|' in line}
     assert set(diag["tokens"]["token"]) <= pulled                       # no token is judged that was not pulled
 

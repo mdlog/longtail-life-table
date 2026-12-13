@@ -988,6 +988,7 @@ def _bucket_flows(raw_root, work: Path, quotes: dict, wanted: set[str], until: f
     writers = [pq.ParquetWriter(p, _FLOW_SCHEMA, compression="zstd") for p in paths]
     pending: list[list[dict]] = [[] for _ in range(BUCKETS)]
     requests: dict[tuple, dict] = {}          # (token, from, to) -> page -> (fetched at, ended the request, oldest row)
+    traded_pools: dict[str, dict] = {}        # token -> pool -> dex, from its stored trade rows
 
     def emit(token: str, f: Flow | None, call: str) -> None:
         if f is None:
@@ -1007,7 +1008,10 @@ def _bucket_flows(raw_root, work: Path, quotes: dict, wanted: set[str], until: f
         d = json.loads(body)
         oldest = None
         for row in d.get("data", []):
-            emit(token, trade_flow(row, token, quotes), call)
+            f = trade_flow(row, token, quotes)
+            emit(token, f, call)
+            if f is not None:
+                traded_pools.setdefault(token, {})[f.pool] = f.dex
             t = parse_ts(row["attributes"]["block_timestamp"])
             oldest = t if oldest is None or t < oldest else oldest
         pages = requests.setdefault((token, meta["from"], meta["to"]), {})
@@ -1023,6 +1027,24 @@ def _bucket_flows(raw_root, work: Path, quotes: dict, wanted: set[str], until: f
         if pending[b]:
             writers[b].write_table(pa.Table.from_pylist(pending[b], schema=_FLOW_SCHEMA))
         writers[b].close()
+    # What a pull asked for after the trades, answered or not: liquidity events for each pool that has
+    # them, and the balance of each pool its status did not report. A pull stopped part way (a round
+    # out of credits) leaves a token with its trades stored and some of these never asked for.
+    lp_asked: set[tuple] = set()
+    balance_asked: set[tuple] = set()
+    for kind, stage in (("liquidity_events", "lp"), ("pools_multi", "pools")):
+        for part in iter_parts(raw_root, kind=kind):
+            t = pq.read_table(part, columns=["fetched_at", "meta"])
+            for at, meta in zip(t.column("fetched_at").to_pylist(), t.column("meta").to_pylist()):
+                if until is not None and at.timestamp() > until:
+                    continue
+                m = json.loads(meta)
+                if m.get("stage") != stage or m.get("token") not in wanted:
+                    continue
+                if stage == "lp":
+                    lp_asked.add((m["token"], m["pool"]))
+                else:
+                    balance_asked.update((m["token"], pool) for pool in m.get("pools", []))
     # A request is complete when its last page (by page number, latest fetch) has no next cursor:
     # it covers its whole span. One that did not get that far (the page limit was reached, or the
     # server gave up part way) still covers something. Rows come newest first, so its pages reach
@@ -1038,7 +1060,8 @@ def _bucket_flows(raw_root, work: Path, quotes: dict, wanted: set[str], until: f
         reach = [p[2] for p in pages.values()]
         if sorted(pages) == list(range(1, last + 1)) and None not in reach:
             covered.setdefault(token, []).append((min(reach), hi))
-    return paths, {"covered": covered, "unfinished": unfinished, "asked": {token for token, _, _ in requests}}
+    return paths, {"covered": covered, "unfinished": unfinished, "asked": {token for token, _, _ in requests},
+                   "traded_pools": traded_pools, "lp_asked": lp_asked, "balance_asked": balance_asked}
 
 
 PANEL_AGES = (600, 3600, 21_600, 86_400, 259_200)   # the ages at which check (g) reads curves on-chain
@@ -1116,6 +1139,14 @@ def build(raw_root: str | Path, plan: Plan, quotes: dict, work: str | Path, coho
             else:
                 excluded[token] = "trade history does not reach the snapshot" if full else "trade history does not reach the last reported trade"
             return
+        # A pull stopped after the trades: a pool the token traded in whose liquidity events, or whose
+        # balance (when the status did not report it), were never asked for.
+        reported = (st.get("pools") or {})
+        for pool, dex in sorted(cover["traded_pools"].get(token, {}).items()):
+            if (dex in LP_EVENT_DEXES and (token, pool) not in cover["lp_asked"]) or (
+                    pool not in reported and pool != m["pool"] and (token, pool) not in cover["balance_asked"]):
+                excluded[token] = "pull stopped part way"
+                return
         # Rows up to the moment the balances were reported are used to square the two; only what
         # happened up to the snapshot is then judged.
         flows = [f for f in flows if f.t <= max(plan.snapshot, st["at"])]

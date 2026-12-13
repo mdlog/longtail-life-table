@@ -799,7 +799,11 @@ out and counted as "trade history was not pulled".**
 **4. A round that runs out of credits.** It would have stopped with an error
 partway. It now ends with what it has stored and says so; every token it did
 not reach is left out by the build and counted, by reason, like any other
-exclusion.
+exclusion. A token whose pull was under way when the credits ran out can have
+its trades stored and its liquidity events, or the balance of a pool its status
+did not report, never asked for. The build leaves such a token out as "pull
+stopped part way" rather than judge it on half its rows. (Found by the test of
+this point, which failed on the first version.)
 
 **5. The interval of a weighted survival estimate.** The survival figures were
 recomputed in R (`survival`, `cmprsk`) from the published token tables
