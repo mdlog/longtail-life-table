@@ -35,6 +35,9 @@ NAMES = {
     "moonshot": "Moonshot",
     "boop-fun": "Boop",
     "heaven": "Heaven",
+    "bags-fm": "Bags",
+    "letsbonk-fun": "Letsbonk",
+    "moonit": "Moonit",
     "other": "Other launchpads",
 }
 

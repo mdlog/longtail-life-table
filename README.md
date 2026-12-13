@@ -13,50 +13,48 @@ Entry for the Analytics, Data & Media track of the Long Tail hackathon
 
 ## Status
 
-**First results: snapshot of 10 December 2026, 08:07 UTC** (`results/results.json`;
-page: <https://mdlog.github.io/longtail-life-table/>). The definitions and tests
-were committed before any outcome data existed ([METHODS.md](METHODS.md)).
-Every later change is a dated amendment that says why it was made. Amendment
-10 came after the first results were seen: it fixes how sampling weights
-entered the intervals and tests, and it changes no definition.
+Page: <https://mdlog.github.io/longtail-life-table/>. The definitions and
+tests were committed before any outcome data existed
+([METHODS.md](METHODS.md)); every later change is a dated amendment that says
+why it was made. Everything between the two markers below is rewritten by the
+daily run from `results/results.json` and `checks/register.json`, so it always
+matches the page.
 
-What the first snapshot says, at a $5,000 floor of real liquidity and a 24-hour
-silence window:
+<!-- status:start: written by `longtail readme` from results/results.json and checks/register.json; edits here are overwritten -->
 
-- **Every pump.fun launch, counted on Solana (1 Nov to 9 Dec, 882 sampled at
-  random from 1,616,682).** None of the sampled tokens was still alive after 7
-  days (95% upper bound 0.58%) or after 30 days (upper bound 2.1%). 98.7% never
-  held $5,000 of real liquidity at all. Of the rest, most ended because trading
-  stopped (1.2%) and a few were sold down (0.1%).
-- **Tokens that traded at least once, 8 launchpads (3 to 9 Dec, 27,709 tokens
-  standing for 234,262).** No launch in this list has had 7 days of follow-up
-  yet. The 7-day column fills in from the 12 December run.
-  - Share that ever held $5,000: pump.fun 0.8%, Raydium LaunchLab 1.8%,
-    Stonk.fun 1.9%, Letsbonk 1.9%, Bags 0.6%, Meteora DBC 33.7%.
-  - Meteora DBC's high share comes from pools that are funded and then drained
-    within minutes (median life 6.6 minutes; 949 ended by a liquidity
-    withdrawal).
-  - Alive one day after launch: 0% (Letsbonk, 321 tokens) to 0.74% (Stonk.fun); pump.fun 0.09%.
-- **Checks so far.** Check a (passed): in 24 random hours Solana shows 43,178
-  pump.fun launches and CoinGecko's pool list carries 40,815. Of 325 launches
-  drawn from those hours, the list misses 19: 13 never traded, 6 did. It
-  carries 98.1% of launches that traded (95% interval 95.9% to 99.1%).
-  Check b: launch time agreed with the creation transaction
-  for 48 of 50 random tokens. The two disagreements are real. One letsbonk
-  token was created on-chain in July 2025 and first listed as a pool in
-  December 2026. One Meteora DBC launch is 30 s off. Status and end agreed for
-  all 24 tokens checkable from RPC; 26 need the explorer. Check e's prediction
-  for 15 December is committed. Check f (passed): every run of the
-  clean-machine job on the current results rebuilt every number from the
-  frozen token tables and matched. Check g is running: the on-chain panel
-  follows 17,810 pump.fun curves, none of them yet among the tokens analysed.
-  Check c needs a Dune key and has not been run.
+**Snapshot: 2026-12-11 01:49 UTC.** One more round of data, the last, is pulled on 2026-12-15; the numbers below are rebuilt from what is stored until then.
 
-| Screenshot | What it shows |
-|---|---|
-| ![The headline figure, snapshot 10 Dec 2026](docs/screenshots/page-headline.png) | The headline figure from the first real snapshot (10 Dec 2026 08:07 UTC). The launchpad rows fill in once their launches have been followed 7 days (from the 12 December run); the pump.fun row from Solana is already answered at 7 and 30 days. |
-| ![The register of checks](docs/screenshots/page-checks.png) | The checks as published, passed and failed alike. |
-| ![Layout rehearsal on simulated data](docs/screenshots/figure-simulated-rehearsal.png) | The headline figure drawn from **simulated** tokens (the red band on the image says so). It shows the form the result will take, not a result. |
+> No launchpad has been followed for 7 days yet. Of every pump.fun launch, none sampled still had real liquidity after 30 days (at most 0.14%).
+
+Alive a week after launch, per 10,000 launches: at least $5,000 of real liquidity and a trade in the last 24 hours (95% interval in brackets).
+
+| | Launches analysed | Alive after 7 days |
+|---|---|---|
+| Bags | 680 | not yet followed that long |
+| Letsbonk | 321 | not yet followed that long |
+| Meteora DBC | 8,378 | not yet followed that long |
+| pump.fun | 12,123 | not yet followed that long |
+| Raydium LaunchLab | 2,102 | not yet followed that long |
+| Stonk.fun | 2,037 | not yet followed that long |
+| Other launchpads | 121 | not yet followed that long |
+| **All launchpads together** | 25,762 | not yet followed that long |
+| **Every pump.fun launch, counted on Solana** | 11,841 | 2.0 in 10,000 (0.4 to 7.8) |
+
+Every pump.fun launch, after 30 days: none (95% bound: at most 14 in 10,000).
+
+**Checks.** None is marked by the people who built this; a failed check is listed as failed.
+
+| | Check | State | Evidence |
+|---|---|---|---|
+| a | Launches counted on-chain against CoinGecko's count | passed | [`checks/6a_coverage.json`](checks/6a_coverage.json) |
+| b | 50 random tokens verified by transaction signature | failed | [`checks/6b_handcheck.json`](checks/6b_handcheck.json) |
+| c | Headline recomputed from Dune's decoded Solana tables | not run |  |
+| d | A planted survival rate recovered from simulated data | passed | [`checks/6d_simulation.json`](checks/6d_simulation.json) |
+| e | A prediction committed in advance, scored on 15 December | pending | [`checks/6e_prediction.json`](checks/6e_prediction.json) |
+| f | Every number rebuilt from the frozen snapshot on a clean machine | passed | [run](https://github.com/mdlog/longtail-life-table/actions/runs/49104120071) |
+| g | Bonding curves re-read on-chain at fixed ages | running |  |
+
+<!-- status:end -->
 
 ## What it measures
 
@@ -90,7 +88,7 @@ Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 uv sync                       # installs the locked dependencies
 cp .env.example .env          # then put the CoinGecko key in COINGECKO_API_KEY
-uv run pytest                 # 95 tests, no key needed
+uv run pytest                 # the tests, no key needed
 ```
 
 Without a key, everything that does not fetch works:
@@ -113,8 +111,9 @@ uv run longtail site          # the page
 uv run longtail trace <mint>  # one token's outcome and the stored responses it came from
 ```
 
-The daily rerun is `scripts/daily.sh` on a timer (pull, rebuild, re-check, upload the
-stored responses, push). Recorders that run until the deadline (unit files in [`deploy/`](deploy)):
+The daily rerun is `scripts/daily.sh` on a timer (rebuild, re-check, upload the token
+tables, push; it pulled new data only in the rounds of 10 to 12 December and in the final
+round on 15 December, METHODS.md Amendment 11). Recorders (unit files in [`deploy/`](deploy)):
 `longtail stream` (the new-token WebSocket), `longtail poll` (public new-pools
 list, a stopgap until the key arrived) and `longtail panel` (on-chain readings
 for check g).
@@ -218,7 +217,7 @@ comparison is ours, not an outsider's: the responses cannot be published.
 ```
 METHODS.md            definitions and tests, fixed before data; amendments dated
 src/longtail/         store, API client, recorders, adapters, pipeline, analysis, figure, page
-tests/                95 tests, including a stand-in API with planted outcomes
+tests/                tests, including a stand-in API with planted outcomes
 checks/               results of the checks; register.json feeds the page
 snapshot/             plan, hash manifest of the raw store, credits used
 results/              results.json (every published number) and run history

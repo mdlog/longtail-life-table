@@ -287,6 +287,14 @@ def cmd_site(args) -> int:
     return 0
 
 
+def cmd_readme(args) -> int:
+    from .readme import update_readme
+
+    changed = update_readme(args.file, page_url=args.page_url or os.environ.get("LONGTAIL_PAGE_URL"))
+    print(f"{args.file}: status section {'rewritten' if changed else 'already current'}")
+    return 0
+
+
 def cmd_trace(args) -> int:
     import pandas as pd
 
@@ -621,6 +629,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", default="site")
     p.add_argument("--repo-url", default=None)
     p.set_defaults(fn=cmd_site)
+
+    p = sub.add_parser("readme", help="rewrite README.md's Status section from results/ and checks/")
+    p.add_argument("--file", default="README.md")
+    p.add_argument("--page-url", default=None)
+    p.set_defaults(fn=cmd_readme)
 
     p = sub.add_parser("trace", help="show a token's outcome and the stored responses it came from")
     p.add_argument("token")

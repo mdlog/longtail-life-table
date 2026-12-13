@@ -59,7 +59,8 @@ for old in $(gh release view snapshot --json assets --jq '.assets[].name'); do
 done
 gh release upload snapshot "$TABLES"/* --clobber
 
-git add snapshot results checks
+"$BIN" readme || echo "README status not rewritten"
+git add snapshot results checks README.md
 git commit -q -m "Daily run $(date -u +%F)" || echo "nothing new to commit"
 git push -q
 
@@ -74,5 +75,6 @@ for _ in $(seq 1 30); do
 done
 if [ -n "$run" ]; then gh run watch "$run" --exit-status >/dev/null 2>&1 || echo "the clean-machine job on $sha did not pass"; fi
 "$BIN" check f || echo "check f did not complete"
-git add checks/register.json
+"$BIN" readme || echo "README status not rewritten"
+git add checks/register.json README.md
 if git commit -q -m "Check f after the daily run $(date -u +%F)"; then git push -q; fi
