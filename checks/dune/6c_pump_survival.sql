@@ -17,6 +17,14 @@
 -- added instructions since these names were written down (create_v2, trades
 -- in other quote assets). Tokens paired with anything but SOL are left out
 -- here and in the comparison.
+--
+-- Checked on 13 December 2026 against Dune's public spellbook repository
+-- (dbt_subprojects/solana/models/_sources.yml and _sector/dex/pumpswap):
+-- the PumpSwap events are decoded under the schema pumpdotfun_solana
+-- (pump_amm_evt_buyevent, pump_amm_evt_sellevent), and the pool-to-mint map is
+-- the curated table pumpswap_solana.pools (pool, baseMint, quoteMint). The two
+-- bonding-curve tables (pump_evt_createevent, pump_evt_tradeevent) are not
+-- used by the spellbook, so their names could not be checked without a login.
 
 WITH launches AS (
     SELECT mint, bonding_curve, evt_block_time AS t0
@@ -40,16 +48,18 @@ curve_trades AS (          -- real SOL on the curve after each trade
 ),
 amm_trades AS (            -- real SOL in the PumpSwap pool after each trade, for graduated tokens
     SELECT l.mint, b.evt_block_time AS ts, CAST(b.pool_quote_token_reserves AS DOUBLE) / 1e9 AS sol_units
-    FROM pumpswap_solana.pump_amm_evt_buyevent b
-    JOIN pumpswap_solana.pump_amm_evt_createpoolevent p ON p.pool = b.pool
-    JOIN launches l ON l.mint = p.base_mint
-    WHERE b.evt_block_time <= l.t0 + INTERVAL '7' DAY
+    FROM pumpdotfun_solana.pump_amm_evt_buyevent b
+    JOIN pumpswap_solana.pools p ON p.pool = b.pool AND p.quoteMint = 'So11111111111111111111111111111111111111112'
+    JOIN launches l ON l.mint = p.baseMint
+    WHERE b.evt_block_time >= TIMESTAMP '{{start_date}}'
+      AND b.evt_block_time <= l.t0 + INTERVAL '7' DAY
     UNION ALL
     SELECT l.mint, s.evt_block_time, CAST(s.pool_quote_token_reserves AS DOUBLE) / 1e9
-    FROM pumpswap_solana.pump_amm_evt_sellevent s
-    JOIN pumpswap_solana.pump_amm_evt_createpoolevent p ON p.pool = s.pool
-    JOIN launches l ON l.mint = p.base_mint
-    WHERE s.evt_block_time <= l.t0 + INTERVAL '7' DAY
+    FROM pumpdotfun_solana.pump_amm_evt_sellevent s
+    JOIN pumpswap_solana.pools p ON p.pool = s.pool AND p.quoteMint = 'So11111111111111111111111111111111111111112'
+    JOIN launches l ON l.mint = p.baseMint
+    WHERE s.evt_block_time >= TIMESTAMP '{{start_date}}'
+      AND s.evt_block_time <= l.t0 + INTERVAL '7' DAY
 ),
 trades AS (
     SELECT x.mint, x.ts, x.sol_units * s.price AS liquidity_usd
