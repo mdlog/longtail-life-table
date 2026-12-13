@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -258,6 +259,8 @@ def main() -> int:
     ap.add_argument("--reading", action="append", required=True, help="NAME=path, twice")
     ap.add_argument("--prices", default=None, help="where the exchange candles are kept (default: beside --out)")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--record", action="store_true", help="write check (b)'s entry in checks/register.json")
+    ap.add_argument("--first-reading", default="checks/6b_handcheck.json")
     a = ap.parse_args()
     sample, claims = json.loads(Path(a.sample).read_text()), json.loads(Path(a.claims).read_text())
     snapshot = float(sample["snapshot"])
@@ -292,6 +295,17 @@ def main() -> int:
 
     checks_ = ("launch", "alive_at_snapshot", "alive_at_7_days", "end")
 
+    # The two readings combined (METHODS.md, Amendment 12, point 9): the verdict both give, or the one
+    # reader's when the other could not check; different verdicts are "readers differ", not checked.
+    for r in rows:
+        r["combined"] = {}
+        for c in checks_:
+            vs = [r["readers"][n]["verdicts"][c]["verdict"] for n in names if r["readers"].get(n, {}).get("read") and c in r["readers"][n]["verdicts"]]
+            decided = {v for v in vs if v != "not_checked"}
+            if not vs:
+                continue
+            r["combined"][c] = "readers_differ" if len(decided) > 1 else (decided.pop() if decided else "not_checked")
+
     def tally(subset: list, reader: str) -> dict:
         out = {}
         for c in checks_:
@@ -301,10 +315,19 @@ def main() -> int:
                       "agreement_ci95": clopper_pearson(agree, agree + disagree)}
         return out
 
+    def tally_combined(subset: list) -> dict:
+        out = {}
+        for c in checks_:
+            vs = [r["combined"][c] for r in subset if c in r.get("combined", {})]
+            agree, disagree = vs.count("agree"), vs.count("disagree")
+            out[c] = {"agree": agree, "disagree": disagree, "readers_differ": vs.count("readers_differ"), "not_checked": vs.count("not_checked"),
+                      "agreement": agree / (agree + disagree) if agree + disagree else None, "agreement_ci95": clopper_pearson(agree, agree + disagree)}
+        return out
+
     strata = {}
     for name, s in claims["strata"].items():
         subset = [r for r in rows if r["stratum"] == name]
-        strata[name] = {**s, **{f"reader_{n}": tally(subset, n) for n in names}}
+        strata[name] = {**s, "combined": tally_combined(subset), **{f"reader_{n}": tally(subset, n) for n in names}}
     both = [r for r in rows if "between_readers" in r]
     disagreements = []
     for r in rows:
@@ -322,7 +345,7 @@ def main() -> int:
             "tokens_read_by_both": len(both), "measurements_compared": sum(r["between_readers"]["compared"] for r in both),
             "measurements_that_differ": sum(len(r["between_readers"]["differ"]) for r in both), "tokens_with_a_difference": sum(1 for r in both if r["between_readers"]["differ"]),
         },
-        "against_the_tables": {n: tally(rows, n) for n in names},
+        "against_the_tables": {"combined": tally_combined(rows), **{n: tally(rows, n) for n in names}},
         "by_stratum": strata,
         "disagreements": disagreements,
         "tokens": rows,
@@ -337,8 +360,41 @@ def main() -> int:
             if t["agree"] + t["disagree"] + t["not_checked"]:
                 ci = t["agreement_ci95"]
                 print(f"  reader {n} {c:18s} agree {t['agree']:4d}  disagree {t['disagree']:3d}  not checked {t['not_checked']:3d}" + (f"  ({t['agreement']:.1%}, 95% {ci[0]:.1%} to {ci[1]:.1%})" if t["agreement"] is not None else ""))
+    comb = out["against_the_tables"]["combined"]
+    for c, t in comb.items():
+        print(f"  combined {c:18s} agree {t['agree']:4d}  disagree {t['disagree']:3d}  readers differ {t['readers_differ']:3d}  not checked {t['not_checked']:3d}")
     print(f"{len(disagreements)} disagreements to rule on -> {a.out}")
+    if a.record:
+        record_check(out, a.out, a.first_reading)
     return 0
+
+
+NAMES = {"launch": "launch time", "alive_at_snapshot": "alive or not at the snapshot", "alive_at_7_days": "alive or not at 7 days", "end": "the end and its cause"}
+
+
+def record_check(out: dict, evidence: str, first_reading: str | None) -> None:
+    """Check (b)'s entry in the register, by the rule fixed in Amendment 12: passed only if no comparison disagrees."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    from longtail import checks
+
+    comb = out["against_the_tables"]["combined"]
+    bad = {c: t["disagree"] for c, t in comb.items() if t["disagree"]}
+    parts = []
+    for c, t in comb.items():
+        n = t["agree"] + t["disagree"]
+        if not n:
+            continue
+        lo, hi = t["agreement_ci95"]
+        parts.append(f"{NAMES[c]}: {t['agree']} of {n} agree ({lo:.0%} to {hi:.0%})" + (f", {t['readers_differ']} where the readers differ" if t["readers_differ"] else ""))
+    rulings = out.get("rulings_file")
+    text = (f"{out['tokens_drawn']} tokens drawn at random by stratum from the tables of {out['snapshot_utc'][:10]} (every token counted alive, every way of ending, migrated tokens, "
+            f"each launchpad), read from the Solana ledger by two programs written apart ("
+            + ", ".join(f"reader {n}: {v['tokens_read']} tokens" for n, v in out["readers"].items()) + "). " + "; ".join(parts) + ". "
+            + ("No comparison disagrees." if not bad else "Fails on " + ", ".join(f"{NAMES[c]} ({n})" for c, n in bad.items())
+               + "; each case, with the transaction that shows it and a ruling, is in checks/6b_audit_rulings.md.")
+            + (f" The first reading (50 tokens, 10 December) is kept in {first_reading}." if first_reading else ""))
+    checks.record("b", "failed" if bad else "passed", text,
+                  numbers={"tokens_drawn": out["tokens_drawn"], "combined": comb, "between_readers": out["between_readers"]}, evidence=evidence)
 
 
 if __name__ == "__main__":

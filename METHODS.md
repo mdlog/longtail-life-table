@@ -901,6 +901,18 @@ two measure different things, and why. A pool whose quote side is neither SOL
 nor a dollar stablecoin cannot be priced without the API under audit and is
 counted as not checked.
 
+How the two readings are combined, and when the check passes, is fixed here
+too. For each token and each comparison, the verdict is the one the readers
+give when they give the same one, or the one reader's verdict when the other
+could not check it; when the two give different verdicts, the token is listed
+as "readers differ" and counted as not checked in that comparison. The check
+keeps the rule of the first reading: **it passes only if no comparison finds a
+disagreement between the tables and the ledger**. Otherwise it fails, and its
+entry says in which comparisons, for how many tokens, and why. A known
+difference does not pass the check: the two launch times the first reading
+found wrong are in this sample again, and will fail it again if the ledger
+still shows them.
+
 The plan was two readers on two endpoints. No public endpoint other than
 Solana's own (`api.mainnet-beta.solana.com`) serves transactions more than
 about 38 hours old without a key: twelve others were tried, and the list is in
