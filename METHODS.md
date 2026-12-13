@@ -855,6 +855,14 @@ token row now carries whether it was alive at the snapshot, and that is what
 the recipe is set against. The recipe itself, and everything else in this
 paragraph, is unchanged.
 
+*A second correction, also before anything was published.* The interval of
+the ratio left out the resamples in which this study counts no token alive.
+In those the ratio is unbounded, not missing, and leaving them out pulled the
+upper end down (on the pump.fun launches counted on Solana, where this study
+counts one token alive, more than a third of the resamples). They are now
+counted as unbounded; when more than 2.5% of the resamples are, the interval
+has no upper end and the page says so.
+
 **7. The stream after the launch window.** The launch window closed at 00:00
 UTC on 13 December. The stream recorder kept running and announces about
 1,650 launches an hour. None of them is in a launch list, so none can enter a

@@ -246,6 +246,9 @@ def _share_interval(share: float, n_eff: float, z: float = 1.959964) -> list[flo
     return [max(0.0, float(centre - half)), min(1.0, float(centre + half))]
 
 
+_UNBOUNDED = 1e300   # stands for an infinite ratio in the percentile, which interpolates
+
+
 def obvious_recipe(head: pd.DataFrame, diag: pd.DataFrame, n_boot: int = 2000, seed: int = 20261210, snapshot: float | None = None) -> dict | None:
     """The first recipe anyone would reach for, set beside this study's on the same tokens at the same moment.
 
@@ -287,7 +290,11 @@ def obvious_recipe(head: pd.DataFrame, diag: pd.DataFrame, n_boot: int = 2000, s
         da, db = draws @ a / tot, draws @ b / tot
         with np.errstate(divide="ignore", invalid="ignore"):
             ratios = da / db
-        ratios = ratios[np.isfinite(ratios)]
+        # A resample in which this study counts none alive but the recipe counts some has no finite ratio: it is
+        # unbounded, not missing; leaving it out would pull the upper end of the interval down. 0/0 has no ratio.
+        unbounded = (db == 0) & (da > 0)
+        ratios = np.where(unbounded, _UNBOUNDED, ratios)[np.isfinite(ratios) | unbounded]
+        hi = float(np.percentile(ratios, 97.5)) if len(ratios) else None
         only_a = g[(g["obvious"]) & (~g["ours"])]
         out[name] = {
             "tokens": int(len(g)),
@@ -296,9 +303,10 @@ def obvious_recipe(head: pd.DataFrame, diag: pd.DataFrame, n_boot: int = 2000, s
             "difference": {"share": pa - pb, "ci95": [float(x) for x in np.percentile(da - db, [2.5, 97.5])]},
             "ratio": {
                 "value": (pa / pb) if pb > 0 else None,
-                # resamples in which ours counted no token alive have no ratio; how many did is recorded
-                "ci95": [float(x) for x in np.percentile(ratios, [2.5, 97.5])] if pb > 0 and len(ratios) else [None, None],
+                # an upper end of None means no upper bound: too many resamples in which this study counts none
+                "ci95": [float(np.percentile(ratios, 2.5)), hi if hi < _UNBOUNDED * 1e-20 else None] if pb > 0 and len(ratios) else [None, None],
                 "resamples_with_a_ratio": int(len(ratios)),
+                "resamples_where_this_study_counts_none": int(unbounded.sum()),
             },
             "both_alive": int((g["obvious"] & g["ours"]).sum()),
             "obvious_alive_ours_not_alive": {c: int(n) for c, n in only_a["cause"].where(only_a["ended"], "below_the_floor_at_the_snapshot_not_yet_ended").value_counts().sort_index().items()},

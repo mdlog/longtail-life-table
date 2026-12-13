@@ -347,8 +347,12 @@ def _gap(results: dict) -> str:
     else:
         verdict = f"The recipe counts {_times(a['ratio']['value'])}."
         lo, hi = a["ratio"]["ci95"]
-        if lo is not None:
+        if lo is not None and hi is not None:
             verdict += f" (95% interval {lo:.1f} to {hi:.1f} times.)"
+        elif lo is not None:
+            none = a["ratio"].get("resamples_where_this_study_counts_none", 0)
+            verdict += (f" (95% interval: at least {lo:.1f} times, with no upper bound, because in {none:,} of "
+                        f"{gap.get('resamples', 0):,} resamples of the tokens this study counts none alive.)")
     why = [f"{n:,} {CAUSE_WHY_NOT[c].format(floor=floor)}" for c, n in sorted(a["obvious_alive_ours_not_alive"].items(), key=lambda kv: -kv[1]) if n and c in CAUSE_WHY_NOT]
     only = sum(a["obvious_alive_ours_not_alive"].values())
     detail = ""

@@ -124,6 +124,13 @@ def test_the_obvious_recipe_is_set_beside_ours_on_the_same_tokens():
     # window before the snapshot is censored, not alive. One such token on a third launchpad, counted alive by the recipe:
     fell = pd.DataFrame([{"token": "C0", "launchpad": "C", "weight": 1.0, "ended": False, "cause": None, "alive_at_snapshot": False,
                           "reported_total_reserve_usd": 8_000.0, "last_trade_reported": at - 3600.0, "status_at": at}])
+    # one token alive by ours among many alive by the recipe: many resamples leave ours at none, so no upper bound
+    few = pd.DataFrame([{"token": f"D{i}", "launchpad": "D", "weight": 1.0, "ended": i > 0, "cause": None if i == 0 else "never_reached_floor",
+                         "alive_at_snapshot": i == 0, "reported_total_reserve_usd": 8_000.0 if i < 6 else 0.0, "last_trade_reported": at - 3600.0, "status_at": at}
+                        for i in range(40)])
+    d = report.obvious_recipe(few[["token", "launchpad", "weight", "ended", "cause", "alive_at_snapshot"]], few[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]], n_boot=400)["groups"]["all"]
+    assert d["ratio"]["value"] == pytest.approx(6.0) and d["ratio"]["ci95"][1] is None and d["ratio"]["ci95"][0] >= 1.0
+    assert d["ratio"]["resamples_where_this_study_counts_none"] > 0.025 * 400
     c = report.obvious_recipe(fell[["token", "launchpad", "weight", "ended", "cause", "alive_at_snapshot"]], fell[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]], n_boot=20)["groups"]["all"]
     assert c["ours"]["alive"] == 0 and c["obvious"]["alive"] == 1 and c["obvious_alive_ours_not_alive"] == {"below_the_floor_at_the_snapshot_not_yet_ended": 1}
     out = report.obvious_recipe(df[["token", "launchpad", "weight", "ended", "cause", "alive_at_snapshot"]], df[["token", "reported_total_reserve_usd", "last_trade_reported", "status_at"]], n_boot=300)

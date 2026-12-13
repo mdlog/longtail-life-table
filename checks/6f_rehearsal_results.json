@@ -11831,6 +11831,7 @@
       1.0,
       1.083405
      ],
+     "resamples_where_this_study_counts_none": 0,
      "resamples_with_a_ratio": 200,
      "value": 1.032787
     },
@@ -11870,6 +11871,7 @@
       1.0,
       1.075048
      ],
+     "resamples_where_this_study_counts_none": 0,
      "resamples_with_a_ratio": 200,
      "value": 1.022222
     },
@@ -11909,6 +11911,7 @@
       1.0,
       1.805
      ],
+     "resamples_where_this_study_counts_none": 0,
      "resamples_with_a_ratio": 200,
      "value": 1.166667
     },
@@ -11946,6 +11949,7 @@
       1.0,
       1.0
      ],
+     "resamples_where_this_study_counts_none": 0,
      "resamples_with_a_ratio": 200,
      "value": 1.0
     },
@@ -17884,9 +17888,10 @@
      "ratio": {
       "ci95": [
        1.0,
-       3.145588
+       null
       ],
-      "resamples_with_a_ratio": 192,
+      "resamples_where_this_study_counts_none": 5,
+      "resamples_with_a_ratio": 197,
       "value": 1.375
      },
      "tokens": 351
@@ -17923,9 +17928,10 @@
      "ratio": {
       "ci95": [
        1.0,
-       3.177941
+       null
       ],
-      "resamples_with_a_ratio": 190,
+      "resamples_where_this_study_counts_none": 7,
+      "resamples_with_a_ratio": 197,
       "value": 1.375
      },
      "tokens": 351

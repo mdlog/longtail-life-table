@@ -191,6 +191,10 @@ def test_the_obvious_recipe_is_shown_beside_ours_whichever_way_it_comes_out():
     assert "this study counts none" in none
     empty = _gap(results(group(10_000, 40, 10, {"never_reached_floor": 30}), {"pump-fun": group(9_000, 40, 10), "letsbonk-fun": group(1_000, 0, 0)}))
     assert "neither counts any" in empty and empty.count("this study counts none") == 0
+    one = group(10_000, 5, 1, {"never_reached_floor": 4})
+    one["ratio"].update({"ci95": [1.4, None], "resamples_where_this_study_counts_none": 749})
+    open_ended = _gap(results(one, {"pump-fun": group(10_000, 5, 1)}))
+    assert "at least 1.4 times, with no upper bound" in open_ended and "749 of 2,000 resamples" in open_ended
     assert _gap({}) == ""
 
 
