@@ -198,13 +198,13 @@
  "g": {
   "evidence": null,
   "numbers": {
-   "curves_followed": 130434,
-   "readings": 476859,
+   "curves_followed": 132296,
+   "readings": 484935,
    "readings_compared": 0
   },
-  "result": "Since 01:37 UTC on 10 Dec 2026 every pump.fun curve seen in the public new-pools list is re-read on-chain at 10 minutes, 1, 6, 24 and 72 hours of age: 130,434 curves and 476,859 readings so far. None of these curves is among the tokens analysed yet (the latest analysed launch is from 9 Dec 2026 23:58 UTC). Each daily rerun compares every curve in both with the balance rebuilt from CoinGecko trade rows at the same age.",
+  "result": "Since 01:37 UTC on 10 Dec 2026 every pump.fun curve seen in the public new-pools list is re-read on-chain at 10 minutes, 1, 6, 24 and 72 hours of age: 132,296 curves and 484,935 readings so far. None of these curves is among the tokens analysed yet (the latest analysed launch is from 9 Dec 2026 23:58 UTC). Each daily rerun compares every curve in both with the balance rebuilt from CoinGecko trade rows at the same age.",
   "status": "running",
   "title": "Bonding curves re-read on-chain at fixed ages",
-  "updated_utc": "2026-12-13T13:14:55Z"
+  "updated_utc": "2026-12-13T14:21:02Z"
  }
 }

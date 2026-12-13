@@ -47,7 +47,7 @@ Every pump.fun launch, after 30 days: none (95% bound: at most 14 in 10,000).
 | | Tokens | Obvious recipe, per 10,000 | This study, per 10,000 | Ratio |
 |---|---|---|---|---|
 | Bags | 680 | 59 (23 to 150) | 0 (0 to 56) | this study counts none |
-| Letsbonk | 321 | 0 (0 to 118) | 0 (0 to 118) | this study counts none |
+| Letsbonk | 321 | 0 (0 to 118) | 0 (0 to 118) | neither counts any |
 | Meteora DBC | 8,378 | 37 (26 to 53) | 12 (6.2 to 22) | 3.2× |
 | Other launchpads | 121 | 661 (339 to 1,251) | 0 (0 to 308) | this study counts none |
 | pump.fun | 12,125 | 3.6 (1.4 to 9.3) | 2.7 (0.9 to 7.9) | 1.4× |

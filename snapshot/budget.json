@@ -5,8 +5,8 @@
    "credits": 1048.0
   },
   "key": {
-   "calls": 7,
-   "credits": 7.0
+   "calls": 8,
+   "credits": 8.0
   },
   "liquidity_events": {
    "calls": 36455,
@@ -17,8 +17,8 @@
    "credits": 38302.0
   },
   "new_pools": {
-   "calls": 17759,
-   "credits": 17745.0
+   "calls": 18017,
+   "credits": 18003.0
   },
   "pools_multi": {
    "calls": 30096,
@@ -33,10 +33,10 @@
    "credits": 2395.0
   },
   "ws_onchain_new_token": {
-   "calls": 2017,
-   "credits": 20170.0
+   "calls": 2044,
+   "credits": 20440.0
   }
  },
- "calls": 304617,
- "credits": 323589.0
+ "calls": 304903,
+ "credits": 324118.0
 }

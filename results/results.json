@@ -19833,7 +19833,7 @@
    "xHYPE",
    "xSOL"
   ],
-  "raw_manifest_sha256": "b43714c7ccbbf5e7d0754d6dea0d2334472599d6a5b87a1e657c78b03fac8dca",
+  "raw_manifest_sha256": "f1f7d4f20c5df4bd1c025be1e366779a1cf7dcbce2e936ef85a0659574319590",
   "snapshot_utc": "2026-12-11T01:49:07Z",
   "tokens": 25764
  },
@@ -19876,6 +19876,7 @@
       1.307605,
       4.194951
      ],
+     "resamples_where_this_study_counts_none": 0,
      "resamples_with_a_ratio": 2000,
      "value": 1.856264
     },
@@ -19916,7 +19917,8 @@
       null,
       null
      ],
-     "resamples_with_a_ratio": 0,
+     "resamples_where_this_study_counts_none": 1972,
+     "resamples_with_a_ratio": 1972,
      "value": null
     },
     "tokens": 680
@@ -19953,6 +19955,7 @@
       null,
       null
      ],
+     "resamples_where_this_study_counts_none": 0,
      "resamples_with_a_ratio": 0,
      "value": null
     },
@@ -19993,6 +19996,7 @@
       1.779473,
       8.079825
      ],
+     "resamples_where_this_study_counts_none": 0,
      "resamples_with_a_ratio": 2000,
      "value": 3.202936
     },
@@ -20032,7 +20036,8 @@
       null,
       null
      ],
-     "resamples_with_a_ratio": 0,
+     "resamples_where_this_study_counts_none": 1999,
+     "resamples_with_a_ratio": 1999,
      "value": null
     },
     "tokens": 121
@@ -20069,9 +20074,10 @@
     "ratio": {
      "ci95": [
       1.0,
-      3.361091
+      null
      ],
-     "resamples_with_a_ratio": 1897,
+     "resamples_where_this_study_counts_none": 65,
+     "resamples_with_a_ratio": 1962,
      "value": 1.371057
     },
     "tokens": 12125
@@ -20109,10 +20115,11 @@
     "ours_alive_obvious_dead": 1,
     "ratio": {
      "ci95": [
-      1.177652,
+      1.181439,
       6.0
      ],
-     "resamples_with_a_ratio": 1990,
+     "resamples_where_this_study_counts_none": 10,
+     "resamples_with_a_ratio": 2000,
      "value": 2.166667
     },
     "tokens": 2102
@@ -20150,9 +20157,10 @@
     "ratio": {
      "ci95": [
       0.5,
-      3.5
+      5.0
      ],
-     "resamples_with_a_ratio": 1966,
+     "resamples_where_this_study_counts_none": 30,
+     "resamples_with_a_ratio": 1996,
      "value": 1.25
     },
     "tokens": 2037
@@ -26195,7 +26203,7 @@
     "xHYPE",
     "xSOL"
    ],
-   "raw_manifest_sha256": "b43714c7ccbbf5e7d0754d6dea0d2334472599d6a5b87a1e657c78b03fac8dca",
+   "raw_manifest_sha256": "f1f7d4f20c5df4bd1c025be1e366779a1cf7dcbce2e936ef85a0659574319590",
    "snapshot_utc": "2026-12-11T01:49:07Z",
    "tokens": 11841
   },
@@ -26233,10 +26241,11 @@
      "ours_alive_obvious_dead": 0,
      "ratio": {
       "ci95": [
-       1.438452,
-       9.001844
+       1.534906,
+       null
       ],
-      "resamples_with_a_ratio": 1251,
+      "resamples_where_this_study_counts_none": 736,
+      "resamples_with_a_ratio": 1987,
       "value": 4.919278
      },
      "tokens": 11841
@@ -26272,10 +26281,11 @@
      "ours_alive_obvious_dead": 0,
      "ratio": {
       "ci95": [
-       1.331166,
-       8.609626
+       1.5,
+       null
       ],
-      "resamples_with_a_ratio": 1237,
+      "resamples_where_this_study_counts_none": 752,
+      "resamples_with_a_ratio": 1989,
       "value": 4.919278
      },
      "tokens": 11841
