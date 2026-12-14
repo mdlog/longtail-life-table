@@ -181,19 +181,19 @@
   "updated_utc": "2026-12-10T14:05:59Z"
  },
  "f": {
-  "evidence": "https://github.com/mdlog/longtail-life-table/actions/runs/49120867505",
+  "evidence": "https://github.com/mdlog/longtail-life-table/actions/runs/49199177303",
   "numbers": {
    "completed_runs": 1,
    "failed_runs": [],
-   "latest_run": 49120867505,
+   "latest_run": 49199177303,
    "matched": 1,
-   "results_commit": "19acd093ed452474af775cf37d7f14883b4da1df",
+   "results_commit": "3a38f04d52b02ba83a5049ff48fd7944e7bff8cd",
    "tables": 12
   },
-  "result": "Each push since the current results were committed (2026-12-13 14:21 UTC) started a fresh GitHub Actions machine that downloaded the 12 frozen token tables, checked each against its hash in git, ran the tests and the simulated rehearsal, recomputed the survival figures from the tables in R (survival, cmprsk; the two implementations must agree), and rebuilt every published number from them. 1 of 1 finished runs matched the published file (latest: run 49120867505, 2026-12-13 14:21 UTC). The page is published only by a run that matched. The stored API responses are not published, because CoinGecko's API terms do not allow it; the step from those responses to the token tables is rerun by us at each daily run, and only their hashes are public.",
+  "result": "Each push since the current results were committed (2026-12-14 02:32 UTC) started a fresh GitHub Actions machine that downloaded the 12 frozen token tables, checked each against its hash in git, ran the tests and the simulated rehearsal, recomputed the survival figures from the tables in R (survival, cmprsk; the two implementations must agree), and rebuilt every published number from them. 1 of 1 finished runs matched the published file (latest: run 49199177303, 2026-12-14 02:33 UTC). The page is published only by a run that matched. The stored API responses are not published, because CoinGecko's API terms do not allow it; the step from those responses to the token tables is rerun by us at each daily run, and only their hashes are public.",
   "status": "passed",
   "title": "Every number rebuilt from the frozen snapshot on a clean machine",
-  "updated_utc": "2026-12-13T14:24:45Z"
+  "updated_utc": "2026-12-14T02:36:31Z"
  },
  "g": {
   "evidence": null,
