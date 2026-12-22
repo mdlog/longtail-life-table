@@ -64,7 +64,7 @@ Every pump.fun launch, after 30 days: none (95% bound: at most 14 in 10,000).
 | c | Headline recomputed from Dune's decoded Solana tables | not run |  |
 | d | A planted survival rate recovered from simulated data | passed | [`checks/6d_simulation.json`](checks/6d_simulation.json) |
 | e | A prediction committed in advance, scored on 15 December | pending | [`checks/6e_prediction.json`](checks/6e_prediction.json) |
-| f | Every number rebuilt from the frozen snapshot on a clean machine | passed | [run](https://github.com/mdlog/longtail-life-table/actions/runs/50715709069) |
+| f | Every number rebuilt from the frozen snapshot on a clean machine | passed | [run](https://github.com/mdlog/longtail-life-table/actions/runs/50955999474) |
 | g | Bonding curves re-read on-chain at fixed ages | running |  |
 
 <!-- status:end -->
